@@ -15,8 +15,7 @@ Initial and lazy-route JavaScript are protected by a versioned budget so the bun
 The browser loads Learn, Design and Breach Check as separate JavaScript chunks. The offline cache still includes all three.
 
 The zxcvbn Italian/English dictionaries are large, so they are imported on demand (`src/strength/strength.ts`) and
-land in their own lazy chunks. The initial bundle stays well under budget; the dictionaries load only when a sample
-is first evaluated.
+land in their own lazy chunks. The strength worker starts on the first estimate and loads the dictionaries off the main thread. It reuses them for subsequent estimates. The offline installation precaches the worker and its dictionaries.
 
 ## Updating the baseline
 

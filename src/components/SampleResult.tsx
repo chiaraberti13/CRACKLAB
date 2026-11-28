@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { StrengthMeter } from './StrengthMeter';
 import { localeFor, useCatalog } from '../i18n';
-import { evaluateStrength, type StrengthResult } from '../strength/strength';
+import type { StrengthResult } from '../strength/strength';
+import { estimateStrength } from '../strength/workerClient';
 import type { Language } from '../store';
 import type { Scenario } from '../model/types';
 
@@ -20,7 +21,7 @@ export function SampleResult({
   useEffect(() => {
     let current = true;
     const timer = setTimeout(() => {
-      void evaluateStrength(sample).then(
+      void estimateStrength(sample).then(
         (value) => {
           if (current) setResult(value);
         },
