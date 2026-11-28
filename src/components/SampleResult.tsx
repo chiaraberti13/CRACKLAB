@@ -18,6 +18,7 @@ export function SampleResult({
   const t = useCatalog(language);
   const [result, setResult] = useState<StrengthResult | null>(null);
   const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let current = true;
     const timer = setTimeout(() => {
@@ -34,15 +35,23 @@ export function SampleResult({
       current = false;
       clearTimeout(timer);
     };
-  }, [sample]);
+  }, [sample, attempt]);
   return (
     <div className="mt-6 space-y-6">
       {error && (
-        <p>
-          {language === 'it'
-            ? 'Stima non disponibile. Modifica l’esempio per riprovare.'
-            : 'Estimate unavailable. Edit the sample to retry.'}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p role="status">{t.estimateUnavailable}</p>
+          <button
+            type="button"
+            className="min-h-11 rounded-lg border border-stroke px-3 hover:border-stroke-strong"
+            onClick={() => {
+              setError(false);
+              setAttempt((previous) => previous + 1);
+            }}
+          >
+            {t.retryEstimate}
+          </button>
+        </div>
       )}
       {result && (
         <>

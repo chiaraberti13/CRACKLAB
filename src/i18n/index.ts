@@ -11,6 +11,8 @@ export interface Catalog {
   appName: string;
   tagline: string;
   pageTitle: string;
+  estimateUnavailable: string;
+  retryEstimate: string;
   loadingPath: string;
   navigation: {
     label: string;
@@ -60,6 +62,8 @@ export interface Catalog {
 }
 
 const it: Catalog = {
+  estimateUnavailable: 'Stima non disponibile.',
+  retryEstimate: 'Riprova la stima',
   pageTitle: 'CrackLab — simulatore di attacchi alle credenziali',
   appName: 'CrackLab',
   loadingPath: 'Caricamento del percorso…',
@@ -150,6 +154,8 @@ const it: Catalog = {
 };
 
 const en: Catalog = {
+  estimateUnavailable: 'Estimate unavailable.',
+  retryEstimate: 'Retry estimate',
   pageTitle: 'CrackLab — credential attack simulator',
   appName: 'CrackLab',
   loadingPath: 'Loading the learning path…',

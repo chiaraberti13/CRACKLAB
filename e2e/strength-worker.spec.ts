@@ -33,3 +33,20 @@ test('the production worker preserves estimates for synthetic samples', async ({
   );
   expect(actual.sort((a, b) => a.id - b.id).map(({ result }) => result)).toEqual(expected);
 });
+
+test.describe('worker startup recovery', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('retries the same sample after a failed worker load', async ({ page, context }) => {
+    await context.route('**/assets/strength.worker-*.js', (route) => route.abort(), { times: 1 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Debole' }).click();
+    await expect(page.getByRole('status').getByText('Stima non disponibile.')).toBeVisible();
+    const sample = page.locator('input[name="cracklab-sample"]');
+    const value = await sample.inputValue();
+    expect(value).not.toBe('');
+    await page.getByRole('button', { name: 'Riprova la stima' }).click();
+    await expect(page.getByRole('rowheader', { name: 'Argon2id' })).toBeVisible();
+    await expect(sample).toHaveValue(value);
+  });
+});
