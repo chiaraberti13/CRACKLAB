@@ -35,11 +35,12 @@ export function entryGzipBytes(distDir, manifest) {
 
 const routeSources = ['BreachCheck', 'Design', 'Learn'].map((name) => `src/components/${name}.tsx`);
 
-export function routeChunks(manifest) {
+export function routeChunks(manifest, initial = entryChunks(manifest)) {
   return routeSources.map((source) => {
     const chunk = manifest[source];
     if (!chunk?.isDynamicEntry) throw new Error(`Expected a lazy route chunk for ${source}.`);
-    return chunk.file;
+    const files = [...staticChunks(manifest, source)].filter((file) => !initial.has(file));
+    return { file: chunk.file, files };
   });
 }
 
@@ -52,11 +53,12 @@ function main() {
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   const distDir = join(root, 'dist');
+  const initial = entryChunks(manifest);
   const checks = [
-    ['Initial JS', entryGzipBytes(distDir, manifest), budgets.budgets.initialJsGzipBytes],
-    ...routeChunks(manifest).map((file) => [
+    ['Initial JS', gzipBytes(distDir, initial), budgets.budgets.initialJsGzipBytes],
+    ...routeChunks(manifest, initial).map(({ file, files }) => [
       file,
-      gzipSync(readFileSync(join(distDir, file))).length,
+      gzipBytes(distDir, files),
       budgets.budgets.routeChunkGzipBytes
     ])
   ];

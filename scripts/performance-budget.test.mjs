@@ -19,9 +19,17 @@ test('routeChunks requires the learning, design and breach routes to stay lazy',
       { isDynamicEntry: true, file: `assets/${name}.js` }
     ])
   );
-  assert.deepEqual(routeChunks(routes), ['assets/BreachCheck.js', 'assets/Design.js', 'assets/Learn.js']);
+  const initial = new Set(['assets/index.js']);
+  routes['src/components/Design.tsx'].imports = ['index', 'shared'];
+  routes.index = { file: 'assets/index.js' };
+  routes.shared = { file: 'assets/shared.js', imports: ['index'] };
+  assert.deepEqual(routeChunks(routes, initial), [
+    { file: 'assets/BreachCheck.js', files: ['assets/BreachCheck.js'] },
+    { file: 'assets/Design.js', files: ['assets/Design.js', 'assets/shared.js'] },
+    { file: 'assets/Learn.js', files: ['assets/Learn.js'] }
+  ]);
   delete routes['src/components/Design.tsx'];
-  assert.throws(() => routeChunks(routes), /Expected a lazy route chunk for src\/components\/Design.tsx/);
+  assert.throws(() => routeChunks(routes, initial), /Expected a lazy route chunk for src\/components\/Design.tsx/);
 });
 
 test('staticChunks counts shared imports once and excludes lazy imports', () => {
