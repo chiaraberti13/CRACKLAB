@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "baseline": {
-    "measuredOn": "2026-10-30",
-    "commit": "unreleased",
-    "initialJsGzipBytes": 0,
-    "largestRoute": "src/App.tsx",
-    "largestRouteGzipBytes": 0
+    "measuredOn": "2026-11-28",
+    "commit": "72819425d5e2754c55a9b33ebd1638be0ec9f6c9",
+    "initialJsGzipBytes": 79372,
+    "largestRoute": "src/components/Learn.tsx",
+    "largestRouteGzipBytes": 5896
   },
   "budgets": {
     "initialJsGzipBytes": 160000,

@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["http://localhost/"],
+      "url": ["http://localhost/", "http://localhost/capisci/salt/", "http://localhost/progetta/"],
       "numberOfRuns": 3,
       "settings": {
         "preset": "desktop",
