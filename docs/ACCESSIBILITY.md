@@ -8,6 +8,9 @@ CrackLab targets **WCAG 2.1 AA** from the MVP.
   `aria-pressed` on toggle controls (scenario selector).
 - **Motion.** `prefers-reduced-motion` is honoured globally; animations collapse to an equivalent static view with
   no loss of information (the "clessidra" animation ships with a static equivalent in Fase 1).
+- **User-agent preferences.** On the first visit, before any choice is stored, the interface language follows the
+  browser's languages and the colour theme follows `prefers-color-scheme`; the in-app toggles always override the
+  detection and the choice is remembered (`e2e/preferences.spec.ts`).
 - **Live regions.** Simulation results are announced with `aria-live="polite"`.
 - **Responsive.** No horizontal page scroll; a 16px side gutter; verified at 390 px and 768 px.
 

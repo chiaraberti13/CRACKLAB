@@ -235,3 +235,8 @@ export const catalogs: Record<Language, Catalog> = { it, en };
 export function useCatalog(language: Language): Catalog {
   return catalogs[language];
 }
+
+/** The BCP-47 locale used for number and currency formatting in each language. */
+export function localeFor(language: Language): 'it-IT' | 'en-US' {
+  return language === 'it' ? 'it-IT' : 'en-US';
+}

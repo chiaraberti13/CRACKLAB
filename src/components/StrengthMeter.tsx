@@ -1,7 +1,7 @@
 import { benchmarks, pricing } from '../model/data';
 import { estimateAll, lookupBenchmark, lookupPricing, magnitudeKey } from '../model/estimate';
 import type { DataKind, Scenario } from '../model/types';
-import { useCatalog } from '../i18n';
+import { localeFor, useCatalog } from '../i18n';
 import type { Language } from '../store';
 
 interface StrengthMeterProps {
@@ -11,7 +11,7 @@ interface StrengthMeterProps {
 }
 
 function formatCost(usd: number, language: Language): string {
-  return new Intl.NumberFormat(language === 'it' ? 'it-IT' : 'en-US', {
+  return new Intl.NumberFormat(localeFor(language), {
     style: 'currency',
     currency: 'USD',
     notation: 'compact',
@@ -106,9 +106,10 @@ export function StrengthMeter({ guesses, scenario, language }: StrengthMeterProp
                             : 'Guesses per second (dataset input)'}
                         </dt>
                         <dd>
-                          {new Intl.NumberFormat(language, { notation: 'scientific', maximumFractionDigits: 1 }).format(
-                            benchmark.hashesPerSecond
-                          )}
+                          {new Intl.NumberFormat(localeFor(language), {
+                            notation: 'scientific',
+                            maximumFractionDigits: 1
+                          }).format(benchmark.hashesPerSecond)}
                         </dd>
                         <dt>{language === 'it' ? 'Fonte e data' : 'Source and date'}</dt>
                         <dd>
