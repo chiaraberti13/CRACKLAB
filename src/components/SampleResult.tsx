@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StrengthMeter } from './StrengthMeter';
-import { useCatalog } from '../i18n';
+import { localeFor, useCatalog } from '../i18n';
 import { evaluateStrength, type StrengthResult } from '../strength/strength';
 import type { Language } from '../store';
 import type { Scenario } from '../model/types';
@@ -49,7 +49,7 @@ export function SampleResult({
             <div>
               <div className="text-xs uppercase tracking-wide text-ink-muted">{t.guessesLabel}</div>
               <div className="font-mono text-lg text-ink-primary">
-                {new Intl.NumberFormat(language === 'it' ? 'it-IT' : 'en-US', {
+                {new Intl.NumberFormat(localeFor(language), {
                   notation: 'scientific',
                   maximumFractionDigits: 1
                 }).format(result.guesses)}

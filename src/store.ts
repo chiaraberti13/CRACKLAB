@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { SCENARIOS, type Scenario } from './model/types';
+import { detectInitialPreferences } from './preferences';
 
 /**
  * Global state. This module is the **only approved persistence boundary** (see
@@ -32,6 +33,11 @@ interface CrackLabState extends Preferences {
 
 const PREFERENCES_VERSION = 1;
 
+// First-visit defaults follow the user agent (browser language, OS colour scheme).
+// A persisted choice overrides these through `merge`, so detection seeds only the
+// very first visit or a session where storage is unavailable.
+const initialPreferences = detectInitialPreferences();
+
 // Preferences remain usable in the store when browser storage is unavailable.
 const preferenceStorage = createJSONStorage<Preferences>(() => ({
   getItem(key) {
@@ -60,8 +66,8 @@ const preferenceStorage = createJSONStorage<Preferences>(() => ({
 export const useStore = create<CrackLabState>()(
   persist(
     (set) => ({
-      language: 'it',
-      theme: 'dark',
+      language: initialPreferences.language,
+      theme: initialPreferences.theme,
       scenario: 'central',
       sample: '',
       setLanguage: (language) => set({ language }),

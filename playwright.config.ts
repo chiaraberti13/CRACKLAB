@@ -42,6 +42,12 @@ export default defineConfig({
     baseURL: BASE_URL,
     trace: 'on-first-retry',
     ...devices['Desktop Chrome'],
+    // Pin the user-agent preferences the app now reads on first visit, so the suite
+    // has a deterministic baseline (the Italian-first, dark bench) regardless of the
+    // CI runner's own locale/theme. The dedicated preferences spec overrides these
+    // per test to cover the auto-detection paths.
+    locale: 'it-IT',
+    colorScheme: 'dark',
     launchOptions: executablePath ? { executablePath } : {}
   },
   projects: [{ name: 'chromium' }],

@@ -37,7 +37,7 @@ It is deliberately **not a cracker**: there is no input for third-party hashes, 
 - **Same password, four algorithms** — MD5 / SHA-256 / bcrypt / Argon2id — compared by order of magnitude of
   attack time and an illustrative cost, with the provenance of every figure (`measured` / `derived` / `assumption`).
 - **A single concrete lesson and action** (password manager, generated passphrase, MFA).
-- Bilingual **IT/EN**, full keyboard access, `prefers-reduced-motion`, and a permanent "use an example" warning — from day one.
+- Bilingual **IT/EN**, full keyboard access, `prefers-reduced-motion`, and a permanent "use an example" warning — from day one. On the first visit the language follows the browser and the theme follows the OS colour scheme; your explicit choice is then remembered.
 
 **Learn** includes four guided experiments, predictions, defensive controls, a quiz and downloadable teaching cards. **Design** measures synthetic inputs with adjustable KDF parameters and exports local results. It also includes a policy builder, a random-passphrase experiment and a conceptual precomputation demo. The optional Pwned Passwords check uses a separate consent screen. After the first online installation the teaching paths work offline.
 

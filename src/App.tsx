@@ -5,6 +5,7 @@ import { useCatalog } from './i18n';
 import { SCENARIOS } from './model/types';
 import type { Scenario } from './model/types';
 import { MAX_SAMPLE_LENGTH } from './strength/limits';
+import { applyPreferences } from './preferences';
 import { useStore } from './store';
 
 const Learn = lazy(() => import('./components/Learn').then(({ Learn }) => ({ default: Learn })));
@@ -25,8 +26,7 @@ export default function App() {
   const theme = useStore((s) => s.theme);
   const setTheme = useStore((s) => s.setTheme);
   useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dataset.theme = theme;
+    applyPreferences(language, theme);
   }, [language, theme]);
   const section = location.pathname.split('/')[1];
   const t = useCatalog(language);

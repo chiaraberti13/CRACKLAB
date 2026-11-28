@@ -37,7 +37,7 @@ Non è un cracker, per scelta architetturale: nessun input di hash di terzi, nes
 - **Stessa password, quattro algoritmi** — MD5 / SHA-256 / bcrypt / Argon2id — confrontati per ordine di grandezza del
   tempo d'attacco e un costo illustrativo, con la provenienza di ogni numero (`misurato` / `derivato` / `ipotesi`).
 - **Una lezione e un'azione concrete** (password manager, passphrase generata, MFA).
-- Bilingue **IT/EN**, tastiera completa, `prefers-reduced-motion` e avviso permanente "usa un esempio" — fin dal primo giorno.
+- Bilingue **IT/EN**, tastiera completa, `prefers-reduced-motion` e avviso permanente "usa un esempio" — fin dal primo giorno. Alla prima visita la lingua segue il browser e il tema segue lo schema di colori del sistema operativo; la tua scelta esplicita viene poi ricordata.
 
 **Capisci** propone quattro esperimenti con previsione, difesa modificabile, quiz e scheda scaricabile. **Progetta** misura un input sintetico con parametri KDF regolabili ed esporta i risultati locali. Include anche un laboratorio di policy, un generatore di passphrase e una dimostrazione delle precomputazioni. La verifica facoltativa Pwned Passwords ha una pagina di consenso separata. Dopo la prima installazione online, i percorsi didattici funzionano offline.
 
