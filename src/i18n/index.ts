@@ -10,12 +10,14 @@ import type { Language } from '../store';
 export interface Catalog {
   appName: string;
   tagline: string;
+  pageTitle: string;
   loadingPath: string;
   navigation: {
     label: string;
     try: string;
     learn: string;
     design: string;
+    designTitle: string;
     skipToContent: string;
     openMenu: string;
     closeMenu: string;
@@ -58,6 +60,7 @@ export interface Catalog {
 }
 
 const it: Catalog = {
+  pageTitle: 'CrackLab — simulatore di attacchi alle credenziali',
   appName: 'CrackLab',
   loadingPath: 'Caricamento del percorso…',
   navigation: {
@@ -65,6 +68,7 @@ const it: Catalog = {
     try: 'Prova',
     learn: 'Capisci',
     design: 'Progetta',
+    designTitle: 'Laboratorio sviluppatori · CrackLab',
     skipToContent: 'Vai al contenuto',
     openMenu: 'Apri menu',
     closeMenu: 'Chiudi menu',
@@ -146,6 +150,7 @@ const it: Catalog = {
 };
 
 const en: Catalog = {
+  pageTitle: 'CrackLab — credential attack simulator',
   appName: 'CrackLab',
   loadingPath: 'Loading the learning path…',
   navigation: {
@@ -153,6 +158,7 @@ const en: Catalog = {
     try: 'Try',
     learn: 'Learn',
     design: 'Design',
+    designTitle: 'Developer lab · CrackLab',
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',

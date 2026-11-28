@@ -18,30 +18,38 @@ test('the experiment index and lesson titles follow the selected language', asyn
   await expect(page).toHaveTitle(lessons.it.salt.title + ' · CrackLab');
 });
 
-for (const id of lessonIds) {
-  test('guided lesson, keyboard, quiz and fixed export: ' + id, async ({ page }) => {
-    const lesson = lessons.it[id];
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/capisci/' + id + '/');
-    await expect(page).toHaveTitle(new RegExp('CrackLab'));
-    const prediction = page.getByRole('button', { name: lesson.prediction[lesson.correct], exact: true });
-    await prediction.focus();
-    await page.keyboard.press('Enter');
-    await page.keyboard.press('Tab');
-    const run = page.getByRole('button', { name: 'Mostra l’esperimento' });
-    await run.focus();
-    await page.keyboard.press('Enter');
-    await expect(page.getByText('Previsione corretta.')).toBeVisible();
-    await page.getByRole('checkbox').uncheck();
-    await page.getByText('Verifica cosa hai capito').click();
-    await page.getByRole('button', { name: lesson.choices[lesson.answer], exact: true }).last().click();
-    await expect(page.getByText('Corretto.', { exact: true })).toBeVisible();
-    const card = await page.getByRole('link', { name: 'Scarica la scheda didattica' }).getAttribute('href');
-    expect(decodeURIComponent(card!)).toContain(lesson.title);
-    await expect(page.getByText(lesson.defense, { exact: false })).toBeVisible();
-    expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual(
-      []
-    );
+for (const language of ['it', 'en'] as const) {
+  test.describe('lesson parity in ' + language, () => {
+    test.use({ locale: language === 'it' ? 'it-IT' : 'en-US' });
+    const italian = language === 'it';
+    for (const id of lessonIds) {
+      test('guided lesson, keyboard, quiz and fixed export: ' + id, async ({ page }) => {
+        const lesson = lessons[language][id];
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto('/capisci/' + id + '/');
+        await expect(page).toHaveTitle(lesson.title + ' · CrackLab');
+        const prediction = page.getByRole('button', { name: lesson.prediction[lesson.correct], exact: true });
+        await prediction.focus();
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Tab');
+        const run = page.getByRole('button', { name: italian ? 'Mostra l’esperimento' : 'Show experiment' });
+        await run.focus();
+        await page.keyboard.press('Enter');
+        await expect(page.getByText(italian ? 'Previsione corretta.' : 'Correct prediction.')).toBeVisible();
+        await page.getByRole('checkbox').uncheck();
+        await page.getByText(italian ? 'Verifica cosa hai capito' : 'Check your understanding').click();
+        await page.getByRole('button', { name: lesson.choices[lesson.answer], exact: true }).last().click();
+        await expect(page.getByText(italian ? 'Corretto.' : 'Correct.', { exact: true })).toBeVisible();
+        const card = await page
+          .getByRole('link', { name: italian ? 'Scarica la scheda didattica' : 'Download lesson card' })
+          .getAttribute('href');
+        expect(decodeURIComponent(card!)).toContain(lesson.title);
+        await expect(page.getByText(lesson.defense, { exact: false })).toBeVisible();
+        expect(
+          (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations
+        ).toEqual([]);
+      });
+    }
   });
 }
 

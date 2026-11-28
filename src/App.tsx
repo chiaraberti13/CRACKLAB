@@ -30,6 +30,11 @@ export default function App() {
   }, [language, theme]);
   const section = location.pathname.split('/')[1];
   const t = useCatalog(language);
+  const pageTitle = section === 'progetta' ? t.navigation.designTitle : t.pageTitle;
+  useEffect(() => {
+    if (section === 'capisci') return;
+    document.title = section === 'hibp' ? 'Pwned Passwords · CrackLab' : pageTitle;
+  }, [section, pageTitle]);
   const inputId = useId();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);

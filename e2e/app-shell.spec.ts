@@ -19,8 +19,12 @@ test('the language toggle switches the interface', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.getByText(/it does(n.t| not) predict/i)).toBeVisible();
+  await expect(page).toHaveTitle('CrackLab — credential attack simulator');
+  await page.getByRole('link', { name: 'Design', exact: true }).click();
+  await expect(page).toHaveTitle('Developer lab · CrackLab');
   await page.getByRole('button', { name: 'Italiano' }).click();
   await expect(page.getByText(/non predice quando/i)).toBeVisible();
+  await expect(page).toHaveTitle('Laboratorio sviluppatori · CrackLab');
 });
 
 test('benchmark details follow the scenario and work on a narrow viewport', async ({ page }) => {

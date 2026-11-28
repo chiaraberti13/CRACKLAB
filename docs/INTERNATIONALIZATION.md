@@ -8,6 +8,8 @@ CrackLab is bilingual with **no runtime i18n dependency**.
   untouched.
 - Technical terms are preserved across languages; educational claims cite the same authoritative source in both.
 
+The application localizes browser tab titles on the home page, in the developer lab and throughout the guided experiments. Playwright checks all four lessons in both languages, including predictions, quizzes and exported cards.
+
 ## Adding or changing strings
 
 1. Add the key to the `Catalog` interface.
