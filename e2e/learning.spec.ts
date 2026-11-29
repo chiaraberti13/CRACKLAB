@@ -53,6 +53,23 @@ for (const language of ['it', 'en'] as const) {
   });
 }
 
+test('prediction feedback updates an existing status and clears on restart', async ({ page }) => {
+  const lesson = lessons.it.salt;
+  await page.goto('/capisci/salt/');
+  const status = page.getByRole('article').getByRole('status').first();
+  await expect(status).toBeEmpty();
+  const original = await status.elementHandle();
+
+  await page.getByRole('button', { name: lesson.prediction[lesson.correct], exact: true }).click();
+  await page.getByRole('button', { name: 'Mostra l’esperimento' }).click();
+  await expect(status).toHaveText('Previsione corretta.');
+  expect(await status.evaluate((node, previous) => node === previous, original)).toBe(true);
+
+  await page.getByRole('button', { name: 'Ricomincia' }).click();
+  await expect(status).toBeEmpty();
+  expect(await status.evaluate((node, previous) => node === previous, original)).toBe(true);
+});
+
 test('offline reload includes unvisited lesson and strength dictionaries', async ({ page, context }) => {
   await page.goto('/');
   await page.evaluate(async () => {

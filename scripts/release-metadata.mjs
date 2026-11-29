@@ -30,9 +30,15 @@ export function validateTag(tag, packageVersion) {
 }
 
 export function extractNotes(changelog, version) {
-  const lines = changelog.split('\n');
-  const start = lines.findIndex((l) => l.startsWith(`## [${version}]`));
-  if (start === -1) return null;
+  const lines = changelog.split(/\r?\n/);
+  const prefix = `## [${version}]`;
+  const start = lines.findIndex((line) => line.startsWith(prefix));
+  if (start === -1 || lines.findLastIndex((line) => line.startsWith(prefix)) !== start) return null;
+
+  const date = /^ - (\d{4}-\d{2}-\d{2})$/.exec(lines[start].slice(prefix.length))?.[1];
+  if (!date) return null;
+  const time = Date.parse(date);
+  if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date) return null;
   const rest = lines.slice(start + 1);
   const end = rest.findIndex((l) => l.startsWith('## '));
   const notes = rest
@@ -56,7 +62,7 @@ function main() {
   }
   const notes = extractNotes(readRepoFile('../CHANGELOG.md'), pkg.version);
   if (notes === null) {
-    console.error(`error: CHANGELOG.md has no non-empty notes for version ${pkg.version}.`);
+    console.error(`error: CHANGELOG.md must contain one dated, non-empty section for version ${pkg.version}.`);
     process.exit(1);
   }
   if (args.notes) {

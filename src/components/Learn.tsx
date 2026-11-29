@@ -59,17 +59,18 @@ function Exercise({ id, language }: { id: LessonId; language: Language }) {
       >
         {revealed ? (it ? 'Ricomincia' : 'Restart') : it ? 'Mostra l’esperimento' : 'Show experiment'}
       </button>
+      <p role="status" className="empty:m-0!">
+        {revealed &&
+          (prediction === lesson.correct
+            ? it
+              ? 'Previsione corretta.'
+              : 'Correct prediction.'
+            : it
+              ? 'Osserva dove cambia il risultato.'
+              : 'Look for where the outcome changes.')}
+      </p>
       {revealed && (
         <div className="scene-step">
-          <p role="status">
-            {prediction === lesson.correct
-              ? it
-                ? 'Previsione corretta.'
-                : 'Correct prediction.'
-              : it
-                ? 'Osserva dove cambia il risultato.'
-                : 'Look for where the outcome changes.'}
-          </p>
           <h3>{lesson.evidence}</h3>
           <label className="block">
             <input type="checkbox" checked={guard} onChange={(e) => setGuard(e.target.checked)} />{' '}

@@ -6,7 +6,7 @@
 
 Releases follow Semantic Versioning and are cut from `main`.
 
-1. Update `package.json#version` and add the matching `## [x.y.z] - DATE` section to `CHANGELOG.md`.
+1. Update `package.json#version` and add exactly one matching `## [x.y.z] - YYYY-MM-DD` section with notes to `CHANGELOG.md`.
 2. Validate the candidate on `main` with `npm run verify`, the Playwright suite and the release criteria in [ROADMAP.md](ROADMAP.md).
 3. Tag the validated commit `vX.Y.Z` and push the tag.
 
@@ -26,7 +26,7 @@ The Playwright suite rehearses a service worker rollout and rollback with two lo
 
 Le release seguono il versionamento semantico e partono da `main`.
 
-1. Aggiorna `package.json#version` e aggiungi la sezione `## [x.y.z] - DATA` in `CHANGELOG.md`.
+1. Aggiorna `package.json#version` e aggiungi una sola sezione `## [x.y.z] - YYYY-MM-DD` con le note in `CHANGELOG.md`.
 2. Valida il candidato su `main` con `npm run verify`, la suite Playwright e i criteri di rilascio di [ROADMAP.md](ROADMAP.md).
 3. Tagga il commit validato `vX.Y.Z` e fai push del tag.
 

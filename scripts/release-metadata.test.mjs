@@ -22,3 +22,10 @@ test('extractNotes returns a version section or null', () => {
   assert.equal(extractNotes(changelog, '2.0.0'), null);
   assert.equal(extractNotes('## [1.2.3] - 2026-10-30\n\n## [1.0.0]\n- old', '1.2.3'), null);
 });
+
+test('extractNotes rejects malformed dates and duplicate version sections', () => {
+  assert.equal(extractNotes('## [1.2.3]-garbage\n- change', '1.2.3'), null);
+  assert.equal(extractNotes('## [1.2.3] - 2026-02-30\n- change', '1.2.3'), null);
+  assert.equal(extractNotes('## [1.2.3] - 2026-10-30\n- first\n## [1.2.3] - 2026-10-31\n- second', '1.2.3'), null);
+  assert.equal(extractNotes('## [1.2.3] - 2026-10-30\r\n- change\r\n', '1.2.3'), '- change');
+});

@@ -1,6 +1,6 @@
 # Roadmap di CrackLab
 
-Aggiornata il 29 novembre 2026 a partire da `8c78f52`. Competenze di riferimento in [COMPETENZE.md](COMPETENZE.md).
+Aggiornata il 29 novembre 2026 a partire da `4a04fd5`. Competenze di riferimento in [COMPETENZE.md](COMPETENZE.md).
 
 ## Stato e perimetro
 
@@ -40,6 +40,9 @@ La SPA statica mantiene calcoli e stato nel browser e serve lo stesso artefatto 
 - CL-05 richiede revisione indipendente del modello, CL-06 persone e tecnologia assistiva. Entrambe precedono la chiusura finale CL-07. CL-08 è manutenzione ricorrente.
 
 ## Evidenze delle sessioni
+
+- Da `4a04fd5`: la previsione in Capisci aggiorna una regione di stato già montata. Playwright verifica che lo stesso nodo riceva il testo e torni vuoto quando si ricomincia. La prova controlla struttura e comportamento nel browser. L’annuncio effettivo con screen reader rimane una verifica separata.
+- Il controllo di rilascio accetta una sola sezione datata e non vuota per la versione. Verificati intestazione malformata, data impossibile, doppione e fine riga CRLF. Metadati correnti `v0.1.0` validati localmente.
 
 - Prova mobile virtuale su `f7b601b`: tre contesti Chromium puliti, profilo Pixel 7, CPU rallentata 4×, latenza 100 ms e download 200.000 byte/s. Prima stima dopo il tocco su Debole in 6.903, 6.892 e 6.863 ms con service worker disattivato. Prova separata con service worker installato: lezione mai visitata con query e stima entrambe funzionanti offline. Misure locali emulate, senza attestazione di prestazioni su hardware fisico.
 
