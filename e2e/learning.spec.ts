@@ -60,6 +60,11 @@ test('offline reload includes unvisited lesson and strength dictionaries', async
   });
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await context.setOffline(true);
+  for (const path of ['/capisci/salt', '/capisci/salt/?ref=awareness', '/capisci/salt?ref=awareness']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: lessons.it.salt.title })).toBeVisible();
+    await expect(page.getByRole('button', { name: lessons.it.salt.prediction[0], exact: true })).toBeVisible();
+  }
   await page.goto('/capisci/mfa/');
   await expect(page.getByRole('heading', { name: lessons.it.mfa.title })).toBeVisible();
   await page.getByRole('link', { name: 'Prova', exact: true }).click();

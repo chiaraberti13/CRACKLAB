@@ -64,10 +64,11 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      - name: Audit runtime and complete dependency graph
+      - name: Audit dependencies and verify registry signatures
         run: |
           npm run audit:runtime
           npm run audit:full
+          npm run audit:signatures:full
 
       - name: Package the deterministic application archive
         run: |

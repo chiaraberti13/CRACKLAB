@@ -39,7 +39,7 @@ It is deliberately **not a cracker**: there is no input for third-party hashes, 
 - **A single concrete lesson and action** (password manager, generated passphrase, MFA).
 - Bilingual **IT/EN**, full keyboard access, `prefers-reduced-motion`, and a permanent "use an example" warning — from day one. On the first visit the language follows the browser and the theme follows the OS colour scheme; your explicit choice is then remembered.
 
-**Learn** includes four guided experiments, predictions, defensive controls, a quiz and downloadable teaching cards. **Design** measures synthetic inputs with adjustable KDF parameters and exports local results. It also includes a policy builder, a random-passphrase experiment and a conceptual precomputation demo. The optional Pwned Passwords check uses a separate consent screen. After the first online installation the teaching paths work offline.
+**Learn** includes four guided experiments, predictions, defensive controls, a quiz and downloadable teaching cards. **Design** measures synthetic inputs with adjustable KDF parameters and exports local results. It also includes a policy builder, a random-passphrase experiment and a conceptual precomputation demo. The optional Pwned Passwords check uses a separate consent screen. After the first online installation the teaching paths work offline, including lesson links with query parameters or without a trailing slash.
 
 The interface follows the browser language on the first visit if it supports Italian or English, with Italian as the fallback. You can switch languages at any time. The browser tab title follows the interface language.
 

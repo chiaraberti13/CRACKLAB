@@ -46,8 +46,13 @@ self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(cac
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('cracklab-static-')&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);
-  if(event.request.method!=='GET'||url.origin!==self.location.origin||url.search)return;
-  const path=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
+  if(event.request.method!=='GET'||url.origin!==self.location.origin)return;
+  let path=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
+  if(event.request.mode==='navigate'){
+    const indexPath=(url.pathname.endsWith('/')?url.pathname.slice(0,-1):url.pathname)+'/index.html';
+    if(paths.includes(indexPath))path=indexPath;
+    else if(url.search)return;
+  }else if(url.search)return;
   if(paths.includes(path))event.respondWith(caches.open(key).then(cache=>cache.match(path)).then(hit=>hit||fetch(event.request)));
 });
 `

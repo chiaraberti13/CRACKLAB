@@ -39,7 +39,7 @@ Non è un cracker, per scelta architetturale: nessun input di hash di terzi, nes
 - **Una lezione e un'azione concrete** (password manager, passphrase generata, MFA).
 - Bilingue **IT/EN**, tastiera completa, `prefers-reduced-motion` e avviso permanente "usa un esempio" — fin dal primo giorno. Alla prima visita la lingua segue il browser e il tema segue lo schema di colori del sistema operativo; la tua scelta esplicita viene poi ricordata.
 
-**Capisci** propone quattro esperimenti con previsione, difesa modificabile, quiz e scheda scaricabile. **Progetta** misura un input sintetico con parametri KDF regolabili ed esporta i risultati locali. Include anche un laboratorio di policy, un generatore di passphrase e una dimostrazione delle precomputazioni. La verifica facoltativa Pwned Passwords ha una pagina di consenso separata. Dopo la prima installazione online, i percorsi didattici funzionano offline.
+**Capisci** propone quattro esperimenti con previsione, difesa modificabile, quiz e scheda scaricabile. **Progetta** misura un input sintetico con parametri KDF regolabili ed esporta i risultati locali. Include anche un laboratorio di policy, un generatore di passphrase e una dimostrazione delle precomputazioni. La verifica facoltativa Pwned Passwords ha una pagina di consenso separata. Dopo la prima installazione online, i percorsi didattici funzionano offline anche quando i link alle lezioni contengono parametri o terminano senza barra finale.
 
 Alla prima visita l’interfaccia segue la lingua del browser se è italiano o inglese. Negli altri casi usa l’italiano. Puoi cambiare lingua in ogni momento e il titolo della scheda del browser segue la tua scelta.
 

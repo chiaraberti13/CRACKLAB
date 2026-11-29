@@ -14,7 +14,7 @@ The `Verifiable Release` workflow then:
 
 - confirms the tag is an ancestor of `main` and that `vX.Y.Z` matches `package.json#version`;
 - validates the changelog and extracts the release notes (`scripts/release-metadata.mjs`);
-- runs the lockfile policy, `npm run verify`, and the Playwright/axe suite;
+- runs the lockfile policy, `npm run verify`, the Playwright/axe suite and npm dependency audits, including registry signature verification;
 - builds a deterministic `cracklab-vX.Y.Z.tar.gz` of `dist/` with a `SHA256SUMS`;
 - publishes a GitHub release with the archive, checksums and extracted notes.
 
@@ -29,5 +29,5 @@ Le release seguono il versionamento semantico e partono da `main`.
 3. Tagga il commit validato `vX.Y.Z` e fai push del tag.
 
 Il workflow `Verifiable Release` verifica tag/versione, valida il changelog ed estrae le note, esegue lockfile policy,
-`npm run verify` e la suite Playwright/axe, costruisce un archivio deterministico con `SHA256SUMS` e pubblica la release.
+`npm run verify`, la suite Playwright/axe e gli audit delle dipendenze npm, inclusa la verifica delle firme del registro. Costruisce un archivio deterministico con `SHA256SUMS` e pubblica la release.
 Verifica un download con `sha256sum -c SHA256SUMS`. Per una prova locale, esegui i passaggi di estrazione delle note e creazione dell’archivio in una directory temporanea, usando la versione presente nel manifest. Per verificare la riproducibilità da sorgente, compila lo stesso commit in due directory pulite con le stesse versioni di Node.js e npm e `npm ci --ignore-scripts`. Crea un archivio da ciascuna build con i parametri del workflow e confrontali byte per byte. La prova locale non crea tag e non pubblica release. Il checksum verifica l’integrità dell’archivio.
