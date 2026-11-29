@@ -1,6 +1,6 @@
 # Roadmap di CrackLab
 
-Aggiornata il 29 novembre 2026 a partire da `4a04fd5`. Competenze di riferimento in [COMPETENZE.md](COMPETENZE.md).
+Aggiornata il 29 novembre 2026 a partire da `42d8a05`. Competenze di riferimento in [COMPETENZE.md](COMPETENZE.md).
 
 ## Stato e perimetro
 
@@ -45,7 +45,22 @@ La baseline di chiusura è `8fc9acf`. Sospendere nuove funzionalità e ulteriori
 
 CL-12 conserva l’esito del collaudo virtuale. Il confronto con hardware reale rimane disponibile nel [protocollo IT/EN](PERFORMANCE_BUDGETS.md#verifica-su-dispositivo-fisico). CL-08 resta manutenzione ricorrente. Riprendere da CL-04 nella [dashboard Vercel](https://vercel.com/chiara11/cracklab/deployments) e da CL-05/06 con il [protocollo di prova](research/usability.md).
 
+### Stato di chiusura al 29 novembre 2026 (`42d8a05`)
+
+**Feature complete.** Tutti i gate automatici del candidato sono verdi sul commit `42d8a05` (vedi l'evidenza di sessione qui sotto): `npm run verify`, la suite E2E Playwright/axe e l'audit di supply chain. Le voci CL-01/02/03/09/10/11/12/13 sono chiuse come FEATURE_DONE o DONE.
+
+**Non ancora production ready.** La release resta subordinata a verifiche che richiedono persone o sistemi esterni e non sono surrogabili con simulazioni:
+
+- CL-05 — revisione indipendente di fonti, ordini di grandezza e leggibilità delle assunzioni del modello.
+- CL-06 — sessione di usabilità con 5–8 partecipanti non tecnici e prova con screen reader sulla stessa build.
+- CL-04 — promozione/rollback dell'alias Vercel in finestra dedicata con smoke test prima e dopo.
+- CL-07 — fissato il commit candidato dopo CL-04/05/06, attivazione delle protezioni di `main`, pubblicazione del tag stabile e verifica del checksum dell'archivio scaricato.
+
+Fino al completamento di questi punti il prodotto è una release candidate validata sul piano automatico, non una release stabile. Non pubblicare un tag stabile prima dell'esito positivo di CL-04/05/06/07.
+
 ## Evidenze delle sessioni
+
+- Validazione finale del candidato su `42d8a05` (fast-forward del branch di sviluppo a `origin/main`, dopo il merge della PR #14/CL-13 e le tranche successive di chiusura). `npm ci`: 342 pacchetti, 0 vulnerabilità. `npm run verify` verde: 47 test Vitest, modello (12 benchmark + 3 prezzi, 0 avvisi di anzianità), Prettier, typecheck, ESLint, build e budget superati, JavaScript iniziale 79.371 byte gzip (budget 160.000). Suite E2E Playwright/axe: 38 test superati su Chromium, inclusi rollout/rollback offline sullo stesso origin e parità del worker di robustezza. `npm audit --audit-level=high`: 0 vulnerabilità; 342 firme del registro npm e 131 attestazioni verificate. Gate automatici verdi; restano aperte solo le verifiche CL-04/05/06/07 che richiedono persone o sistemi esterni.
 
 - Da `4a04fd5`: la previsione in Capisci aggiorna una regione di stato già montata. Playwright verifica che lo stesso nodo riceva il testo e torni vuoto quando si ricomincia. La prova controlla struttura e comportamento nel browser. L’annuncio effettivo con screen reader rimane una verifica separata.
 - Il controllo di rilascio accetta una sola sezione datata e non vuota per la versione. Verificati intestazione malformata, data impossibile, doppione e fine riga CRLF. Metadati correnti `v0.1.0` validati localmente.
