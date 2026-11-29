@@ -18,8 +18,9 @@ CrackLab targets **WCAG 2.1 AA** from the MVP.
 
 ## Enforcement
 
-`@axe-core/playwright` runs in CI against the production build (`e2e/accessibility.spec.ts`) with WCAG 2.0/2.1 A and
-AA tags, and Lighthouse CI enforces a minimum accessibility score. A new interactive view must pass axe before merge.
+`@axe-core/playwright` runs in CI against the production build with WCAG 2.0/2.1 A and AA tags. It covers the Try
+comparison, guided lessons, a Design measurement in dark mode, Design controls in light mode and the optional
+check form in both themes before submission. Lighthouse CI also enforces a minimum accessibility score.
 
 ## Scope and verification status
 

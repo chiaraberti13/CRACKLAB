@@ -18,12 +18,7 @@ export const SCENARIO_DEFINITIONS: Record<Scenario, ScenarioDefinition> = {
   aggressive: { id: 'aggressive', key: 'aggressive', order: 2 }
 };
 
-/** The shared assumptions that hold across all offline estimates, surfaced in the UI. */
-export const OFFLINE_ASSUMPTIONS = [
-  'stolenDatabase',
-  'algorithmKnown',
-  'uniqueSaltPerAccount',
-  'timeToEstimatedGuess'
-] as const;
+/** The shared assumptions that hold across all offline estimates. */
+export const OFFLINE_ASSUMPTIONS = ['stolenDatabase', 'algorithmKnown', 'timeToEstimatedGuess'] as const;
 
 export type OfflineAssumption = (typeof OFFLINE_ASSUMPTIONS)[number];

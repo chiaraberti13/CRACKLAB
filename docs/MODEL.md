@@ -26,6 +26,8 @@ false-precision figure.
 `prudent`, `central`, `aggressive` are **illustrative** attacker framings (hardware and hourly pricing; the estimated guess rank stays unchanged),
 **not** statistical confidence intervals — stated plainly in the UI.
 
+The comparison estimates work for one account. Salt belongs to each listed configuration. The MD5 and SHA-256 rows model unsalted legacy configurations. A unique salt limits reuse of work across accounts. The estimated guess rank comes from the sample and stays the same across configurations.
+
 ### Provenance (`kind`)
 
 Every dataset entry declares a `kind`:
@@ -69,6 +71,8 @@ CrackLab mostra l'**ordine di grandezza**, mai una cifra a falsa precisione.
 ### Tre scenari dichiarati
 
 `prudent`, `central`, `aggressive` sono inquadramenti **illustrativi** dell'attaccante (hardware e prezzo orario; il rango stimato resta invariato), **non** intervalli di confidenza — dichiarato in chiaro nella UI.
+
+Il confronto stima il lavoro per un singolo account. Il salt dipende dalla configurazione indicata. Le righe MD5 e SHA-256 rappresentano configurazioni legacy senza salt. Un salt univoco limita il riuso del lavoro tra account. Il rango stimato dipende dall’esempio e resta invariato tra le configurazioni.
 
 ### Provenienza (`kind`)
 

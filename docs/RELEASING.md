@@ -18,7 +18,7 @@ The `Verifiable Release` workflow then:
 - builds a deterministic `cracklab-vX.Y.Z.tar.gz` of `dist/` with a `SHA256SUMS`;
 - publishes a GitHub release with the archive, checksums and extracted notes.
 
-Verify a download with `sha256sum -c SHA256SUMS`. To rehearse packaging locally, run the metadata and archive steps from the workflow in a temporary directory using the version currently in the manifest. Repeat packaging from the same build and compare the archives byte for byte. This rehearsal creates no tag and publishes no release. The checksum verifies archive integrity.
+Verify a download with `sha256sum -c SHA256SUMS`. To rehearse packaging locally, run the metadata and archive steps from the workflow in a temporary directory using the version currently in the manifest. To check reproducibility from source, build the same commit in two clean directories using the same Node.js and npm versions and `npm ci --ignore-scripts`. Package each build using the workflow flags and compare the resulting archives byte for byte. This rehearsal creates no tag and publishes no release. The checksum verifies archive integrity.
 
 ## Italiano
 
@@ -30,4 +30,4 @@ Le release seguono il versionamento semantico e partono da `main`.
 
 Il workflow `Verifiable Release` verifica tag/versione, valida il changelog ed estrae le note, esegue lockfile policy,
 `npm run verify` e la suite Playwright/axe, costruisce un archivio deterministico con `SHA256SUMS` e pubblica la release.
-Verifica un download con `sha256sum -c SHA256SUMS`. Per una prova locale, esegui i passaggi di estrazione delle note e creazione dell’archivio in una directory temporanea, usando la versione presente nel manifest. Ripeti il confezionamento dalla stessa build e confronta gli archivi byte per byte. La prova locale non crea tag e non pubblica release. Il checksum verifica l’integrità dell’archivio.
+Verifica un download con `sha256sum -c SHA256SUMS`. Per una prova locale, esegui i passaggi di estrazione delle note e creazione dell’archivio in una directory temporanea, usando la versione presente nel manifest. Per verificare la riproducibilità da sorgente, compila lo stesso commit in due directory pulite con le stesse versioni di Node.js e npm e `npm ci --ignore-scripts`. Crea un archivio da ciascuna build con i parametri del workflow e confrontali byte per byte. La prova locale non crea tag e non pubblica release. Il checksum verifica l’integrità dell’archivio.
