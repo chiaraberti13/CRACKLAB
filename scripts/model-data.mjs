@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+const SUPPORTED_SCHEMA_VERSION = 1;
 const KINDS = new Set(['measured', 'derived', 'assumption']);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TWELVE_MONTHS_MS = 365 * 24 * 60 * 60 * 1000;
@@ -43,27 +44,54 @@ export function staleWarnings(entries, labelOf, now = Date.now()) {
   return warnings;
 }
 
+function requireText(errors, entry, field, label) {
+  if (typeof entry[field] !== 'string' || entry[field].trim().length === 0) {
+    errors.push(`${label}: ${field} must be non-empty text.`);
+  }
+}
+
+function datasetEntries(dataset, label, errors) {
+  if (dataset?.schemaVersion !== SUPPORTED_SCHEMA_VERSION) {
+    errors.push(`${label}: schemaVersion must be ${SUPPORTED_SCHEMA_VERSION}.`);
+  }
+  if (!Array.isArray(dataset?.entries)) {
+    errors.push(`${label}: entries must be an array.`);
+    return [];
+  }
+  return dataset.entries.filter((entry, index) => {
+    if (entry !== null && typeof entry === 'object' && !Array.isArray(entry)) return true;
+    errors.push(`${label}[${index}]: entry must be an object.`);
+    return false;
+  });
+}
+
 export function validateDatasets(benchmarks, pricing, now = Date.now()) {
   const errors = [];
-  const warnings = [];
+  const benchmarkEntries = datasetEntries(benchmarks, 'benchmarks', errors);
+  const pricingEntries = datasetEntries(pricing, 'pricing', errors);
 
-  benchmarks.entries.forEach((entry, i) => {
-    const label = `benchmarks[${i}] ${entry.algorithm}/${entry.scenario}`;
+  benchmarkEntries.forEach((entry) => {
+    const label = `benchmarks ${entry.algorithm}/${entry.scenario}`;
     errors.push(...validateEntry(entry, label, now));
+    requireText(errors, entry, 'hardware', label);
+    requireText(errors, entry, 'params', label);
     if (!(Number.isFinite(entry.hashesPerSecond) && entry.hashesPerSecond > 0)) {
       errors.push(`${label}: hashesPerSecond must be a finite positive number.`);
     }
   });
-  pricing.entries.forEach((entry, i) => {
-    const label = `pricing[${i}] ${entry.scenario}`;
+  pricingEntries.forEach((entry) => {
+    const label = `pricing ${entry.scenario}`;
     errors.push(...validateEntry(entry, label, now));
+    requireText(errors, entry, 'label', label);
     if (!(Number.isFinite(entry.usdPerHour) && entry.usdPerHour >= 0)) {
       errors.push(`${label}: usdPerHour must be a finite non-negative number.`);
     }
   });
 
-  warnings.push(...staleWarnings(benchmarks.entries, (e) => `benchmarks ${e.algorithm}/${e.scenario}`, now));
-  warnings.push(...staleWarnings(pricing.entries, (e) => 'pricing ' + e.scenario, now));
+  const warnings = [
+    ...staleWarnings(benchmarkEntries, (e) => `benchmarks ${e.algorithm}/${e.scenario}`, now),
+    ...staleWarnings(pricingEntries, (e) => 'pricing ' + e.scenario, now)
+  ];
   return { errors, warnings };
 }
 

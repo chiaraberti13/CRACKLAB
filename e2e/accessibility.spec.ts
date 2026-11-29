@@ -6,6 +6,7 @@ test('the skip link moves keyboard navigation into the main content at narrow wi
   await page.goto('/');
 
   const skipLink = page.getByRole('link', { name: /vai al contenuto|skip to content/i });
+  await expect(skipLink).toBeAttached();
   await page.keyboard.press('Tab');
   await expect(skipLink).toBeFocused();
   await expect(skipLink).toBeInViewport();

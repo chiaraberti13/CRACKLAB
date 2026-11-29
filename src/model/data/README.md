@@ -21,7 +21,7 @@ Each entry **must** declare:
 | `date`   | ISO `YYYY-MM-DD` the figure was recorded                                |
 | `url`    | Authoritative link, when one exists                                     |
 
-`npm run verify:model` checks provenance, calendar dates and finite numeric values in CI, and warns when a benchmark or price is older than 12 months. Dates must be no later than the current UTC day.
+`npm run verify:model` checks the supported schema, descriptive fields, provenance, calendar dates and finite numeric values in CI, and warns when a benchmark or price is older than 12 months. Dates must be no later than the current UTC day.
 
 ## Provenance classes (`kind`)
 
