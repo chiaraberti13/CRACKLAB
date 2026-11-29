@@ -9,7 +9,13 @@ const KINDS = new Set(['measured', 'derived', 'assumption']);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TWELVE_MONTHS_MS = 365 * 24 * 60 * 60 * 1000;
 
-export function validateEntry(entry, label) {
+function calendarDateMs(value) {
+  if (typeof value !== 'string' || !ISO_DATE.test(value)) return NaN;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value ? time : NaN;
+}
+
+export function validateEntry(entry, label, now = Date.now()) {
   const errors = [];
   if (!KINDS.has(entry.kind)) {
     errors.push(`${label}: kind must be one of measured|derived|assumption (got ${JSON.stringify(entry.kind)}).`);
@@ -17,8 +23,11 @@ export function validateEntry(entry, label) {
   if (typeof entry.source !== 'string' || entry.source.trim().length === 0) {
     errors.push(`${label}: a non-empty source is required.`);
   }
-  if (typeof entry.date !== 'string' || !ISO_DATE.test(entry.date)) {
-    errors.push(`${label}: date must be an ISO YYYY-MM-DD string (got ${JSON.stringify(entry.date)}).`);
+  const date = calendarDateMs(entry.date);
+  if (!Number.isFinite(date) || date > now) {
+    errors.push(
+      `${label}: date must be a valid ISO YYYY-MM-DD date no later than today (got ${JSON.stringify(entry.date)}).`
+    );
   }
   return errors;
 }
@@ -26,11 +35,9 @@ export function validateEntry(entry, label) {
 export function staleWarnings(entries, labelOf, now = Date.now()) {
   const warnings = [];
   for (const entry of entries) {
-    if (typeof entry.date === 'string' && ISO_DATE.test(entry.date)) {
-      const age = now - Date.parse(entry.date);
-      if (age > TWELVE_MONTHS_MS) {
-        warnings.push(`${labelOf(entry)}: entry is older than 12 months (${entry.date}); refresh it via PR.`);
-      }
+    const age = now - calendarDateMs(entry.date);
+    if (age > TWELVE_MONTHS_MS) {
+      warnings.push(`${labelOf(entry)}: entry is older than 12 months (${entry.date}); refresh it via PR.`);
     }
   }
   return warnings;
@@ -42,16 +49,16 @@ export function validateDatasets(benchmarks, pricing, now = Date.now()) {
 
   benchmarks.entries.forEach((entry, i) => {
     const label = `benchmarks[${i}] ${entry.algorithm}/${entry.scenario}`;
-    errors.push(...validateEntry(entry, label));
-    if (!(typeof entry.hashesPerSecond === 'number' && entry.hashesPerSecond > 0)) {
-      errors.push(`${label}: hashesPerSecond must be a positive number.`);
+    errors.push(...validateEntry(entry, label, now));
+    if (!(Number.isFinite(entry.hashesPerSecond) && entry.hashesPerSecond > 0)) {
+      errors.push(`${label}: hashesPerSecond must be a finite positive number.`);
     }
   });
   pricing.entries.forEach((entry, i) => {
     const label = `pricing[${i}] ${entry.scenario}`;
-    errors.push(...validateEntry(entry, label));
-    if (!(typeof entry.usdPerHour === 'number' && entry.usdPerHour >= 0)) {
-      errors.push(`${label}: usdPerHour must be a non-negative number.`);
+    errors.push(...validateEntry(entry, label, now));
+    if (!(Number.isFinite(entry.usdPerHour) && entry.usdPerHour >= 0)) {
+      errors.push(`${label}: usdPerHour must be a finite non-negative number.`);
     }
   });
 

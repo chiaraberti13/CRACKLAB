@@ -21,8 +21,7 @@ Each entry **must** declare:
 | `date`   | ISO `YYYY-MM-DD` the figure was recorded                                |
 | `url`    | Authoritative link, when one exists                                     |
 
-`node scripts/model-data.mjs` checks these in CI and **warns when a benchmark is
-older than 12 months**.
+`npm run verify:model` checks provenance, calendar dates and finite numeric values in CI, and warns when a benchmark or price is older than 12 months. Dates must be no later than the current UTC day.
 
 ## Provenance classes (`kind`)
 
@@ -42,7 +41,7 @@ older than 12 months**.
 1. Add or edit an entry with **all** required fields.
 2. Prefer `measured` with a reproducible command and the exact tool version.
 3. Keep the monotonicity the model tests assume (a slow KDF must stay slower per
-   guess than a fast hash); `npm run verify:model` enforces this.
+   guess than a fast hash). The model suite in `npm test` checks ordering. Both it and dataset validation run under `npm run verify`.
 4. Multi-GPU scaling uses **measured values per configuration**, never automatic
    multiplication of a single-GPU figure.
 

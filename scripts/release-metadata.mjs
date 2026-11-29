@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const SEMVER_TAG = /^v(\d+)\.(\d+)\.(\d+)$/;
+const SEMVER_TAG = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
 export function parseArgs(argv) {
   const args = {};
@@ -35,10 +35,11 @@ export function extractNotes(changelog, version) {
   if (start === -1) return null;
   const rest = lines.slice(start + 1);
   const end = rest.findIndex((l) => l.startsWith('## '));
-  return rest
+  const notes = rest
     .slice(0, end === -1 ? rest.length : end)
     .join('\n')
     .trim();
+  return notes || null;
 }
 
 function readRepoFile(relativePath) {
@@ -55,7 +56,7 @@ function main() {
   }
   const notes = extractNotes(readRepoFile('../CHANGELOG.md'), pkg.version);
   if (notes === null) {
-    console.error(`error: CHANGELOG.md has no section for version ${pkg.version}.`);
+    console.error(`error: CHANGELOG.md has no non-empty notes for version ${pkg.version}.`);
     process.exit(1);
   }
   if (args.notes) {

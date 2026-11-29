@@ -3,7 +3,8 @@
 CrackLab targets **WCAG 2.1 AA** from the MVP.
 
 - **Colour is never the only signal.** Attack/defense/assumption states carry text and/or icons as well as colour.
-- **Contrast.** All text/background pairings meet AA (4.5:1); verified by the axe end-to-end test.
+- **Contrast.** The axe end-to-end checks cover contrast in the rendered states they exercise. Further review
+  includes themes, focus and other interactive states.
 - **Keyboard.** Full keyboard operation, a skip link to the main content, visible focus (`:focus-visible`), and
   `aria-pressed` on toggle controls (scenario selector).
 - **Motion.** `prefers-reduced-motion` is honoured globally; animations collapse to an equivalent static view with
@@ -12,7 +13,8 @@ CrackLab targets **WCAG 2.1 AA** from the MVP.
   browser's languages and the colour theme follows `prefers-color-scheme`; the in-app toggles always override the
   detection and the choice is remembered (`e2e/preferences.spec.ts`).
 - **Live regions.** Simulation results are announced with `aria-live="polite"`.
-- **Responsive.** No horizontal page scroll; a 16px side gutter; verified at 390 px and 768 px.
+- **Responsive.** The phone suite checks horizontal scroll at 375 CSS pixels on Try, Design and a guided lesson.
+  The keyboard suite also exercises the skip link at 320 CSS pixels.
 
 ## Enforcement
 

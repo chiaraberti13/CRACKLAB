@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   release:
-    name: Build, attest and publish release
+    name: Build, checksum and publish release
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
