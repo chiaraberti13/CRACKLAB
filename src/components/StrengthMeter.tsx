@@ -139,7 +139,8 @@ export function StrengthMeter({ guesses, scenario, language }: StrengthMeterProp
         </table>
       </div>
 
-      <p className="mt-4 text-xs text-ink-muted">{t.notAPrediction}</p>
+      <p className="mt-4 text-xs text-ink-muted">{t.provenanceLegend}</p>
+      <p className="mt-2 text-xs text-ink-muted">{t.notAPrediction}</p>
     </section>
   );
 }
