@@ -65,6 +65,14 @@ export default function App() {
     ['progetta', t.navigation.design]
   ];
 
+  // Plain-language guide to the three paths, shown on the home screen so a
+  // first-time visitor grasps what the app does — and where to go — at a glance.
+  const guide: [string, string, string][] = [
+    ['', t.navigation.try, t.howItWorks.try],
+    ['capisci', t.navigation.learn, t.howItWorks.learn],
+    ['progetta', t.navigation.design, t.howItWorks.design]
+  ];
+
   return (
     <div className="min-h-dvh overflow-x-hidden">
       <a
@@ -150,6 +158,26 @@ export default function App() {
           </Suspense>
         ) : (
           <>
+            <section aria-labelledby="how-it-works" className="mt-6">
+              <h2 id="how-it-works" className="text-sm font-semibold uppercase tracking-wide text-ink-muted">
+                {t.howItWorks.title}
+              </h2>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+                {guide.map(([path, name, body]) => (
+                  <li key={path}>
+                    <a
+                      href={'/' + path + (path ? '/' : '')}
+                      aria-current={section === path ? 'page' : undefined}
+                      className="flex h-full flex-col rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent aria-[current=page]:border-accent"
+                    >
+                      <span className="font-semibold text-ink-primary">{name}</span>
+                      <span className="mt-1 text-sm text-ink-secondary">{body}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
             <div
               role="note"
               className="mt-6 rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense"
@@ -230,7 +258,13 @@ export default function App() {
             </fieldset>
 
             <div aria-live="polite">
-              {sample && <SampleResult key={sample} sample={sample} language={language} scenario={scenario} />}
+              {sample ? (
+                <SampleResult key={sample} sample={sample} language={language} scenario={scenario} />
+              ) : (
+                <p className="mt-6 rounded-lg border border-dashed border-stroke px-4 py-3 text-sm text-ink-muted">
+                  {t.emptyHint}
+                </p>
+              )}
             </div>
 
             <section className="mt-8 grid gap-4 sm:grid-cols-2">

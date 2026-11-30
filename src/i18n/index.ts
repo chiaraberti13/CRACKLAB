@@ -14,6 +14,14 @@ export interface Catalog {
   estimateUnavailable: string;
   retryEstimate: string;
   loadingPath: string;
+  howItWorks: {
+    title: string;
+    try: string;
+    learn: string;
+    design: string;
+  };
+  emptyHint: string;
+  provenanceLegend: string;
   navigation: {
     label: string;
     try: string;
@@ -67,6 +75,15 @@ const it: Catalog = {
   pageTitle: 'CrackLab — simulatore di attacchi alle credenziali',
   appName: 'CrackLab',
   loadingPath: 'Caricamento del percorso…',
+  howItWorks: {
+    title: 'Come funziona',
+    try: 'Prova un esempio e scopri come il modo di conservare la password cambia tempo e costo di un attacco.',
+    learn: 'Esperimenti guidati con previsione e quiz per capire salt, blocco dei tentativi e secondo fattore.',
+    design: 'Misura sul tuo dispositivo quanto gli algoritmi moderni rallentano ogni singolo tentativo.'
+  },
+  emptyHint: 'Scegli un esempio qui sopra per vedere il confronto tra i quattro algoritmi.',
+  provenanceLegend:
+    'Ogni cifra dichiara la sua origine: misurato (dato reale), derivato (calcolato da misure), ipotesi (valore illustrativo).',
   navigation: {
     label: 'Percorsi',
     try: 'Prova',
@@ -159,6 +176,15 @@ const en: Catalog = {
   pageTitle: 'CrackLab — credential attack simulator',
   appName: 'CrackLab',
   loadingPath: 'Loading the learning path…',
+  howItWorks: {
+    title: 'How it works',
+    try: 'Try an example and see how the way a password is stored changes the time and cost of an attack.',
+    learn: 'Guided experiments with a prediction and a quiz to understand salting, lockout and a second factor.',
+    design: 'Measure on your own device how much modern algorithms slow down every single attempt.'
+  },
+  emptyHint: 'Pick an example above to see the four-algorithm comparison.',
+  provenanceLegend:
+    'Every figure declares its origin: measured (real data), derived (computed from measurements), assumption (an illustrative value).',
   navigation: {
     label: 'Learning paths',
     try: 'Try',

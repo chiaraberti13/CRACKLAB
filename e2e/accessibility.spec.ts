@@ -14,7 +14,12 @@ test('the skip link moves keyboard navigation into the main content at narrow wi
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main$/);
   await page.keyboard.press('Tab');
-  await expect(page.getByLabel(/password di prova|sample password/i)).toBeFocused();
+  // The first focusable control inside main is the opening "How it works" guide link.
+  const firstMainControl = page
+    .getByRole('region', { name: /come funziona|how it works/i })
+    .getByRole('link')
+    .first();
+  await expect(firstMainControl).toBeFocused();
 });
 
 test('home screen has no WCAG A/AA violations', async ({ page }) => {
