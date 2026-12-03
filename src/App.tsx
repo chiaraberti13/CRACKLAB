@@ -10,6 +10,7 @@ import { useStore } from './store';
 
 const Learn = lazy(() => import('./components/Learn').then(({ Learn }) => ({ default: Learn })));
 const Design = lazy(() => import('./components/Design').then(({ Design }) => ({ default: Design })));
+const Simulate = lazy(() => import('./components/Simulate').then(({ Simulate }) => ({ default: Simulate })));
 const BreachCheck = lazy(() =>
   import('./components/BreachCheck').then(({ BreachCheck }) => ({ default: BreachCheck }))
 );
@@ -32,7 +33,8 @@ export default function App() {
   const t = useCatalog(language);
   const pageTitle = section === 'progetta' ? t.navigation.designTitle : t.pageTitle;
   useEffect(() => {
-    if (section === 'capisci') return;
+    // Learn and Simulate set their own document title from the active lesson/scenario.
+    if (section === 'capisci' || section === 'simula') return;
     document.title = section === 'hibp' ? 'Pwned Passwords · CrackLab' : pageTitle;
   }, [section, pageTitle]);
   const inputId = useId();
@@ -62,15 +64,17 @@ export default function App() {
   const paths: [string, string][] = [
     ['', t.navigation.try],
     ['capisci', t.navigation.learn],
-    ['progetta', t.navigation.design]
+    ['progetta', t.navigation.design],
+    ['simula', t.navigation.simulate]
   ];
 
-  // Plain-language guide to the three paths, shown on the home screen so a
-  // first-time visitor grasps what the app does — and where to go — at a glance.
+  // Plain-language guide to the paths, shown on the home screen so a first-time
+  // visitor grasps what the app does — and where to go — at a glance.
   const guide: [string, string, string][] = [
     ['', t.navigation.try, t.howItWorks.try],
     ['capisci', t.navigation.learn, t.howItWorks.learn],
-    ['progetta', t.navigation.design, t.howItWorks.design]
+    ['progetta', t.navigation.design, t.howItWorks.design],
+    ['simula', t.navigation.simulate, t.howItWorks.simulate]
   ];
 
   return (
@@ -140,7 +144,7 @@ export default function App() {
             </a>
           ))}
         </nav>
-        {section === 'hibp' || section === 'capisci' || section === 'progetta' ? (
+        {section === 'hibp' || section === 'capisci' || section === 'progetta' || section === 'simula' ? (
           <Suspense
             fallback={
               <p role="status" className="mt-6 text-ink-secondary">
@@ -152,6 +156,8 @@ export default function App() {
               <BreachCheck language={language} />
             ) : section === 'capisci' ? (
               <Learn language={language} />
+            ) : section === 'simula' ? (
+              <Simulate language={language} />
             ) : (
               <Design language={language} />
             )}
@@ -162,7 +168,7 @@ export default function App() {
               <h2 id="how-it-works" className="text-sm font-semibold uppercase tracking-wide text-ink-muted">
                 {t.howItWorks.title}
               </h2>
-              <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                 {guide.map(([path, name, body]) => (
                   <li key={path}>
                     <a

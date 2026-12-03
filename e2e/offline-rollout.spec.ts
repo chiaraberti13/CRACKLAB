@@ -14,8 +14,13 @@ async function createDeployment(parent: string, version: string) {
   await cp(resolve('dist'), dist, { recursive: true });
   await mkdir(join(root, 'scripts'));
   await mkdir(join(root, 'src', 'lessons'), { recursive: true });
+  await mkdir(join(root, 'src', 'sim'), { recursive: true });
   await cp('scripts/static-pages.mjs', join(root, 'scripts', 'static-pages.mjs'));
   await cp('src/lessons/catalog.ts', join(root, 'src', 'lessons', 'catalog.ts'));
+  // static-pages also pre-renders the simulation routes; its type-only imports
+  // (store, probes) are erased by --experimental-strip-types, so only the catalog
+  // module itself has to travel with the fixture.
+  await cp('src/sim/catalog.ts', join(root, 'src', 'sim', 'catalog.ts'));
   const index = join(dist, 'index.html');
   const shell = await readFile(index, 'utf8');
   await writeFile(index, shell.replace('<html ', '<html data-fixture-version="' + version + '" '));

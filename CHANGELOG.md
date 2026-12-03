@@ -8,6 +8,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Added
 
+- Add a bilingual "Simulate" path: six guided practice simulations on synthetic-only data (RFC 5737 addresses, `.example` domains), each with a live control wired to the real engines (offline work, authentication logs, time/cost estimate, exposure lookup, single-factor policy) and three claims to judge — spelling out what you observe, what it means, what you cannot conclude and the recommended action. Difficulty and case-type filters, a dismissible info note (Escape/outside click), and dangerous artifacts (commands, links) shown inert and never run or opened.
 - Add a bilingual guided-experiment index with localized browser titles.
 
 - Fixed offline work comparisons and aggregate authentication logs for comparing rate limits, lockout, delay, correlation and MFA.
@@ -30,6 +31,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Italiano
 
+- Nuovo percorso «Simula»: sei simulazioni pratiche guidate su soli dati sintetici (indirizzi RFC 5737, domini `.example`), ciascuna con un controllo reale collegato ai motori esistenti e tre affermazioni da giudicare, con cosa si osserva, cosa significa, cosa non puoi concludere e l'azione consigliata. Filtri per difficoltà e tipo di caso, nota informativa che si chiude con Esc o clic esterno, e artefatti pericolosi (comandi, link) mostrati inerti e mai eseguiti o aperti.
 - Indice bilingue degli esperimenti e titoli delle schede localizzati.
 - Ripristino delle sole preferenze valide, anche con gestione dello storage bloccato, e caricamento separato dei percorsi con budget verificato.
 

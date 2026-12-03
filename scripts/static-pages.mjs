@@ -4,14 +4,17 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { lessons, lessonIds } from '../src/lessons/catalog.ts';
+import { scenarios, scenarioIds } from '../src/sim/catalog.ts';
 
 const root = new URL('../dist/', import.meta.url);
 const shell = await readFile(new URL('index.html', root), 'utf8');
 const routes = [
   ['capisci', 'Esperimenti guidati', 'Prevedi il risultato e confronta le difese.'],
   ['progetta', 'Laboratorio sviluppatori', 'Misura il costo delle verifiche sul tuo dispositivo.'],
+  ['simula', 'Simulazioni pratiche', 'Prova casi realistici su dati sintetici e impara cosa non puoi concludere.'],
   ['hibp', 'Pwned Passwords', 'Verifica facoltativa di un esempio con k-anonymity.'],
-  ...lessonIds.map((id) => ['capisci/' + id, lessons.it[id].title, lessons.it[id].explanation])
+  ...lessonIds.map((id) => ['capisci/' + id, lessons.it[id].title, lessons.it[id].explanation]),
+  ...scenarioIds.map((id) => ['simula/' + id, scenarios.it[id].title, scenarios.it[id].summary])
 ];
 for (const [route, title, summary] of routes) {
   const dir = new URL(route + '/', root);
