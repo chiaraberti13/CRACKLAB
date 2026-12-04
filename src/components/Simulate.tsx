@@ -19,6 +19,21 @@ import {
 } from '../sim/catalog';
 import { offlineWork, reviewLog, type Defense, type LogCase, type Strategy } from '../sim/teachingCases';
 import { exposureLookup, exposureSamples, policyReview, type ExposureSample } from '../sim/probes';
+import {
+  accessLog,
+  accessSources,
+  attackModes,
+  buildHashcatCommand,
+  filterAccessLog,
+  hashModes,
+  simulateHashcat,
+  summariseLog,
+  workloads,
+  type AttackMode,
+  type HashMode,
+  type Outcome,
+  type Workload
+} from '../sim/mockups';
 import { benchmarks, pricing } from '../model/data';
 import { estimateAll, magnitudeKey } from '../model/estimate';
 import { SCENARIOS, type Scenario as AttackScenario } from '../model/types';
@@ -71,6 +86,78 @@ function OfflineProbe({ ui }: { ui: SimulateUi }) {
   );
 }
 
+function LogInspector({ ui }: { ui: SimulateUi }) {
+  const [outcome, setOutcome] = useState<Outcome | 'all'>('all');
+  const [source, setSource] = useState<string>('all');
+  const rows = filterAccessLog(accessLog, { outcome, source });
+  const summary = summariseLog(rows);
+  const outcomeClass = (value: Outcome) => (value === 'success' ? 'text-defense' : 'text-attack');
+  return (
+    <section className="mt-5 border-t border-stroke pt-4" aria-label={ui.probe.inspectorTitle}>
+      <h4 className="font-semibold text-ink-primary">{ui.probe.inspectorTitle}</h4>
+      <label className="mt-2 block">
+        {ui.probe.inspectorOutcome}{' '}
+        <select value={outcome} onChange={(e) => setOutcome(e.target.value as Outcome | 'all')}>
+          <option value="all">{ui.probe.inspectorOutcomes.all}</option>
+          <option value="failed">{ui.probe.inspectorOutcomes.failed}</option>
+          <option value="success">{ui.probe.inspectorOutcomes.success}</option>
+        </select>
+      </label>
+      <label className="block">
+        {ui.probe.inspectorSource}{' '}
+        <select value={source} onChange={(e) => setSource(e.target.value)}>
+          <option value="all">{ui.probe.inspectorAllSources}</option>
+          {accessSources(accessLog).map((ip) => (
+            <option key={ip} value={ip}>
+              {ip}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="mt-2 font-mono text-sm text-defense" aria-live="polite">
+        {ui.probe.inspectorSummary(String(summary.attempts), String(summary.users), String(summary.sources))}
+      </p>
+      {rows.length === 0 ? (
+        <p className="mt-2 text-ink-muted">{ui.probe.inspectorEmpty}</p>
+      ) : (
+        <div className="mt-2 overflow-x-auto" tabIndex={0}>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-stroke text-xs uppercase tracking-wide text-ink-muted">
+                <th scope="col" className="py-1.5 pr-3 font-semibold">
+                  {ui.probe.inspectorCols.time}
+                </th>
+                <th scope="col" className="py-1.5 pr-3 font-semibold">
+                  {ui.probe.inspectorCols.source}
+                </th>
+                <th scope="col" className="py-1.5 pr-3 font-semibold">
+                  {ui.probe.inspectorCols.user}
+                </th>
+                <th scope="col" className="py-1.5 font-semibold">
+                  {ui.probe.inspectorCols.outcome}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="font-mono text-ink-secondary">
+              {rows.map((entry, index) => (
+                <tr key={index} className="border-b border-stroke">
+                  <td className="py-1.5 pr-3 whitespace-nowrap">{entry.time}</td>
+                  <td className="py-1.5 pr-3 whitespace-nowrap">{entry.source}</td>
+                  <td className="py-1.5 pr-3">{entry.user}</td>
+                  <td className={`py-1.5 font-semibold ${outcomeClass(entry.outcome)}`}>
+                    {ui.probe.inspectorOutcomes[entry.outcome]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="mt-2 text-sm text-ink-muted">{ui.probe.inspectorHint}</p>
+    </section>
+  );
+}
+
 function LogProbe({ ui }: { ui: SimulateUi }) {
   const [log, setLog] = useState<LogCase>('spraying');
   const [control, setControl] = useState<Defense>('correlate');
@@ -106,6 +193,7 @@ function LogProbe({ ui }: { ui: SimulateUi }) {
           [ui.probe.logRows.wait, review.waitUnits]
         ]}
       />
+      <LogInspector ui={ui} />
     </>
   );
 }
@@ -225,14 +313,86 @@ function PolicyProbe({ ui }: { ui: SimulateUi }) {
   );
 }
 
-function InertProbe({ ui }: { ui: SimulateUi }) {
+function CommandBuilderProbe({ ui }: { ui: SimulateUi }) {
+  const [hashMode, setHashMode] = useState<HashMode>('0');
+  const [attackMode, setAttackMode] = useState<AttackMode>('0');
+  const [workload, setWorkload] = useState<Workload>('3');
+  const [optimized, setOptimized] = useState(false);
+  const [showOnly, setShowOnly] = useState(false);
+  const [ran, setRan] = useState(false);
+  const options = { hashMode, attackMode, workload, optimized, showOnly };
+  const command = buildHashcatCommand(options);
+  const status = simulateHashcat(options);
   return (
     <>
-      <p className="font-medium text-ink-secondary">{ui.probe.inertCommand}</p>
-      <pre className="mt-1 overflow-x-auto rounded-lg bg-code-bg p-3 font-mono text-sm text-code-ink">
-        <code>{inertArtifacts.command}</code>
+      <label className="block">
+        {ui.probe.cmdHashMode}{' '}
+        <select value={hashMode} onChange={(e) => setHashMode(e.target.value as HashMode)}>
+          {hashModes.map((m) => (
+            <option key={m} value={m}>
+              {ui.probe.cmdHashModes[m]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block">
+        {ui.probe.cmdAttackMode}{' '}
+        <select value={attackMode} onChange={(e) => setAttackMode(e.target.value as AttackMode)}>
+          {attackModes.map((a) => (
+            <option key={a} value={a}>
+              {ui.probe.cmdAttackModes[a]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block">
+        {ui.probe.cmdWorkload}{' '}
+        <select value={workload} onChange={(e) => setWorkload(e.target.value as Workload)}>
+          {workloads.map((w) => (
+            <option key={w} value={w}>
+              {w}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block">
+        <input type="checkbox" checked={optimized} onChange={(e) => setOptimized(e.target.checked)} />{' '}
+        {ui.probe.cmdOptimized}
+      </label>
+      <label className="block">
+        <input type="checkbox" checked={showOnly} onChange={(e) => setShowOnly(e.target.checked)} /> {ui.probe.cmdShow}
+      </label>
+
+      <p className="mt-3 font-medium text-ink-secondary">{ui.probe.cmdBuilt}</p>
+      <pre
+        className="mt-1 overflow-x-auto rounded-lg bg-code-bg p-3 font-mono text-sm text-code-ink"
+        aria-live="polite"
+        tabIndex={0}
+      >
+        <code>{command}</code>
       </pre>
-      <p className="mt-3 font-medium text-ink-secondary">{ui.probe.inertLink}</p>
+
+      <button type="button" className="mt-1" aria-pressed={ran} onClick={() => setRan(true)}>
+        {ui.probe.cmdRun}
+      </button>
+      {ran && (
+        <div className="scene-step">
+          <p className="mt-3 font-medium text-ink-secondary">{ui.probe.cmdOutputTitle}</p>
+          <Rows
+            rows={[
+              [ui.probe.cmdRows.session, 'cracklab'],
+              [ui.probe.cmdRows.status, ui.probe.cmdStatus[status.status]],
+              [ui.probe.cmdRows.hashMode, ui.probe.cmdHashModes[hashMode]],
+              [ui.probe.cmdRows.attack, ui.probe.cmdAttackModes[attackMode]],
+              [ui.probe.cmdRows.recovered, ui.probe.cmdRecovered(String(status.recovered), String(status.total))],
+              [ui.probe.cmdRows.speed, ui.probe.cmdSpeed[status.speed]]
+            ]}
+          />
+          <p className="mt-2 text-sm text-ink-muted">{ui.probe.cmdHint}</p>
+        </div>
+      )}
+
+      <p className="mt-4 font-medium text-ink-secondary">{ui.probe.inertLink}</p>
       <dl className="mt-1">
         <div className="flex flex-wrap justify-between gap-4 border-b border-stroke py-1.5">
           <dt className="text-ink-muted">{ui.probe.inertVisible}</dt>
@@ -262,7 +422,7 @@ function Probe({ id, ui, t, language }: { id: ScenarioId; ui: SimulateUi; t: Cat
     case 'policy':
       return <PolicyProbe ui={ui} />;
     case 'inert':
-      return <InertProbe ui={ui} />;
+      return <CommandBuilderProbe ui={ui} />;
   }
 }
 

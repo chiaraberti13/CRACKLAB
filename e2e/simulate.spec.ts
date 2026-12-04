@@ -100,6 +100,50 @@ test('the inert artifact scenario exposes no live link or command', async ({ pag
   expect(externalHosts).toEqual([]);
 });
 
+test('the command builder assembles flags live and shows a simulated, inert status', async ({ page }) => {
+  await page.goto('/simula/incident-artifacts/');
+  const command = page.locator('pre code');
+  await expect(command).toContainText('hashcat -m 0 -a 0');
+
+  // Selecting bcrypt and the mask attack rewrites the command; -O adds the flag.
+  await page.getByRole('combobox', { name: ui.probe.cmdHashMode }).selectOption('3200');
+  await page.getByRole('combobox', { name: ui.probe.cmdAttackMode }).selectOption('3');
+  await expect(command).toContainText('hashcat -m 3200 -a 3');
+  await expect(command).toContainText('?u?l?l?l?l?d?d?d?d');
+  await page.getByRole('checkbox', { name: ui.probe.cmdOptimized }).check();
+  await expect(command).toContainText(' -O ');
+
+  // The simulated output appears only on request and is labelled illustrative; nothing runs.
+  await expect(page.getByText(ui.probe.cmdOutputTitle)).toHaveCount(0);
+  await page.getByRole('button', { name: ui.probe.cmdRun }).click();
+  await expect(page.getByText(ui.probe.cmdOutputTitle)).toBeVisible();
+  await expect(page.getByText(ui.probe.cmdRows.recovered).locator('..')).toContainText('(illustrativo)');
+
+  // Still no runnable control or external link anywhere on the page.
+  const externalHosts = await page.evaluate(() =>
+    [...document.querySelectorAll('a[href]')]
+      .map((a) => new URL((a as HTMLAnchorElement).href).host)
+      .filter((host) => host !== location.host)
+  );
+  expect(externalHosts).toEqual([]);
+});
+
+test('the log inspector filters synthetic entries and surfaces the spraying signal', async ({ page }) => {
+  await page.goto('/simula/sso-failed-logins/');
+  const inspector = page.getByRole('region', { name: ui.probe.inspectorTitle });
+  await expect(inspector).toBeVisible();
+
+  // Filtering by the spraying source keeps only its rows and reports many distinct users.
+  await inspector.getByRole('combobox', { name: ui.probe.inspectorSource }).selectOption('198.51.100.23');
+  const bodyRows = inspector.locator('tbody tr');
+  await expect(bodyRows).toHaveCount(6);
+  await expect(inspector.getByText(/6 tentativi · 6 utenti distinti · 1 sorgenti/)).toBeVisible();
+
+  // Narrowing to successes reduces the set.
+  await inspector.getByRole('combobox', { name: ui.probe.inspectorOutcome }).selectOption('success');
+  await expect(bodyRows).toHaveCount(1);
+});
+
 for (const width of [390, 1280]) {
   test(`index and a scenario pass axe and avoid overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -112,6 +156,26 @@ for (const width of [390, 1280]) {
     await axeClean(page);
   });
 }
+
+test('the new mockups pass axe and avoid overflow at 390px in both themes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+
+    await page.goto('/simula/incident-artifacts/');
+    await page.getByRole('button', { name: ui.probe.cmdRun }).click();
+    await expectNoHorizontalScroll(page);
+    await axeClean(page);
+
+    await page.goto('/simula/sso-failed-logins/');
+    await page
+      .getByRole('region', { name: ui.probe.inspectorTitle })
+      .getByRole('combobox', { name: ui.probe.inspectorSource })
+      .selectOption('198.51.100.23');
+    await expectNoHorizontalScroll(page);
+    await axeClean(page);
+  }
+});
 
 test('every scenario renders all revealed cases without horizontal overflow at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
