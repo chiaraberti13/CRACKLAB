@@ -21,9 +21,12 @@ export default defineConfig({
       provider: 'v8',
       // The estimation model and the simulation engines are the trust-critical,
       // contestable core of CrackLab; they carry the blocking coverage gate.
-      // Datasets and UI are reviewed separately and stay outside this denominator.
+      // Datasets and UI content are reviewed separately (parity and synthetic-data
+      // checks in the catalog tests) and stay outside this denominator, like the
+      // i18n and lesson catalogs. The simulation *logic* in sim/ (teachingCases,
+      // probes, kdfBench) stays fully in the gate.
       include: ['src/model/**/*.{ts,tsx}', 'src/sim/**/*.{ts,tsx}'],
-      exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/*.d.ts', 'src/**/data/**'],
+      exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/*.d.ts', 'src/**/data/**', 'src/sim/catalog.ts'],
       reportsDirectory: 'coverage',
       reporter: ['text', 'html', 'lcov', 'json-summary'],
       reportOnFailure: true,

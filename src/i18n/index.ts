@@ -19,6 +19,7 @@ export interface Catalog {
     try: string;
     learn: string;
     design: string;
+    simulate: string;
   };
   emptyHint: string;
   provenanceLegend: string;
@@ -27,6 +28,7 @@ export interface Catalog {
     try: string;
     learn: string;
     design: string;
+    simulate: string;
     designTitle: string;
     skipToContent: string;
     openMenu: string;
@@ -79,7 +81,8 @@ const it: Catalog = {
     title: 'Come funziona',
     try: 'Prova un esempio e scopri come il modo di conservare la password cambia tempo e costo di un attacco.',
     learn: 'Esperimenti guidati con previsione e quiz per capire salt, blocco dei tentativi e secondo fattore.',
-    design: 'Misura sul tuo dispositivo quanto gli algoritmi moderni rallentano ogni singolo tentativo.'
+    design: 'Misura sul tuo dispositivo quanto gli algoritmi moderni rallentano ogni singolo tentativo.',
+    simulate: 'Casi realistici su dati sintetici: provi i controlli e impari cosa non puoi concludere.'
   },
   emptyHint: 'Scegli un esempio qui sopra per vedere il confronto tra i quattro algoritmi.',
   provenanceLegend:
@@ -89,6 +92,7 @@ const it: Catalog = {
     try: 'Prova',
     learn: 'Capisci',
     design: 'Progetta',
+    simulate: 'Simula',
     designTitle: 'Laboratorio sviluppatori · CrackLab',
     skipToContent: 'Vai al contenuto',
     openMenu: 'Apri menu',
@@ -180,7 +184,8 @@ const en: Catalog = {
     title: 'How it works',
     try: 'Try an example and see how the way a password is stored changes the time and cost of an attack.',
     learn: 'Guided experiments with a prediction and a quiz to understand salting, lockout and a second factor.',
-    design: 'Measure on your own device how much modern algorithms slow down every single attempt.'
+    design: 'Measure on your own device how much modern algorithms slow down every single attempt.',
+    simulate: 'Realistic cases on synthetic data: you try the controls and learn what you cannot conclude.'
   },
   emptyHint: 'Pick an example above to see the four-algorithm comparison.',
   provenanceLegend:
@@ -190,6 +195,7 @@ const en: Catalog = {
     try: 'Try',
     learn: 'Learn',
     design: 'Design',
+    simulate: 'Simulate',
     designTitle: 'Developer lab · CrackLab',
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',
