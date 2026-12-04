@@ -18,7 +18,7 @@ hard-code hex values; Tailwind generates the matching utilities (`bg-surface`, `
 
 ### Typography, layout and elevation
 
-- System-only font stacks (no third-party fonts): `system-ui` for the UI, a sharp coding stack for `--font-mono`.
+- Fonts: Inter and JetBrains Mono variable, self-hosted from `@fontsource-variable` (no third-party font requests); see "Studio Design System condiviso (DS-01)" below.
 - A fluid headline scale (`--text-2xl`, `--text-3xl` via `clamp()`) holds the hierarchy from phone to desktop;
   smaller steps keep Tailwind's defaults for predictable body rhythm.
 - Shared shape and depth tokens: `--radius-card`, `--radius-control`, `--radius-pill`, and one theme-aware
@@ -78,3 +78,16 @@ Numeri per **ordine di grandezza**, mai cifre a falsa precisione, con etichetta 
 
 Ogni coppia testo/sfondo è verificata contro WCAG AA (4,5:1 per il testo, 3:1 per gli elementi UI) in **entrambi** i
 temi, scuro e chiaro. Focus sempre visibile; `prefers-reduced-motion` rispettato. Vedi `docs/ACCESSIBILITY.md`.
+
+## Studio Design System condiviso (DS-01)
+
+Dal 2026-12-04 la presentazione di CrackLab usa il design system condiviso della famiglia Studio (riferimento: COMPTIA-SECURITY-SY0-701), vendorizzato in `src/design-system.css` (identico negli altri repository; si modifica solo in modo coordinato).
+
+- **Token** `--ds-*` (canvas, surface, ink, accent, primary, stroke, focus, feedback, raggi, ombre, spaziature, font). Night è il default; Day si attiva con `data-theme="light"` su `<html>`; `.ds-theme-day` forza Day su un sottoalbero (usato per le simulazioni che replicano un'app reale chiara).
+- **Componenti** `.ds-header`, `.ds-brand`, `.ds-tabs`/`.ds-tab`, `.ds-seg` (lingua IT/EN e tema sole|luna con `aria-pressed`), `.ds-btn`/`.ds-btn-primary`, focus visibile uniforme (`outline: 2px solid var(--ds-focus)`).
+- **Tipografia**: Inter e JetBrains Mono variable, self-hosted via `@fontsource-variable` (solo subset latin/latin-ext, `font-src 'self'` invariato: nessuna richiesta a terze parti).
+- **Colore**: primario cyan-700 `#155e75` con testo bianco (≥ 4,5:1 in Day e Night); gli accenti chiari di Night non sono mai usati come riempimento con testo chiaro. Day e Night verificati con axe (WCAG 2.2 AA).
+- **Integrazione**: i token storici del progetto sono alias di `--ds-*` in `src/index.css`; import del design system layer(components).
+- **Ordine controlli header**: lingua IT|EN, poi tema sole|luna; etichette Day/Night localizzate nel catalogo i18n.
+- **Verifiche**: test unitari 88/88, e2e 61/61 (Chromium, axe AA Day/Night incluso), `tsc`, `eslint` e `prettier --check` puliti.
+- **Limiti dichiarati**: nessuna revisione di un designer umano né test con utenti reali; stampa e `forced-colors` non verificati sistematicamente.

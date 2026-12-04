@@ -16,32 +16,24 @@ const LANGUAGES: { code: Language; short: string; name: string }[] = [
   { code: 'en', short: 'EN', name: 'English' }
 ];
 
-// A compact brand mark: the cracking hourglass (time and cost — the app's core
-// metaphor) in the instrument-teal accent, with a single grain of defender sand,
-// set on a console tile. Inline so it themes via the CSS color tokens.
+// Brand mark: the cracking hourglass (time and cost — the app's core metaphor),
+// white on the shared primary tile (.ds-brand-mark), with one grain of defender sand.
 function BrandMark() {
   return (
-    <svg className="brand-mark" viewBox="0 0 32 32" role="img" aria-hidden="true" focusable="false">
-      <rect
-        x="1.25"
-        y="1.25"
-        width="29.5"
-        height="29.5"
-        rx="8"
-        fill="var(--color-surface-subtle)"
-        stroke="var(--color-stroke-strong)"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M10 9 L22 9 L16 16 L22 23 L10 23 L16 16 Z"
-        fill="none"
-        stroke="var(--color-accent)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M12.6 21.4 L19.4 21.4 L16 17.2 Z" fill="var(--color-defense)" />
-      <circle cx="16" cy="13.4" r="1.15" fill="var(--color-defense)" />
-    </svg>
+    <span className="ds-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" focusable="false">
+        <path
+          d="M10 6 L22 6 L16 16 L22 26 L10 26 L16 16 Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+        <path d="M12.6 24.2 L19.4 24.2 L16 18.8 Z" fill="currentColor" />
+        <circle cx="16" cy="11.2" r="1.3" fill="currentColor" />
+      </svg>
+    </span>
   );
 }
 
@@ -85,7 +77,7 @@ export default function App() {
   // tech), the theme shows a moon for dark and a sun for light.
   const controls = (
     <>
-      <div className="seg" role="group" aria-label={t.navigation.languageLabel}>
+      <div className="ds-seg" role="group" aria-label={t.navigation.languageLabel}>
         {LANGUAGES.map(({ code, short, name }) => (
           <button key={code} type="button" aria-pressed={language === code} onClick={() => setLanguage(code)}>
             {/* The visible "IT"/"EN" code stays in the accessible name (WCAG 2.5.3),
@@ -95,7 +87,7 @@ export default function App() {
           </button>
         ))}
       </div>
-      <div className="seg" role="group" aria-label={t.navigation.themeLabel}>
+      <div className="ds-seg" role="group" aria-label={t.navigation.themeLabel}>
         <button
           type="button"
           aria-pressed={theme === 'dark'}
@@ -144,7 +136,7 @@ export default function App() {
       </a>
 
       <header
-        className="app-header"
+        className="ds-header"
         onKeyDown={(event) => {
           if (menuOpen && event.key === 'Escape' && menuButton.current?.getClientRects().length) {
             setMenuOpen(false);
@@ -152,16 +144,33 @@ export default function App() {
           }
         }}
       >
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <a href="/" className="brand" aria-label={t.appName}>
+        <div className="ds-header-inner">
+          <a href="/" className="ds-brand" aria-label={t.appName}>
             <BrandMark />
-            <span className="text-lg">{t.appName}</span>
+            <span className="ds-brand-text">
+              <span className="ds-brand-title block">{t.appName}</span>
+            </span>
           </a>
-          {/* Desktop: controls inline. Mobile: a hamburger toggles the menu below. */}
-          <div className="hidden items-center gap-2 sm:flex">{controls}</div>
+          {/* Desktop: paths as a pill group and controls inline. Mobile: a hamburger toggles the menu below. */}
+          <nav aria-label={t.navigation.label} className="ds-header-nav ds-header-nav--inline hidden sm:block">
+            <div className="ds-tabs">
+              {paths.map(([path, label]) => (
+                <a
+                  className="ds-tab"
+                  key={path}
+                  aria-current={section === path ? 'page' : undefined}
+                  href={'/' + path + (path ? '/' : '')}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </nav>
+          <div className="ds-header-utilities hidden sm:flex">{controls}</div>
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-stroke text-ink-secondary hover:border-stroke-strong sm:hidden"
+            className="ds-btn sm:hidden"
+            style={{ minWidth: 'var(--ds-control-min)', padding: 0 }}
             ref={menuButton}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -172,17 +181,19 @@ export default function App() {
           </button>
         </div>
         <div id="mobile-menu" hidden={!menuOpen} className="border-t border-stroke px-4 py-3 sm:hidden">
-          <nav aria-label={t.navigation.label} className="flex flex-col">
-            {paths.map(([path, label]) => (
-              <a
-                className="path-link"
-                key={path}
-                aria-current={section === path ? 'page' : undefined}
-                href={'/' + path + (path ? '/' : '')}
-              >
-                {label}
-              </a>
-            ))}
+          <nav aria-label={t.navigation.label}>
+            <div className="ds-tabs" style={{ flexDirection: 'column' }}>
+              {paths.map(([path, label]) => (
+                <a
+                  className="ds-tab"
+                  key={path}
+                  aria-current={section === path ? 'page' : undefined}
+                  href={'/' + path + (path ? '/' : '')}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
           </nav>
           <div className="mt-3 flex flex-wrap gap-2 border-t border-stroke pt-3">{controls}</div>
         </div>
@@ -192,18 +203,6 @@ export default function App() {
         <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
         <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
 
-        <nav className="my-5 hidden flex-wrap gap-4 sm:flex" aria-label={t.navigation.label}>
-          {paths.map(([path, label]) => (
-            <a
-              className="path-link"
-              key={path}
-              aria-current={section === path ? 'page' : undefined}
-              href={'/' + path + (path ? '/' : '')}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
         {section === 'hibp' ||
         section === 'capisci' ||
         section === 'progetta' ||

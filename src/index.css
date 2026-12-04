@@ -1,52 +1,47 @@
 @import 'tailwindcss';
+@import './design-system.css' layer(components);
 
 @theme {
-  /* CrackLab visual identity — "the cracking lab", a forensic instrument bench,
-     not a generic dashboard. The base is a cool blue-graphite (a lab console);
-     the attacker is red and the defender is the amber of the hourglass sand
-     (time and cost running out — the app's core metaphor); neutral gray marks an
-     assumption; a cool "instrument" teal is the only interactive accent, kept
-     clear of the attack/defense hues so meaning stays legible. Tokens are the
-     single source, so components never hard-code hex. Every text/background pair
-     below is verified against WCAG 2.1 AA (4.5:1 text, 3:1 UI) in both themes. */
-  --color-canvas: #0b0f14;
-  --color-surface: #121a24;
-  --color-surface-subtle: #1b2531;
-  --color-stroke: #273442;
-  --color-stroke-strong: #5b6b80;
+  /* CrackLab identity inside the shared Studio design system: the cracking-lab
+     metaphor lives in the domain semantics (attacker = rose, defender = the amber
+     of the hourglass sand, assumption = neutral); everything else is a token of
+     src/design-system.css. Components never hard-code hex. Every text/background
+     pair is verified against WCAG 2.2 AA (4.5:1 text, 3:1 UI) in both themes. */
+  /* Neutrals and brand come from the shared Studio design system
+     (src/design-system.css); only the domain semantics below are local. */
+  --color-canvas: var(--ds-canvas);
+  --color-surface: var(--ds-surface);
+  --color-surface-subtle: var(--ds-surface-subtle);
+  --color-stroke: var(--ds-stroke);
+  --color-stroke-strong: var(--ds-stroke-strong);
 
-  --color-ink-primary: #edf1f6;
-  --color-ink-secondary: #bac5d2;
-  --color-ink-muted: #8a96a5;
+  --color-ink-primary: var(--ds-ink);
+  --color-ink-secondary: var(--ds-ink-2);
+  --color-ink-muted: var(--ds-ink-muted);
 
-  /* Attacker (red) vs defender (amber/gold = the hourglass sand). */
-  --color-attack: #ff6d74;
-  --color-attack-soft: #2b161a;
-  --color-defense: #e8b24c;
-  --color-defense-soft: #2b2314;
+  /* Attacker (rose = the system's danger hue) vs defender (amber = the hourglass
+     sand and the system's warning hue). */
+  --color-attack: var(--ds-danger);
+  --color-attack-soft: var(--ds-danger-soft);
+  --color-defense: var(--ds-warning);
+  --color-defense-soft: var(--ds-warning-soft);
 
-  /* Neutral gray marks an assumption / illustrative figure. */
-  --color-assumption: #9aa6b4;
-  --color-assumption-soft: #1a232d;
+  /* Neutral marks an assumption / illustrative figure. */
+  --color-assumption: var(--ds-ink-muted);
+  --color-assumption-soft: var(--ds-surface-subtle);
 
-  /* Instrument teal: the interactive accent (focus, links, selection). */
-  --color-accent: #36d2c7;
-  --color-accent-soft: #0e2724;
+  /* The system cyan is the single interactive accent (focus, links, selection). */
+  --color-accent: var(--ds-accent);
+  --color-accent-soft: var(--ds-accent-soft);
 
   /* Always-dark code / value surface — the terminal readout, in both themes. */
-  --color-code-bg: #05080c;
-  --color-code-ink: #d8e1f1;
-  --color-code-muted: #7f8ea3;
+  --color-code-bg: var(--ds-code-bg);
+  --color-code-ink: var(--ds-code-ink);
+  --color-code-muted: var(--ds-code-muted);
 
-  /* System-only font stacks (no third-party fonts — a privacy promise, so no
-     @font-face and no download). system-ui resolves to each platform's best UI
-     typeface (SF Pro, Segoe UI Variable, Roboto); the mono stack favours the
-     sharp coding faces when present, for values, hashes and commands. */
-  --font-sans:
-    system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
-  --font-mono:
-    ui-monospace, 'SF Mono', 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Menlo, Consolas,
-    'Liberation Mono', monospace;
+  /* Bundled Inter + JetBrains Mono (self-hosted, no third-party request). */
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
 
   /* Fluid headline scale (modular ~1.25) so the hierarchy holds from phone to
      desktop. Only the two largest steps are overridden; smaller text keeps
@@ -55,17 +50,13 @@
   --text-3xl: clamp(1.9rem, 1.4rem + 1.8vw, 2.5rem);
 
   /* Shared shape and rhythm so panels and cards read as one system. */
-  --radius-card: 0.85rem;
-  --radius-control: 0.5rem;
-  --radius-pill: 999px;
-  --control-min: 2.75rem; /* 44px touch target */
+  --radius-card: var(--ds-radius-card);
+  --radius-control: var(--ds-radius-control);
+  --radius-pill: var(--ds-radius-pill);
+  --control-min: var(--ds-control-min); /* 44px touch target */
 
   /* Elevation: a restrained, technical depth — one soft shadow, theme-aware. */
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
-}
-
-:root {
-  color-scheme: dark;
+  --shadow-card: var(--ds-shadow-card);
 }
 
 html {
@@ -100,13 +91,6 @@ h2 {
   letter-spacing: -0.01em;
 }
 
-/* Visible focus for keyboard users, never removed. */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -115,134 +99,6 @@ h2 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
-  /* Light mode = a clean cool lab console on paper-white, not a warm note.
-     Kept cool to match the "professional, technological" brief; verified AA. */
-  --color-canvas: #f3f6f9;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #edf1f6;
-  --color-stroke: #d2dae4;
-  --color-stroke-strong: #7c899a;
-  --color-ink-primary: #0e1824;
-  --color-ink-secondary: #3b4656;
-  --color-ink-muted: #586473;
-  --color-attack: #be2334;
-  --color-attack-soft: #fcebed;
-  --color-defense: #79540f;
-  --color-defense-soft: #fbf1d9;
-  --color-accent: #097268;
-  --color-accent-soft: #dbf3f0;
-  --color-assumption: #4b5563;
-  --color-assumption-soft: #eaeef3;
-  /* The code/value surface stays dark in light mode too: a terminal is a terminal. */
-  --color-code-bg: #0b1420;
-  --color-code-ink: #e6ecf5;
-  --color-code-muted: #9aa7b8;
-  --shadow-card: 0 1px 2px rgba(14, 24, 36, 0.06), 0 10px 24px -12px rgba(14, 24, 36, 0.18);
-}
-
-/* ---- Site header: a sticky, professional console bar ---- */
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  border-bottom: 1px solid var(--color-stroke);
-  /* A faint translucent wash so content scrolling under it stays hinted at. */
-  background: color-mix(in srgb, var(--color-canvas) 88%, transparent);
-  backdrop-filter: saturate(140%) blur(8px);
-}
-@supports not (backdrop-filter: blur(8px)) {
-  .app-header {
-    background: var(--color-canvas);
-  }
-}
-
-/* Brand lockup: a small vector mark + wordmark, aligned on the optical baseline. */
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--color-ink-primary);
-  text-decoration: none;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
-.brand-mark {
-  flex: none;
-  width: 1.65rem;
-  height: 1.65rem;
-}
-
-/* ---- Navigation between the four paths: underline-on-active tabs ---- */
-.path-link {
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-ink-secondary);
-  padding: 0.5rem 0.25rem;
-  min-height: var(--control-min);
-  line-height: 1.5;
-  border-bottom: 2px solid transparent;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
-}
-.path-link:hover {
-  color: var(--color-ink-primary);
-}
-.path-link[aria-current='page'] {
-  color: var(--color-accent);
-  border-bottom-color: currentColor;
-  font-weight: 700;
-}
-
-/* ---- Segmented control: the IT/EN language switch and the moon/sun theme
-       switch. One pill, two choices, the active one raised. Reused inline on
-       desktop and inside the mobile menu, so it stays a single component. ---- */
-.seg {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--color-stroke);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-subtle);
-}
-.seg button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  min-height: 2.25rem;
-  min-width: 2.5rem;
-  padding: 0.3rem 0.75rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-ink-muted);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    background-color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-.seg button:hover {
-  color: var(--color-ink-primary);
-}
-.seg button[aria-pressed='true'] {
-  color: var(--color-ink-primary);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-.seg button svg {
-  width: 1.05rem;
-  height: 1.05rem;
 }
 
 /* ---- Panels: same shape/elevation as the Tailwind cards, so the whole app

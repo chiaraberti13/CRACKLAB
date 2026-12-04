@@ -169,7 +169,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
       </div>
       {!running && !failed && done.length > 0 && (
         <a
-          className="path-link"
+          className="ds-btn"
           download="cracklab-kdf.json"
           href={
             'data:application/json;charset=utf-8,' +
