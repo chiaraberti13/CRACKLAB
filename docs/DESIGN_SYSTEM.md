@@ -55,13 +55,39 @@ Colour never carries meaning alone: state is always also text and/or an icon.
 ### Components (`src/ds/components.css`, layer `components`)
 
 `ds-header`, `ds-brand`, `ds-tabs`/`ds-tab`, `ds-seg` (segmented control), `ds-menu-btn`, `ds-dialog` (modal and
-drawer), `ds-drawer-nav`/`ds-drawer-link`, `ds-btn` (+ `--primary`, `-ghost`, `-danger`, `--sm`, `--icon`, `--block`),
+drawer), `ds-drawer-nav`/`ds-drawer-link`, `ds-btn` (+ `-primary`, `-ghost`, `-danger`, `-success`, `-link`, `--sm`, `--icon`, `--block`),
 `ds-input`/`ds-select`/`ds-textarea`/`ds-check`/`ds-switch`, `ds-card`, `ds-panel`, `ds-callout`, `ds-alert`,
 `ds-badge`, `ds-chip`, `ds-table`, `ds-accordion`, `ds-progress`, `ds-spinner`, `ds-skeleton`, `ds-tooltip`,
 `ds-code`, `ds-kbd`, `ds-state` (empty / error / loading), `ds-skip`, `ds-sr-only`.
 
 All interactive components have a 44 × 44 px minimum target (`--ds-control-min`; WCAG 2.5.8 AAA-level), a uniform
 2 px focus ring (`--ds-focus`), and the same hover/pressed/disabled behaviour in every application.
+
+**Button standard.** Every action control is a `ds-btn`; applications never restyle buttons with their own utilities or
+rules (layout-only margins are fine). The set is closed:
+
+| Need | Class | Notes |
+|---|---|---|
+| Default action | `ds-btn` | 44 px min height, 8 px radius, 14 px / 600, 1 px border |
+| Primary action (one per view) | `ds-btn ds-btn-primary` | |
+| Quiet / tertiary | `ds-btn ds-btn-ghost` | |
+| Destructive | `ds-btn ds-btn-danger` | confirm before data loss |
+| Positive confirmation | `ds-btn ds-btn-success` | |
+| Inline link-like action | `ds-btn ds-btn-link` | |
+| Compact (filters, toggles, pills) | `ds-btn ds-btn--sm` | 12 px text, **still 44 px tall** |
+| Icon only | `ds-btn ds-btn--icon` | needs `aria-label` |
+| Full width | `ds-btn--block` | |
+| Toggle / filter | `ds-btn ds-btn--sm` + `aria-pressed` | selected state comes from `aria-pressed='true'` |
+| Mutually exclusive 2–3 options (IT\|EN, mode) | `ds-seg` | |
+
+Intentional exceptions (not action buttons): `role=tab` switchers (`ds-tab`), `role=radio`/`checkbox`/`menuitem`
+controls, selection cards and disclosure rows, and the simulated third-party UIs inside training mocks (for example the
+mail/chat mock-ups in BiteRadar). `ds-chip` is for read-only tags, never for something clickable. Do not add colour
+transitions to state-toggling controls: axe samples contrast mid-transition.
+
+**Root font size.** The kit tokens are in `rem`. An application whose root font size is not 16 px must rescale the
+`--ds-text-*`, `--ds-space-*`, `--ds-radius-*`, `--ds-control-*`, `--ds-icon-*` and `--ds-header-h` tokens in its own CSS
+(BiteRadar uses 15 px and multiplies by 16/15) so that controls keep identical pixel sizes everywhere.
 
 **Cascade rule.** The kit is imported as `@import './ds/components.css' layer(components)`. Application CSS that styles bare
 elements (`a`, `button`, `input`, headings) must live in `@layer base` (or use classes); unlayered element rules beat
@@ -285,6 +311,21 @@ Unicode come icone funzionali. Il colore non porta mai il significato da solo.
 
 **Regola della cascata.** Il kit si importa con `@import './ds/components.css' layer(components)`: gli stili dell'applicazione
 sugli elementi nudi (`a`, `button`, `input`, titoli) vanno in `@layer base`, altrimenti battono le classi dei componenti.
+
+**Standard dei pulsanti.** Ogni controllo di azione è un `ds-btn`; le applicazioni non ridefiniscono l'aspetto dei pulsanti
+con utility o regole proprie (sono ammessi solo i margini di layout). Varianti: `ds-btn` (predefinito), `ds-btn-primary`
+(una per vista), `ds-btn-ghost`, `ds-btn-danger`, `ds-btn-success`, `ds-btn-link`; modificatori `ds-btn--sm` (compatto,
+sempre alto 44 px), `ds-btn--icon` (solo icona, richiede `aria-label`), `ds-btn--block`. Filtri e interruttori usano
+`ds-btn ds-btn--sm` con `aria-pressed`; le scelte esclusive da 2–3 opzioni (IT\|EN, modalità) usano `ds-seg`.
+
+Eccezioni volute (non sono pulsanti di azione): interruttori `role=tab` (`ds-tab`), controlli `role=radio`/`checkbox`/
+`menuitem`, card di selezione e righe espandibili, e le interfacce simulate nei mock didattici (per esempio i mock di
+posta/chat di BiteRadar). `ds-chip` serve solo per etichette non cliccabili. Niente transizioni di colore sui controlli che
+cambiano stato: axe misura il contrasto a metà transizione.
+
+**Dimensione del font radice.** I token del kit sono in `rem`: un'applicazione con radice diversa da 16 px deve riscalare nel
+proprio CSS i token `--ds-text-*`, `--ds-space-*`, `--ds-radius-*`, `--ds-control-*`, `--ds-icon-*` e `--ds-header-h`
+(BiteRadar usa 15 px e moltiplica per 16/15), così i controlli hanno gli stessi pixel ovunque.
 
 ### Contratto dell'header
 

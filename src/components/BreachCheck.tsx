@@ -110,10 +110,15 @@ export function BreachCheck({ language }: { language: Language }) {
         />{' '}
         {it ? 'Acconsento alla richiesta esterna' : 'Allow the external request'}
       </label>
-      <button disabled={!sample || !consent || status === 'checking'} onClick={() => void check()}>
+      <button
+        className="ds-btn ds-btn-primary"
+        disabled={!sample || !consent || status === 'checking'}
+        onClick={() => void check()}
+      >
         {it ? 'Verifica' : 'Check'}
       </button>
       <button
+        className="ds-btn"
         onClick={() => {
           cancel();
           setSample('');

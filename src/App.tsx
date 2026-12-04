@@ -181,20 +181,16 @@ export default function App() {
                 <span className="text-sm text-ink-muted">{t.examplesLabel}:</span>
                 {t.examples.map((example) => (
                   <button
+                    className="ds-btn ds-btn--sm"
                     key={example.id}
                     type="button"
                     onClick={() => setSample(example.value)}
-                    className="inline-flex min-h-10 items-center rounded-full border border-stroke px-4 py-1.5 text-sm text-ink-secondary hover:border-stroke-strong"
                   >
                     {example.label}
                   </button>
                 ))}
                 {sample.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={clearAll}
-                    className="ml-auto inline-flex min-h-10 items-center rounded-full border border-stroke px-4 py-1.5 text-sm text-attack hover:border-attack"
-                  >
+                  <button className="ds-btn ds-btn-danger ds-btn--sm ml-auto" type="button" onClick={clearAll}>
                     {t.clearAll}
                   </button>
                 )}
@@ -208,16 +204,12 @@ export default function App() {
                   const active = id === scenario;
                   return (
                     <button
+                      className="ds-btn ds-btn--sm"
                       key={id}
                       type="button"
                       aria-pressed={active}
                       onClick={() => setScenario(id)}
                       title={t.scenarios[id].desc}
-                      className={`inline-flex min-h-11 items-center rounded-lg border px-3.5 py-1.5 text-sm ${
-                        active
-                          ? 'border-accent bg-accent-soft text-ink-primary'
-                          : 'border-stroke text-ink-secondary hover:border-stroke-strong'
-                      }`}
                     >
                       {t.scenarios[id].name}
                     </button>

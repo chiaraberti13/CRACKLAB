@@ -41,12 +41,13 @@ function Exercise({ id, language }: { id: LessonId; language: Language }) {
       <fieldset disabled={revealed}>
         <legend>{it ? 'La tua previsione' : 'Your prediction'}</legend>
         {lesson.prediction.map((choice, i) => (
-          <button key={i} aria-pressed={prediction === i} onClick={() => predict(i)}>
+          <button className="ds-btn" key={i} aria-pressed={prediction === i} onClick={() => predict(i)}>
             {choice}
           </button>
         ))}
       </fieldset>
       <button
+        className="ds-btn ds-btn-primary"
         disabled={prediction === null}
         onClick={() => {
           if (revealed) {
@@ -97,7 +98,7 @@ function Exercise({ id, language }: { id: LessonId; language: Language }) {
             <fieldset>
               <legend>{lesson.quiz}</legend>
               {lesson.choices.map((choice, i) => (
-                <button key={i} aria-pressed={quiz === i} onClick={() => answer(i)}>
+                <button className="ds-btn" key={i} aria-pressed={quiz === i} onClick={() => answer(i)}>
                   {choice}
                 </button>
               ))}

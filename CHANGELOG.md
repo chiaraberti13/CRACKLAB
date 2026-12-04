@@ -29,6 +29,10 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Changed
 
+- Unified every button across the ecosystem on the shared `ds-btn` family (default, primary, ghost, danger, success, link; `--sm`, `--icon`, `--block`): same 44 px height, 8 px radius, type and states in all five apps, toggles and filters use `ds-btn--sm` with `aria-pressed`, per-app button styles removed. Exceptions (tabs, radio/checkbox controls, selection cards, training mock-ups) are documented in `docs/DESIGN_SYSTEM.md`.
+
+- Unificati tutti i pulsanti dell'ecosistema sulla famiglia condivisa `ds-btn` (predefinito, primary, ghost, danger, success, link; `--sm`, `--icon`, `--block`): stessa altezza di 44 px, raggio di 8 px, tipografia e stati nelle cinque app; interruttori e filtri usano `ds-btn--sm` con `aria-pressed`; rimossi gli stili di pulsante propri di ogni app. Le eccezioni (tab, controlli radio/checkbox, card di selezione, mock didattici) sono documentate in `docs/DESIGN_SYSTEM.md`.
+
 - Re-aligned the interface to the ecosystem design system v2.0.0 (single header with right-hand hamburger drawer, shared IT|EN and sun|moon selectors, `ds-theme` storage key with migration of the previous preference); content, logic and security mechanisms unchanged.
 
 ### Fixed

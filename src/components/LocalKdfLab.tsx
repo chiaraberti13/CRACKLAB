@@ -137,12 +137,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
           <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP</a>
         </p>
       </fieldset>
-      <button
-        type="button"
-        onClick={() => void run()}
-        disabled={running}
-        className="mt-3 rounded-lg border border-accent bg-accent-soft px-3 py-1.5 text-sm text-ink-primary disabled:opacity-60"
-      >
+      <button className="ds-btn ds-btn-primary mt-3" type="button" onClick={() => void run()} disabled={running}>
         {running ? t.kdfLab.running : t.kdfLab.run}
       </button>
       <div aria-live="polite" className="mt-3">

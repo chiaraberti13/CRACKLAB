@@ -511,13 +511,16 @@ pre {
   font-size: var(--ds-text-sm);
   font-weight: 600;
   line-height: var(--ds-leading-tight);
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--ds-ease),
     border-color var(--ds-ease),
     color var(--ds-ease);
+}
+.ds-header .ds-btn {
+  white-space: nowrap;
 }
 .ds-btn:hover:not(:disabled):not([aria-disabled='true']) {
   background: var(--ds-surface-raised);
@@ -565,8 +568,10 @@ pre {
   filter: brightness(1.08);
 }
 .ds-btn--sm {
-  min-height: var(--ds-control-sm);
-  padding: 0.25rem 0.625rem;
+  /* Smaller type and padding only: every button keeps the 44 px touch target. */
+  min-height: var(--ds-control-min);
+  min-width: var(--ds-control-min);
+  padding: 0.25rem 0.75rem;
   font-size: var(--ds-text-xs);
 }
 .ds-btn--sm svg {
@@ -576,6 +581,31 @@ pre {
 .ds-btn--icon {
   width: var(--ds-control-min);
   padding: 0;
+}
+/* Positive verdict ("I knew it", "correct"): same geometry, success colours. */
+.ds-btn-success {
+  border-color: var(--ds-success);
+  background: var(--ds-success-soft);
+  color: var(--ds-success);
+}
+.ds-btn-success:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--ds-success-soft);
+  border-color: var(--ds-success);
+  filter: brightness(1.08);
+}
+/* Text action inside running copy ("Reset filters", "Show details"): no box, accent text. */
+.ds-btn-link {
+  padding: 0.25rem 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ds-accent);
+  font-weight: 600;
+}
+.ds-btn-link:hover:not(:disabled):not([aria-disabled='true']) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ds-accent-strong, var(--ds-accent));
+  text-decoration: underline;
 }
 .ds-btn--block {
   display: flex;

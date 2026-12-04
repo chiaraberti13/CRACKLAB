@@ -34,6 +34,7 @@ export function InfoNote({ label, closeLabel, children }: { label: string; close
   return (
     <span ref={root} className="relative inline-block">
       <button
+        className="ds-btn ds-btn--sm"
         type="button"
         ref={trigger}
         aria-expanded={open}
@@ -49,7 +50,7 @@ export function InfoNote({ label, closeLabel, children }: { label: string; close
           className="absolute left-0 top-full z-10 mt-1 block w-72 max-w-[85vw] rounded-lg border border-stroke-strong bg-surface p-3 text-sm text-ink-secondary shadow-lg"
         >
           <span className="block">{children}</span>
-          <button type="button" className="mt-2 text-sm" onClick={() => setOpen(false)}>
+          <button className="ds-btn ds-btn--sm" type="button" onClick={() => setOpen(false)}>
             {closeLabel}
           </button>
         </span>

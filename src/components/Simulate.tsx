@@ -372,7 +372,7 @@ function CommandBuilderProbe({ ui }: { ui: SimulateUi }) {
         <code>{command}</code>
       </pre>
 
-      <button type="button" className="mt-1" aria-pressed={ran} onClick={() => setRan(true)}>
+      <button className="ds-btn mt-1" type="button" aria-pressed={ran} onClick={() => setRan(true)}>
         {ui.probe.cmdRun}
       </button>
       {ran && (
@@ -446,6 +446,7 @@ function CaseCard({ item, ui }: { item: SimCase; ui: SimulateUi }) {
         <div className="mt-1 flex flex-wrap">
           {verdicts.map((v) => (
             <button
+              className="ds-btn"
               key={v}
               type="button"
               aria-pressed={pick === v}
@@ -546,11 +547,22 @@ function Index({ language }: { language: Language }) {
         <fieldset>
           <legend className="text-sm text-ink-secondary">{ui.filterDifficulty}</legend>
           <div className="mt-1 flex flex-wrap">
-            <button type="button" aria-pressed={difficulty === 'all'} onClick={() => setDifficulty('all')}>
+            <button
+              className="ds-btn ds-btn--sm"
+              type="button"
+              aria-pressed={difficulty === 'all'}
+              onClick={() => setDifficulty('all')}
+            >
               {ui.all}
             </button>
             {difficulties.map((d) => (
-              <button key={d} type="button" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)}>
+              <button
+                className="ds-btn ds-btn--sm"
+                key={d}
+                type="button"
+                aria-pressed={difficulty === d}
+                onClick={() => setDifficulty(d)}
+              >
                 {ui.difficulty[d]}
               </button>
             ))}
@@ -559,11 +571,22 @@ function Index({ language }: { language: Language }) {
         <fieldset>
           <legend className="text-sm text-ink-secondary">{ui.filterType}</legend>
           <div className="mt-1 flex flex-wrap">
-            <button type="button" aria-pressed={type === 'all'} onClick={() => setType('all')}>
+            <button
+              className="ds-btn ds-btn--sm"
+              type="button"
+              aria-pressed={type === 'all'}
+              onClick={() => setType('all')}
+            >
               {ui.all}
             </button>
             {caseTypes.map((ty) => (
-              <button key={ty} type="button" aria-pressed={type === ty} onClick={() => setType(ty)}>
+              <button
+                className="ds-btn ds-btn--sm"
+                key={ty}
+                type="button"
+                aria-pressed={type === ty}
+                onClick={() => setType(ty)}
+              >
                 {ui.type[ty]}
               </button>
             ))}

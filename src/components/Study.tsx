@@ -168,7 +168,13 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
 
         <div className="ds-seg mt-2" role="group" aria-label={ui.trackLabel}>
           {tracks.map((t) => (
-            <button key={t} type="button" aria-pressed={track === t} onClick={() => setTrack(t)}>
+            <button
+              className="ds-btn ds-btn--sm"
+              key={t}
+              type="button"
+              aria-pressed={track === t}
+              onClick={() => setTrack(t)}
+            >
               {ui.track[t]}
             </button>
           ))}

@@ -42,8 +42,8 @@ export function SampleResult({
         <div className="flex flex-wrap items-center gap-3">
           <p role="status">{t.estimateUnavailable}</p>
           <button
+            className="ds-btn"
             type="button"
-            className="min-h-11 rounded-lg border border-stroke px-3 hover:border-stroke-strong"
             onClick={() => {
               setError(false);
               setAttempt((previous) => previous + 1);

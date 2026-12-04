@@ -141,7 +141,6 @@ h2 {
 
 /* Controls: real buttons with a comfortable 44px touch target, 16px text so
    iOS never zooms the viewport on focus, and clear hover/active feedback. */
-.panel button,
 .panel select,
 .action {
   display: inline-flex;
@@ -160,19 +159,13 @@ h2 {
     border-color 0.15s ease,
     background-color 0.15s ease;
 }
-.panel button:hover,
 .panel select:hover,
 .action:hover {
   border-color: var(--color-accent);
 }
-.panel button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-.panel button[aria-pressed='true'] {
-  border-color: var(--color-accent);
-  background: var(--color-accent-soft);
-  font-weight: 600;
+/* Buttons come from the shared kit (.ds-btn); only the flow spacing is local. */
+.panel .ds-btn {
+  margin: 0.25rem 0.5rem 0.25rem 0;
 }
 .panel a {
   color: var(--color-accent);

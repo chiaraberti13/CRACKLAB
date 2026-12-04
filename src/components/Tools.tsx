@@ -43,12 +43,14 @@ export function Tools({ language }: { language: Language }) {
             ? 'sequenze. In media una ricerca esaustiva ne prova circa metà. Usa gli esempi solo nel laboratorio.'
             : 'sequences. Exhaustive search tries about half on average. Use examples only in the lab.'}
         </p>
-        <button onClick={() => setPhrase(generateExample(language))}>
+        <button className="ds-btn" onClick={() => setPhrase(generateExample(language))}>
           {it ? 'Genera esempio' : 'Generate example'}
         </button>
         {phrase && (
           <>
-            <button onClick={() => setPhrase('')}>{it ? 'Cancella' : 'Clear'}</button>
+            <button className="ds-btn" onClick={() => setPhrase('')}>
+              {it ? 'Cancella' : 'Clear'}
+            </button>
             <output className="block break-all">{phrase}</output>
           </>
         )}
