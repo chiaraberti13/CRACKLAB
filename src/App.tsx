@@ -48,6 +48,7 @@ function BrandMark() {
 const Learn = lazy(() => import('./components/Learn').then(({ Learn }) => ({ default: Learn })));
 const Design = lazy(() => import('./components/Design').then(({ Design }) => ({ default: Design })));
 const Simulate = lazy(() => import('./components/Simulate').then(({ Simulate }) => ({ default: Simulate })));
+const Study = lazy(() => import('./components/Study').then(({ Study }) => ({ default: Study })));
 const BreachCheck = lazy(() =>
   import('./components/BreachCheck').then(({ BreachCheck }) => ({ default: BreachCheck }))
 );
@@ -71,7 +72,7 @@ export default function App() {
   const pageTitle = section === 'progetta' ? t.navigation.designTitle : t.pageTitle;
   useEffect(() => {
     // Learn and Simulate set their own document title from the active lesson/scenario.
-    if (section === 'capisci' || section === 'simula') return;
+    if (section === 'capisci' || section === 'simula' || section === 'studia') return;
     document.title = section === 'hibp' ? 'Pwned Passwords · CrackLab' : pageTitle;
   }, [section, pageTitle]);
   const inputId = useId();
@@ -119,7 +120,8 @@ export default function App() {
     ['', t.navigation.try],
     ['capisci', t.navigation.learn],
     ['progetta', t.navigation.design],
-    ['simula', t.navigation.simulate]
+    ['simula', t.navigation.simulate],
+    ['studia', t.navigation.study]
   ];
 
   // Plain-language guide to the paths, shown on the home screen so a first-time
@@ -128,7 +130,8 @@ export default function App() {
     ['', t.navigation.try, t.howItWorks.try],
     ['capisci', t.navigation.learn, t.howItWorks.learn],
     ['progetta', t.navigation.design, t.howItWorks.design],
-    ['simula', t.navigation.simulate, t.howItWorks.simulate]
+    ['simula', t.navigation.simulate, t.howItWorks.simulate],
+    ['studia', t.navigation.study, t.howItWorks.study]
   ];
 
   return (
@@ -201,7 +204,11 @@ export default function App() {
             </a>
           ))}
         </nav>
-        {section === 'hibp' || section === 'capisci' || section === 'progetta' || section === 'simula' ? (
+        {section === 'hibp' ||
+        section === 'capisci' ||
+        section === 'progetta' ||
+        section === 'simula' ||
+        section === 'studia' ? (
           <Suspense
             fallback={
               <p role="status" className="mt-6 text-ink-secondary">
@@ -215,6 +222,8 @@ export default function App() {
               <Learn language={language} />
             ) : section === 'simula' ? (
               <Simulate language={language} />
+            ) : section === 'studia' ? (
+              <Study language={language} />
             ) : (
               <Design language={language} />
             )}

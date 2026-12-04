@@ -12,9 +12,9 @@ test('entryGzipBytes requires an entry chunk in the manifest', () => {
   assert.throws(() => entryGzipBytes('/tmp', { 'x.js': { file: 'x.js', isEntry: false } }), /entry chunk/);
 });
 
-test('routeChunks requires the learning, design, breach and simulate routes to stay lazy', () => {
+test('routeChunks requires the learning, design, breach, simulate and study routes to stay lazy', () => {
   const routes = Object.fromEntries(
-    ['BreachCheck', 'Design', 'Learn', 'Simulate'].map((name) => [
+    ['BreachCheck', 'Design', 'Learn', 'Simulate', 'Study'].map((name) => [
       `src/components/${name}.tsx`,
       { isDynamicEntry: true, file: `assets/${name}.js` }
     ])
@@ -27,7 +27,8 @@ test('routeChunks requires the learning, design, breach and simulate routes to s
     { file: 'assets/BreachCheck.js', files: ['assets/BreachCheck.js'] },
     { file: 'assets/Design.js', files: ['assets/Design.js', 'assets/shared.js'] },
     { file: 'assets/Learn.js', files: ['assets/Learn.js'] },
-    { file: 'assets/Simulate.js', files: ['assets/Simulate.js'] }
+    { file: 'assets/Simulate.js', files: ['assets/Simulate.js'] },
+    { file: 'assets/Study.js', files: ['assets/Study.js'] }
   ]);
   delete routes['src/components/Design.tsx'];
   assert.throws(() => routeChunks(routes, initial), /Expected a lazy route chunk for src\/components\/Design.tsx/);

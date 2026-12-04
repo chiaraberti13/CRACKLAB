@@ -1,0 +1,242 @@
+import type { Language } from '../store';
+
+/**
+ * Shared, typed bilingual glossary for the Study path ("Studia" / "Study").
+ *
+ * Terms are referenced by id from the study modules and shown inline as
+ * dismissible tooltips. Declaring both languages as the same `Record` type makes
+ * TypeScript reject a term defined in one language and missing in the other; the
+ * unit tests add the checks types cannot express (equal counts, non-empty fields,
+ * and that every id a module references resolves here).
+ *
+ * Definitions describe only what is real and, where a standard is named, only
+ * standards already cited in the project (NIST SP 800-63B, zxcvbn, the RFCs).
+ */
+
+export const glossaryIds = [
+  'hash',
+  'salt',
+  'kdf',
+  'bcrypt',
+  'argon2id',
+  'zxcvbn',
+  'guesses',
+  'hashrate',
+  'credential-stuffing',
+  'password-spraying',
+  'rate-limiting',
+  'lockout',
+  'mfa',
+  'blocklist',
+  'k-anonymity',
+  'order-of-magnitude',
+  'provenance',
+  'lookalike',
+  'documentation-range'
+] as const;
+export type GlossaryId = (typeof glossaryIds)[number];
+
+export interface GlossaryEntry {
+  /** Short display term. */
+  term: string;
+  /** One or two sentences: accessible but technically exact. */
+  definition: string;
+}
+
+const it: Record<GlossaryId, GlossaryEntry> = {
+  hash: {
+    term: 'Hash',
+    definition:
+      'Funzione che trasforma un input in un valore di lunghezza fissa, non invertibile. Da sola è veloce: per le password serve una funzione volutamente lenta (un KDF).'
+  },
+  salt: {
+    term: 'Salt',
+    definition:
+      'Valore casuale unico aggiunto a ogni password prima del calcolo del verificatore. Impedisce di riusare lo stesso lavoro tra account e rende inutili le tabelle precalcolate.'
+  },
+  kdf: {
+    term: 'KDF',
+    definition:
+      'Key Derivation Function: funzione di derivazione volutamente costosa (tempo e/o memoria) usata per conservare le password. Moltiplica il costo di ogni singolo tentativo.'
+  },
+  bcrypt: {
+    term: 'bcrypt',
+    definition:
+      'KDF con un parametro di costo (work factor) che ne regola la lentezza. In CrackLab è misurato con costo 12 su una stringa sintetica fissa.'
+  },
+  argon2id: {
+    term: 'Argon2id',
+    definition:
+      'KDF moderno che consuma memoria oltre al tempo, per resistere all’hardware specializzato. In CrackLab è misurato con m=19 MiB, t=2, p=1.'
+  },
+  zxcvbn: {
+    term: 'zxcvbn',
+    definition:
+      'Stimatore di prevedibilità di una password che restituisce un numero di tentativi stimati e un punteggio 0–4, riconoscendo schemi comuni. Non è l’entropia teorica.'
+  },
+  guesses: {
+    term: 'Tentativi stimati',
+    definition:
+      'Numero di tentativi che un attaccante farebbe plausibilmente prima di indovinare, secondo zxcvbn. CrackLab lo usa al posto di 2^entropia o dello spazio completo delle chiavi.'
+  },
+  hashrate: {
+    term: 'Hashrate',
+    definition:
+      'Verifiche al secondo che un hardware può calcolare per un dato algoritmo e parametri. Dipende da algoritmo, parametri e macchina; nel modello è una velocità dichiarata.'
+  },
+  'credential-stuffing': {
+    term: 'Credential stuffing',
+    definition:
+      'Attacco che prova coppie utente/password già trapelate altrove, sfruttando il riuso. Poche richieste per account, molti account: lo ferma l’MFA e l’unicità delle password.'
+  },
+  'password-spraying': {
+    term: 'Password spraying',
+    definition:
+      'Attacco online che prova poche password molto comuni su moltissimi account, un tentativo per account, per non far scattare il blocco del singolo account.'
+  },
+  'rate-limiting': {
+    term: 'Rate limiting',
+    definition:
+      'Limite al numero di tentativi in una finestra di tempo. Un limite globale, non solo per account, è ciò che contrasta lo spraying.'
+  },
+  lockout: {
+    term: 'Blocco (lockout)',
+    definition:
+      'Sospensione di un account dopo troppi errori consecutivi. Protegge il singolo account, ma non vede un tentativo per account distribuito su molti account.'
+  },
+  mfa: {
+    term: 'MFA',
+    definition:
+      'Autenticazione a più fattori: oltre alla password serve un secondo fattore. App di codici o chiave di sicurezza sono più robuste degli SMS.'
+  },
+  blocklist: {
+    term: 'Blocklist',
+    definition:
+      'Elenco di password comuni o già compromesse da rifiutare al momento della scelta. Più efficace delle regole di composizione obbligatoria.'
+  },
+  'k-anonymity': {
+    term: 'k-anonymity',
+    definition:
+      'Tecnica per verificare l’esposizione di una password inviando solo un prefisso del suo hash, così il valore completo non lascia il dispositivo. È il modello della verifica facoltativa.'
+  },
+  'order-of-magnitude': {
+    term: 'Ordine di grandezza',
+    definition:
+      'Scala approssimativa di un valore (secondi, giorni, secoli), non una cifra precisa. CrackLab comunica tempi e costi così, mai come previsione.'
+  },
+  provenance: {
+    term: 'Provenienza',
+    definition:
+      'Etichetta che dichiara l’origine di una cifra: misurato (dato reale), derivato (calcolato da misure) o ipotesi (valore illustrativo). Rende contestabile ogni numero.'
+  },
+  lookalike: {
+    term: 'Dominio sosia (lookalike)',
+    definition:
+      'Dominio costruito per sembrare uno legittimo, o un’etichetta visibile che non coincide con la destinazione reale di un link. Va verificata la destinazione effettiva.'
+  },
+  'documentation-range': {
+    term: 'Intervallo per documentazione',
+    definition:
+      'Indirizzi e domini riservati a esempi e documentazione: IPv4 RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), IPv6 RFC 3849 (2001:db8::/32) e domini `.example`. Non puntano a sistemi reali.'
+  }
+};
+
+const en: Record<GlossaryId, GlossaryEntry> = {
+  hash: {
+    term: 'Hash',
+    definition:
+      'A function that maps an input to a fixed-length, non-invertible value. On its own it is fast: passwords need a deliberately slow function (a KDF).'
+  },
+  salt: {
+    term: 'Salt',
+    definition:
+      'A unique random value added to each password before the verifier is computed. It prevents reusing work across accounts and defeats precomputed tables.'
+  },
+  kdf: {
+    term: 'KDF',
+    definition:
+      'Key Derivation Function: a deliberately costly function (in time and/or memory) used to store passwords. It multiplies the cost of every single guess.'
+  },
+  bcrypt: {
+    term: 'bcrypt',
+    definition:
+      'A KDF with a cost parameter (work factor) that sets how slow it is. CrackLab measures it at cost 12 on a fixed synthetic string.'
+  },
+  argon2id: {
+    term: 'Argon2id',
+    definition:
+      'A modern KDF that spends memory as well as time, to resist specialized hardware. CrackLab measures it at m=19 MiB, t=2, p=1.'
+  },
+  zxcvbn: {
+    term: 'zxcvbn',
+    definition:
+      'A password predictability estimator returning an estimated guess count and a 0–4 score, recognising common patterns. It is not theoretical entropy.'
+  },
+  guesses: {
+    term: 'Estimated guesses',
+    definition:
+      'The number of tries an attacker would plausibly make before guessing, per zxcvbn. CrackLab uses this instead of 2^entropy or the whole key space.'
+  },
+  hashrate: {
+    term: 'Hash rate',
+    definition:
+      'Verifications per second a machine can compute for a given algorithm and parameters. It depends on algorithm, parameters and hardware; in the model it is a declared speed.'
+  },
+  'credential-stuffing': {
+    term: 'Credential stuffing',
+    definition:
+      'An attack that replays username/password pairs leaked elsewhere, exploiting reuse. Few requests per account, many accounts: MFA and unique passwords stop it.'
+  },
+  'password-spraying': {
+    term: 'Password spraying',
+    definition:
+      'An online attack that tries a few very common passwords across very many accounts, one try per account, to avoid tripping per-account lockout.'
+  },
+  'rate-limiting': {
+    term: 'Rate limiting',
+    definition:
+      'A cap on the number of attempts in a time window. A global cap, not only per account, is what counters spraying.'
+  },
+  lockout: {
+    term: 'Lockout',
+    definition:
+      'Suspending an account after too many consecutive failures. It protects a single account but misses one-try-per-account spread across many accounts.'
+  },
+  mfa: {
+    term: 'MFA',
+    definition:
+      'Multi-factor authentication: a second factor on top of the password. Code apps or security keys are stronger than SMS.'
+  },
+  blocklist: {
+    term: 'Blocklist',
+    definition:
+      'A list of common or already-compromised passwords to reject at choice time. More effective than mandatory composition rules.'
+  },
+  'k-anonymity': {
+    term: 'k-anonymity',
+    definition:
+      'A technique to check a password’s exposure by sending only a prefix of its hash, so the full value never leaves the device. It is the model of the optional check.'
+  },
+  'order-of-magnitude': {
+    term: 'Order of magnitude',
+    definition:
+      'The approximate scale of a value (seconds, days, centuries), not a precise figure. CrackLab reports times and costs this way, never as a prediction.'
+  },
+  provenance: {
+    term: 'Provenance',
+    definition:
+      'A label declaring where a figure comes from: measured (real data), derived (computed from measurements) or assumption (an illustrative value). It makes every number contestable.'
+  },
+  lookalike: {
+    term: 'Lookalike',
+    definition:
+      'A domain built to resemble a legitimate one, or a visible label that does not match a link’s real destination. Check the actual destination.'
+  },
+  'documentation-range': {
+    term: 'Documentation range',
+    definition:
+      'Addresses and domains reserved for examples and documentation: IPv4 RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), IPv6 RFC 3849 (2001:db8::/32) and `.example` domains. They point to no real systems.'
+  }
+};
+
+export const glossary: Record<Language, Record<GlossaryId, GlossaryEntry>> = { it, en };

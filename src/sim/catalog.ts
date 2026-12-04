@@ -1,5 +1,6 @@
 import type { Language } from '../store';
 import type { PolicyFindingKey } from './probes';
+import type { AttackMode, HashMode } from './mockups';
 
 /**
  * Typed bilingual catalog for the practice simulations ("Simula" / "Simulate").
@@ -56,6 +57,21 @@ export const scenarioMeta: Record<ScenarioId, ScenarioMeta> = {
   'pwned-example': { type: 'exposure', difficulty: 'base', probe: 'exposure' },
   'app-password-policy': { type: 'policy', difficulty: 'intermediate', probe: 'policy' },
   'incident-artifacts': { type: 'artifact', difficulty: 'advanced', probe: 'inert' }
+};
+
+/**
+ * The Study module each scenario links back to (slug only, to keep this module
+ * free of any import from `study/`). The Study catalog holds the forward map
+ * (`moduleScenario`); a unit test checks the two maps invert each other, so the
+ * theory ↔ practice links stay consistent.
+ */
+export const studyModuleFor: Record<ScenarioId, string> = {
+  'stolen-forum-db': 'storage-and-salt',
+  'sso-failed-logins': 'online-attacks',
+  'time-and-cost': 'time-and-cost',
+  'pwned-example': 'breach-exposure',
+  'app-password-policy': 'password-policy',
+  'incident-artifacts': 'incident-artifacts'
 };
 
 export interface SimCase {
@@ -542,6 +558,7 @@ export interface SimulateUi {
   intro: string;
   missing: string;
   backToIndex: string;
+  openStudy: string;
   filterDifficulty: string;
   filterType: string;
   all: string;
@@ -599,7 +616,30 @@ export interface SimulateUi {
     policyBlocklist: string;
     policySymbol: string;
     policyFindings: Record<PolicyFindingKey, string>;
-    inertCommand: string;
+    cmdHashMode: string;
+    cmdHashModes: Record<HashMode, string>;
+    cmdAttackMode: string;
+    cmdAttackModes: Record<AttackMode, string>;
+    cmdWorkload: string;
+    cmdOptimized: string;
+    cmdShow: string;
+    cmdBuilt: string;
+    cmdRun: string;
+    cmdOutputTitle: string;
+    cmdRows: Record<'session' | 'status' | 'hashMode' | 'attack' | 'recovered' | 'speed', string>;
+    cmdStatus: Record<'exhausted' | 'show', string>;
+    cmdSpeed: Record<'fast' | 'slow', string>;
+    cmdRecovered: (recovered: string, total: string) => string;
+    cmdHint: string;
+    inspectorTitle: string;
+    inspectorOutcome: string;
+    inspectorOutcomes: Record<'all' | 'failed' | 'success', string>;
+    inspectorSource: string;
+    inspectorAllSources: string;
+    inspectorCols: Record<'time' | 'source' | 'user' | 'outcome', string>;
+    inspectorSummary: (attempts: string, users: string, sources: string) => string;
+    inspectorEmpty: string;
+    inspectorHint: string;
     inertLink: string;
     inertVisible: string;
     inertReal: string;
@@ -614,6 +654,7 @@ export const simulateUi: Record<Language, SimulateUi> = {
       'Scegli un caso realistico, prova i controlli e allenati a leggere i risultati: per ciascuno vedrai cosa si osserva, cosa significa, cosa non puoi concludere e l’azione consigliata.',
     missing: 'Simulazione non trovata. Scegline una qui sotto.',
     backToIndex: 'Torna all’elenco',
+    openStudy: 'Apri il modulo della guida',
     filterDifficulty: 'Difficoltà',
     filterType: 'Tipo di caso',
     all: 'Tutte',
@@ -701,7 +742,43 @@ export const simulateUi: Record<Language, SimulateUi> = {
         'symbol-warn': 'Un simbolo imposto favorisce sostituzioni prevedibili: non è un vantaggio.',
         'symbol-off': 'Sono ammesse frasi lunghe senza simboli.'
       },
-      inertCommand: 'Comando simulato (non eseguito)',
+      cmdHashMode: 'Tipo di hash (-m)',
+      cmdHashModes: { '0': 'MD5', '100': 'SHA-1', '1400': 'SHA-256', '3200': 'bcrypt' },
+      cmdAttackMode: 'Modo di attacco (-a)',
+      cmdAttackModes: { '0': 'Dizionario', '3': 'Maschera' },
+      cmdWorkload: 'Profilo di carico (-w)',
+      cmdOptimized: 'Kernel ottimizzati (-O)',
+      cmdShow: 'Solo risultati dal potfile (--show)',
+      cmdBuilt: 'Comando assemblato (non eseguito)',
+      cmdRun: 'Mostra l’output simulato',
+      cmdOutputTitle: 'Output di stato simulato',
+      cmdRows: {
+        session: 'Sessione',
+        status: 'Stato',
+        hashMode: 'Tipo di hash',
+        attack: 'Attacco',
+        recovered: 'Recuperati',
+        speed: 'Velocità'
+      },
+      cmdStatus: { exhausted: 'Esaurito (simulato)', show: 'Solo potfile (simulato)' },
+      cmdSpeed: {
+        fast: 'Hash veloce: molte prove per unità',
+        slow: 'KDF lento: poche prove per unità'
+      },
+      cmdRecovered: (recovered, total) => `${recovered} su ${total} (illustrativo)`,
+      cmdHint:
+        'Valori illustrativi su dati sintetici: il comando viene solo assemblato, mai eseguito, e non legge file né rete.',
+      inspectorTitle: 'Ispettore del log',
+      inspectorOutcome: 'Esito',
+      inspectorOutcomes: { all: 'Tutti', failed: 'Falliti', success: 'Riusciti' },
+      inspectorSource: 'Sorgente',
+      inspectorAllSources: 'Tutte',
+      inspectorCols: { time: 'Istante', source: 'Sorgente', user: 'Utente', outcome: 'Esito' },
+      inspectorSummary: (attempts, users, sources) =>
+        `${attempts} tentativi · ${users} utenti distinti · ${sources} sorgenti`,
+      inspectorEmpty: 'Nessuna voce con questi filtri.',
+      inspectorHint:
+        'Dati sintetici (indirizzi RFC 5737, utenti @example.com). Filtra per una singola sorgente: molti utenti distinti dalla stessa sorgente sono il segnale del password spraying.',
       inertLink: 'Link simulato (non si apre)',
       inertVisible: 'Etichetta visibile',
       inertReal: 'Destinazione reale',
@@ -714,6 +791,7 @@ export const simulateUi: Record<Language, SimulateUi> = {
       'Pick a realistic case, try the controls and practice reading the results: for each one you will see what you observe, what it means, what you cannot conclude and the recommended action.',
     missing: 'Simulation not found. Choose one below.',
     backToIndex: 'Back to the list',
+    openStudy: 'Open the study module',
     filterDifficulty: 'Difficulty',
     filterType: 'Case type',
     all: 'All',
@@ -801,7 +879,43 @@ export const simulateUi: Record<Language, SimulateUi> = {
         'symbol-warn': 'A required symbol encourages predictable substitutions: it is not a win.',
         'symbol-off': 'Long phrases without symbols are allowed.'
       },
-      inertCommand: 'Simulated command (not executed)',
+      cmdHashMode: 'Hash type (-m)',
+      cmdHashModes: { '0': 'MD5', '100': 'SHA-1', '1400': 'SHA-256', '3200': 'bcrypt' },
+      cmdAttackMode: 'Attack mode (-a)',
+      cmdAttackModes: { '0': 'Dictionary', '3': 'Mask' },
+      cmdWorkload: 'Workload profile (-w)',
+      cmdOptimized: 'Optimized kernels (-O)',
+      cmdShow: 'Potfile results only (--show)',
+      cmdBuilt: 'Assembled command (not executed)',
+      cmdRun: 'Show the simulated output',
+      cmdOutputTitle: 'Simulated status output',
+      cmdRows: {
+        session: 'Session',
+        status: 'Status',
+        hashMode: 'Hash type',
+        attack: 'Attack',
+        recovered: 'Recovered',
+        speed: 'Speed'
+      },
+      cmdStatus: { exhausted: 'Exhausted (simulated)', show: 'Potfile only (simulated)' },
+      cmdSpeed: {
+        fast: 'Fast hash: many guesses per unit',
+        slow: 'Slow KDF: few guesses per unit'
+      },
+      cmdRecovered: (recovered, total) => `${recovered} of ${total} (illustrative)`,
+      cmdHint:
+        'Illustrative values on synthetic data: the command is only assembled, never executed, and reads no file or network.',
+      inspectorTitle: 'Log inspector',
+      inspectorOutcome: 'Outcome',
+      inspectorOutcomes: { all: 'All', failed: 'Failed', success: 'Succeeded' },
+      inspectorSource: 'Source',
+      inspectorAllSources: 'All',
+      inspectorCols: { time: 'Time', source: 'Source', user: 'User', outcome: 'Outcome' },
+      inspectorSummary: (attempts, users, sources) =>
+        `${attempts} attempts · ${users} distinct users · ${sources} sources`,
+      inspectorEmpty: 'No entries for these filters.',
+      inspectorHint:
+        'Synthetic data (RFC 5737 addresses, @example.com users). Filter by a single source: many distinct users from the same source is the password-spraying signal.',
       inertLink: 'Simulated link (does not open)',
       inertVisible: 'Visible label',
       inertReal: 'Real destination',

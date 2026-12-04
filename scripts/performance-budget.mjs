@@ -33,7 +33,9 @@ export function entryGzipBytes(distDir, manifest) {
   return gzipBytes(distDir, entryChunks(manifest));
 }
 
-const routeSources = ['BreachCheck', 'Design', 'Learn', 'Simulate'].map((name) => `src/components/${name}.tsx`);
+const routeSources = ['BreachCheck', 'Design', 'Learn', 'Simulate', 'Study'].map(
+  (name) => `src/components/${name}.tsx`
+);
 
 export function routeChunks(manifest, initial = entryChunks(manifest)) {
   return routeSources.map((source) => {
