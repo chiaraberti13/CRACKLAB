@@ -32,15 +32,10 @@ function BrandMark() {
         stroke="var(--color-stroke-strong)"
         strokeWidth="1.5"
       />
-      <path
-        d="M10 9 L22 9 L16 16 L22 23 L10 23 L16 16 Z"
-        fill="none"
-        stroke="var(--color-accent)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M12.6 21.4 L19.4 21.4 L16 17.2 Z" fill="var(--color-defense)" />
-      <circle cx="16" cy="13.4" r="1.15" fill="var(--color-defense)" />
+      <rect x="9.5" y="7.7" width="13" height="2.1" rx="1.05" fill="var(--color-accent)" />
+      <rect x="9.5" y="22.2" width="13" height="2.1" rx="1.05" fill="var(--color-accent)" />
+      <path d="M11.4 10 L20.6 10 L16 16 Z" fill="var(--color-accent)" fillOpacity="0.35" />
+      <path d="M16 16 L20.6 22 L11.4 22 Z" fill="var(--color-accent)" />
     </svg>
   );
 }

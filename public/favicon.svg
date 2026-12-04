@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="CrackLab">
-  <rect width="32" height="32" rx="7" fill="#0d0e12" />
-  <!-- Hourglass: the "cracking hourglass" mark. Red top (attack), gold base (defense). -->
-  <path d="M10 7h12M10 25h12" stroke="#3a4458" stroke-width="2" stroke-linecap="round" />
-  <path d="M11 7c0 5 10 5 10 9s-10 4-10 9" fill="none" stroke="#e5484d" stroke-width="2" stroke-linecap="round" />
-  <path d="M21 7c0 5-10 5-10 9s10 4 10 9" fill="none" stroke="#d6a23c" stroke-width="2" stroke-linecap="round" />
-  <circle cx="16" cy="16" r="1.6" fill="#3fd0c9" />
+  <!-- Geometric hourglass: time/cost of an attack. Sand settled at the base. -->
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.5" fill="#101722" stroke="#2b3647" stroke-width="1.5" />
+  <rect x="9.5" y="7.7" width="13" height="2.1" rx="1.05" fill="#34cabf" />
+  <rect x="9.5" y="22.2" width="13" height="2.1" rx="1.05" fill="#34cabf" />
+  <path d="M11.4 10 L20.6 10 L16 16 Z" fill="#34cabf" fill-opacity="0.38" />
+  <path d="M16 16 L20.6 22 L11.4 22 Z" fill="#34cabf" />
 </svg>
