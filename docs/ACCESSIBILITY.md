@@ -3,10 +3,13 @@
 CrackLab targets **WCAG 2.1 AA** from the MVP.
 
 - **Colour is never the only signal.** Attack/defense/assumption states carry text and/or icons as well as colour.
-- **Contrast.** The axe end-to-end checks cover contrast in the rendered states they exercise. Further review
-  includes themes, focus and other interactive states.
+- **Contrast.** Every text/background pairing in the token palette is verified against WCAG AA (4.5:1 for text,
+  3:1 for UI components) in **both** the dark and the light theme; the axe end-to-end checks also cover contrast in
+  the rendered states they exercise.
 - **Keyboard.** Full keyboard operation, a skip link to the main content, visible focus (`:focus-visible`), and
-  `aria-pressed` on toggle controls (scenario selector).
+  `aria-pressed` on toggle controls (scenario selector, and the language `IT`/`EN` and theme moon/sun segmented
+  switches). The segmented switches keep the visible label (`IT`/`EN`) inside the accessible name (WCAG 2.5.3,
+  Label in Name) while exposing the full language name to assistive technology.
 - **Motion.** `prefers-reduced-motion` is honoured globally; animations collapse to an equivalent static view with
   no loss of information (the "clessidra" animation ships with a static equivalent in Fase 1).
 - **User-agent preferences.** On the first visit, before any choice is stored, the interface language follows the

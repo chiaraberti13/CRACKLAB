@@ -35,6 +35,8 @@ export interface Catalog {
     closeMenu: string;
     lightTheme: string;
     darkTheme: string;
+    languageLabel: string;
+    themeLabel: string;
   };
   warning: string;
   sampleLabel: string;
@@ -53,7 +55,6 @@ export interface Catalog {
   adviceTitle: string;
   adviceBody: string;
   clearAll: string;
-  langToggle: string;
   notAPrediction: string;
   magnitude: Record<MagnitudeKey, string>;
   kind: Record<DataKind, string>;
@@ -98,7 +99,9 @@ const it: Catalog = {
     openMenu: 'Apri menu',
     closeMenu: 'Chiudi menu',
     lightTheme: 'Tema chiaro',
-    darkTheme: 'Tema scuro'
+    darkTheme: 'Tema scuro',
+    languageLabel: 'Lingua',
+    themeLabel: 'Tema'
   },
   tagline: 'Non predice quando cadrà la tua password. Ti mostra cosa cambia davvero il costo di un attacco.',
   warning: 'Usa un esempio o una variazione inventata, non una password che usi davvero.',
@@ -121,7 +124,6 @@ const it: Catalog = {
   adviceBody:
     'Usa un password manager per generare password lunghe e casuali, o una passphrase di parole casuali, e attiva l’MFA (meglio app o chiave di sicurezza che SMS).',
   clearAll: 'Svuota tutto',
-  langToggle: 'English',
   notAPrediction:
     'Ordine di grandezza illustrativo su assunzioni dichiarate: non è una previsione di quando la password verrà scoperta.',
   magnitude: {
@@ -201,7 +203,9 @@ const en: Catalog = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     lightTheme: 'Light theme',
-    darkTheme: 'Dark theme'
+    darkTheme: 'Dark theme',
+    languageLabel: 'Language',
+    themeLabel: 'Theme'
   },
   tagline: "It doesn't predict when your password will fall. It shows what really changes the cost of an attack.",
   warning: 'Use an example or an invented variation, not a password you actually use.',
@@ -224,7 +228,6 @@ const en: Catalog = {
   adviceBody:
     'Use a password manager to generate long random passwords, or a random-word passphrase, and turn on MFA (an app or security key beats SMS).',
   clearAll: 'Clear all',
-  langToggle: 'Italiano',
   notAPrediction:
     'Illustrative order of magnitude on declared assumptions: not a prediction of when the password will be discovered.',
   magnitude: {
