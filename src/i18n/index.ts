@@ -35,8 +35,6 @@ export interface Catalog {
     skipToContent: string;
     openMenu: string;
     closeMenu: string;
-    lightTheme: string;
-    darkTheme: string;
     languageLabel: string;
     themeLabel: string;
   };
@@ -102,8 +100,6 @@ const it: Catalog = {
     skipToContent: 'Vai al contenuto',
     openMenu: 'Apri menu',
     closeMenu: 'Chiudi menu',
-    lightTheme: 'Tema chiaro',
-    darkTheme: 'Tema scuro',
     languageLabel: 'Lingua',
     themeLabel: 'Tema'
   },
@@ -208,8 +204,6 @@ const en: Catalog = {
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    lightTheme: 'Light theme',
-    darkTheme: 'Dark theme',
     languageLabel: 'Language',
     themeLabel: 'Theme'
   },

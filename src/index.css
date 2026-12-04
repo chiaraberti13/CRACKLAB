@@ -1,14 +1,15 @@
 @import 'tailwindcss';
-@import './design-system.css' layer(components);
+@import './ds/tokens.css';
+@import './ds/components.css' layer(components);
 
 @theme {
   /* CrackLab identity inside the shared Studio design system: the cracking-lab
      metaphor lives in the domain semantics (attacker = rose, defender = the amber
      of the hourglass sand, assumption = neutral); everything else is a token of
-     src/design-system.css. Components never hard-code hex. Every text/background
+     src/ds. Components never hard-code hex. Every text/background
      pair is verified against WCAG 2.2 AA (4.5:1 text, 3:1 UI) in both themes. */
   /* Neutrals and brand come from the shared Studio design system
-     (src/design-system.css); only the domain semantics below are local. */
+     (src/ds); only the domain semantics below are local. */
   --color-canvas: var(--ds-canvas);
   --color-surface: var(--ds-surface);
   --color-surface-subtle: var(--ds-surface-subtle);

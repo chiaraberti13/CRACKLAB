@@ -1,39 +1,29 @@
-import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useId } from 'react';
+import { AppHeader } from './ds';
 import { SampleResult } from './components/SampleResult';
 import { useCatalog } from './i18n';
 import { SCENARIOS } from './model/types';
 import type { Scenario } from './model/types';
-import type { Language } from './store';
 import { MAX_SAMPLE_LENGTH } from './strength/limits';
 import { applyPreferences } from './preferences';
 import { useStore } from './store';
-
-// Language autonyms: a language's own name does not translate, so these stay
-// constant across the interface language (and keep the accessible names stable).
-const LANGUAGES: { code: Language; short: string; name: string }[] = [
-  { code: 'it', short: 'IT', name: 'Italiano' },
-  { code: 'en', short: 'EN', name: 'English' }
-];
 
 // Brand mark: the cracking hourglass (time and cost — the app's core metaphor),
 // white on the shared primary tile (.ds-brand-mark), with one grain of defender sand.
 function BrandMark() {
   return (
-    <span className="ds-brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32" focusable="false">
-        <path
-          d="M10 6 L22 6 L16 16 L22 26 L10 26 L16 16 Z"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        />
-        <path d="M12.6 24.2 L19.4 24.2 L16 18.8 Z" fill="currentColor" />
-        <circle cx="16" cy="11.2" r="1.3" fill="currentColor" />
-      </svg>
-    </span>
+    <svg viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+      <path
+        d="M10 6 L22 6 L16 16 L22 26 L10 26 L16 16 Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <path d="M12.6 24.2 L19.4 24.2 L16 18.8 Z" fill="currentColor" />
+      <circle cx="16" cy="11.2" r="1.3" fill="currentColor" />
+    </svg>
   );
 }
 
@@ -54,11 +44,9 @@ export default function App() {
   const setSample = useStore((s) => s.setSample);
   const clearAll = useStore((s) => s.clearAll);
 
-  const theme = useStore((s) => s.theme);
-  const setTheme = useStore((s) => s.setTheme);
   useEffect(() => {
-    applyPreferences(language, theme);
-  }, [language, theme]);
+    applyPreferences(language);
+  }, [language]);
   const section = location.pathname.split('/')[1];
   const t = useCatalog(language);
   const pageTitle = section === 'progetta' ? t.navigation.designTitle : t.pageTitle;
@@ -68,45 +56,6 @@ export default function App() {
     document.title = section === 'hibp' ? 'Pwned Passwords · CrackLab' : pageTitle;
   }, [section, pageTitle]);
   const inputId = useId();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-
-  // Theme + language controls as two segmented switches, reused inline on desktop
-  // and inside the mobile menu. Each option is a real pressed-state button: the
-  // language shows IT / EN (labelled with the full language name for assistive
-  // tech), the theme shows a moon for dark and a sun for light.
-  const controls = (
-    <>
-      <div className="ds-seg" role="group" aria-label={t.navigation.languageLabel}>
-        {LANGUAGES.map(({ code, short, name }) => (
-          <button key={code} type="button" aria-pressed={language === code} onClick={() => setLanguage(code)}>
-            {/* The visible "IT"/"EN" code stays in the accessible name (WCAG 2.5.3),
-                with the full language name added for assistive tech. */}
-            {short}
-            <span className="sr-only"> {name}</span>
-          </button>
-        ))}
-      </div>
-      <div className="ds-seg" role="group" aria-label={t.navigation.themeLabel}>
-        <button
-          type="button"
-          aria-pressed={theme === 'dark'}
-          aria-label={t.navigation.darkTheme}
-          onClick={() => setTheme('dark')}
-        >
-          <Moon aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          aria-pressed={theme === 'light'}
-          aria-label={t.navigation.lightTheme}
-          onClick={() => setTheme('light')}
-        >
-          <Sun aria-hidden="true" />
-        </button>
-      </div>
-    </>
-  );
 
   const paths: [string, string][] = [
     ['', t.navigation.try],
@@ -135,69 +84,19 @@ export default function App() {
         {t.navigation.skipToContent}
       </a>
 
-      <header
-        className="ds-header"
-        onKeyDown={(event) => {
-          if (menuOpen && event.key === 'Escape' && menuButton.current?.getClientRects().length) {
-            setMenuOpen(false);
-            menuButton.current.focus();
-          }
-        }}
-      >
-        <div className="ds-header-inner">
-          <a href="/" className="ds-brand" aria-label={t.appName}>
-            <BrandMark />
-            <span className="ds-brand-text">
-              <span className="ds-brand-title block">{t.appName}</span>
-            </span>
-          </a>
-          {/* Desktop: paths as a pill group and controls inline. Mobile: a hamburger toggles the menu below. */}
-          <nav aria-label={t.navigation.label} className="ds-header-nav ds-header-nav--inline hidden sm:block">
-            <div className="ds-tabs">
-              {paths.map(([path, label]) => (
-                <a
-                  className="ds-tab"
-                  key={path}
-                  aria-current={section === path ? 'page' : undefined}
-                  href={'/' + path + (path ? '/' : '')}
-                >
-                  {label}
-                </a>
-              ))}
-            </div>
-          </nav>
-          <div className="ds-header-utilities hidden sm:flex">{controls}</div>
-          <button
-            type="button"
-            className="ds-btn sm:hidden"
-            style={{ minWidth: 'var(--ds-control-min)', padding: 0 }}
-            ref={menuButton}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            aria-label={menuOpen ? t.navigation.closeMenu : t.navigation.openMenu}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
-          </button>
-        </div>
-        <div id="mobile-menu" hidden={!menuOpen} className="border-t border-stroke px-4 py-3 sm:hidden">
-          <nav aria-label={t.navigation.label}>
-            <div className="ds-tabs" style={{ flexDirection: 'column' }}>
-              {paths.map(([path, label]) => (
-                <a
-                  className="ds-tab"
-                  key={path}
-                  aria-current={section === path ? 'page' : undefined}
-                  href={'/' + path + (path ? '/' : '')}
-                >
-                  {label}
-                </a>
-              ))}
-            </div>
-          </nav>
-          <div className="mt-3 flex flex-wrap gap-2 border-t border-stroke pt-3">{controls}</div>
-        </div>
-      </header>
+      <AppHeader
+        lang={language}
+        onLangChange={setLanguage}
+        brand={{ mark: <BrandMark />, title: t.appName, href: '/', ariaLabel: t.appName }}
+        items={paths.map(([path, label]) => ({
+          id: path || 'try',
+          label,
+          href: '/' + path + (path ? '/' : ''),
+          current: section === path
+        }))}
+        navLabel={t.navigation.label}
+        collapse="md"
+      />
 
       <main id="main" className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
         <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
@@ -275,7 +174,7 @@ export default function App() {
                 spellCheck={false}
                 autoCorrect="off"
                 autoCapitalize="off"
-                className="mt-1 min-h-11 w-full rounded-lg border border-stroke-strong bg-code-bg px-3 py-2 font-mono text-code-ink placeholder:text-code-muted"
+                className="ds-input mt-1 w-full font-mono"
               />
 
               <div className="mt-3 flex flex-wrap items-center gap-2">

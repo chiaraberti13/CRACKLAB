@@ -155,5 +155,6 @@ Espandi **Parametri e fonti** accanto a ogni algoritmo per consultare configuraz
 - [Codice di condotta](CODE_OF_CONDUCT.md)
 - [Segnalazioni di sicurezza](SECURITY.md)
 - [Accessibilità e limiti delle verifiche](docs/ACCESSIBILITY.md)
+- [Design system (token condivisi, header, temi)](docs/DESIGN_SYSTEM.md)
 - [Segnalare un problema o proporre un miglioramento](https://github.com/chiaraberti13/CRACKLAB/issues/new/choose)
 - [Licenza del progetto](LICENSE)

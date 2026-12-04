@@ -11,12 +11,10 @@ import { detectInitialPreferences } from './preferences';
  */
 
 export type Language = 'it' | 'en';
-export type Theme = 'dark' | 'light';
 
 /** Persisted, non-sensitive UI preferences only. */
 interface Preferences {
   language: Language;
-  theme: Theme;
   scenario: Scenario;
 }
 
@@ -24,7 +22,6 @@ interface CrackLabState extends Preferences {
   /** The sample under study. In-memory only; cleared by `clearAll`. Never persisted. */
   sample: string;
   setLanguage: (language: Language) => void;
-  setTheme: (theme: Theme) => void;
   setScenario: (scenario: Scenario) => void;
   setSample: (sample: string) => void;
   /** Wipe the input, results-bound sample and reset transient state. */
@@ -67,11 +64,9 @@ export const useStore = create<CrackLabState>()(
   persist(
     (set) => ({
       language: initialPreferences.language,
-      theme: initialPreferences.theme,
       scenario: 'central',
       sample: '',
       setLanguage: (language) => set({ language }),
-      setTheme: (theme) => set({ theme }),
       setScenario: (scenario) => set({ scenario }),
       setSample: (sample) => set({ sample }),
       clearAll: () => set({ sample: '' })
@@ -82,11 +77,10 @@ export const useStore = create<CrackLabState>()(
       storage: preferenceStorage,
       merge: (persisted, current) => {
         if (typeof persisted !== 'object' || persisted === null) return current;
-        const { language, theme, scenario } = persisted as Partial<Record<keyof Preferences, unknown>>;
+        const { language, scenario } = persisted as Partial<Record<keyof Preferences, unknown>>;
         return {
           ...current,
           language: language === 'it' || language === 'en' ? language : current.language,
-          theme: theme === 'dark' || theme === 'light' ? theme : current.theme,
           scenario: SCENARIOS.find((candidate) => candidate === scenario) ?? current.scenario
         };
       },
@@ -94,9 +88,24 @@ export const useStore = create<CrackLabState>()(
       // on purpose, so the password input can never be written to storage.
       partialize: (state) => ({
         language: state.language,
-        theme: state.theme,
         scenario: state.scenario
       })
     }
   )
 );
+
+/**
+ * One-time migration for the theme: before the shared design system the theme was
+ * persisted inside this store. `initTheme` adopts it once and stores it under the
+ * shared `ds-theme` key. This module is the approved persistence boundary, so the
+ * legacy read lives here.
+ */
+export function readLegacyTheme(): 'light' | 'dark' | null {
+  try {
+    const raw = localStorage.getItem('cracklab:prefs');
+    const theme = raw ? (JSON.parse(raw) as { state?: { theme?: unknown } }).state?.theme : null;
+    return theme === 'light' || theme === 'dark' ? theme : null;
+  } catch {
+    return null;
+  }
+}

@@ -27,6 +27,10 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 - Developer lab: MD5, SHA-256, bcrypt (cost 12) and Argon2id (m=19MiB, t=2, p=1) really run in a Web Worker on a fixed synthetic string (never the typed sample), with parameter clamping and an 8 s timeout; results are labelled measured (single run on this device) and derived (slowdown factor).
 
+### Changed
+
+- Re-aligned the interface to the ecosystem design system v2.0.0 (single header with right-hand hamburger drawer, shared IT|EN and sun|moon selectors, `ds-theme` storage key with migration of the previous preference); content, logic and security mechanisms unchanged.
+
 ### Fixed
 
 - Restore only valid preferences and keep the interface usable when browser storage is blocked.
@@ -38,6 +42,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Italiano
 
+- Interfaccia riallineata al design system v2.0.0 dell'ecosistema (header unico con drawer hamburger a destra, selettori IT|EN e sole|luna condivisi, chiave `ds-theme` con migrazione della preferenza precedente); contenuti, logica e meccanismi di sicurezza invariati.
 - Redesign UX/UI professionale: tema scuro blu-grafite più freddo e tema chiaro pulito, entrambi con palette di
   token verificata WCAG AA (contrasto di testo e UI controllato in ciascun tema); scala dei titoli fluida, token
   condivisi di forma ed elevazione e superficie del codice/valore sempre scura. Header sticky con brand mark in SVG

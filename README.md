@@ -162,5 +162,6 @@ Expand **Parameters and sources** beside each algorithm to inspect KDF configura
 - [Code of conduct](CODE_OF_CONDUCT.md)
 - [Security reports](SECURITY.md)
 - [Accessibility and verification limits](docs/ACCESSIBILITY.md)
+- [Design system (shared tokens, header, themes)](docs/DESIGN_SYSTEM.md)
 - [Report a problem or propose an improvement](https://github.com/chiaraberti13/CRACKLAB/issues/new/choose)
 - [Project license](LICENSE)

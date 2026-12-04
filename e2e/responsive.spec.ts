@@ -31,22 +31,26 @@ test('a guided lesson fits a phone', async ({ page }) => {
   await expectNoHorizontalScroll(page);
 });
 
-test('the hamburger menu reveals navigation on a phone', async ({ page }) => {
+test('the hamburger menu reveals navigation in a drawer on a phone', async ({ page }) => {
   await page.goto('/');
-  const menuButton = page.getByRole('button', { name: /apri menu|open menu|chiudi menu|close menu/i });
+  const menuButton = page.locator('[data-ds="menu-button"]');
   await expect(menuButton).toBeVisible();
-  const menu = page.locator('#mobile-menu');
-  await expect(menu).toBeHidden();
+  const box = await menuButton.boundingBox();
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  const drawer = page.getByRole('dialog');
+  await expect(drawer).toBeHidden();
   await menuButton.press('Enter');
   await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
-  await menuButton.press('Tab');
-  await expect(menu.getByRole('link').first()).toBeFocused();
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole('button', { name: /chiudi|close/i })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(drawer.getByRole('link').first()).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(menu).toBeHidden();
+  await expect(drawer).toBeHidden();
   await expect(menuButton).toBeFocused();
   await menuButton.press('Enter');
-  await expect(menu.getByRole('link', { name: /capisci|learn/i })).toBeVisible();
-  await menu.getByRole('link', { name: /capisci|learn/i }).click();
+  await drawer.getByRole('link', { name: /capisci|learn/i }).click();
   await expect(page).toHaveURL(/\/capisci\//);
 });
 

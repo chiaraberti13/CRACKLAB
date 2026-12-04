@@ -106,7 +106,7 @@ test('developer controls invalidate the report and preserve the memory bound', a
   await expect(report).toHaveCount(0);
   await page.getByRole('button', { name: 'Genera esempio' }).click();
   expect((await page.locator('output').innerText()).split('-')).toHaveLength(12);
-  await page.getByRole('button', { name: 'Tema chiaro' }).click();
+  await page.getByRole('button', { name: 'Modalità chiara' }).click();
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
 });
 

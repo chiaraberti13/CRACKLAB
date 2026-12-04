@@ -1,0 +1,15 @@
+{
+  "name": "studio-design-system",
+  "version": "2.0.0",
+  "canonical": "chiaraberti13/COMPTIA-SECURITY-SY0-701",
+  "files": {
+    "public/ds-theme-init.js": "98beb1fa99d05fd785ffdadcffaf186c12487c063ff9020ba780d9e7a4e42ece",
+    "src/ds/Shell.tsx": "64d158ee792f66aa849ae149ae7be61983671c16fdcba22a6d0b7f5dccd1b243",
+    "src/ds/components.css": "437f3625a983e214cc5bd4d57ac887b1164ed9d9f9941dfdd42ca4a8e7ca5a11",
+    "src/ds/icons.ts": "08625341cf2ff02719523051cfe2dea1ca006d35b73554357e42fd64a53c6304",
+    "src/ds/index.ts": "bc852898039bf529293e9d0021b590939d8844ac65fcbba356cbbe5c7d06cece",
+    "src/ds/messages.ts": "d2fda325825241d0a42a53fe19ab548ec93a284061157bffbe15ffb5b2d6f194",
+    "src/ds/theme.ts": "77606416801a6a4187c43d47e79c6de464ace78c2cfcbab24962c158667803a8",
+    "src/ds/tokens.css": "6dcfe0c42e947adb8a7e07c295ec4f09b4b91a05577af41943ebdafcac3386f2"
+  }
+}

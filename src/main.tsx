@@ -2,15 +2,16 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { applyPreferences } from './preferences';
-import { useStore } from './store';
+import { initTheme } from './ds';
+import { readLegacyTheme, useStore } from './store';
 import './index.css';
 
-// Apply the detected (or persisted) language and theme before the first render so
+// Apply the detected (or persisted) language and the theme before the first render so
 // the opening paint already matches the user agent, instead of flashing the
 // Italian-dark default and correcting it after mount.
 {
-  const { language, theme } = useStore.getState();
-  applyPreferences(language, theme);
+  applyPreferences(useStore.getState().language);
+  initTheme(readLegacyTheme);
 }
 
 createRoot(document.getElementById('root')!).render(

@@ -4,7 +4,7 @@ import { useStore } from './store';
 
 describe('store', () => {
   beforeEach(() => {
-    useStore.setState({ sample: '', language: 'it', theme: 'dark', scenario: 'central' });
+    useStore.setState({ sample: '', language: 'it', scenario: 'central' });
   });
 
   it('updates the in-memory sample and clears it', () => {
@@ -25,7 +25,7 @@ describe('store', () => {
     useStore.getState().setLanguage('en');
     useStore.getState().setScenario('aggressive');
     const persisted = JSON.parse(localStorage.getItem('cracklab:prefs') ?? '{}');
-    expect(persisted.state).toEqual({ language: 'en', theme: 'dark', scenario: 'aggressive' });
+    expect(persisted.state).toEqual({ language: 'en', scenario: 'aggressive' });
   });
 
   it('rehydrates only valid preferences and preserves transient state and actions', async () => {
@@ -39,7 +39,7 @@ describe('store', () => {
 
     await useStore.persist.rehydrate();
 
-    expect(useStore.getState()).toMatchObject({ language: 'en', theme: 'light', scenario: 'central', sample: '' });
+    expect(useStore.getState()).toMatchObject({ language: 'en', scenario: 'central', sample: '' });
     expect(useStore.getState().clearAll).toBeTypeOf('function');
   });
 

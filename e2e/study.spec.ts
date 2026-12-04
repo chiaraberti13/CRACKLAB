@@ -102,9 +102,9 @@ test('the language toggle switches the study path', async ({ page }) => {
 
 test('the theme toggle switches the study page between day and night', async ({ page }) => {
   await page.goto('/studia/storage-and-salt/');
-  await page.getByRole('button', { name: 'Tema chiaro' }).click();
+  await page.getByRole('button', { name: 'Modalità chiara' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: 'Tema scuro' }).click();
+  await page.getByRole('button', { name: 'Modalità scura' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
