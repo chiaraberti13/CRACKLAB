@@ -8,6 +8,7 @@ import {
   scenarioMeta,
   scenarios,
   simulateUi,
+  studyModuleFor,
   verdicts,
   type CaseType,
   type Difficulty,
@@ -325,8 +326,9 @@ function ScenarioView({ id, language }: { id: ScenarioId; language: Language }) 
   const meta = scenarioMeta[id];
   return (
     <>
-      <nav className="panel" aria-label={ui.title}>
+      <nav className="panel flex flex-wrap gap-x-6 gap-y-2" aria-label={ui.title}>
         <a href="/simula/">{ui.backToIndex}</a>
+        <a href={'/studia/' + studyModuleFor[id] + '/'}>{ui.openStudy}</a>
       </nav>
       <article className="panel">
         <div role="note" className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense">

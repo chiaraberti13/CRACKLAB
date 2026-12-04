@@ -20,6 +20,7 @@ export interface Catalog {
     learn: string;
     design: string;
     simulate: string;
+    study: string;
   };
   emptyHint: string;
   provenanceLegend: string;
@@ -29,6 +30,7 @@ export interface Catalog {
     learn: string;
     design: string;
     simulate: string;
+    study: string;
     designTitle: string;
     skipToContent: string;
     openMenu: string;
@@ -83,7 +85,8 @@ const it: Catalog = {
     try: 'Prova un esempio e scopri come il modo di conservare la password cambia tempo e costo di un attacco.',
     learn: 'Esperimenti guidati con previsione e quiz per capire salt, blocco dei tentativi e secondo fattore.',
     design: 'Misura sul tuo dispositivo quanto gli algoritmi moderni rallentano ogni singolo tentativo.',
-    simulate: 'Casi realistici su dati sintetici: provi i controlli e impari cosa non puoi concludere.'
+    simulate: 'Casi realistici su dati sintetici: provi i controlli e impari cosa non puoi concludere.',
+    study: 'Guida allo studio a due livelli, Base e Avanzato, con glossario e checklist, collegata alle simulazioni.'
   },
   emptyHint: 'Scegli un esempio qui sopra per vedere il confronto tra i quattro algoritmi.',
   provenanceLegend:
@@ -94,6 +97,7 @@ const it: Catalog = {
     learn: 'Capisci',
     design: 'Progetta',
     simulate: 'Simula',
+    study: 'Studia',
     designTitle: 'Laboratorio sviluppatori · CrackLab',
     skipToContent: 'Vai al contenuto',
     openMenu: 'Apri menu',
@@ -187,7 +191,8 @@ const en: Catalog = {
     try: 'Try an example and see how the way a password is stored changes the time and cost of an attack.',
     learn: 'Guided experiments with a prediction and a quiz to understand salting, lockout and a second factor.',
     design: 'Measure on your own device how much modern algorithms slow down every single attempt.',
-    simulate: 'Realistic cases on synthetic data: you try the controls and learn what you cannot conclude.'
+    simulate: 'Realistic cases on synthetic data: you try the controls and learn what you cannot conclude.',
+    study: 'A two-level study guide, Basic and Advanced, with a glossary and checklists, linked to the simulations.'
   },
   emptyHint: 'Pick an example above to see the four-algorithm comparison.',
   provenanceLegend:
@@ -198,6 +203,7 @@ const en: Catalog = {
     learn: 'Learn',
     design: 'Design',
     simulate: 'Simulate',
+    study: 'Study',
     designTitle: 'Developer lab · CrackLab',
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',

@@ -58,6 +58,21 @@ export const scenarioMeta: Record<ScenarioId, ScenarioMeta> = {
   'incident-artifacts': { type: 'artifact', difficulty: 'advanced', probe: 'inert' }
 };
 
+/**
+ * The Study module each scenario links back to (slug only, to keep this module
+ * free of any import from `study/`). The Study catalog holds the forward map
+ * (`moduleScenario`); a unit test checks the two maps invert each other, so the
+ * theory ↔ practice links stay consistent.
+ */
+export const studyModuleFor: Record<ScenarioId, string> = {
+  'stolen-forum-db': 'storage-and-salt',
+  'sso-failed-logins': 'online-attacks',
+  'time-and-cost': 'time-and-cost',
+  'pwned-example': 'breach-exposure',
+  'app-password-policy': 'password-policy',
+  'incident-artifacts': 'incident-artifacts'
+};
+
 export interface SimCase {
   verdict: Verdict;
   /** The statement the learner judges. */
@@ -542,6 +557,7 @@ export interface SimulateUi {
   intro: string;
   missing: string;
   backToIndex: string;
+  openStudy: string;
   filterDifficulty: string;
   filterType: string;
   all: string;
@@ -614,6 +630,7 @@ export const simulateUi: Record<Language, SimulateUi> = {
       'Scegli un caso realistico, prova i controlli e allenati a leggere i risultati: per ciascuno vedrai cosa si osserva, cosa significa, cosa non puoi concludere e l’azione consigliata.',
     missing: 'Simulazione non trovata. Scegline una qui sotto.',
     backToIndex: 'Torna all’elenco',
+    openStudy: 'Apri il modulo della guida',
     filterDifficulty: 'Difficoltà',
     filterType: 'Tipo di caso',
     all: 'Tutte',
@@ -714,6 +731,7 @@ export const simulateUi: Record<Language, SimulateUi> = {
       'Pick a realistic case, try the controls and practice reading the results: for each one you will see what you observe, what it means, what you cannot conclude and the recommended action.',
     missing: 'Simulation not found. Choose one below.',
     backToIndex: 'Back to the list',
+    openStudy: 'Open the study module',
     filterDifficulty: 'Difficulty',
     filterType: 'Case type',
     all: 'All',
