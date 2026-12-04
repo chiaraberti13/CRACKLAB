@@ -1,12 +1,49 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { SampleResult } from './components/SampleResult';
 import { useCatalog } from './i18n';
 import { SCENARIOS } from './model/types';
 import type { Scenario } from './model/types';
+import type { Language } from './store';
 import { MAX_SAMPLE_LENGTH } from './strength/limits';
 import { applyPreferences } from './preferences';
 import { useStore } from './store';
+
+// Language autonyms: a language's own name does not translate, so these stay
+// constant across the interface language (and keep the accessible names stable).
+const LANGUAGES: { code: Language; short: string; name: string }[] = [
+  { code: 'it', short: 'IT', name: 'Italiano' },
+  { code: 'en', short: 'EN', name: 'English' }
+];
+
+// A compact brand mark: the cracking hourglass (time and cost — the app's core
+// metaphor) in the instrument-teal accent, with a single grain of defender sand,
+// set on a console tile. Inline so it themes via the CSS color tokens.
+function BrandMark() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 32 32" role="img" aria-hidden="true" focusable="false">
+      <rect
+        x="1.25"
+        y="1.25"
+        width="29.5"
+        height="29.5"
+        rx="8"
+        fill="var(--color-surface-subtle)"
+        stroke="var(--color-stroke-strong)"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M10 9 L22 9 L16 16 L22 23 L10 23 L16 16 Z"
+        fill="none"
+        stroke="var(--color-accent)"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path d="M12.6 21.4 L19.4 21.4 L16 17.2 Z" fill="var(--color-defense)" />
+      <circle cx="16" cy="13.4" r="1.15" fill="var(--color-defense)" />
+    </svg>
+  );
+}
 
 const Learn = lazy(() => import('./components/Learn').then(({ Learn }) => ({ default: Learn })));
 const Design = lazy(() => import('./components/Design').then(({ Design }) => ({ default: Design })));
@@ -41,23 +78,40 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  // Theme + language controls, reused inline on desktop and inside the mobile menu.
+  // Theme + language controls as two segmented switches, reused inline on desktop
+  // and inside the mobile menu. Each option is a real pressed-state button: the
+  // language shows IT / EN (labelled with the full language name for assistive
+  // tech), the theme shows a moon for dark and a sun for light.
   const controls = (
     <>
-      <button
-        type="button"
-        className="inline-flex min-h-11 items-center rounded-lg border border-stroke px-3 py-1.5 text-sm text-ink-secondary hover:border-stroke-strong"
-        onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      >
-        {theme === 'dark' ? t.navigation.lightTheme : t.navigation.darkTheme}
-      </button>
-      <button
-        type="button"
-        onClick={() => setLanguage(language === 'it' ? 'en' : 'it')}
-        className="inline-flex min-h-11 items-center rounded-lg border border-stroke px-3 py-1.5 text-sm text-ink-secondary hover:border-stroke-strong"
-      >
-        {t.langToggle}
-      </button>
+      <div className="seg" role="group" aria-label={t.navigation.languageLabel}>
+        {LANGUAGES.map(({ code, short, name }) => (
+          <button key={code} type="button" aria-pressed={language === code} onClick={() => setLanguage(code)}>
+            {/* The visible "IT"/"EN" code stays in the accessible name (WCAG 2.5.3),
+                with the full language name added for assistive tech. */}
+            {short}
+            <span className="sr-only"> {name}</span>
+          </button>
+        ))}
+      </div>
+      <div className="seg" role="group" aria-label={t.navigation.themeLabel}>
+        <button
+          type="button"
+          aria-pressed={theme === 'dark'}
+          aria-label={t.navigation.darkTheme}
+          onClick={() => setTheme('dark')}
+        >
+          <Moon aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          aria-pressed={theme === 'light'}
+          aria-label={t.navigation.lightTheme}
+          onClick={() => setTheme('light')}
+        >
+          <Sun aria-hidden="true" />
+        </button>
+      </div>
     </>
   );
 
@@ -87,7 +141,7 @@ export default function App() {
       </a>
 
       <header
-        className="border-b border-stroke"
+        className="app-header"
         onKeyDown={(event) => {
           if (menuOpen && event.key === 'Escape' && menuButton.current?.getClientRects().length) {
             setMenuOpen(false);
@@ -96,9 +150,12 @@ export default function App() {
         }}
       >
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <span className="font-mono text-lg font-semibold text-ink-primary">{t.appName}</span>
+          <a href="/" className="brand" aria-label={t.appName}>
+            <BrandMark />
+            <span className="text-lg">{t.appName}</span>
+          </a>
           {/* Desktop: controls inline. Mobile: a hamburger toggles the menu below. */}
-          <div className="hidden flex-wrap gap-2 sm:flex">{controls}</div>
+          <div className="hidden items-center gap-2 sm:flex">{controls}</div>
           <button
             type="button"
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-stroke text-ink-secondary hover:border-stroke-strong sm:hidden"
@@ -210,7 +267,7 @@ export default function App() {
                 spellCheck={false}
                 autoCorrect="off"
                 autoCapitalize="off"
-                className="mt-1 min-h-11 w-full rounded-lg border border-stroke-strong bg-code-bg px-3 py-2 font-mono text-code-ink placeholder:text-ink-muted"
+                className="mt-1 min-h-11 w-full rounded-lg border border-stroke-strong bg-code-bg px-3 py-2 font-mono text-code-ink placeholder:text-code-muted"
               />
 
               <div className="mt-3 flex flex-wrap items-center gap-2">

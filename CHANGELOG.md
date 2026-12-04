@@ -8,6 +8,11 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Added
 
+- Professional UX/UI redesign: a cooler blue-graphite dark theme and a clean cool light theme, both with a fully
+  WCAG AA-verified token palette (text and UI contrast checked in each theme); a fluid headline scale, shared
+  elevation and shape tokens, and an always-dark code/value surface. A sticky header carries an inline-SVG brand
+  mark; the language and theme switches become segmented controls — the language shown as `IT` / `EN` and the theme
+  as a moon (dark) / sun (light), each with `aria-pressed` and the visible label kept inside the accessible name.
 - Add a bilingual "Simulate" path: six guided practice simulations on synthetic-only data (RFC 5737 addresses, `.example` domains), each with a live control wired to the real engines (offline work, authentication logs, time/cost estimate, exposure lookup, single-factor policy) and three claims to judge — spelling out what you observe, what it means, what you cannot conclude and the recommended action. Difficulty and case-type filters, a dismissible info note (Escape/outside click), and dangerous artifacts (commands, links) shown inert and never run or opened.
 - Add a bilingual guided-experiment index with localized browser titles.
 
@@ -31,6 +36,12 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Italiano
 
+- Redesign UX/UI professionale: tema scuro blu-grafite più freddo e tema chiaro pulito, entrambi con palette di
+  token verificata WCAG AA (contrasto di testo e UI controllato in ciascun tema); scala dei titoli fluida, token
+  condivisi di forma ed elevazione e superficie del codice/valore sempre scura. Header sticky con brand mark in SVG
+  inline; i selettori di lingua e tema diventano controlli segmentati — la lingua mostrata come `IT` / `EN` e il
+  tema come luna (scuro) / sole (chiaro), ciascuno con `aria-pressed` e l'etichetta visibile mantenuta nel nome
+  accessibile.
 - Nuovo percorso «Simula»: sei simulazioni pratiche guidate su soli dati sintetici (indirizzi RFC 5737, domini `.example`), ciascuna con un controllo reale collegato ai motori esistenti e tre affermazioni da giudicare, con cosa si osserva, cosa significa, cosa non puoi concludere e l'azione consigliata. Filtri per difficoltà e tipo di caso, nota informativa che si chiude con Esc o clic esterno, e artefatti pericolosi (comandi, link) mostrati inerti e mai eseguiti o aperti.
 - Indice bilingue degli esperimenti e titoli delle schede localizzati.
 - Ripristino delle sole preferenze valide, anche con gestione dello storage bloccato, e caricamento separato dei percorsi con budget verificato.
