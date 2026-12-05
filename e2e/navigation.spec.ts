@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { exerciseIds } from '../src/assessment/ids';
 
 test.describe('seven-section navigation', () => {
   test('the header exposes the seven sections in Italian and English', async ({ page }) => {
@@ -104,9 +105,9 @@ test.describe('glossary and assessment', () => {
     const { assessment } = JSON.parse(stored ?? '{}').state;
     expect(Object.keys(assessment['same-hash']).sort()).toEqual(['at', 'correct']);
     await page.reload();
-    await expect(page.getByText(/1 di 11 svolti/)).toBeVisible();
+    await expect(page.getByText(`1 di ${exerciseIds.length} svolti`)).toBeVisible();
     await page.getByRole('button', { name: 'Azzera' }).click();
-    await expect(page.getByText(/0 di 11 svolti/)).toBeVisible();
+    await expect(page.getByText(`0 di ${exerciseIds.length} svolti`)).toBeVisible();
   });
 });
 
