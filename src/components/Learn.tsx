@@ -11,6 +11,8 @@ import { MfaPushLab, MFA_LAB_TITLE } from './MfaPushLab';
 import { MFA_LAB_SLUG } from '../labs/mfaPush';
 import { SiemLab, SIEM_LAB_TITLE } from './SiemLab';
 import { SIEM_LAB_SLUG } from '../labs/siem';
+import { FederationLab, FED_LAB_TITLE } from './FederationLab';
+import { FED_LAB_SLUG } from '../labs/federation';
 const controls = {
   it: ['Salt unici', 'Salt unico', 'Correlazione tra account', 'Secondo fattore richiesto'],
   en: ['Unique salts', 'Unique salt', 'Cross-account correlation', 'Second factor required']
@@ -157,6 +159,7 @@ export function Learn({ language }: { language: Language }) {
   const isIamLab = slug === IAM_LAB_SLUG;
   const isMfaLab = slug === MFA_LAB_SLUG;
   const isSiemLab = slug === SIEM_LAB_SLUG;
+  const isFedLab = slug === FED_LAB_SLUG;
   const copy = lessonIndex[language];
   const eventLab = labUi[language];
   const title = id
@@ -169,21 +172,27 @@ export function Learn({ language }: { language: Language }) {
           ? MFA_LAB_TITLE[language]
           : isSiemLab
             ? SIEM_LAB_TITLE[language]
-            : copy.title;
+            : isFedLab
+              ? FED_LAB_TITLE[language]
+              : copy.title;
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);
   return (
     <>
       <nav aria-label={copy.title} className="panel">
-        {!id && !isEventLab && !isIamLab && !isMfaLab && !isSiemLab && (
+        {!id && !isEventLab && !isIamLab && !isMfaLab && !isSiemLab && !isFedLab && (
           <>
             <h2>{copy.title}</h2>
             <p>{slug ? copy.missingLesson : copy.introduction}</p>
           </>
         )}
         <ul
-          className={id || isEventLab || isIamLab || isMfaLab || isSiemLab ? 'space-y-2' : 'grid gap-2 sm:grid-cols-2'}
+          className={
+            id || isEventLab || isIamLab || isMfaLab || isSiemLab || isFedLab
+              ? 'space-y-2'
+              : 'grid gap-2 sm:grid-cols-2'
+          }
         >
           {lessonIds.map((k) => (
             <li key={k}>
@@ -191,7 +200,7 @@ export function Learn({ language }: { language: Language }) {
                 href={'/laboratori/' + k + '/'}
                 aria-current={k === id ? 'page' : undefined}
                 className={
-                  id || isEventLab || isIamLab || isMfaLab || isSiemLab
+                  id || isEventLab || isIamLab || isMfaLab || isSiemLab || isFedLab
                     ? 'inline-block py-1 aria-[current=page]:font-semibold'
                     : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
                 }
@@ -205,7 +214,7 @@ export function Learn({ language }: { language: Language }) {
               href={'/laboratori/' + AUTH_LAB_SLUG + '/'}
               aria-current={isEventLab ? 'page' : undefined}
               className={
-                id || isEventLab || isIamLab || isMfaLab || isSiemLab
+                id || isEventLab || isIamLab || isMfaLab || isSiemLab || isFedLab
                   ? 'inline-block py-1 aria-[current=page]:font-semibold'
                   : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
               }
@@ -240,6 +249,15 @@ export function Learn({ language }: { language: Language }) {
               {SIEM_LAB_TITLE[language]}
             </a>
           </li>
+          <li>
+            <a
+              className="inline-block py-2"
+              href={'/laboratori/' + FED_LAB_SLUG + '/'}
+              aria-current={isFedLab ? 'page' : undefined}
+            >
+              {FED_LAB_TITLE[language]}
+            </a>
+          </li>
         </ul>
       </nav>
       {id && <Exercise id={id} language={language} />}
@@ -247,6 +265,7 @@ export function Learn({ language }: { language: Language }) {
       {isIamLab && <IamLab language={language} />}
       {isMfaLab && <MfaPushLab language={language} />}
       {isSiemLab && <SiemLab language={language} />}
+      {isFedLab && <FederationLab language={language} />}
     </>
   );
 }
