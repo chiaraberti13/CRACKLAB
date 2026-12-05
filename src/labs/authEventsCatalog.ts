@@ -49,6 +49,32 @@ export interface LabUi {
   referencesTitle: string;
   back: string;
   indexTitle: string;
+  /** Copy for the Event Viewer window mockup that frames the synthetic events. */
+  viewer: {
+    windowTitle: string;
+    path: string;
+    /** Decorative menu labels (aria-hidden). */
+    menu: [string, string, string, string];
+    simTag: string;
+    listLabel: string;
+    readingLabel: string;
+    selectHint: string;
+    generalHeading: string;
+    leadInfo: string;
+    leadFailure: string;
+    levelInfo: string;
+    levelFailure: string;
+    fields: {
+      eventId: string;
+      level: string;
+      time: string;
+      account: string;
+      logonType: string;
+      source: string;
+      status: string;
+    };
+    note: string;
+  };
 }
 
 export const labUi: Record<Language, LabUi> = {
@@ -128,7 +154,31 @@ export const labUi: Record<Language, LabUi> = {
     assessmentLink: 'Verifica',
     referencesTitle: 'Riferimenti',
     back: 'Tutti i laboratori',
-    indexTitle: 'Laboratori'
+    indexTitle: 'Laboratori',
+    viewer: {
+      windowTitle: 'Visualizzatore eventi (simulato)',
+      path: 'Registri di Windows › Sicurezza',
+      menu: ['File', 'Azione', 'Visualizza', 'Guida'],
+      simTag: 'Simulazione',
+      listLabel: 'Elenco eventi di sicurezza',
+      readingLabel: 'Riquadro di lettura dell’evento selezionato',
+      selectHint: 'Seleziona un evento dall’elenco per leggerne i dettagli.',
+      generalHeading: 'Generale',
+      leadInfo: 'Un account ha eseguito l’accesso.',
+      leadFailure: 'Un account non è riuscito ad accedere.',
+      levelInfo: 'Informazioni',
+      levelFailure: 'Controllo non riuscito',
+      fields: {
+        eventId: 'ID evento',
+        level: 'Livello',
+        time: 'Data e ora',
+        account: 'Account',
+        logonType: 'Tipo di accesso',
+        source: 'Indirizzo di rete di origine',
+        status: 'Stato'
+      },
+      note: 'Questi sono i campi dell’evento, non una conclusione: un 4624 da solo non prova una compromissione. Correla per account, origine e orario, e cerca le evidenze mancanti prima di decidere.'
+    }
   },
   en: {
     title: 'Authentication event viewer',
@@ -206,7 +256,31 @@ export const labUi: Record<Language, LabUi> = {
     assessmentLink: 'Assessment',
     referencesTitle: 'References',
     back: 'All labs',
-    indexTitle: 'Labs'
+    indexTitle: 'Labs',
+    viewer: {
+      windowTitle: 'Event Viewer (simulated)',
+      path: 'Windows Logs › Security',
+      menu: ['File', 'Action', 'View', 'Help'],
+      simTag: 'Simulation',
+      listLabel: 'Security event list',
+      readingLabel: 'Reading pane for the selected event',
+      selectHint: 'Select an event from the list to read its details.',
+      generalHeading: 'General',
+      leadInfo: 'An account was successfully logged on.',
+      leadFailure: 'An account failed to log on.',
+      levelInfo: 'Information',
+      levelFailure: 'Audit Failure',
+      fields: {
+        eventId: 'Event ID',
+        level: 'Level',
+        time: 'Date and time',
+        account: 'Account',
+        logonType: 'Logon type',
+        source: 'Source network address',
+        status: 'Status'
+      },
+      note: 'These are the event’s fields, not a conclusion: a 4624 on its own does not prove a compromise. Correlate by account, source and time, and look for the missing evidence before you decide.'
+    }
   }
 };
 
