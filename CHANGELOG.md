@@ -6,6 +6,10 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ## [Unreleased]
 
+- Added the shared learning-lab documentation: `docs/LEARNING_MODEL.md`, `docs/SCENARIO_STANDARD.md` and `docs/COVERAGE_MATRIX.md` (AS-IS to TO-BE migration matrix with verified baseline), plus a new evolution section in `docs/ROADMAP.md`. Documentation only; no behaviour change.
+
+- Aggiunta la documentazione comune dei laboratori: `docs/LEARNING_MODEL.md`, `docs/SCENARIO_STANDARD.md` e `docs/COVERAGE_MATRIX.md` (matrice di migrazione AS-IS → TO-BE con baseline verificata), più una nuova sezione di evoluzione in `docs/ROADMAP.md`. Solo documentazione; nessun cambio di comportamento.
+
 - Selected controls now keep their solid primary fill on touch screens (hover rules no longer override `aria-pressed`/`aria-selected`/`aria-current` and run only under `@media (hover: hover)`), action buttons carry one summarising word instead of a sentence (full text kept in the accessible name where the word alone is ambiguous) and stacked blocks inside a panel never touch (20 px rhythm in the Hexsmith tool panels).
 
 - I controlli selezionati mantengono il riempimento primario pieno anche su touch (le regole hover non sovrascrivono più `aria-pressed`/`aria-selected`/`aria-current` e agiscono solo con `@media (hover: hover)`), i pulsanti d'azione riportano una sola parola riassuntiva invece di una frase (testo completo nel nome accessibile dove la sola parola è ambigua) e i blocchi impilati in un pannello non si toccano mai (ritmo di 20 px nei pannelli di Hexsmith).
