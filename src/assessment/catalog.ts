@@ -17,7 +17,8 @@ export const exerciseGroups = [
   'breach-exposure',
   'password-policy',
   'incident-artifacts',
-  'auth-events'
+  'auth-events',
+  'iam'
 ] as const;
 export type ExerciseGroup = (typeof exerciseGroups)[number];
 
@@ -35,18 +36,22 @@ export const exerciseGroup: Record<ExerciseId, ExerciseGroup> = {
   'forced-expiry': 'password-policy',
   'leaked-hashes': 'incident-artifacts',
   'status-bad-password': 'auth-events',
-  'success-after-failures': 'auth-events'
+  'success-after-failures': 'auth-events',
+  'iam-minimum': 'iam',
+  'iam-denied': 'iam',
+  'iam-scope': 'iam'
 };
 
 /** Guide module a group points to (the lab group points to the online-attacks module). */
-export const groupModule: Record<ExerciseGroup, StudyModuleId> = {
+export const groupModule: Record<ExerciseGroup, StudyModuleId | null> = {
   'storage-and-salt': 'storage-and-salt',
   'online-attacks': 'online-attacks',
   'time-and-cost': 'time-and-cost',
   'breach-exposure': 'breach-exposure',
   'password-policy': 'password-policy',
   'incident-artifacts': 'incident-artifacts',
-  'auth-events': 'online-attacks'
+  'auth-events': 'online-attacks',
+  iam: null
 };
 
 export interface Option {
@@ -73,10 +78,42 @@ export const answers: Record<ExerciseId, 0 | 1 | 2> = {
   'forced-expiry': 2,
   'leaked-hashes': 0,
   'status-bad-password': 1,
-  'success-after-failures': 2
+  'success-after-failures': 2,
+  'iam-minimum': 1,
+  'iam-denied': 0,
+  'iam-scope': 2
 };
 
 const it: Record<ExerciseId, Exercise> = {
+  'iam-minimum': {
+    scenario:
+      'Un analista deve assegnare ticket. Il ruolo Analista consente lettura e assegnazione; Amministratore aggiunge gestione utenti.',
+    question: 'Quale ruolo assegni?',
+    options: [
+      { text: 'Amministratore', why: 'Aggiunge privilegi non necessari.' },
+      { text: 'Analista', why: 'È il ruolo minimo disponibile che consente la missione.' },
+      { text: 'Lettore', why: 'Non consente di assegnare ticket.' }
+    ]
+  },
+  'iam-denied': {
+    scenario: 'Un lettore prova ad assegnare un ticket. Il sistema applica solo concessioni esplicite.',
+    question: 'Quale esito è appropriato?',
+    options: [
+      { text: 'Operazione negata', why: 'Il ruolo non possiede il permesso richiesto.' },
+      { text: 'Operazione consentita', why: 'La lettura non implica autorizzazione alla modifica.' },
+      { text: 'Aumentare automaticamente i privilegi', why: 'La modifica del ruolo richiede autorizzazione separata.' }
+    ]
+  },
+  'iam-scope': {
+    scenario:
+      'Un analista può assegnare ticket nel modello sintetico; non sono documentati ambito e condizioni della policy reale.',
+    question: 'Puoi concludere che può assegnare qualsiasi ticket reale?',
+    options: [
+      { text: 'Sì, tutti i ticket', why: 'Il modello non dimostra accessi fuori ambito.' },
+      { text: 'No, nessun ticket', why: 'La mancanza di informazioni non prova un divieto assoluto.' },
+      { text: 'Dati insufficienti', why: 'Occorre verificare ambito, condizioni e policy effettiva.' }
+    ]
+  },
   'same-hash': {
     scenario:
       'In una tabella di prova due utenti, user01@corp.example e user02@corp.example, hanno lo stesso valore nel campo dell’hash.',
@@ -267,6 +304,35 @@ const it: Record<ExerciseId, Exercise> = {
 };
 
 const en: Record<ExerciseId, Exercise> = {
+  'iam-minimum': {
+    scenario:
+      'An analyst needs to assign tickets. Analyst grants read and assign; Administrator also grants user management.',
+    question: 'Which role should you assign?',
+    options: [
+      { text: 'Administrator', why: 'It adds unnecessary privileges.' },
+      { text: 'Analyst', why: 'It is the minimum available role that permits the task.' },
+      { text: 'Viewer', why: 'It cannot assign tickets.' }
+    ]
+  },
+  'iam-denied': {
+    scenario: 'A viewer attempts to assign a ticket. The system applies explicit grants only.',
+    question: 'Which outcome is appropriate?',
+    options: [
+      { text: 'Operation denied', why: 'The role lacks the required permission.' },
+      { text: 'Operation allowed', why: 'Read access does not imply modification rights.' },
+      { text: 'Automatically elevate privileges', why: 'Role changes require separate authorization.' }
+    ]
+  },
+  'iam-scope': {
+    scenario:
+      'An analyst can assign tickets in the synthetic model; the real policy scope and conditions are undocumented.',
+    question: 'Can you conclude they can assign any real ticket?',
+    options: [
+      { text: 'Yes, every ticket', why: 'The model does not demonstrate out-of-scope access.' },
+      { text: 'No, no tickets', why: 'Missing data does not prove an absolute prohibition.' },
+      { text: 'Insufficient evidence', why: 'Verify scope, conditions and actual policy.' }
+    ]
+  },
   'same-hash': {
     scenario:
       'In a sample table, two users, user01@corp.example and user02@corp.example, have the same value in the hash field.',
@@ -488,7 +554,8 @@ export const assessmentUi: Record<Language, AssessmentUi> = {
       'breach-exposure': 'Esposizione',
       'password-policy': 'Password policy',
       'incident-artifacts': 'Artefatti di incidente',
-      'auth-events': 'Eventi di autenticazione'
+      'auth-events': 'Eventi di autenticazione',
+      iam: 'IAM e privilegio minimo'
     },
     answerButton: 'Rispondi',
     correct: 'Risposta corretta.',
@@ -517,7 +584,8 @@ export const assessmentUi: Record<Language, AssessmentUi> = {
       'breach-exposure': 'Exposure',
       'password-policy': 'Password policy',
       'incident-artifacts': 'Incident artifacts',
-      'auth-events': 'Authentication events'
+      'auth-events': 'Authentication events',
+      iam: 'IAM and least privilege'
     },
     answerButton: 'Answer',
     correct: 'Correct answer.',

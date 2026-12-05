@@ -10,6 +10,9 @@ export const exerciseIds = [
   'forced-expiry',
   'leaked-hashes',
   'status-bad-password',
-  'success-after-failures'
+  'success-after-failures',
+  'iam-minimum',
+  'iam-denied',
+  'iam-scope'
 ] as const;
 export type ExerciseId = (typeof exerciseIds)[number];

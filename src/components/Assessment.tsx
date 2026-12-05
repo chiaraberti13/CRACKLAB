@@ -129,8 +129,10 @@ export function Assessment({ language }: { language: Language }) {
                 return (
                   <li key={id}>
                     {exercises[language][id].question}{' '}
-                    <a href={'/guida/' + moduleId + '/'}>
-                      {ui.openGuide}: {studyModules[language][moduleId].title}
+                    <a href={moduleId === null ? '/laboratori/privilegi-iam/' : '/guida/' + moduleId + '/'}>
+                      {moduleId === null
+                        ? ui.groupNames.iam
+                        : ui.openGuide + ': ' + studyModules[language][moduleId].title}
                     </a>
                   </li>
                 );

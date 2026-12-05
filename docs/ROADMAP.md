@@ -14,7 +14,9 @@ Aggiornata il 30 novembre 2026 a partire da `a111ea5`. Competenze di riferimento
 
 **Tranche IAM (2026-12-05).** Laboratorio RBAC sintetico con tre ruoli e tre missioni, previsione, confronto, ruolo minimo, permessi ulteriori e reset. 114 test verdi in 22 file, typecheck, lint e build verdi; verificati i documenti statici IAM e autenticazione e la cache offline. E2E differiti.
 
-**Punto di ripresa.** Guida IAM, simulazione e assessment dedicati, sessioni, passkey e detection.
+**Tranche verifica IAM (2026-12-05).** Tre esercizi IT/EN su privilegio minimo, deny-by-default e limiti di ambito, con spiegazione di ogni opzione e ripasso collegato al laboratorio. 114 test verdi, typecheck, lint senza errori (avviso Fast Refresh preesistente), build verde. E2E differiti.
+
+**Punto di ripresa.** Guida IAM, simulazione dedicata, sessioni, passkey e detection.
 
 ### Criteri di chiusura della fase 0–1
 

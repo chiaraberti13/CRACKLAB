@@ -29,7 +29,10 @@ describe('assessment catalog', () => {
 
   it('links each exercise to a known group and each group to a guide module', () => {
     for (const id of exerciseIds) expect(exerciseGroups).toContain(exerciseGroup[id]);
-    for (const group of exerciseGroups) expect(studyModuleIds).toContain(groupModule[group]);
+    for (const group of exerciseGroups) {
+      if (group === 'iam') expect(groupModule[group]).toBeNull();
+      else expect(studyModuleIds).toContain(groupModule[group]);
+    }
     // Every group has at least one exercise and a localized name.
     for (const group of exerciseGroups) {
       expect(exerciseIds.some((id) => exerciseGroup[id] === group)).toBe(true);
