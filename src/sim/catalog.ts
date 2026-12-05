@@ -640,6 +640,10 @@ export interface SimulateUi {
     inspectorSummary: (attempts: string, users: string, sources: string) => string;
     inspectorEmpty: string;
     inspectorHint: string;
+    shellTitle: string;
+    consoleTitle: string;
+    consolePath: string;
+    simTag: string;
     inertLink: string;
     inertVisible: string;
     inertReal: string;
@@ -779,6 +783,10 @@ export const simulateUi: Record<Language, SimulateUi> = {
       inspectorEmpty: 'Nessuna voce con questi filtri.',
       inspectorHint:
         'Dati sintetici (indirizzi RFC 5737, utenti @example.com). Filtra per una singola sorgente: molti utenti distinti dalla stessa sorgente sono il segnale del password spraying.',
+      shellTitle: 'cracklab · shell simulata',
+      consoleTitle: 'auth.log · sso.northwind.example',
+      consolePath: '/var/log/auth.log',
+      simTag: 'Simulazione',
       inertLink: 'Link simulato (non si apre)',
       inertVisible: 'Etichetta visibile',
       inertReal: 'Destinazione reale',
@@ -916,6 +924,10 @@ export const simulateUi: Record<Language, SimulateUi> = {
       inspectorEmpty: 'No entries for these filters.',
       inspectorHint:
         'Synthetic data (RFC 5737 addresses, @example.com users). Filter by a single source: many distinct users from the same source is the password-spraying signal.',
+      shellTitle: 'cracklab · simulated shell',
+      consoleTitle: 'auth.log · sso.northwind.example',
+      consolePath: '/var/log/auth.log',
+      simTag: 'Simulation',
       inertLink: 'Simulated link (does not open)',
       inertVisible: 'Visible label',
       inertReal: 'Real destination',

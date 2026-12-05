@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { InfoNote } from './InfoNote';
 import {
   caseTypes,
@@ -51,6 +51,50 @@ function Rows({ rows }: { rows: [string, string | number][] }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+/**
+ * A simulated application window on the always-dark code surface: a title bar
+ * (decorative dots, a monospace title, a «Simulation» tag) over an inert body.
+ * Used to frame the simulated shell command and the synthetic log console so a
+ * learner reads them as a real tool, never a live system.
+ */
+function SimWindow({
+  title,
+  simTag,
+  path,
+  bodyLabel,
+  children
+}: {
+  title: string;
+  simTag: string;
+  path?: string;
+  bodyLabel: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mt-2 overflow-hidden rounded-card border border-stroke-strong" role="group" aria-label={title}>
+      <div className="flex items-center gap-2 bg-code-bg px-3 py-2 text-code-ink">
+        <span aria-hidden="true" className="flex gap-1">
+          <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
+          <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
+          <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
+        </span>
+        <span className="font-mono text-sm">{title}</span>
+        <span className="ml-auto rounded-pill bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">
+          {simTag}
+        </span>
+      </div>
+      {path && (
+        <div className="border-b border-stroke bg-surface-subtle px-3 py-1.5 text-xs text-ink-muted" aria-hidden="true">
+          <span className="font-mono">{path}</span>
+        </div>
+      )}
+      <div className="bg-code-bg p-3 text-code-ink" aria-label={bodyLabel}>
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -114,45 +158,52 @@ function LogInspector({ ui }: { ui: SimulateUi }) {
           ))}
         </select>
       </label>
-      <p className="mt-2 font-mono text-sm text-defense" aria-live="polite">
-        {ui.probe.inspectorSummary(String(summary.attempts), String(summary.users), String(summary.sources))}
-      </p>
-      {rows.length === 0 ? (
-        <p className="mt-2 text-ink-muted">{ui.probe.inspectorEmpty}</p>
-      ) : (
-        <div className="mt-2 overflow-x-auto" tabIndex={0}>
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-stroke text-xs uppercase tracking-wide text-ink-muted">
-                <th scope="col" className="py-1.5 pr-3 font-semibold">
-                  {ui.probe.inspectorCols.time}
-                </th>
-                <th scope="col" className="py-1.5 pr-3 font-semibold">
-                  {ui.probe.inspectorCols.source}
-                </th>
-                <th scope="col" className="py-1.5 pr-3 font-semibold">
-                  {ui.probe.inspectorCols.user}
-                </th>
-                <th scope="col" className="py-1.5 font-semibold">
-                  {ui.probe.inspectorCols.outcome}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="font-mono text-ink-secondary">
-              {rows.map((entry, index) => (
-                <tr key={index} className="border-b border-stroke">
-                  <td className="py-1.5 pr-3 whitespace-nowrap">{entry.time}</td>
-                  <td className="py-1.5 pr-3 whitespace-nowrap">{entry.source}</td>
-                  <td className="py-1.5 pr-3">{entry.user}</td>
-                  <td className={`py-1.5 font-semibold ${outcomeClass(entry.outcome)}`}>
-                    {ui.probe.inspectorOutcomes[entry.outcome]}
-                  </td>
+      <SimWindow
+        title={ui.probe.consoleTitle}
+        simTag={ui.probe.simTag}
+        path={ui.probe.consolePath}
+        bodyLabel={ui.probe.inspectorTitle}
+      >
+        <p className="font-mono text-sm text-defense" aria-live="polite">
+          {ui.probe.inspectorSummary(String(summary.attempts), String(summary.users), String(summary.sources))}
+        </p>
+        {rows.length === 0 ? (
+          <p className="mt-2 text-code-muted">{ui.probe.inspectorEmpty}</p>
+        ) : (
+          <div className="mt-2 overflow-x-auto" tabIndex={0}>
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-code-muted/30 text-xs uppercase tracking-wide text-code-muted">
+                  <th scope="col" className="py-1.5 pr-3 font-semibold">
+                    {ui.probe.inspectorCols.time}
+                  </th>
+                  <th scope="col" className="py-1.5 pr-3 font-semibold">
+                    {ui.probe.inspectorCols.source}
+                  </th>
+                  <th scope="col" className="py-1.5 pr-3 font-semibold">
+                    {ui.probe.inspectorCols.user}
+                  </th>
+                  <th scope="col" className="py-1.5 font-semibold">
+                    {ui.probe.inspectorCols.outcome}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              </thead>
+              <tbody className="font-mono text-code-ink">
+                {rows.map((entry, index) => (
+                  <tr key={index} className="border-b border-code-muted/20">
+                    <td className="py-1.5 pr-3 whitespace-nowrap">{entry.time}</td>
+                    <td className="py-1.5 pr-3 whitespace-nowrap">{entry.source}</td>
+                    <td className="py-1.5 pr-3">{entry.user}</td>
+                    <td className={`py-1.5 font-semibold ${outcomeClass(entry.outcome)}`}>
+                      {ui.probe.inspectorOutcomes[entry.outcome]}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </SimWindow>
       <p className="mt-2 text-sm text-ink-muted">{ui.probe.inspectorHint}</p>
     </section>
   );
@@ -364,13 +415,14 @@ function CommandBuilderProbe({ ui }: { ui: SimulateUi }) {
       </label>
 
       <p className="mt-3 font-medium text-ink-secondary">{ui.probe.cmdBuilt}</p>
-      <pre
-        className="mt-1 overflow-x-auto rounded-lg bg-code-bg p-3 font-mono text-sm text-code-ink"
-        aria-live="polite"
-        tabIndex={0}
-      >
-        <code>{command}</code>
-      </pre>
+      <SimWindow title={ui.probe.shellTitle} simTag={ui.probe.simTag} bodyLabel={ui.probe.cmdBuilt}>
+        <pre className="overflow-x-auto font-mono text-sm text-code-ink" aria-live="polite" tabIndex={0}>
+          <span className="font-bold text-accent" aria-hidden="true">
+            ${' '}
+          </span>
+          <code>{command}</code>
+        </pre>
+      </SimWindow>
 
       <button className="ds-btn mt-1" type="button" aria-pressed={ran} onClick={() => setRan(true)}>
         {ui.probe.cmdRun}
