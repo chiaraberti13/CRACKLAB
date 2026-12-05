@@ -14,7 +14,6 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 - I controlli selezionati mantengono il riempimento primario pieno anche su touch (le regole hover non sovrascrivono più `aria-pressed`/`aria-selected`/`aria-current` e agiscono solo con `@media (hover: hover)`), i pulsanti d'azione riportano una sola parola riassuntiva invece di una frase (testo completo nel nome accessibile dove la sola parola è ambigua) e i blocchi impilati in un pannello non si toccano mai (ritmo di 20 px nei pannelli di Hexsmith).
 
-
 ### Added
 
 - Unified the look of every section across the five apps: header controls and brand mark share one 36 px height (hamburger, IT|EN, sun|moon, actions); drawers share one link style with icons; cards are flat with a 1 px stroke, 12 px radius and 20 px padding; headings, table headers and form fields (44 px, 16 px text, strong stroke) follow one standard in the new unlayered `src/ds/content.css`; type sizes snap to one scale (12–30 px) with body copy never below 14 px; truncated content text now wraps; the kit is pixel-based so controls no longer depend on an app's root font size. Content, logic and security are unchanged.
