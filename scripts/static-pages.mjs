@@ -23,6 +23,11 @@ const routes = [
     'Eventi 4625/4624 sintetici: prevedi lo schema e confronta con il motore.'
   ],
   ['laboratori/privilegi-iam', 'IAM: privilegio minimo', 'Valuta ruoli e permessi su una missione sintetica.'],
+  [
+    'laboratori/richieste-mfa',
+    'Richieste di approvazione MFA',
+    'Richieste push sintetiche su un telefono: decidi l’azione più sicura e confronta con il motore.'
+  ],
   ...lessonIds.map((id) => ['laboratori/' + id, lessons.it[id].title, lessons.it[id].explanation]),
   ...scenarioIds.map((id) => ['simula/' + id, scenarios.it[id].title, scenarios.it[id].summary]),
   ...studyModuleIds.map((id) => ['guida/' + id, studyModules.it[id].title, studyModules.it[id].summary])
