@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useId } from 'react';
+import { BookOpen, FlaskConical, GraduationCap, PencilRuler, Play, type LucideIcon } from 'lucide-react';
 import { AppHeader } from './ds';
 import { SampleResult } from './components/SampleResult';
 import { useCatalog } from './i18n';
@@ -34,6 +35,14 @@ const Study = lazy(() => import('./components/Study').then(({ Study }) => ({ def
 const BreachCheck = lazy(() =>
   import('./components/BreachCheck').then(({ BreachCheck }) => ({ default: BreachCheck }))
 );
+
+const PATH_ICONS: Record<string, LucideIcon> = {
+  '': Play,
+  capisci: BookOpen,
+  progetta: PencilRuler,
+  simula: FlaskConical,
+  studia: GraduationCap
+};
 
 export default function App() {
   const language = useStore((s) => s.language);
@@ -90,6 +99,7 @@ export default function App() {
         brand={{ mark: <BrandMark />, title: t.appName, href: '/', ariaLabel: t.appName }}
         items={paths.map(([path, label]) => ({
           id: path || 'try',
+          icon: PATH_ICONS[path],
           label,
           href: '/' + path + (path ? '/' : ''),
           current: section === path

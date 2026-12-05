@@ -36,8 +36,9 @@ test('the hamburger menu reveals navigation in a drawer on a phone', async ({ pa
   const menuButton = page.locator('[data-ds="menu-button"]');
   await expect(menuButton).toBeVisible();
   const box = await menuButton.boundingBox();
-  expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
-  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  // Shared header standard: every header control is 36 px (WCAG 2.2 AA minimum is 24 px).
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(36);
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(36);
   const drawer = page.getByRole('dialog');
   await expect(drawer).toBeHidden();
   await menuButton.press('Enter');

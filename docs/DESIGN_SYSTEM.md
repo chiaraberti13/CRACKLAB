@@ -85,9 +85,25 @@ controls, selection cards and disclosure rows, and the simulated third-party UIs
 mail/chat mock-ups in BiteRadar). `ds-chip` is for read-only tags, never for something clickable. Do not add colour
 transitions to state-toggling controls: axe samples contrast mid-transition.
 
-**Root font size.** The kit tokens are in `rem`. An application whose root font size is not 16 px must rescale the
-`--ds-text-*`, `--ds-space-*`, `--ds-radius-*`, `--ds-control-*`, `--ds-icon-*` and `--ds-header-h` tokens in its own CSS
-(BiteRadar uses 15 px and multiplies by 16/15) so that controls keep identical pixel sizes everywhere.
+**Pixel-based geometry.** Kit sizes (type, spacing, radii, control and icon sizes, header and drawer widths) are
+expressed in `px`, not `rem`, so a control measures the same in every application whatever the app's own root font
+size. Zoom and text-only zoom still work; the application's own content may keep using `rem`.
+
+**Header controls.** The hamburger, IT|EN, sun|moon and tool actions share one outer height (`--ds-header-control`,
+36 px) with the brand mark, the same transparent fill and the same 1 px stroke; segmented buttons are 32 px inside. Drawer links are always `ds-drawer-link` (44 px, 16 px /
+600, solid primary when current, optional leading icon); never restyle them per application. Unlayered application CSS
+beats the kit: put app-wide rules on bare elements in `@layer base`.
+
+**Content standard.** `src/ds/content.css` is imported unlayered (after `components.css`) and fixes the properties that must
+be identical in every application whatever the framework utilities say: heading and table-header weight (700), form
+fields (44 px high, 16 px text so iOS never zooms, `--ds-stroke-strong` edge, 8 px radius), underlined links inside
+paragraphs and one monospace family for code (block 14 px, inline 0.9 em). Cards are flat (`--ds-shadow-card: none`) with a 1 px
+stroke, 12 px radius and `--ds-card-pad` (20 px) padding. Type sizes come from one scale (12/14/16/18/20/24/30 px): body
+copy is never below 14 px, 12 px is reserved for captions, badges and labels, and content text wraps instead of being
+truncated.
+
+Card padding follows the nesting level and the content: 20 px for main cards, 16 px for intermediate ones, 12 px for nested
+boxes and 8 px for compact rows; nothing is cropped, content wraps.
 
 **Cascade rule.** The kit is imported as `@import './ds/components.css' layer(components)`. Application CSS that styles bare
 elements (`a`, `button`, `input`, headings) must live in `@layer base` (or use classes); unlayered element rules beat
@@ -323,9 +339,26 @@ Eccezioni volute (non sono pulsanti di azione): interruttori `role=tab` (`ds-tab
 posta/chat di BiteRadar). `ds-chip` serve solo per etichette non cliccabili. Niente transizioni di colore sui controlli che
 cambiano stato: axe misura il contrasto a metà transizione.
 
-**Dimensione del font radice.** I token del kit sono in `rem`: un'applicazione con radice diversa da 16 px deve riscalare nel
-proprio CSS i token `--ds-text-*`, `--ds-space-*`, `--ds-radius-*`, `--ds-control-*`, `--ds-icon-*` e `--ds-header-h`
-(BiteRadar usa 15 px e moltiplica per 16/15), così i controlli hanno gli stessi pixel ovunque.
+**Geometria in pixel.** Le misure del kit (tipografia, spaziature, raggi, controlli, icone, larghezze di header e
+drawer) sono in `px` e non in `rem`: un controllo misura uguale in ogni applicazione, qualunque sia il font radice
+dell'app. Lo zoom continua a funzionare; i contenuti dell'app possono restare in `rem`.
+
+**Controlli dell'header.** Hamburger, IT|EN, sole|luna e azioni dello strumento hanno la stessa altezza esterna
+(`--ds-header-control`, 36 px) del logo, lo stesso fondo trasparente e lo stesso bordo da 1 px; i pulsanti dei selettori misurano 32 px all'interno. Le voci del drawer sono
+sempre `ds-drawer-link` (44 px, 16 px / 600, pieno primario se corrente, icona iniziale opzionale) e non si
+ridefiniscono per app. Il CSS dell'app non incluso in un layer batte il kit: le regole globali sugli elementi nudi
+vanno in `@layer base`.
+
+**Standard dei contenuti.** `src/ds/content.css` va importato senza layer (dopo `components.css`) e fissa le proprietà che
+devono essere identiche in ogni applicazione, qualunque utility del framework sia usata: peso di titoli e intestazioni
+di tabella (700), campi dei moduli (alti 44 px, testo 16 px perché iOS non faccia zoom, bordo `--ds-stroke-strong`,
+raggio 8 px), link sottolineati nei paragrafi e una sola famiglia monospace per il codice (blocco 14 px, inline 0,9 em).
+Le card sono piatte (`--ds-shadow-card: none`) con bordo 1 px, raggio 12 px e padding `--ds-card-pad` (20 px). Le
+dimensioni del testo vengono da un'unica scala (12/14/16/18/20/24/30 px): il testo corrente non scende sotto 14 px, i 12 px
+sono riservati a didascalie, badge ed etichette, e il testo dei contenuti va a capo invece di essere troncato.
+
+Il padding delle card segue il livello di annidamento e il contenuto: 20 px per le card principali, 16 px per quelle intermedie,
+12 px per i riquadri annidati e 8 px per le righe compatte; nulla viene tagliato, il contenuto va a capo.
 
 ### Contratto dell'header
 

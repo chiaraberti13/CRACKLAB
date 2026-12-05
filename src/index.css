@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './ds/tokens.css';
 @import './ds/components.css' layer(components);
+@import './ds/content.css';
 
 @theme {
   /* CrackLab identity inside the shared Studio design system: the cracking-lab
@@ -108,19 +109,19 @@ h2 {
   margin-top: 1.25rem;
   border: 1px solid var(--color-stroke);
   background: var(--color-surface);
-  padding: clamp(1rem, 4vw, 1.5rem);
+  padding: var(--ds-card-pad);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
 .panel h2 {
-  font-size: 1.15rem;
-  font-weight: 650;
+  font-size: 18px;
+  font-weight: 700;
   line-height: 1.3;
   margin-bottom: 0.6rem;
 }
 .panel h3 {
-  font-size: 1rem;
-  font-weight: 650;
+  font-size: 16px;
+  font-weight: 700;
   margin: 0.75rem 0 0.4rem;
 }
 .panel p,
@@ -151,7 +152,7 @@ h2 {
   border-radius: var(--radius-control);
   padding: 0.5rem 0.9rem;
   margin: 0.25rem 0.5rem 0.25rem 0;
-  font-size: 1rem;
+  font-size: 16px;
   background: var(--color-surface);
   color: var(--color-ink-primary);
   cursor: pointer;
@@ -187,7 +188,7 @@ h2 {
   max-width: 22rem;
   margin-top: 0.3rem;
   padding: 0.5rem 0.75rem;
-  font-size: 1rem;
+  font-size: 16px;
   border: 1px solid var(--color-stroke-strong);
   border-radius: var(--radius-control);
   background: var(--color-code-bg);
@@ -234,7 +235,7 @@ h2 {
     margin-bottom: 0.75rem;
   }
   .cmp tr > th[scope='row'] {
-    font-size: 1.05rem;
+    font-size: 16px;
     padding: 0 0 0.5rem;
   }
   .cmp td {

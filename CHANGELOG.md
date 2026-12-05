@@ -8,6 +8,8 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Added
 
+- Unified the look of every section across the five apps: header controls and brand mark share one 36 px height (hamburger, IT|EN, sun|moon, actions); drawers share one link style with icons; cards are flat with a 1 px stroke, 12 px radius and 20 px padding; headings, table headers and form fields (44 px, 16 px text, strong stroke) follow one standard in the new unlayered `src/ds/content.css`; type sizes snap to one scale (12–30 px) with body copy never below 14 px; truncated content text now wraps; the kit is pixel-based so controls no longer depend on an app's root font size. Content, logic and security are unchanged.
+- Uniformato l'aspetto di ogni sezione nelle cinque app: i controlli dell'header e il logo hanno la stessa altezza di 36 px (hamburger, IT|EN, sole|luna, azioni); i drawer condividono lo stesso stile di link con icone; le card sono piatte con bordo 1 px, raggio 12 px e padding 20 px; titoli, intestazioni di tabella e campi dei moduli (44 px, testo 16 px, bordo marcato) seguono un unico standard nel nuovo `src/ds/content.css` senza layer; le dimensioni del testo seguono un'unica scala (12–30 px) con il testo corrente mai sotto 14 px; il testo dei contenuti troncato ora va a capo; il kit è espresso in pixel, così i controlli non dipendono più dal font di base dell'app. Contenuti, logica e sicurezza invariati.
 - Professional UX/UI redesign: a cooler blue-graphite dark theme and a clean cool light theme, both with a fully
   WCAG AA-verified token palette (text and UI contrast checked in each theme); a fluid headline scale, shared
   elevation and shape tokens, and an always-dark code/value surface. A sticky header carries an inline-SVG brand
