@@ -24,6 +24,23 @@ describe('AuthEventsLab', () => {
     expect(screen.queryByText(ui.computedTitle)).toBeNull();
   });
 
+  it.each(['it', 'en'] as const)('opens the event reading pane when a row is selected in %s', (language) => {
+    const ui = labUi[language];
+    render(createElement(AuthEventsLab, { language }));
+    // Before any selection the pane shows a hint and no "General" details.
+    expect(screen.getByText(ui.viewer.selectHint)).toBeDefined();
+    expect(screen.queryByText(ui.viewer.generalHeading)).toBeNull();
+    // The default (legitimate) dataset starts with a 4625 failed-logon event; select its row.
+    const rowButton = screen
+      .getAllByRole('button')
+      .find((b) => b.getAttribute('aria-label')?.includes(ui.eventNames[4625]));
+    expect(rowButton).toBeDefined();
+    fireEvent.click(rowButton!);
+    expect(screen.getByText(ui.viewer.generalHeading)).toBeDefined();
+    expect(screen.getByText(ui.viewer.leadFailure)).toBeDefined();
+    expect(screen.queryByText(ui.viewer.selectHint)).toBeNull();
+  });
+
   it('shows the six feedback parts and never opens external links automatically', () => {
     render(createElement(AuthEventsLab, { language: 'en' }));
     const ui = labUi.en;
