@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { lessonIds, lessonIndex, lessons, type LessonId } from '../lessons/catalog';
 import { scene } from '../lessons/scene';
 import type { Language } from '../store';
+import { IamLab, IAM_LAB_SLUG, iamTitle } from './IamLab';
 import { AuthEventsLab } from './AuthEventsLab';
 import { AUTH_LAB_SLUG } from '../labs/authEvents';
 import { labUi } from '../labs/authEventsCatalog';
@@ -149,29 +150,36 @@ export function Learn({ language }: { language: Language }) {
   const slug = location.pathname.split('/')[2];
   const id = lessonIds.find((x) => x === slug);
   const isEventLab = slug === AUTH_LAB_SLUG;
+  const isIamLab = slug === IAM_LAB_SLUG;
   const copy = lessonIndex[language];
   const eventLab = labUi[language];
-  const title = id ? lessons[language][id].title : isEventLab ? eventLab.title : copy.title;
+  const title = id
+    ? lessons[language][id].title
+    : isEventLab
+      ? eventLab.title
+      : isIamLab
+        ? iamTitle[language]
+        : copy.title;
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);
   return (
     <>
       <nav aria-label={copy.title} className="panel">
-        {!id && !isEventLab && (
+        {!id && !isEventLab && !isIamLab && (
           <>
             <h2>{copy.title}</h2>
             <p>{slug ? copy.missingLesson : copy.introduction}</p>
           </>
         )}
-        <ul className={id || isEventLab ? 'space-y-2' : 'grid gap-2 sm:grid-cols-2'}>
+        <ul className={id || isEventLab || isIamLab ? 'space-y-2' : 'grid gap-2 sm:grid-cols-2'}>
           {lessonIds.map((k) => (
             <li key={k}>
               <a
                 href={'/laboratori/' + k + '/'}
                 aria-current={k === id ? 'page' : undefined}
                 className={
-                  id || isEventLab
+                  id || isEventLab || isIamLab
                     ? 'inline-block py-1 aria-[current=page]:font-semibold'
                     : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
                 }
@@ -185,7 +193,7 @@ export function Learn({ language }: { language: Language }) {
               href={'/laboratori/' + AUTH_LAB_SLUG + '/'}
               aria-current={isEventLab ? 'page' : undefined}
               className={
-                id || isEventLab
+                id || isEventLab || isIamLab
                   ? 'inline-block py-1 aria-[current=page]:font-semibold'
                   : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
               }
@@ -193,10 +201,20 @@ export function Learn({ language }: { language: Language }) {
               {eventLab.title}
             </a>
           </li>
+          <li>
+            <a
+              className="inline-block py-2"
+              href={'/laboratori/' + IAM_LAB_SLUG + '/'}
+              aria-current={isIamLab ? 'page' : undefined}
+            >
+              {iamTitle[language]}
+            </a>
+          </li>
         </ul>
       </nav>
       {id && <Exercise id={id} language={language} />}
       {isEventLab && <AuthEventsLab language={language} />}
+      {isIamLab && <IamLab language={language} />}
     </>
   );
 }
