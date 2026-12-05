@@ -10,6 +10,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -404,8 +405,6 @@ export function Brand({ mark, title, subtitle, href, ariaLabel, onClick, titleAs
   );
 }
 
-const BREAKPOINT_PX = { md: 768, lg: 1024, xl: 1280 } as const;
-
 export interface AppHeaderProps {
   lang: Lang;
   onLangChange: (lang: Lang) => void;
@@ -462,22 +461,62 @@ export function AppHeader({
   const returnFocus = useRef(true);
   const restoreFocus = useCallback(() => returnFocus.current, []);
 
-  // Leaving the hamburger layout (rotation, resize) must not leave the drawer open.
-  useEffect(() => {
-    if (!open || typeof matchMedia !== 'function') return;
-    const mq = matchMedia(`(min-width: ${BREAKPOINT_PX[collapse]}px)`);
-    const on = () => mq.matches && setOpen(false);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, [open, collapse]);
-
+  const headerRef = useRef<HTMLElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const utilitiesRef = useRef<HTMLDivElement>(null);
   const hasNav = !!(nav || (items && items.length));
+
+  // The navigation is inline only when it really fits next to the brand and the controls. The
+  // header is laid out once in a "measure" state (nav forced inline, nothing allowed to shrink or
+  // wrap) and the controls' right edge is compared with the container: if they are pushed out, the
+  // navigation moves to the drawer. This runs before paint, so there is no flash, and it replaces
+  // a fixed breakpoint that could not know how many items or how long the labels were.
+  const measure = useCallback(() => {
+    const header = headerRef.current;
+    const inner = innerRef.current;
+    const utilities = utilitiesRef.current;
+    // No layout (hidden header, jsdom): keep whatever the CSS fallback decides.
+    if (!header || !inner || !utilities || !hasNav || inner.getBoundingClientRect().width === 0) return;
+    header.dataset.fit = 'measure';
+    const cs = getComputedStyle(inner);
+    const limit = inner.getBoundingClientRect().right - parseFloat(cs.paddingRight);
+    const overflow = utilities.getBoundingClientRect().right > limit + 0.5 || inner.scrollWidth > inner.clientWidth + 1;
+    const next = overflow ? 'compact' : 'inline';
+    header.dataset.fit = next;
+    // The brand is never cut with an ellipsis: when title or subtitle do not fit in one line, the
+    // subtitle is dropped and the title wraps (it is exactly as tall as the brand mark).
+    header.dataset.brand = 'full';
+    const clipped = Array.from(header.querySelectorAll<HTMLElement>('.ds-brand-title, .ds-brand-sub')).some(
+      (el) => el.offsetParent !== null && el.scrollWidth > el.clientWidth + 1,
+    );
+    if (clipped) header.dataset.brand = 'short';
+    // Leaving the hamburger layout (rotation, resize) must not leave the drawer open.
+    if (next === 'inline') setOpen(false);
+  }, [hasNav]);
+
+  useLayoutEffect(() => {
+    measure();
+  });
+
+  useEffect(() => {
+    const inner = innerRef.current;
+    if (!inner || !hasNav) return;
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => measure()) : undefined;
+    observer?.observe(inner);
+    window.addEventListener('resize', measure);
+    void document.fonts?.ready.then(measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [measure, hasNav]);
+
   return (
-    <header className={cx('ds-header', `ds-header--${collapse}`, fluid && 'ds-header--fluid')} id={id}>
-      <div className="ds-header-inner">
+    <header ref={headerRef} className={cx('ds-header', `ds-header--${collapse}`, fluid && 'ds-header--fluid')} id={id}>
+      <div className="ds-header-inner" ref={innerRef}>
         <Brand {...brand} />
         {hasNav && <div className="ds-header-nav">{nav ?? (items && <NavTabs items={items} variant={navVariant} label={label} />)}</div>}
-        <div className="ds-header-utilities">
+        <div className="ds-header-utilities" ref={utilitiesRef}>
           {actions}
           <LangToggle lang={lang} onChange={onLangChange} disabled={langDisabled} busy={langBusy} idPrefix={langIdPrefix} />
           <ThemeToggle lang={lang} />

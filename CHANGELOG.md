@@ -6,6 +6,10 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ## [Unreleased]
 
+- Header navigation now collapses into the hamburger drawer only when it does not fit (measured before paint instead of fixed breakpoints), inline tabs are a single 36 px row, the header is 57 px high with or without the navigation, and the brand title wraps instead of being truncated.
+
+- La navigazione dell'header passa nel menu hamburger solo quando non entra (misurata prima del paint invece di soglie fisse), i tab inline sono su un'unica riga alta 36 px, l'header è alto 57 px con o senza navigazione e il titolo del brand va a capo invece di essere troncato.
+
 - Added the shared learning-lab documentation: `docs/LEARNING_MODEL.md`, `docs/SCENARIO_STANDARD.md` and `docs/COVERAGE_MATRIX.md` (AS-IS to TO-BE migration matrix with verified baseline), plus a new evolution section in `docs/ROADMAP.md`. Documentation only; no behaviour change.
 
 - Aggiunta la documentazione comune dei laboratori: `docs/LEARNING_MODEL.md`, `docs/SCENARIO_STANDARD.md` e `docs/COVERAGE_MATRIX.md` (matrice di migrazione AS-IS → TO-BE con baseline verificata), più una nuova sezione di evoluzione in `docs/ROADMAP.md`. Solo documentazione; nessun cambio di comportamento.

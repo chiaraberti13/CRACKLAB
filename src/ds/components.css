@@ -267,6 +267,52 @@ pre {
     display: none;
   }
 }
+/* Measured collapse (set by AppHeader before paint; the breakpoints above are only the
+   first-paint fallback). `measure` lays the header out with the navigation inline and nothing
+   allowed to shrink, so the real width the navigation needs can be compared with the room. */
+.ds-header[data-fit='inline'] .ds-header-nav,
+.ds-header[data-fit='measure'] .ds-header-nav {
+  display: block;
+}
+.ds-header[data-fit='inline'] .ds-menu-btn,
+.ds-header[data-fit='measure'] .ds-menu-btn {
+  display: none;
+}
+.ds-header[data-fit='compact'] .ds-header-nav {
+  display: none;
+}
+.ds-header[data-fit='compact'] .ds-menu-btn {
+  display: inline-flex;
+}
+.ds-header[data-fit='measure'] .ds-header-inner {
+  flex-wrap: nowrap;
+}
+.ds-header[data-fit='measure'] .ds-header-nav,
+.ds-header[data-fit='measure'] .ds-brand,
+.ds-header[data-fit='measure'] .ds-header-utilities {
+  flex: none;
+}
+.ds-header[data-brand='short'] .ds-brand-sub {
+  display: none;
+}
+.ds-header[data-brand='short'] .ds-brand-title {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+/* The inline navigation is a single row of equal pills that never wraps. Its group is exactly as
+   tall as the other header controls (36px = 28 + 2 x 3 padding + 2 x 1 border), so the header has
+   the same height with or without the inline navigation. */
+.ds-header-nav .ds-tabs {
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 3px;
+}
+.ds-header-nav .ds-tab {
+  height: calc(var(--ds-header-control) - 8px);
+  min-height: 0;
+  padding: 0 10px;
+}
 /* Tool-specific header actions collapse to icon-only below sm, and become square so they
    match the hamburger exactly. */
 @media (max-width: 639.98px) {

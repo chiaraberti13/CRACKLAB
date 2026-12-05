@@ -112,6 +112,13 @@ touch screen can never leave a sticky grey hover over the selection. Action butt
 (`aria-label` or a visually hidden span), which always contains the visible word (WCAG 2.5.3). Blocks stacked in a panel are
 separated by at least 16 px (20 px in tool panels) and may never touch.
 
+**Header fit.** The inline navigation is shown only when it really fits next to the brand and the controls. `AppHeader` lays
+itself out once before paint with the navigation forced inline, compares the right edge of the controls with the container
+and, if they are pushed out, moves the navigation to the hamburger drawer (`data-fit="inline|compact"`); the `collapse`
+breakpoints are only the first-paint fallback. The group of inline tabs is exactly 36 px tall (28 px pills), like every other
+header control, so the header is 57 px high with or without the navigation. The brand is never cut by an ellipsis: if title
+or subtitle do not fit on one line, the subtitle is dropped and the title wraps (`data-brand="short"`).
+
 **Cascade rule.** The kit is imported as `@import './ds/components.css' layer(components)`. Application CSS that styles bare
 elements (`a`, `button`, `input`, headings) must live in `@layer base` (or use classes); unlayered element rules beat
 every layered class and break the shared components.
