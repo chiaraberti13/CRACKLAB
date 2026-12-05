@@ -200,10 +200,11 @@ const it: Record<StudyModuleId, StudyModule> = {
         'IP condivisi (NAT, proxy aziendali) che gonfiano i conteggi senza un attacco',
         'Un disservizio o un client mal configurato che imita la forma di un attacco',
         'Lo stuffing che riesce al primo tentativo quando la password è riusata: nessuna raffica da bloccare',
-        'Gli eventi Windows 4625 con stato 0xC0000064 indicano nomi inesistenti, non account reali; 0xC000006A è una password errata su un account esistente'
+        'Gli eventi Windows 4625 con stato 0xC0000064 indicano nomi inesistenti, non account reali; 0xC000006A è una password errata su un account esistente',
+        'Un fattore resistente al phishing (passkey/WebAuthn) non è soggetto a spraying né stuffing: non c’è una password da provare, quindi la raffica non si forma'
       ],
       correlation:
-        'I log vanno correlati con orari, user-agent e stato dei servizi; l’esito si lega alla policy (modulo Policy) e all’unicità delle password (modulo Esposizione).',
+        'I log vanno correlati con orari, user-agent e stato dei servizi; l’esito si lega alla policy (modulo Policy) e all’unicità delle password (modulo Esposizione). Dopo un sospetto, la revoca delle sessioni attive limita l’uso di credenziali già sottratte.',
       limits:
         'Il registro mostra la distribuzione degli errori, non la causa né l’identità: da soli numeri non si conclude un attacco in corso.'
     },
@@ -216,7 +217,11 @@ const it: Record<StudyModuleId, StudyModule> = {
         'Correla gli errori tra account e servizi prima di classificare',
         'Verifica orari, user-agent e stato dei servizi'
       ],
-      after: ['Richiedi o rafforza l’MFA dove possibile', 'Registra falsi positivi per tarare le soglie'],
+      after: [
+        'Richiedi o rafforza l’MFA dove possibile, preferendo fattori resistenti al phishing (passkey/WebAuthn)',
+        'Riduci la durata delle sessioni e revoca quelle attive dopo un cambio password o un sospetto',
+        'Registra falsi positivi per tarare le soglie'
+      ],
       doNot: [
         'Non concludere l’identità dell’attaccante dal solo segnale trasversale',
         'Non considerarti protetto dallo spraying con il solo blocco per account'
@@ -231,7 +236,11 @@ const it: Record<StudyModuleId, StudyModule> = {
       'event-4625',
       'event-4624',
       'logon-type',
-      'false-positive'
+      'false-positive',
+      'passkey',
+      'webauthn',
+      'phishing-resistant',
+      'session-revocation'
     ]
   },
   'time-and-cost': {
@@ -563,10 +572,11 @@ const en: Record<StudyModuleId, StudyModule> = {
         'Shared IPs (NAT, corporate proxies) that inflate counts without an attack',
         'An outage or a misconfigured client that mimics an attack’s shape',
         'Stuffing that succeeds on the first try when the password is reused: no burst to block',
-        'Windows events 4625 with status 0xC0000064 point to names that do not exist, not to real accounts; 0xC000006A is a wrong password on an existing account'
+        'Windows events 4625 with status 0xC0000064 point to names that do not exist, not to real accounts; 0xC000006A is a wrong password on an existing account',
+        'A phishing-resistant factor (passkey/WebAuthn) is not subject to spraying or stuffing: there is no password to try, so no burst forms'
       ],
       correlation:
-        'Logs should be correlated with timestamps, user agents and service status; the outcome ties to policy (Policy module) and password uniqueness (Exposure module).',
+        'Logs should be correlated with timestamps, user agents and service status; the outcome ties to policy (Policy module) and password uniqueness (Exposure module). After a suspicion, revoking active sessions limits the use of already-stolen credentials.',
       limits:
         'The log shows the distribution of failures, not their cause or identity: numbers alone do not prove an attack in progress.'
     },
@@ -579,7 +589,11 @@ const en: Record<StudyModuleId, StudyModule> = {
         'Correlate failures across accounts and services before classifying',
         'Check timestamps, user agents and service status'
       ],
-      after: ['Require or strengthen MFA where possible', 'Record false positives to tune the thresholds'],
+      after: [
+        'Require or strengthen MFA where possible, preferring phishing-resistant factors (passkey/WebAuthn)',
+        'Shorten session lifetimes and revoke active sessions after a password change or a suspicion',
+        'Record false positives to tune the thresholds'
+      ],
       doNot: [
         'Do not conclude the attacker’s identity from the cross-account signal alone',
         'Do not consider yourself protected from spraying with per-account lockout alone'
@@ -594,7 +608,11 @@ const en: Record<StudyModuleId, StudyModule> = {
       'event-4625',
       'event-4624',
       'logon-type',
-      'false-positive'
+      'false-positive',
+      'passkey',
+      'webauthn',
+      'phishing-resistant',
+      'session-revocation'
     ]
   },
   'time-and-cost': {

@@ -36,7 +36,11 @@ export const glossaryIds = [
   'event-4625',
   'event-4624',
   'logon-type',
-  'false-positive'
+  'false-positive',
+  'passkey',
+  'webauthn',
+  'phishing-resistant',
+  'session-revocation'
 ] as const;
 export type GlossaryId = (typeof glossaryIds)[number];
 
@@ -162,6 +166,26 @@ const it: Record<GlossaryId, GlossaryEntry> = {
     term: 'Falso positivo',
     definition:
       'Segnalazione che sembra un attacco ma ha una causa innocua, per esempio più utenti dietro lo stesso NAT o un servizio con credenziali scadute. Registrarli serve ad affinare le soglie.'
+  },
+  passkey: {
+    term: 'Passkey',
+    definition:
+      'Credenziale basata su crittografia a chiave pubblica (WebAuthn/FIDO2) legata al dispositivo: non c’è una password da indovinare, riusare o spruzzare. Sostituisce o affianca la password con un fattore resistente al phishing.'
+  },
+  webauthn: {
+    term: 'WebAuthn / FIDO2',
+    definition:
+      'Standard per l’autenticazione con chiave pubblica: il servizio conserva solo la chiave pubblica, il dispositivo custodisce la privata. Niente segreto condiviso da sottrarre da un database.'
+  },
+  'phishing-resistant': {
+    term: 'Resistente al phishing',
+    definition:
+      'Proprietà di un fattore (per esempio una passkey o una chiave di sicurezza) legato all’origine del servizio: non è replicabile su un sito sosia, a differenza di un codice OTP che l’utente può digitare altrove.'
+  },
+  'session-revocation': {
+    term: 'Revoca della sessione',
+    definition:
+      'Invalidazione dei token o dei cookie di sessione attivi dopo un cambio password o un sospetto di compromissione. Una durata breve e la revoca limitano l’uso di una sessione sottratta.'
   }
 };
 
@@ -280,6 +304,26 @@ const en: Record<GlossaryId, GlossaryEntry> = {
     term: 'False positive',
     definition:
       'An alert that looks like an attack but has a harmless cause, for example several users behind one NAT or a service with an expired credential. Recording them tunes the thresholds.'
+  },
+  passkey: {
+    term: 'Passkey',
+    definition:
+      'A public-key credential (WebAuthn/FIDO2) bound to the device: there is no password to guess, reuse or spray. It replaces or complements the password with a phishing-resistant factor.'
+  },
+  webauthn: {
+    term: 'WebAuthn / FIDO2',
+    definition:
+      'Standards for public-key authentication: the service stores only the public key while the device keeps the private one. No shared secret to steal from a database.'
+  },
+  'phishing-resistant': {
+    term: 'Phishing-resistant',
+    definition:
+      'A property of a factor (for example a passkey or a security key) bound to the service origin: it cannot be replayed on a lookalike site, unlike an OTP code a user can type elsewhere.'
+  },
+  'session-revocation': {
+    term: 'Session revocation',
+    definition:
+      'Invalidating active session tokens or cookies after a password change or a suspected compromise. A short lifetime and revocation limit the use of a stolen session.'
   }
 };
 
