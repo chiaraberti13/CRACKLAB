@@ -1,0 +1,536 @@
+import type { Language } from '../store';
+import { exerciseIds, type ExerciseId } from './ids';
+import type { StudyModuleId } from '../study/catalog';
+
+/**
+ * Scenario-based assessment ("Verifica" / "Assessment"). Each exercise belongs to a study
+ * module (or to the authentication-events lab), has three options and a short explanation
+ * for EVERY option, so a wrong choice teaches as much as the right one. Declaring both
+ * languages with the same types keeps them in parity; unit tests check counts, the single
+ * correct answer, module links and that every example only uses documentation ranges.
+ */
+
+export const exerciseGroups = [
+  'storage-and-salt',
+  'online-attacks',
+  'time-and-cost',
+  'breach-exposure',
+  'password-policy',
+  'incident-artifacts',
+  'auth-events'
+] as const;
+export type ExerciseGroup = (typeof exerciseGroups)[number];
+
+export { exerciseIds, type ExerciseId };
+
+/** Which guide module (or lab) each exercise reviews. */
+export const exerciseGroup: Record<ExerciseId, ExerciseGroup> = {
+  'same-hash': 'storage-and-salt',
+  'slow-kdf': 'storage-and-salt',
+  'spray-shape': 'online-attacks',
+  'lockout-limit': 'online-attacks',
+  'time-estimate': 'time-and-cost',
+  'k-anonymity': 'breach-exposure',
+  'composition-rules': 'password-policy',
+  'forced-expiry': 'password-policy',
+  'leaked-hashes': 'incident-artifacts',
+  'status-bad-password': 'auth-events',
+  'success-after-failures': 'auth-events'
+};
+
+/** Guide module a group points to (the lab group points to the online-attacks module). */
+export const groupModule: Record<ExerciseGroup, StudyModuleId> = {
+  'storage-and-salt': 'storage-and-salt',
+  'online-attacks': 'online-attacks',
+  'time-and-cost': 'time-and-cost',
+  'breach-exposure': 'breach-exposure',
+  'password-policy': 'password-policy',
+  'incident-artifacts': 'incident-artifacts',
+  'auth-events': 'online-attacks'
+};
+
+export interface Option {
+  text: string;
+  /** Why this option is right or wrong. */
+  why: string;
+}
+
+export interface Exercise {
+  scenario: string;
+  question: string;
+  options: [Option, Option, Option];
+}
+
+/** Index of the correct option, identical in both languages. */
+export const answers: Record<ExerciseId, 0 | 1 | 2> = {
+  'same-hash': 1,
+  'slow-kdf': 0,
+  'spray-shape': 2,
+  'lockout-limit': 1,
+  'time-estimate': 2,
+  'k-anonymity': 0,
+  'composition-rules': 1,
+  'forced-expiry': 2,
+  'leaked-hashes': 0,
+  'status-bad-password': 1,
+  'success-after-failures': 2
+};
+
+const it: Record<ExerciseId, Exercise> = {
+  'same-hash': {
+    scenario:
+      'In una tabella di prova due utenti, user01@corp.example e user02@corp.example, hanno lo stesso valore nel campo dell’hash.',
+    question: 'Cosa suggerisce questo dato?',
+    options: [
+      {
+        text: 'Le due password sono molto robuste.',
+        why: 'Due valori uguali non misurano la robustezza: dicono solo che l’input e il metodo di calcolo erano gli stessi.'
+      },
+      {
+        text: 'Il salt manca o è riusato, e probabilmente le password sono uguali.',
+        why: 'Corretto: con un salt unico per account due password uguali darebbero valori diversi. L’uguaglianza è il segnale da investigare.'
+      },
+      {
+        text: 'L’algoritmo è sicuro perché produce sempre lo stesso risultato.',
+        why: 'Il determinismo è una proprietà di ogni hash; per le password è proprio il salt a evitare risultati uguali tra account.'
+      }
+    ]
+  },
+  'slow-kdf': {
+    scenario: 'Un team deve scegliere come conservare le password degli utenti di un servizio.',
+    question: 'Perché si preferisce un KDF lento a un hash veloce?',
+    options: [
+      {
+        text: 'Perché moltiplica il costo di ogni singolo tentativo di chi prova a indovinare.',
+        why: 'Corretto: la lentezza (tempo e memoria) è voluta e rende costoso provare molte password.'
+      },
+      {
+        text: 'Perché l’hash veloce è matematicamente rotto.',
+        why: 'Non è questo il motivo: un hash veloce è adatto ad altri usi, ma è troppo economico da provare in massa per le password.'
+      },
+      {
+        text: 'Perché il KDF permette di recuperare la password se l’utente la dimentica.',
+        why: 'Un KDF non è reversibile e non deve esserlo: si reimposta la credenziale, non la si recupera.'
+      }
+    ]
+  },
+  'spray-shape': {
+    scenario:
+      'Nei log di prova compare un solo tentativo fallito su dodici account diversi, tutti da un indirizzo 203.0.113.40 in mezz’ora.',
+    question: 'Quale schema descrive meglio ciò che vedi?',
+    options: [
+      {
+        text: 'Un utente che ha sbagliato la password.',
+        why: 'Un utente sbaglia sul proprio account; qui gli account sono dodici.'
+      },
+      {
+        text: 'Forza bruta su un singolo account.',
+        why: 'La forza bruta concentra molti tentativi su un account; qui ce n’è uno per account.'
+      },
+      {
+        text: 'Una forma compatibile con il password spraying, da confermare con altro contesto.',
+        why: 'Corretto: un tentativo per account resta sotto le soglie di blocco. È una forma, non una prova: potrebbe essere anche un client mal configurato.'
+      }
+    ]
+  },
+  'lockout-limit': {
+    scenario:
+      'Il servizio blocca un account dopo cinque tentativi falliti. Nei log vedi un tentativo per account su centinaia di account.',
+    question: 'Il solo blocco per account basta contro questo schema?',
+    options: [
+      {
+        text: 'Sì, perché ogni account è comunque protetto.',
+        why: 'Il blocco non scatta mai: nessun account supera la soglia.'
+      },
+      {
+        text: 'No: servono un limite globale o per origine, correlazione tra account e un secondo fattore.',
+        why: 'Corretto: i contatori locali non vedono il segnale che si vede solo mettendo insieme account diversi.'
+      },
+      {
+        text: 'No, bisogna abbassare la soglia a un tentativo.',
+        why: 'Bloccare dopo un solo errore genera blocchi continui di utenti legittimi e un facile disservizio.'
+      }
+    ]
+  },
+  'time-estimate': {
+    scenario: 'Il modello di CrackLab mostra «circa 3 anni» per un insieme di ipotesi sintetiche.',
+    question: 'Come va letta questa cifra?',
+    options: [
+      {
+        text: 'Come il tempo reale che servirà a un attaccante.',
+        why: 'Non è una previsione: dipende da hardware, algoritmo e ipotesi che l’attaccante può non rispettare.'
+      },
+      {
+        text: 'Come una garanzia di sicurezza per tre anni.',
+        why: 'Nessuna garanzia: una password esposta o riusata può cadere subito.'
+      },
+      {
+        text: 'Come un ordine di grandezza, valido solo nelle ipotesi dichiarate.',
+        why: 'Corretto: il modello confronta scenari, non predice eventi.'
+      }
+    ]
+  },
+  'k-anonymity': {
+    scenario: 'Un servizio facoltativo controlla se un esempio compare in una raccolta di password esposte.',
+    question: 'Cosa viene inviato con la k-anonymity?',
+    options: [
+      {
+        text: 'Solo i primi cinque caratteri dell’hash SHA-1, senza la password.',
+        why: 'Corretto: il servizio restituisce molti suffissi e il confronto avviene sul dispositivo.'
+      },
+      { text: 'La password in chiaro, in HTTPS.', why: 'La password non lascia mai il dispositivo.' },
+      {
+        text: 'L’hash completo, così il servizio risponde subito.',
+        why: 'L’hash completo identificherebbe la password; il protocollo invia solo un prefisso.'
+      }
+    ]
+  },
+  'composition-rules': {
+    scenario: 'Una policy impone maiuscole, numeri e simboli ma accetta «Password1!».',
+    question: 'Cosa indica NIST SP 800-63B sulle regole di composizione?',
+    options: [
+      { text: 'Sono obbligatorie per tutti i sistemi.', why: 'Il documento sconsiglia di imporle.' },
+      {
+        text: 'Sconsiglia di imporle; è preferibile la lunghezza insieme a un controllo con blocklist.',
+        why: 'Corretto: le regole di composizione spingono verso schemi prevedibili come «Password1!».'
+      },
+      { text: 'La lunghezza è irrilevante.', why: 'La lunghezza è invece uno dei fattori principali.' }
+    ]
+  },
+  'forced-expiry': {
+    scenario: 'Una policy obbliga tutti a cambiare password ogni 60 giorni.',
+    question: 'Cosa raccomanda NIST SP 800-63B?',
+    options: [
+      {
+        text: 'Il cambio periodico è il controllo più efficace.',
+        why: 'Spesso porta a varianti prevedibili della stessa password.'
+      },
+      {
+        text: 'Imporre il cambio ogni mese per le password forti.',
+        why: 'Non è indicato: aumenta il carico senza un beneficio dimostrato.'
+      },
+      {
+        text: 'Chiedere il cambio quando c’è evidenza di compromissione, non a intervalli fissi.',
+        why: 'Corretto: il cambio si richiede in base a un’evidenza, non per calendario.'
+      }
+    ]
+  },
+  'leaked-hashes': {
+    scenario: 'In un log di prova trovi per errore una colonna di hash di password di un sistema interno.',
+    question: 'Qual è la risposta professionale?',
+    options: [
+      {
+        text: 'Trattarlo come incidente: contenere, ruotare le credenziali, analizzare, senza tentare di recuperare le password.',
+        why: 'Corretto: provare a recuperarle amplia l’esposizione e non è nel mandato.'
+      },
+      {
+        text: 'Provare a recuperarle per capire quali sono deboli.',
+        why: 'Recuperare password da hash di terzi non è ciò che fa CrackLab né una pratica difensiva appropriata qui.'
+      },
+      {
+        text: 'Ignorarlo perché sono solo hash.',
+        why: 'Gli hash, soprattutto se deboli, restano un’esposizione da gestire.'
+      }
+    ]
+  },
+  'status-bad-password': {
+    scenario: 'Un evento 4625 sintetico riporta lo stato 0xC000006A per user01@corp.example.',
+    question: 'Cosa significa quello stato?',
+    options: [
+      { text: 'L’account è stato bloccato.', why: 'Il blocco è un altro stato (0xC0000234).' },
+      {
+        text: 'Password errata per un account esistente.',
+        why: 'Corretto: 0xC000006A indica password errata; 0xC0000064 indicherebbe un utente inesistente.'
+      },
+      { text: 'L’accesso è riuscito con un secondo fattore.', why: 'Un 4625 è sempre un accesso fallito.' }
+    ]
+  },
+  'success-after-failures': {
+    scenario:
+      'Dopo quaranta eventi 4625 su user07@corp.example da 203.0.113.40 compare un 4624 di tipo rete dalla stessa origine.',
+    question: 'Cosa puoi affermare?',
+    options: [
+      {
+        text: 'L’account è sicuramente compromesso.',
+        why: 'Non è dimostrato: serve altra evidenza (origine nota, MFA, attività successiva).'
+      },
+      {
+        text: 'Non c’è nulla da verificare.',
+        why: 'Il successo dopo molti fallimenti è un segnale che merita verifica.'
+      },
+      {
+        text: 'È compatibile con un tentativo riuscito, ma va verificato con altre evidenze prima di concludere.',
+        why: 'Corretto: l’evento non prova la compromissione; servono contesto e conferme.'
+      }
+    ]
+  }
+};
+
+const en: Record<ExerciseId, Exercise> = {
+  'same-hash': {
+    scenario:
+      'In a sample table, two users, user01@corp.example and user02@corp.example, have the same value in the hash field.',
+    question: 'What does this suggest?',
+    options: [
+      {
+        text: 'The two passwords are very strong.',
+        why: 'Equal values do not measure strength: they only say that the input and the method were the same.'
+      },
+      {
+        text: 'The salt is missing or reused, and the passwords are probably identical.',
+        why: 'Correct: with a unique salt per account, identical passwords would give different values. The equality is the signal to investigate.'
+      },
+      {
+        text: 'The algorithm is secure because it always gives the same result.',
+        why: 'Determinism is a property of every hash; for passwords the salt is precisely what avoids equal results across accounts.'
+      }
+    ]
+  },
+  'slow-kdf': {
+    scenario: 'A team has to choose how to store the passwords of a service’s users.',
+    question: 'Why prefer a slow KDF to a fast hash?',
+    options: [
+      {
+        text: 'Because it multiplies the cost of every single guess.',
+        why: 'Correct: slowness (time and memory) is intentional and makes trying many passwords expensive.'
+      },
+      {
+        text: 'Because the fast hash is mathematically broken.',
+        why: 'That is not the reason: a fast hash suits other uses, but is too cheap to try at scale for passwords.'
+      },
+      {
+        text: 'Because a KDF lets you recover the password if the user forgets it.',
+        why: 'A KDF is not reversible and must not be: you reset the credential, you do not recover it.'
+      }
+    ]
+  },
+  'spray-shape': {
+    scenario:
+      'In the sample logs there is one failed attempt on each of twelve different accounts, all from 203.0.113.40 within half an hour.',
+    question: 'Which pattern best describes what you see?',
+    options: [
+      {
+        text: 'A user who mistyped the password.',
+        why: 'A user mistypes on their own account; here there are twelve accounts.'
+      },
+      {
+        text: 'Brute force on a single account.',
+        why: 'Brute force concentrates many attempts on one account; here there is one per account.'
+      },
+      {
+        text: 'A shape compatible with password spraying, to be confirmed with more context.',
+        why: 'Correct: one attempt per account stays under lockout thresholds. It is a shape, not proof: it could also be a misconfigured client.'
+      }
+    ]
+  },
+  'lockout-limit': {
+    scenario:
+      'The service locks an account after five failed attempts. In the logs you see one attempt per account across hundreds of accounts.',
+    question: 'Is per-account lockout alone enough against this pattern?',
+    options: [
+      {
+        text: 'Yes, because every account is protected anyway.',
+        why: 'The lockout never fires: no account crosses the threshold.'
+      },
+      {
+        text: 'No: you need a global or per-source cap, correlation across accounts and a second factor.',
+        why: 'Correct: local counters do not see the signal you only get by putting different accounts together.'
+      },
+      {
+        text: 'No, the threshold must be lowered to one attempt.',
+        why: 'Locking after a single error causes constant lockouts of legitimate users and an easy denial of service.'
+      }
+    ]
+  },
+  'time-estimate': {
+    scenario: 'CrackLab’s model shows “about 3 years” for a set of synthetic assumptions.',
+    question: 'How should this figure be read?',
+    options: [
+      {
+        text: 'As the real time an attacker will need.',
+        why: 'It is not a prediction: it depends on hardware, algorithm and assumptions an attacker may not respect.'
+      },
+      {
+        text: 'As a security guarantee for three years.',
+        why: 'No guarantee: an exposed or reused password can fall immediately.'
+      },
+      {
+        text: 'As an order of magnitude, valid only under the stated assumptions.',
+        why: 'Correct: the model compares scenarios, it does not predict events.'
+      }
+    ]
+  },
+  'k-anonymity': {
+    scenario: 'An optional service checks whether a sample appears in a collection of exposed passwords.',
+    question: 'What is sent with k-anonymity?',
+    options: [
+      {
+        text: 'Only the first five characters of the SHA-1 hash, never the password.',
+        why: 'Correct: the service returns many suffixes and the comparison happens on the device.'
+      },
+      { text: 'The plaintext password, over HTTPS.', why: 'The password never leaves the device.' },
+      {
+        text: 'The full hash, so the service can answer immediately.',
+        why: 'The full hash would identify the password; the protocol sends only a prefix.'
+      }
+    ]
+  },
+  'composition-rules': {
+    scenario: 'A policy requires uppercase, digits and symbols but accepts “Password1!”.',
+    question: 'What does NIST SP 800-63B say about composition rules?',
+    options: [
+      { text: 'They are mandatory for every system.', why: 'The document advises against imposing them.' },
+      {
+        text: 'It advises against imposing them; prefer length together with a blocklist check.',
+        why: 'Correct: composition rules push people toward predictable patterns like “Password1!”.'
+      },
+      { text: 'Length is irrelevant.', why: 'Length is in fact one of the main factors.' }
+    ]
+  },
+  'forced-expiry': {
+    scenario: 'A policy forces everyone to change their password every 60 days.',
+    question: 'What does NIST SP 800-63B recommend?',
+    options: [
+      {
+        text: 'Periodic change is the most effective control.',
+        why: 'It often leads to predictable variants of the same password.'
+      },
+      {
+        text: 'Force a monthly change for strong passwords.',
+        why: 'Not advised: it adds burden without a demonstrated benefit.'
+      },
+      {
+        text: 'Ask for a change when there is evidence of compromise, not at fixed intervals.',
+        why: 'Correct: change is triggered by evidence, not by the calendar.'
+      }
+    ]
+  },
+  'leaked-hashes': {
+    scenario: 'In a sample log you accidentally find a column of password hashes from an internal system.',
+    question: 'What is the professional response?',
+    options: [
+      {
+        text: 'Treat it as an incident: contain, rotate credentials, analyse, without trying to recover the passwords.',
+        why: 'Correct: trying to recover them widens the exposure and is outside the mandate.'
+      },
+      {
+        text: 'Try to recover them to see which are weak.',
+        why: 'Recovering passwords from third-party hashes is not what CrackLab does nor an appropriate defensive practice here.'
+      },
+      {
+        text: 'Ignore it because they are only hashes.',
+        why: 'Hashes, especially weak ones, remain an exposure to handle.'
+      }
+    ]
+  },
+  'status-bad-password': {
+    scenario: 'A synthetic 4625 event shows status 0xC000006A for user01@corp.example.',
+    question: 'What does that status mean?',
+    options: [
+      { text: 'The account was locked out.', why: 'Lockout is a different status (0xC0000234).' },
+      {
+        text: 'Wrong password for an existing account.',
+        why: 'Correct: 0xC000006A means wrong password; 0xC0000064 would mean the user does not exist.'
+      },
+      { text: 'The logon succeeded with a second factor.', why: 'A 4625 is always a failed logon.' }
+    ]
+  },
+  'success-after-failures': {
+    scenario:
+      'After forty 4625 events on user07@corp.example from 203.0.113.40, a network-type 4624 appears from the same source.',
+    question: 'What can you state?',
+    options: [
+      {
+        text: 'The account is certainly compromised.',
+        why: 'It is not proven: you need more evidence (known source, MFA, later activity).'
+      },
+      { text: 'There is nothing to check.', why: 'A success after many failures is a signal worth checking.' },
+      {
+        text: 'It is compatible with a successful attempt, but it must be checked with other evidence before concluding.',
+        why: 'Correct: the event does not prove a compromise; context and confirmation are needed.'
+      }
+    ]
+  }
+};
+
+export const exercises: Record<Language, Record<ExerciseId, Exercise>> = { it, en };
+
+export interface AssessmentUi {
+  title: string;
+  intro: string;
+  syntheticNote: string;
+  groupNames: Record<ExerciseGroup, string>;
+  answerButton: string;
+  correct: string;
+  wrong: string;
+  explanationsTitle: string;
+  yourChoice: string;
+  reviewTitle: string;
+  reviewEmpty: string;
+  reviewIntro: string;
+  resetButton: string;
+  resetNote: string;
+  progress: (done: number, total: number, correct: number) => string;
+  openGuide: string;
+  storageNote: string;
+}
+
+export const assessmentUi: Record<Language, AssessmentUi> = {
+  it: {
+    title: 'Verifica',
+    intro:
+      'Esercizi basati su scenari con dati sintetici. Scegli una risposta: ogni opzione ha una spiegazione, e gli errori finiscono nella lista di ripasso.',
+    syntheticNote: 'Scenari e dati sintetici: nessun sistema reale, nessuna password reale.',
+    groupNames: {
+      'storage-and-salt': 'Hash, salt e KDF',
+      'online-attacks': 'Attacchi online',
+      'time-and-cost': 'Tempo e costo',
+      'breach-exposure': 'Esposizione',
+      'password-policy': 'Password policy',
+      'incident-artifacts': 'Artefatti di incidente',
+      'auth-events': 'Eventi di autenticazione'
+    },
+    answerButton: 'Rispondi',
+    correct: 'Risposta corretta.',
+    wrong: 'Risposta non corretta.',
+    explanationsTitle: 'Spiegazione di ogni opzione',
+    yourChoice: 'La tua scelta',
+    reviewTitle: 'Ripasso',
+    reviewEmpty: 'Nessun esercizio da ripassare: le risposte sbagliate compaiono qui.',
+    reviewIntro: 'Esercizi con risposta errata più recente:',
+    resetButton: 'Azzera',
+    resetNote: 'Azzera i progressi di questa pagina',
+    progress: (done, total, correct) => `${done} di ${total} svolti · ${correct} corretti`,
+    openGuide: 'Apri la guida',
+    storageNote:
+      'In locale si salvano solo l’id dell’esercizio, l’esito e il giorno. Nessuna risposta libera, nessun dato personale.'
+  },
+  en: {
+    title: 'Assessment',
+    intro:
+      'Scenario-based exercises on synthetic data. Pick an answer: every option is explained, and mistakes land in the review list.',
+    syntheticNote: 'Synthetic scenarios and data: no real system, no real password.',
+    groupNames: {
+      'storage-and-salt': 'Hash, salt and KDF',
+      'online-attacks': 'Online attacks',
+      'time-and-cost': 'Time and cost',
+      'breach-exposure': 'Exposure',
+      'password-policy': 'Password policy',
+      'incident-artifacts': 'Incident artifacts',
+      'auth-events': 'Authentication events'
+    },
+    answerButton: 'Answer',
+    correct: 'Correct answer.',
+    wrong: 'Incorrect answer.',
+    explanationsTitle: 'Explanation of every option',
+    yourChoice: 'Your choice',
+    reviewTitle: 'Review',
+    reviewEmpty: 'Nothing to review: wrong answers appear here.',
+    reviewIntro: 'Exercises most recently answered wrongly:',
+    resetButton: 'Reset',
+    resetNote: 'Reset the progress of this page',
+    progress: (done, total, correct) => `${done} of ${total} done · ${correct} correct`,
+    openGuide: 'Open the guide',
+    storageNote: 'Only the exercise id, the outcome and the day are stored locally. No free text, no personal data.'
+  }
+};

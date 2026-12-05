@@ -4,7 +4,8 @@ import { useStore } from './store';
 
 describe('store', () => {
   beforeEach(() => {
-    useStore.setState({ sample: '', language: 'it', scenario: 'central' });
+    useStore.setState({ sample: '', language: 'it', scenario: 'central', assessment: {} });
+    localStorage.clear();
   });
 
   it('updates the in-memory sample and clears it', () => {
@@ -25,7 +26,7 @@ describe('store', () => {
     useStore.getState().setLanguage('en');
     useStore.getState().setScenario('aggressive');
     const persisted = JSON.parse(localStorage.getItem('cracklab:prefs') ?? '{}');
-    expect(persisted.state).toEqual({ language: 'en', scenario: 'aggressive' });
+    expect(persisted.state).toEqual({ language: 'en', scenario: 'aggressive', assessment: {} });
   });
 
   it('rehydrates only valid preferences and preserves transient state and actions', async () => {
@@ -41,6 +42,40 @@ describe('store', () => {
 
     expect(useStore.getState()).toMatchObject({ language: 'en', scenario: 'central', sample: '' });
     expect(useStore.getState().clearAll).toBeTypeOf('function');
+  });
+
+  it('stores assessment progress as id, outcome and day only', () => {
+    useStore.getState().recordAnswer('same-hash', false);
+    useStore.getState().recordAnswer('slow-kdf', true);
+    const { assessment } = JSON.parse(localStorage.getItem('cracklab:prefs') ?? '{}').state;
+    expect(Object.keys(assessment).sort()).toEqual(['same-hash', 'slow-kdf']);
+    for (const entry of Object.values(assessment) as { correct: boolean; at: string }[]) {
+      expect(Object.keys(entry).sort()).toEqual(['at', 'correct']);
+      expect(entry.at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+    useStore.getState().resetAssessment();
+    expect(useStore.getState().assessment).toEqual({});
+  });
+
+  it('drops malformed or unknown assessment entries on rehydrate', async () => {
+    localStorage.setItem(
+      'cracklab:prefs',
+      JSON.stringify({
+        state: {
+          language: 'it',
+          scenario: 'central',
+          assessment: {
+            'same-hash': { correct: true, at: '2026-12-05' },
+            'slow-kdf': { correct: 'yes', at: '2026-12-05' },
+            unknown: { correct: true, at: '2026-12-05' },
+            'spray-shape': { correct: true, at: 'not-a-date', note: 'x' }
+          }
+        },
+        version: 1
+      })
+    );
+    await useStore.persist.rehydrate();
+    expect(useStore.getState().assessment).toEqual({ 'same-hash': { correct: true, at: '2026-12-05' } });
   });
 
   it('keeps the current session usable when storage throws', async () => {

@@ -27,7 +27,7 @@ test('the index lists every study module and links to the matching module page',
 
   const first = studyModules.it[studyModuleIds[0]];
   await page.getByRole('link', { name: first.title }).click();
-  await expect(page).toHaveURL('/studia/' + studyModuleIds[0] + '/');
+  await expect(page).toHaveURL('/guida/' + studyModuleIds[0] + '/');
   await expect(page).toHaveTitle(first.title + ' · CrackLab');
 });
 
@@ -82,12 +82,12 @@ test('theory and practice link to each other in both directions', async ({ page 
 
   // Simulation → back to the study module.
   await page.getByRole('link', { name: simulateUi.it.openStudy }).click();
-  await expect(page).toHaveURL('/studia/storage-and-salt/');
+  await expect(page).toHaveURL('/guida/storage-and-salt/');
   await expect(page.getByRole('heading', { name: studyModules.it['storage-and-salt'].title })).toBeVisible();
 
   // Module → index.
   await page.getByRole('link', { name: ui.backToIndex }).first().click();
-  await expect(page).toHaveURL('/studia/');
+  await expect(page).toHaveURL('/guida/');
 });
 
 test('the language toggle switches the study path', async ({ page }) => {
@@ -96,7 +96,7 @@ test('the language toggle switches the study path', async ({ page }) => {
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.getByRole('heading', { name: studyUi.en.title, level: 2 })).toBeVisible();
   await page.getByRole('link', { name: studyModules.en['online-attacks'].title }).click();
-  await expect(page).toHaveURL('/studia/online-attacks/');
+  await expect(page).toHaveURL('/guida/online-attacks/');
   await expect(page).toHaveTitle(studyModules.en['online-attacks'].title + ' · CrackLab');
 });
 

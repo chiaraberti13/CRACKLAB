@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { studyModuleIds } from '../study/catalog';
+import { answers, assessmentUi, exerciseGroup, exerciseGroups, exerciseIds, exercises, groupModule } from './catalog';
+
+const languages = ['it', 'en'] as const;
+
+describe('assessment catalog', () => {
+  it('defines every exercise in both languages with three explained options', () => {
+    for (const language of languages) {
+      expect(Object.keys(exercises[language]).sort()).toEqual([...exerciseIds].sort());
+      for (const id of exerciseIds) {
+        const exercise = exercises[language][id];
+        expect(exercise.scenario.trim().length).toBeGreaterThan(20);
+        expect(exercise.question.trim().length).toBeGreaterThan(5);
+        expect(exercise.options).toHaveLength(3);
+        for (const option of exercise.options) {
+          expect(option.text.trim().length).toBeGreaterThan(5);
+          expect(option.why.trim().length).toBeGreaterThan(10);
+        }
+      }
+    }
+  });
+
+  it('has exactly one correct option per exercise, identical across languages', () => {
+    for (const id of exerciseIds) expect([0, 1, 2]).toContain(answers[id]);
+    // The correct answer is never systematically the first option.
+    expect(new Set(exerciseIds.map((id) => answers[id])).size).toBe(3);
+  });
+
+  it('links each exercise to a known group and each group to a guide module', () => {
+    for (const id of exerciseIds) expect(exerciseGroups).toContain(exerciseGroup[id]);
+    for (const group of exerciseGroups) expect(studyModuleIds).toContain(groupModule[group]);
+    // Every group has at least one exercise and a localized name.
+    for (const group of exerciseGroups) {
+      expect(exerciseIds.some((id) => exerciseGroup[id] === group)).toBe(true);
+      for (const language of languages) expect(assessmentUi[language].groupNames[group].length).toBeGreaterThan(2);
+    }
+  });
+
+  it('only uses documentation ranges and .example domains in scenarios', () => {
+    const text = languages.flatMap((l) => exerciseIds.map((id) => exercises[l][id].scenario)).join(' ');
+    const ips = text.match(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g) ?? [];
+    for (const ip of ips) expect(ip).toMatch(/^(192\.0\.2|198\.51\.100|203\.0\.113)\./);
+    const emails = text.match(/[\w.]+@[\w.]+/g) ?? [];
+    for (const email of emails) expect(email.replace(/\.+$/, '')).toMatch(/\.example$/);
+  });
+
+  it('keeps the UI catalog identical across languages', () => {
+    const keys = (o: unknown, prefix = ''): string[] =>
+      typeof o === 'object' && o !== null
+        ? Object.entries(o).flatMap(([k, v]) => (typeof v === 'function' ? [prefix + k] : keys(v, prefix + k + '.')))
+        : [prefix];
+    expect(keys(assessmentUi.en).sort()).toEqual(keys(assessmentUi.it).sort());
+    expect(assessmentUi.it.progress(1, 11, 1)).toContain('11');
+  });
+});

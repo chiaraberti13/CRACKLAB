@@ -296,7 +296,7 @@ code should prefer `--ds-*` tokens and `.ds-*` components over palette utilities
 
 - **Semantic colour.** Attack = red (`--color-attack`), defence = bronze/gold (`--color-defense`), assumption = neutral grey (`--color-assumption`); the historical tokens in `src/index.css` are aliases of `--ds-*`. Colour is never the only carrier: every state also has text and/or an icon.
 - **Code surface.** `--color-code-bg/ink/muted` stay dark in both themes.
-- **Header.** Brand mark (cracking hourglass), the four paths Try / Understand / Design / Simulate / Study as links (`navVariant="links"`, collapse `md` = 768 px), IT/EN, theme, hamburger. Path routes are real URLs (`/`, `/capisci/`, …), the drawer closes on navigation.
+- **Header.** Brand mark (cracking hourglass), the seven sections Overview / Guide / Tools / Labs / Simulations / Glossary / Assessment as links (`navVariant="links"`, measured collapse), IT/EN, theme, hamburger. Section routes are real URLs (`/`, `/laboratori/`, …; the previous `/capisci/` etc. are aliases), the drawer closes on navigation.
 - **Honesty in data display.** Numbers are orders of magnitude, never false-precision figures, and each carries a provenance badge `measured` / `derived` / `assumption`.
 - **Persistence.** Language lives in `cracklab:prefs`; the theme moved to `ds-theme` (legacy value migrated once by `readLegacyTheme()`).
 
@@ -404,7 +404,7 @@ inglese sono equivalenti: ogni stringa esiste in entrambi i cataloghi e i nomi d
 
 - **Colore semantico.** Attacco = rosso (`--color-attack`), difesa = bronzo/oro (`--color-defense`), ipotesi = grigio neutro (`--color-assumption`); i token storici in `src/index.css` sono alias di `--ds-*`. Il colore non è mai l'unico veicolo: ogni stato ha anche testo e/o icona.
 - **Superficie del codice.** `--color-code-bg/ink/muted` restano scuri in entrambi i temi.
-- **Header.** Marchio (clessidra del cracking), percorsi Prova / Capisci / Progetta / Simula / Studia come link (`navVariant="links"`, collasso `md` = 768 px), IT/EN, tema, hamburger. I percorsi sono URL reali (`/`, `/capisci/`, …) e il drawer si chiude alla navigazione.
+- **Header.** Marchio (clessidra del cracking), sette sezioni Panoramica / Guida / Strumenti / Laboratori / Simulazioni / Glossario / Verifica come link (`navVariant="links"`, collasso misurato), IT/EN, tema, hamburger. Le sezioni sono URL reali (`/`, `/laboratori/`, …; i vecchi `/capisci/` ecc. sono alias) e il drawer si chiude alla navigazione.
 - **Onestà nei dati.** Numeri per ordine di grandezza, mai a falsa precisione, con etichetta di provenienza `misurato` / `derivato` / `ipotesi`.
 - **Persistenza.** La lingua è in `cracklab:prefs`; il tema è passato a `ds-theme` (valore precedente migrato una volta da `readLegacyTheme()`).
 

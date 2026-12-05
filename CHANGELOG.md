@@ -6,6 +6,10 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ## [Unreleased]
 
+- Navigation is now organised in seven sections (Overview, Guide, Tools, Labs, Simulations, Glossary, Assessment) with canonical paths (`/guida/`, `/strumenti/`, `/laboratori/`, `/simula/`, `/glossario/`, `/verifica/`); the previous paths `/prova/`, `/capisci/`, `/progetta/` and `/studia/` keep working as tested aliases and stay pre-rendered offline. Added the Authentication Event Viewer lab (synthetic 4625/4624 events, deterministic engine, six-part feedback), a glossary page and an assessment with review. Synthetic data and local processing only.
+
+- La navigazione è ora organizzata in sette sezioni (Panoramica, Guida, Strumenti, Laboratori, Simulazioni, Glossario, Verifica) con percorsi canonici (`/guida/`, `/strumenti/`, `/laboratori/`, `/simula/`, `/glossario/`, `/verifica/`); i percorsi precedenti `/prova/`, `/capisci/`, `/progetta/` e `/studia/` continuano a funzionare come alias testati e restano pre-renderizzati offline. Aggiunti il laboratorio Visualizzatore di eventi di autenticazione (eventi 4625/4624 sintetici, motore deterministico, feedback in sei parti), una pagina Glossario e una Verifica con ripasso. Solo dati sintetici ed elaborazione locale.
+
 - Header navigation now collapses into the hamburger drawer only when it does not fit (measured before paint instead of fixed breakpoints), inline tabs are a single 36 px row, the header is 57 px high with or without the navigation, and the brand title wraps instead of being truncated.
 
 - La navigazione dell'header passa nel menu hamburger solo quando non entra (misurata prima del paint invece di soglie fisse), i tab inline sono su un'unica riga alta 36 px, l'header è alto 57 px con o senza navigazione e il titolo del brand va a capo invece di essere troncato.

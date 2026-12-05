@@ -489,7 +489,7 @@ function ScenarioView({ id, language }: { id: ScenarioId; language: Language }) 
     <>
       <nav className="panel flex flex-wrap gap-x-6 gap-y-2" aria-label={ui.title}>
         <a href="/simula/">{ui.backToIndex}</a>
-        <a href={'/studia/' + studyModuleFor[id] + '/'}>{ui.openStudy}</a>
+        <a href={'/guida/' + studyModuleFor[id] + '/'}>{ui.openStudy}</a>
       </nav>
       <article className="panel">
         <div role="note" className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense">

@@ -1,5 +1,14 @@
 import { lazy, Suspense, useEffect, useId } from 'react';
-import { BookOpen, FlaskConical, GraduationCap, PencilRuler, Play, type LucideIcon } from 'lucide-react';
+import {
+  ClipboardCheck,
+  FlaskConical,
+  GraduationCap,
+  LayoutDashboard,
+  Library,
+  PencilRuler,
+  TestTube,
+  type LucideIcon
+} from 'lucide-react';
 import { AppHeader } from './ds';
 import { SampleResult } from './components/SampleResult';
 import { useCatalog } from './i18n';
@@ -8,6 +17,7 @@ import type { Scenario } from './model/types';
 import { MAX_SAMPLE_LENGTH } from './strength/limits';
 import { applyPreferences } from './preferences';
 import { useStore } from './store';
+import { hrefFor, parsePath, SECTIONS, type Section } from './navigation';
 
 // Brand mark: the cracking hourglass (time and cost — the app's core metaphor),
 // white on the shared primary tile (.ds-brand-mark), with one grain of defender sand.
@@ -32,16 +42,22 @@ const Learn = lazy(() => import('./components/Learn').then(({ Learn }) => ({ def
 const Design = lazy(() => import('./components/Design').then(({ Design }) => ({ default: Design })));
 const Simulate = lazy(() => import('./components/Simulate').then(({ Simulate }) => ({ default: Simulate })));
 const Study = lazy(() => import('./components/Study').then(({ Study }) => ({ default: Study })));
+const GlossaryPage = lazy(() =>
+  import('./components/GlossaryPage').then(({ GlossaryPage }) => ({ default: GlossaryPage }))
+);
+const Assessment = lazy(() => import('./components/Assessment').then(({ Assessment }) => ({ default: Assessment })));
 const BreachCheck = lazy(() =>
   import('./components/BreachCheck').then(({ BreachCheck }) => ({ default: BreachCheck }))
 );
 
-const PATH_ICONS: Record<string, LucideIcon> = {
-  '': Play,
-  capisci: BookOpen,
-  progetta: PencilRuler,
-  simula: FlaskConical,
-  studia: GraduationCap
+const SECTION_ICONS: Record<Section, LucideIcon> = {
+  overview: LayoutDashboard,
+  guide: GraduationCap,
+  tools: PencilRuler,
+  labs: TestTube,
+  simulate: FlaskConical,
+  glossary: Library,
+  assessment: ClipboardCheck
 };
 
 export default function App() {
@@ -56,32 +72,36 @@ export default function App() {
   useEffect(() => {
     applyPreferences(language);
   }, [language]);
-  const section = location.pathname.split('/')[1];
+  const { page } = parsePath(location.pathname);
   const t = useCatalog(language);
-  const pageTitle = section === 'progetta' ? t.navigation.designTitle : t.pageTitle;
+  const pageTitle = page === 'tools' ? t.navigation.designTitle : t.pageTitle;
   useEffect(() => {
-    // Learn and Simulate set their own document title from the active lesson/scenario.
-    if (section === 'capisci' || section === 'simula' || section === 'studia') return;
-    document.title = section === 'hibp' ? 'Pwned Passwords · CrackLab' : pageTitle;
-  }, [section, pageTitle]);
+    // These pages set their own document title from the active lesson, scenario or module.
+    if (page === 'labs' || page === 'simulate' || page === 'guide' || page === 'glossary' || page === 'assessment')
+      return;
+    document.title = page === 'hibp' ? 'Pwned Passwords · CrackLab' : pageTitle;
+  }, [page, pageTitle]);
   const inputId = useId();
 
-  const paths: [string, string][] = [
-    ['', t.navigation.try],
-    ['capisci', t.navigation.learn],
-    ['progetta', t.navigation.design],
-    ['simula', t.navigation.simulate],
-    ['studia', t.navigation.study]
-  ];
+  const sectionLabels: Record<Section, string> = {
+    overview: t.navigation.overview,
+    guide: t.navigation.guide,
+    tools: t.navigation.tools,
+    labs: t.navigation.labs,
+    simulate: t.navigation.simulations,
+    glossary: t.navigation.glossary,
+    assessment: t.navigation.assessment
+  };
 
   // Plain-language guide to the paths, shown on the home screen so a first-time
   // visitor grasps what the app does — and where to go — at a glance.
-  const guide: [string, string, string][] = [
-    ['', t.navigation.try, t.howItWorks.try],
-    ['capisci', t.navigation.learn, t.howItWorks.learn],
-    ['progetta', t.navigation.design, t.howItWorks.design],
-    ['simula', t.navigation.simulate, t.howItWorks.simulate],
-    ['studia', t.navigation.study, t.howItWorks.study]
+  const guide: [Section, string][] = [
+    ['guide', t.howItWorks.study],
+    ['tools', t.howItWorks.design],
+    ['labs', t.howItWorks.learn],
+    ['simulate', t.howItWorks.simulate],
+    ['glossary', t.howItWorks.glossary],
+    ['assessment', t.howItWorks.assessment]
   ];
 
   return (
@@ -97,12 +117,12 @@ export default function App() {
         lang={language}
         onLangChange={setLanguage}
         brand={{ mark: <BrandMark />, title: t.appName, href: '/', ariaLabel: t.appName }}
-        items={paths.map(([path, label]) => ({
-          id: path || 'try',
-          icon: PATH_ICONS[path],
-          label,
-          href: '/' + path + (path ? '/' : ''),
-          current: section === path
+        items={SECTIONS.map((id) => ({
+          id,
+          icon: SECTION_ICONS[id],
+          label: sectionLabels[id],
+          href: hrefFor(id),
+          current: page === id
         }))}
         navLabel={t.navigation.label}
         collapse="md"
@@ -112,11 +132,7 @@ export default function App() {
         <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
         <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
 
-        {section === 'hibp' ||
-        section === 'capisci' ||
-        section === 'progetta' ||
-        section === 'simula' ||
-        section === 'studia' ? (
+        {page !== 'overview' && page !== 'unknown' ? (
           <Suspense
             fallback={
               <p role="status" className="mt-6 text-ink-secondary">
@@ -124,14 +140,18 @@ export default function App() {
               </p>
             }
           >
-            {section === 'hibp' ? (
+            {page === 'hibp' ? (
               <BreachCheck language={language} />
-            ) : section === 'capisci' ? (
+            ) : page === 'labs' ? (
               <Learn language={language} />
-            ) : section === 'simula' ? (
+            ) : page === 'simulate' ? (
               <Simulate language={language} />
-            ) : section === 'studia' ? (
+            ) : page === 'guide' ? (
               <Study language={language} />
+            ) : page === 'glossary' ? (
+              <GlossaryPage language={language} />
+            ) : page === 'assessment' ? (
+              <Assessment language={language} />
             ) : (
               <Design language={language} />
             )}
@@ -143,14 +163,14 @@ export default function App() {
                 {t.howItWorks.title}
               </h2>
               <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-                {guide.map(([path, name, body]) => (
-                  <li key={path}>
+                {guide.map(([id, body]) => (
+                  <li key={id}>
                     <a
-                      href={'/' + path + (path ? '/' : '')}
-                      aria-current={section === path ? 'page' : undefined}
+                      href={hrefFor(id)}
+                      aria-current={page === id ? 'page' : undefined}
                       className="flex h-full flex-col rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent aria-[current=page]:border-accent"
                     >
-                      <span className="font-semibold text-ink-primary">{name}</span>
+                      <span className="font-semibold text-ink-primary">{sectionLabels[id]}</span>
                       <span className="mt-1 text-sm text-ink-secondary">{body}</span>
                     </a>
                   </li>

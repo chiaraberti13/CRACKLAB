@@ -10,15 +10,29 @@ import { studyModules, studyModuleIds } from '../src/study/catalog.ts';
 const root = new URL('../dist/', import.meta.url);
 const shell = await readFile(new URL('index.html', root), 'utf8');
 const routes = [
-  ['capisci', 'Esperimenti guidati', 'Prevedi il risultato e confronta le difese.'],
-  ['progetta', 'Laboratorio sviluppatori', 'Misura il costo delle verifiche sul tuo dispositivo.'],
+  ['guida', 'Guida', 'Teoria a due livelli collegata alle simulazioni, con checklist.'],
+  ['strumenti', 'Strumenti', 'Misura il costo delle verifiche sul tuo dispositivo e progetta una policy.'],
+  ['laboratori', 'Laboratori', 'Esperimenti guidati e visualizzatore di eventi di autenticazione sintetici.'],
   ['simula', 'Simulazioni pratiche', 'Prova casi realistici su dati sintetici e impara cosa non puoi concludere.'],
-  ['studia', 'Guida allo studio', 'Teoria a due livelli collegata alle simulazioni, con glossario e checklist.'],
+  ['glossario', 'Glossario', 'Termini di identità e autenticazione con definizioni esatte.'],
+  ['verifica', 'Verifica', 'Esercizi basati su scenari con spiegazione di ogni opzione e ripasso.'],
   ['hibp', 'Pwned Passwords', 'Verifica facoltativa di un esempio con k-anonymity.'],
-  ...lessonIds.map((id) => ['capisci/' + id, lessons.it[id].title, lessons.it[id].explanation]),
+  [
+    'laboratori/eventi-autenticazione',
+    'Visualizzatore di eventi di autenticazione',
+    'Eventi 4625/4624 sintetici: prevedi lo schema e confronta con il motore.'
+  ],
+  ...lessonIds.map((id) => ['laboratori/' + id, lessons.it[id].title, lessons.it[id].explanation]),
   ...scenarioIds.map((id) => ['simula/' + id, scenarios.it[id].title, scenarios.it[id].summary]),
-  ...studyModuleIds.map((id) => ['studia/' + id, studyModules.it[id].title, studyModules.it[id].summary])
+  ...studyModuleIds.map((id) => ['guida/' + id, studyModules.it[id].title, studyModules.it[id].summary])
 ];
+// Previous paths stay directly addressable (aliases): each legacy segment gets the same documents.
+const legacy = { capisci: 'laboratori', progetta: 'strumenti', studia: 'guida', prova: 'strumenti' };
+for (const [from, to] of Object.entries(legacy)) {
+  for (const [route, title, summary] of [...routes]) {
+    if (route === to || route.startsWith(to + '/')) routes.push([from + route.slice(to.length), title, summary]);
+  }
+}
 for (const [route, title, summary] of routes) {
   const dir = new URL(route + '/', root);
   await mkdir(dir, { recursive: true });

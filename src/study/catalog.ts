@@ -199,7 +199,8 @@ const it: Record<StudyModuleId, StudyModule> = {
       edgeCases: [
         'IP condivisi (NAT, proxy aziendali) che gonfiano i conteggi senza un attacco',
         'Un disservizio o un client mal configurato che imita la forma di un attacco',
-        'Lo stuffing che riesce al primo tentativo quando la password è riusata: nessuna raffica da bloccare'
+        'Lo stuffing che riesce al primo tentativo quando la password è riusata: nessuna raffica da bloccare',
+        'Gli eventi Windows 4625 con stato 0xC0000064 indicano nomi inesistenti, non account reali; 0xC000006A è una password errata su un account esistente'
       ],
       correlation:
         'I log vanno correlati con orari, user-agent e stato dei servizi; l’esito si lega alla policy (modulo Policy) e all’unicità delle password (modulo Esposizione).',
@@ -221,7 +222,17 @@ const it: Record<StudyModuleId, StudyModule> = {
         'Non considerarti protetto dallo spraying con il solo blocco per account'
       ]
     },
-    glossary: ['password-spraying', 'credential-stuffing', 'lockout', 'rate-limiting', 'mfa']
+    glossary: [
+      'password-spraying',
+      'credential-stuffing',
+      'lockout',
+      'rate-limiting',
+      'mfa',
+      'event-4625',
+      'event-4624',
+      'logon-type',
+      'false-positive'
+    ]
   },
   'time-and-cost': {
     title: 'Tempo e costo di un attacco',
@@ -551,7 +562,8 @@ const en: Record<StudyModuleId, StudyModule> = {
       edgeCases: [
         'Shared IPs (NAT, corporate proxies) that inflate counts without an attack',
         'An outage or a misconfigured client that mimics an attack’s shape',
-        'Stuffing that succeeds on the first try when the password is reused: no burst to block'
+        'Stuffing that succeeds on the first try when the password is reused: no burst to block',
+        'Windows events 4625 with status 0xC0000064 point to names that do not exist, not to real accounts; 0xC000006A is a wrong password on an existing account'
       ],
       correlation:
         'Logs should be correlated with timestamps, user agents and service status; the outcome ties to policy (Policy module) and password uniqueness (Exposure module).',
@@ -573,7 +585,17 @@ const en: Record<StudyModuleId, StudyModule> = {
         'Do not consider yourself protected from spraying with per-account lockout alone'
       ]
     },
-    glossary: ['password-spraying', 'credential-stuffing', 'lockout', 'rate-limiting', 'mfa']
+    glossary: [
+      'password-spraying',
+      'credential-stuffing',
+      'lockout',
+      'rate-limiting',
+      'mfa',
+      'event-4625',
+      'event-4624',
+      'logon-type',
+      'false-positive'
+    ]
   },
   'time-and-cost': {
     title: 'Attack time and cost',

@@ -157,7 +157,7 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
   return (
     <>
       <nav className="panel" aria-label={ui.title}>
-        <a href="/studia/">{ui.backToIndex}</a>
+        <a href="/guida/">{ui.backToIndex}</a>
       </nav>
       <article className="panel">
         <div role="note" className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense">
@@ -207,7 +207,7 @@ function Index({ language }: { language: Language }) {
           return (
             <li key={id}>
               <a
-                href={'/studia/' + id + '/'}
+                href={'/guida/' + id + '/'}
                 className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
               >
                 <span className="font-semibold text-ink-primary">{m.title}</span>
@@ -242,7 +242,7 @@ export function Study({ language }: { language: Language }) {
       <section className="panel">
         <h2>{ui.title}</h2>
         <p>{ui.missing}</p>
-        <a href="/studia/">{ui.backToIndex}</a>
+        <a href="/guida/">{ui.backToIndex}</a>
       </section>
     );
   }

@@ -51,8 +51,8 @@ test('the hamburger menu reveals navigation in a drawer on a phone', async ({ pa
   await expect(drawer).toBeHidden();
   await expect(menuButton).toBeFocused();
   await menuButton.press('Enter');
-  await drawer.getByRole('link', { name: /capisci|learn/i }).click();
-  await expect(page).toHaveURL(/\/capisci\//);
+  await drawer.getByRole('link', { name: /laboratori|labs/i }).click();
+  await expect(page).toHaveURL(/\/laboratori\//);
 });
 
 test('no WCAG A/AA violations at phone width', async ({ page }) => {

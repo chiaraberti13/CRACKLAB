@@ -32,7 +32,11 @@ export const glossaryIds = [
   'order-of-magnitude',
   'provenance',
   'lookalike',
-  'documentation-range'
+  'documentation-range',
+  'event-4625',
+  'event-4624',
+  'logon-type',
+  'false-positive'
 ] as const;
 export type GlossaryId = (typeof glossaryIds)[number];
 
@@ -138,6 +142,26 @@ const it: Record<GlossaryId, GlossaryEntry> = {
     term: 'Intervallo per documentazione',
     definition:
       'Indirizzi e domini riservati a esempi e documentazione: IPv4 RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), IPv6 RFC 3849 (2001:db8::/32) e domini `.example`. Non puntano a sistemi reali.'
+  },
+  'event-4625': {
+    term: 'Evento 4625',
+    definition:
+      'Evento di sicurezza di Windows registrato quando un accesso fallisce. Riporta account, origine, tipo di accesso e un codice di stato (per esempio 0xC000006A, password errata). Da solo non dice perché è fallito né chi ha provato.'
+  },
+  'event-4624': {
+    term: 'Evento 4624',
+    definition:
+      'Evento di sicurezza di Windows registrato quando un accesso riesce. Un 4624 dopo molti 4625 merita verifica, ma non dimostra una compromissione.'
+  },
+  'logon-type': {
+    term: 'Tipo di accesso',
+    definition:
+      'Campo degli eventi 4624/4625 che indica come è avvenuto l’accesso: 2 interattivo, 3 rete, 7 sblocco, 10 desktop remoto. Cambia il significato di un evento e dei controlli da applicare.'
+  },
+  'false-positive': {
+    term: 'Falso positivo',
+    definition:
+      'Segnalazione che sembra un attacco ma ha una causa innocua, per esempio più utenti dietro lo stesso NAT o un servizio con credenziali scadute. Registrarli serve ad affinare le soglie.'
   }
 };
 
@@ -236,6 +260,26 @@ const en: Record<GlossaryId, GlossaryEntry> = {
     term: 'Documentation range',
     definition:
       'Addresses and domains reserved for examples and documentation: IPv4 RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), IPv6 RFC 3849 (2001:db8::/32) and `.example` domains. They point to no real systems.'
+  },
+  'event-4625': {
+    term: 'Event 4625',
+    definition:
+      'Windows security event logged when a logon fails. It carries the account, source, logon type and a status code (for example 0xC000006A, wrong password). By itself it does not say why it failed or who tried.'
+  },
+  'event-4624': {
+    term: 'Event 4624',
+    definition:
+      'Windows security event logged when a logon succeeds. A 4624 after many 4625 events deserves a check, but it does not prove a compromise.'
+  },
+  'logon-type': {
+    term: 'Logon type',
+    definition:
+      'Field of events 4624/4625 saying how the logon happened: 2 interactive, 3 network, 7 unlock, 10 remote desktop. It changes what an event means and which controls apply.'
+  },
+  'false-positive': {
+    term: 'False positive',
+    definition:
+      'An alert that looks like an attack but has a harmless cause, for example several users behind one NAT or a service with an expired credential. Recording them tunes the thresholds.'
   }
 };
 

@@ -11,7 +11,7 @@ test('the experiment index and lesson titles follow the selected language', asyn
   await expect(page.getByRole('heading', { name: 'Guided experiments' })).toBeVisible();
   await expect(page).toHaveTitle('Guided experiments · CrackLab');
   await page.getByRole('link', { name: lessons.en.salt.title }).click();
-  await expect(page).toHaveURL(/\/capisci\/salt\/$/);
+  await expect(page).toHaveURL(/\/laboratori\/salt\/$/);
   await expect(page).toHaveTitle(lessons.en.salt.title + ' · CrackLab');
   await expect(page.getByRole('link', { name: lessons.en.salt.title })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('button', { name: 'Italiano' }).click();
@@ -84,7 +84,7 @@ test('offline reload includes unvisited lesson and strength dictionaries', async
   }
   await page.goto('/capisci/mfa/');
   await expect(page.getByRole('heading', { name: lessons.it.mfa.title })).toBeVisible();
-  await page.getByRole('link', { name: 'Prova', exact: true }).click();
+  await page.getByRole('link', { name: 'Panoramica', exact: true }).click();
   await page.getByRole('button', { name: 'Debole' }).click();
   await expect(page.getByRole('rowheader', { name: 'Argon2id' })).toBeVisible();
 });

@@ -1,6 +1,6 @@
 # Matrice di copertura e migrazione — CRACKLAB (Identity & Authentication Security Lab)
 
-Stato verificato il 2026-12-05 su `main` (`a20d6aa`). Legenda: **D** disponibile e testato · **P** parziale · **PL** pianificato · **NA** non applicabile. Modello e standard: [LEARNING_MODEL.md](LEARNING_MODEL.md), [SCENARIO_STANDARD.md](SCENARIO_STANDARD.md). CRACKLAB resta un simulatore educativo: nessun cracker, nessun input di hash di terzi, nessuna automazione di tentativi.
+Stato verificato il 2026-12-05 su `main` (`a20d6aa`); la colonna Verifica e il laboratorio eventi sono aggiornati dalla fase 2–3. Legenda: **D** disponibile e testato · **P** parziale · **PL** pianificato · **NA** non applicabile. Modello e standard: [LEARNING_MODEL.md](LEARNING_MODEL.md), [SCENARIO_STANDARD.md](SCENARIO_STANDARD.md). CRACKLAB resta un simulatore educativo: nessun cracker, nessun input di hash di terzi, nessuna automazione di tentativi.
 
 ## 1. Baseline
 
@@ -27,22 +27,22 @@ Inventario: stimatore zxcvbn in worker · comparatore di casi · benchmark KDF l
 
 ## 3. Copertura dei dodici moduli
 
-| #   | Modulo                                             | Guida                    | Strumento          | Laboratorio          | Simulazione                        | Verifica |
-| --- | -------------------------------------------------- | ------------------------ | ------------------ | -------------------- | ---------------------------------- | -------- |
-| 1   | Password fundamentals (prevedibilità, entropia)    | D                        | D (zxcvbn)         | D (`same-password`)  | D                                  | PL       |
-| 2   | Hash, salt, pepper                                 | D (`storage-and-salt`)   | D                  | D (`salt`)           | D                                  | PL       |
-| 3   | Password storage e KDF                             | D                        | D (benchmark)      | D                    | P                                  | PL       |
-| 4   | Modello tempo/costo                                | D (`time-and-cost`)      | D                  | D                    | D                                  | PL       |
-| 5   | Minacce all'autenticazione                         | D (`online-attacks`)     | P                  | D (`lockout`)        | D (`sso-failed-logins`)            | PL       |
-| 6   | Controlli di accesso (rate limiting, lockout, MFA) | P                        | P                  | D (`lockout`, `mfa`) | P                                  | PL       |
-| 7   | IAM (identità, ruoli, privilegi minimi)            | PL                       | PL                 | PL                   | PL (Identity Management Console)   | PL       |
-| 8   | Sessioni                                           | PL                       | PL                 | PL                   | PL                                 | PL       |
-| 9   | Esposizione delle credenziali                      | D (`breach-exposure`)    | D (breach check)   | P                    | D (`pwned-example`)                | PL       |
-| 10  | Password policy                                    | D (`password-policy`)    | D (policy builder) | P                    | D (`app-password-policy`)          | PL       |
-| 11  | Autenticazione moderna (passkey, FIDO2, WebAuthn)  | PL                       | —                  | PL                   | PL (Authentication Flow Simulator) | PL       |
-| 12  | Detection e incident response                      | P (`incident-artifacts`) | —                  | PL                   | P (`incident-artifacts`)           | PL       |
+| #   | Modulo                                             | Guida                    | Strumento                 | Laboratorio                                   | Simulazione                        | Verifica                                                                            |
+| --- | -------------------------------------------------- | ------------------------ | ------------------------- | --------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------- |
+| 1   | Password fundamentals (prevedibilità, entropia)    | D                        | D (zxcvbn)                | D (`same-password`)                           | D                                  | PL                                                                                  |
+| 2   | Hash, salt, pepper                                 | D (`storage-and-salt`)   | D                         | D (`salt`)                                    | D                                  | D (`same-hash`)                                                                     |
+| 3   | Password storage e KDF                             | D                        | D (benchmark)             | D                                             | P                                  | D (`slow-kdf`)                                                                      |
+| 4   | Modello tempo/costo                                | D (`time-and-cost`)      | D                         | D                                             | D                                  | D (`time-estimate`)                                                                 |
+| 5   | Minacce all'autenticazione                         | D (`online-attacks`)     | D (visualizzatore eventi) | D (`lockout`, `eventi-autenticazione`)        | D (`sso-failed-logins`)            | D (`spray-shape`, `lockout-limit`, `status-bad-password`, `success-after-failures`) |
+| 6   | Controlli di accesso (rate limiting, lockout, MFA) | P                        | P                         | D (`lockout`, `mfa`)                          | P                                  | PL                                                                                  |
+| 7   | IAM (identità, ruoli, privilegi minimi)            | PL                       | PL                        | PL                                            | PL (Identity Management Console)   | PL                                                                                  |
+| 8   | Sessioni                                           | PL                       | PL                        | PL                                            | PL                                 | PL                                                                                  |
+| 9   | Esposizione delle credenziali                      | D (`breach-exposure`)    | D (breach check)          | P                                             | D (`pwned-example`)                | D (`k-anonymity`)                                                                   |
+| 10  | Password policy                                    | D (`password-policy`)    | D (policy builder)        | P                                             | D (`app-password-policy`)          | D (`composition-rules`, `forced-expiry`)                                            |
+| 11  | Autenticazione moderna (passkey, FIDO2, WebAuthn)  | PL                       | —                         | PL                                            | PL (Authentication Flow Simulator) | PL                                                                                  |
+| 12  | Detection e incident response                      | P (`incident-artifacts`) | —                         | P (`eventi-autenticazione`: lettura e triage) | P (`incident-artifacts`)           | D (`leaked-hashes`)                                                                 |
 
-Ambienti: Identity Management Console **PL** · Authentication Event Viewer (eventi 4625/4624 sintetici) **PL** · SOC Authentication Monitor **PL** · Authentication Flow Simulator **PL**.
+Ambienti: Identity Management Console **PL** · Authentication Event Viewer (eventi 4625/4624 sintetici, 4 casi) **D** (`/laboratori/eventi-autenticazione/`) · SOC Authentication Monitor **PL** · Authentication Flow Simulator **PL**.
 
 ## 4. Verifiche manuali
 

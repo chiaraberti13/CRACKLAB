@@ -21,16 +21,20 @@ export interface Catalog {
     design: string;
     simulate: string;
     study: string;
+    glossary: string;
+    assessment: string;
   };
   emptyHint: string;
   provenanceLegend: string;
   navigation: {
     label: string;
-    try: string;
-    learn: string;
-    design: string;
-    simulate: string;
-    study: string;
+    overview: string;
+    guide: string;
+    tools: string;
+    labs: string;
+    simulations: string;
+    glossary: string;
+    assessment: string;
     designTitle: string;
     skipToContent: string;
     openMenu: string;
@@ -84,18 +88,23 @@ const it: Catalog = {
     learn: 'Esperimenti guidati con previsione e quiz per capire salt, blocco dei tentativi e secondo fattore.',
     design: 'Misura sul tuo dispositivo quanto gli algoritmi moderni rallentano ogni singolo tentativo.',
     simulate: 'Casi realistici su dati sintetici: provi i controlli e impari cosa non puoi concludere.',
-    study: 'Guida allo studio a due livelli, Base e Avanzato, con glossario e checklist, collegata alle simulazioni.'
+    study: 'Guida allo studio a due livelli, Base e Avanzato, con checklist, collegata alle simulazioni.',
+    glossary: 'Termini di identità e autenticazione, con definizioni esatte e il modulo della guida in cui compaiono.',
+    assessment:
+      'Esercizi basati su scenari: ogni opzione ha una spiegazione e gli errori finiscono in una lista di ripasso.'
   },
   emptyHint: 'Scegli un esempio qui sopra per vedere il confronto tra i quattro algoritmi.',
   provenanceLegend:
     'Ogni cifra dichiara la sua origine: misurato (dato reale), derivato (calcolato da misure), ipotesi (valore illustrativo).',
   navigation: {
     label: 'Percorsi',
-    try: 'Prova',
-    learn: 'Capisci',
-    design: 'Progetta',
-    simulate: 'Simula',
-    study: 'Studia',
+    overview: 'Panoramica',
+    guide: 'Guida',
+    tools: 'Strumenti',
+    labs: 'Laboratori',
+    simulations: 'Simulazioni',
+    glossary: 'Glossario',
+    assessment: 'Verifica',
     designTitle: 'Laboratorio sviluppatori · CrackLab',
     skipToContent: 'Vai al contenuto',
     openMenu: 'Apri menu',
@@ -188,18 +197,22 @@ const en: Catalog = {
     learn: 'Guided experiments with a prediction and a quiz to understand salting, lockout and a second factor.',
     design: 'Measure on your own device how much modern algorithms slow down every single attempt.',
     simulate: 'Realistic cases on synthetic data: you try the controls and learn what you cannot conclude.',
-    study: 'A two-level study guide, Basic and Advanced, with a glossary and checklists, linked to the simulations.'
+    study: 'A two-level study guide, Basic and Advanced, with checklists, linked to the simulations.',
+    glossary: 'Identity and authentication terms with exact definitions and the guide module where each appears.',
+    assessment: 'Scenario-based exercises: every option is explained and mistakes feed a review list.'
   },
   emptyHint: 'Pick an example above to see the four-algorithm comparison.',
   provenanceLegend:
     'Every figure declares its origin: measured (real data), derived (computed from measurements), assumption (an illustrative value).',
   navigation: {
     label: 'Learning paths',
-    try: 'Try',
-    learn: 'Learn',
-    design: 'Design',
-    simulate: 'Simulate',
-    study: 'Study',
+    overview: 'Overview',
+    guide: 'Guide',
+    tools: 'Tools',
+    labs: 'Labs',
+    simulations: 'Simulations',
+    glossary: 'Glossary',
+    assessment: 'Assessment',
     designTitle: 'Developer lab · CrackLab',
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',
