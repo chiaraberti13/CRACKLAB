@@ -33,6 +33,11 @@ const routes = [
     'Correlazione eventi SIEM',
     'Flusso sintetico di accessi in una console SIEM: correla per sorgente e individua il password spraying.'
   ],
+  [
+    'laboratori/accesso-federato',
+    'Ispezione accesso federato (SSO)',
+    'Token di identità sintetico in un ispettore browser: valuta emittente, audience, scadenza, firma e replay.'
+  ],
   ...lessonIds.map((id) => ['laboratori/' + id, lessons.it[id].title, lessons.it[id].explanation]),
   ...scenarioIds.map((id) => ['simula/' + id, scenarios.it[id].title, scenarios.it[id].summary]),
   ...studyModuleIds.map((id) => ['guida/' + id, studyModules.it[id].title, studyModules.it[id].summary])
