@@ -9,6 +9,8 @@ import { AUTH_LAB_SLUG } from '../labs/authEvents';
 import { labUi } from '../labs/authEventsCatalog';
 import { MfaPushLab, MFA_LAB_TITLE } from './MfaPushLab';
 import { MFA_LAB_SLUG } from '../labs/mfaPush';
+import { SiemLab, SIEM_LAB_TITLE } from './SiemLab';
+import { SIEM_LAB_SLUG } from '../labs/siem';
 const controls = {
   it: ['Salt unici', 'Salt unico', 'Correlazione tra account', 'Secondo fattore richiesto'],
   en: ['Unique salts', 'Unique salt', 'Cross-account correlation', 'Second factor required']
@@ -154,6 +156,7 @@ export function Learn({ language }: { language: Language }) {
   const isEventLab = slug === AUTH_LAB_SLUG;
   const isIamLab = slug === IAM_LAB_SLUG;
   const isMfaLab = slug === MFA_LAB_SLUG;
+  const isSiemLab = slug === SIEM_LAB_SLUG;
   const copy = lessonIndex[language];
   const eventLab = labUi[language];
   const title = id
@@ -164,27 +167,31 @@ export function Learn({ language }: { language: Language }) {
         ? iamTitle[language]
         : isMfaLab
           ? MFA_LAB_TITLE[language]
-          : copy.title;
+          : isSiemLab
+            ? SIEM_LAB_TITLE[language]
+            : copy.title;
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);
   return (
     <>
       <nav aria-label={copy.title} className="panel">
-        {!id && !isEventLab && !isIamLab && !isMfaLab && (
+        {!id && !isEventLab && !isIamLab && !isMfaLab && !isSiemLab && (
           <>
             <h2>{copy.title}</h2>
             <p>{slug ? copy.missingLesson : copy.introduction}</p>
           </>
         )}
-        <ul className={id || isEventLab || isIamLab || isMfaLab ? 'space-y-2' : 'grid gap-2 sm:grid-cols-2'}>
+        <ul
+          className={id || isEventLab || isIamLab || isMfaLab || isSiemLab ? 'space-y-2' : 'grid gap-2 sm:grid-cols-2'}
+        >
           {lessonIds.map((k) => (
             <li key={k}>
               <a
                 href={'/laboratori/' + k + '/'}
                 aria-current={k === id ? 'page' : undefined}
                 className={
-                  id || isEventLab || isIamLab || isMfaLab
+                  id || isEventLab || isIamLab || isMfaLab || isSiemLab
                     ? 'inline-block py-1 aria-[current=page]:font-semibold'
                     : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
                 }
@@ -198,7 +205,7 @@ export function Learn({ language }: { language: Language }) {
               href={'/laboratori/' + AUTH_LAB_SLUG + '/'}
               aria-current={isEventLab ? 'page' : undefined}
               className={
-                id || isEventLab || isIamLab || isMfaLab
+                id || isEventLab || isIamLab || isMfaLab || isSiemLab
                   ? 'inline-block py-1 aria-[current=page]:font-semibold'
                   : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
               }
@@ -224,12 +231,22 @@ export function Learn({ language }: { language: Language }) {
               {MFA_LAB_TITLE[language]}
             </a>
           </li>
+          <li>
+            <a
+              className="inline-block py-2"
+              href={'/laboratori/' + SIEM_LAB_SLUG + '/'}
+              aria-current={isSiemLab ? 'page' : undefined}
+            >
+              {SIEM_LAB_TITLE[language]}
+            </a>
+          </li>
         </ul>
       </nav>
       {id && <Exercise id={id} language={language} />}
       {isEventLab && <AuthEventsLab language={language} />}
       {isIamLab && <IamLab language={language} />}
       {isMfaLab && <MfaPushLab language={language} />}
+      {isSiemLab && <SiemLab language={language} />}
     </>
   );
 }

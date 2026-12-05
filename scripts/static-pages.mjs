@@ -28,6 +28,11 @@ const routes = [
     'Richieste di approvazione MFA',
     'Richieste push sintetiche su un telefono: decidi l’azione più sicura e confronta con il motore.'
   ],
+  [
+    'laboratori/correlazione-siem',
+    'Correlazione eventi SIEM',
+    'Flusso sintetico di accessi in una console SIEM: correla per sorgente e individua il password spraying.'
+  ],
   ...lessonIds.map((id) => ['laboratori/' + id, lessons.it[id].title, lessons.it[id].explanation]),
   ...scenarioIds.map((id) => ['simula/' + id, scenarios.it[id].title, scenarios.it[id].summary]),
   ...studyModuleIds.map((id) => ['guida/' + id, studyModules.it[id].title, studyModules.it[id].summary])
