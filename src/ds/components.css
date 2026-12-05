@@ -161,8 +161,10 @@ pre {
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
-.ds-link:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .ds-link:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 .ds-kbd {
   display: inline-block;
@@ -400,9 +402,11 @@ pre {
   /* No colour transition: the active state changes instantly, so contrast is never
      measured (or perceived) mid-fade. */
 }
-.ds-tab:hover {
-  background: var(--ds-surface-raised);
-  color: var(--ds-ink);
+@media (hover: hover) {
+  .ds-tab:hover:where(:not([aria-current='page'], [aria-current='true'], .ds-tab--active, [aria-selected='true'])) {
+    background: var(--ds-surface-raised);
+    color: var(--ds-ink);
+  }
 }
 .ds-tab[aria-current='page'],
 .ds-tab[aria-current='true'],
@@ -440,9 +444,11 @@ pre {
   font-weight: 700;
   cursor: pointer;
 }
-.ds-subtab:hover {
-  background: var(--ds-surface-raised);
-  color: var(--ds-ink);
+@media (hover: hover) {
+  .ds-subtab:hover:where(:not([aria-selected='true'], [aria-pressed='true'], [aria-current='true'])) {
+    background: var(--ds-surface-raised);
+    color: var(--ds-ink);
+  }
 }
 .ds-subtab[aria-selected='true'],
 .ds-subtab[aria-pressed='true'],
@@ -487,9 +493,11 @@ pre {
     padding: 0 8px;
   }
 }
-.ds-seg button:hover:not(:disabled) {
-  background: var(--ds-surface-raised);
-  color: var(--ds-ink);
+@media (hover: hover) {
+  .ds-seg button:hover:not(:disabled):where(:not([aria-pressed='true'])) {
+    background: var(--ds-surface-raised);
+    color: var(--ds-ink);
+  }
 }
 .ds-seg button[aria-pressed='true'] {
   background: var(--ds-primary);
@@ -556,13 +564,17 @@ pre {
   width: var(--ds-header-control);
   min-width: var(--ds-header-control);
 }
-.ds-header .ds-btn:hover:not(:disabled):not([aria-disabled='true']),
-.ds-header .ds-menu-btn:hover:not(:disabled) {
-  background: var(--ds-surface-raised);
+@media (hover: hover) {
+  .ds-header .ds-btn:hover:not(:disabled):not([aria-disabled='true']):where(:not([aria-pressed='true'])),
+  .ds-header .ds-menu-btn:hover:not(:disabled) {
+    background: var(--ds-surface-raised);
+  }
 }
-.ds-btn:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--ds-surface-raised);
-  border-color: var(--ds-accent);
+@media (hover: hover) {
+  .ds-btn:hover:not(:disabled):not([aria-disabled='true']):where(:not([aria-pressed='true'])) {
+    background: var(--ds-surface-raised);
+    border-color: var(--ds-accent);
+  }
 }
 .ds-btn:disabled,
 .ds-btn[aria-disabled='true'] {
@@ -581,29 +593,35 @@ pre {
   color: var(--ds-on-primary);
   font-weight: 700;
 }
-.ds-btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--ds-primary-hover);
-  border-color: var(--ds-primary-hover);
+@media (hover: hover) {
+  .ds-btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--ds-primary-hover);
+    border-color: var(--ds-primary-hover);
+  }
 }
 .ds-btn-ghost {
   border-color: transparent;
   background: transparent;
   color: var(--ds-ink-2);
 }
-.ds-btn-ghost:hover:not(:disabled):not([aria-disabled='true']) {
-  border-color: transparent;
-  background: var(--ds-surface-raised);
-  color: var(--ds-ink);
+@media (hover: hover) {
+  .ds-btn-ghost:hover:not(:disabled):not([aria-disabled='true']) {
+    border-color: transparent;
+    background: var(--ds-surface-raised);
+    color: var(--ds-ink);
+  }
 }
 .ds-btn-danger {
   border-color: var(--ds-danger);
   background: var(--ds-danger-soft);
   color: var(--ds-danger);
 }
-.ds-btn-danger:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--ds-danger-soft);
-  border-color: var(--ds-danger);
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .ds-btn-danger:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--ds-danger-soft);
+    border-color: var(--ds-danger);
+    filter: brightness(1.08);
+  }
 }
 .ds-btn--sm {
   /* Smaller type and padding only: every button keeps the 44 px touch target. */
@@ -626,10 +644,12 @@ pre {
   background: var(--ds-success-soft);
   color: var(--ds-success);
 }
-.ds-btn-success:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--ds-success-soft);
-  border-color: var(--ds-success);
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .ds-btn-success:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--ds-success-soft);
+    border-color: var(--ds-success);
+    filter: brightness(1.08);
+  }
 }
 /* Text action inside running copy ("Reset filters", "Show details"): no box, accent text. */
 .ds-btn-link {
@@ -639,20 +659,22 @@ pre {
   color: var(--ds-accent);
   font-weight: 600;
 }
-.ds-btn-link:hover:not(:disabled):not([aria-disabled='true']) {
-  border-color: transparent;
-  background: transparent;
-  color: var(--ds-accent-strong, var(--ds-accent));
-  text-decoration: underline;
+@media (hover: hover) {
+  .ds-btn-link:hover:not(:disabled):not([aria-disabled='true']) {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ds-accent-strong, var(--ds-accent));
+    text-decoration: underline;
+  }
 }
 .ds-btn--block {
   display: flex;
   width: 100%;
 }
 .ds-btn[aria-pressed='true']:not(.ds-btn-primary) {
-  border-color: var(--ds-accent);
-  background: var(--ds-accent-soft);
-  color: var(--ds-accent);
+  border-color: var(--ds-primary);
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
 }
 
 /* ---- Surfaces ------------------------------------------------------------------------ */
@@ -670,10 +692,12 @@ pre {
     border-color var(--ds-ease),
     background-color var(--ds-ease);
 }
-.ds-card--interactive:hover,
-.ds-card--interactive[aria-current='page'],
-.ds-card--interactive[aria-pressed='true'] {
-  border-color: var(--ds-accent);
+@media (hover: hover) {
+  .ds-card--interactive:hover,
+  .ds-card--interactive[aria-current='page'],
+  .ds-card--interactive[aria-pressed='true'] {
+    border-color: var(--ds-accent);
+  }
 }
 .ds-panel {
   padding: var(--ds-space-4);
@@ -715,10 +739,12 @@ pre {
   color: var(--ds-ink-muted);
   opacity: 1;
 }
-.ds-input:hover,
-.ds-select:hover,
-.ds-textarea:hover {
-  border-color: var(--ds-accent);
+@media (hover: hover) {
+  .ds-input:hover,
+  .ds-select:hover,
+  .ds-textarea:hover {
+    border-color: var(--ds-accent);
+  }
 }
 .ds-input:disabled,
 .ds-select:disabled,
@@ -825,15 +851,17 @@ a.ds-chip {
   cursor: pointer;
   text-decoration: none;
 }
-button.ds-chip:hover,
-a.ds-chip:hover {
-  border-color: var(--ds-accent);
-  color: var(--ds-ink);
+@media (hover: hover) {
+  button.ds-chip:hover:where(:not([aria-pressed='true'])),
+  a.ds-chip:hover:where(:not([aria-pressed='true'])) {
+    border-color: var(--ds-accent);
+    color: var(--ds-ink);
+  }
 }
 .ds-chip[aria-pressed='true'] {
-  border-color: var(--ds-accent);
-  background: var(--ds-accent-soft);
-  color: var(--ds-accent);
+  border-color: var(--ds-primary);
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
 }
 /* Badge: a status label; the text always says what the colour means. */
 .ds-badge {
@@ -991,8 +1019,10 @@ a.ds-chip:hover {
   color: var(--ds-ink);
   vertical-align: top;
 }
-.ds-table tbody tr:hover td {
-  background: var(--ds-surface-subtle);
+@media (hover: hover) {
+  .ds-table tbody tr:hover td {
+    background: var(--ds-surface-subtle);
+  }
 }
 .ds-pager {
   display: flex;
@@ -1182,9 +1212,11 @@ a.ds-chip:hover {
   height: var(--ds-icon-md);
   stroke-width: var(--ds-icon-stroke);
 }
-.ds-drawer-link:hover {
-  background: var(--ds-surface-raised);
-  color: var(--ds-ink);
+@media (hover: hover) {
+  .ds-drawer-link:hover {
+    background: var(--ds-surface-raised);
+    color: var(--ds-ink);
+  }
 }
 .ds-drawer-link[aria-current='page'],
 .ds-drawer-link[aria-current='true'],
@@ -1236,10 +1268,12 @@ a.ds-chip:hover {
   text-decoration: none;
   cursor: pointer;
 }
-.ds-menu-item:hover,
-.ds-menu-item[aria-selected='true'] {
-  background: var(--ds-surface-raised);
-  color: var(--ds-ink);
+@media (hover: hover) {
+  .ds-menu-item:hover,
+  .ds-menu-item[aria-selected='true'] {
+    background: var(--ds-surface-raised);
+    color: var(--ds-ink);
+  }
 }
 .ds-menu-item svg {
   width: var(--ds-icon-sm);

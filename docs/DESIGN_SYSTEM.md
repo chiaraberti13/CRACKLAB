@@ -105,6 +105,13 @@ truncated.
 Card padding follows the nesting level and the content: 20 px for main cards, 16 px for intermediate ones, 12 px for nested
 boxes and 8 px for compact rows; nothing is cropped, content wraps.
 
+**Interaction states and action labels.** A selected control (`aria-pressed`, `aria-selected`, `aria-current`) always keeps its
+solid primary fill: hover rules never apply to a selected control and are wrapped in `@media (hover: hover)`, so a tap on a
+touch screen can never leave a sticky grey hover over the selection. Action buttons carry one summarising word ("Copy",
+"Guide", "Measure"), never a sentence; where the single word is ambiguous the full phrase stays in the accessible name
+(`aria-label` or a visually hidden span), which always contains the visible word (WCAG 2.5.3). Blocks stacked in a panel are
+separated by at least 16 px (20 px in tool panels) and may never touch.
+
 **Cascade rule.** The kit is imported as `@import './ds/components.css' layer(components)`. Application CSS that styles bare
 elements (`a`, `button`, `input`, headings) must live in `@layer base` (or use classes); unlayered element rules beat
 every layered class and break the shared components.

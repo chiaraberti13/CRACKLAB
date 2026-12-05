@@ -95,7 +95,7 @@ test('developer controls invalidate the report and preserve the memory bound', a
   await page.getByRole('slider').focus();
   await page.keyboard.press('End');
   await expect(page.getByText(/⌊256 \/ 64⌋ = 4/)).toBeVisible();
-  await page.getByRole('button', { name: 'Esegui il confronto reale' }).click();
+  await page.getByRole('button', { name: 'Misura', exact: true }).click();
   const report = page.getByRole('link', { name: 'Esporta il report locale' });
   await expect(report).toBeVisible();
   const data = JSON.parse(decodeURIComponent((await report.getAttribute('href'))!.split(',').slice(1).join(',')));

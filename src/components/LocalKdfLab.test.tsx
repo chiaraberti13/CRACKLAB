@@ -16,7 +16,7 @@ afterEach(cleanup);
 describe('LocalKdfLab', () => {
   it('runs all four algorithms and labels the outcome measured/derived', async () => {
     render(<LocalKdfLab language="en" />);
-    await userEvent.click(screen.getByRole('button', { name: /run the real comparison/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^measure$/i }));
     await waitFor(() => expect(screen.getByText(/slowest KDF costs/i)).toBeTruthy());
     for (const name of ['MD5', 'SHA-256', 'bcrypt', 'Argon2id'])
       expect(screen.getByText(new RegExp(`^${name}: `))).toBeTruthy();
@@ -28,7 +28,7 @@ describe('LocalKdfLab', () => {
     const mod = await import('../workers/kdfClient');
     vi.mocked(mod.runInWorker).mockRejectedValueOnce(new Error('timeout'));
     render(<LocalKdfLab language="it" />);
-    await userEvent.click(screen.getByRole('button', { name: /esegui il confronto/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^misura$/i }));
     await waitFor(() => expect(screen.getByText(/misurazione interrotta/i)).toBeTruthy());
   });
 });

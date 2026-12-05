@@ -167,7 +167,7 @@ const it: Catalog = {
     title: 'Laboratorio sviluppatori: costo reale su questo dispositivo',
     intro:
       'Esegue davvero MD5, SHA-256, bcrypt e Argon2id con i parametri selezionati in un Web Worker, su una stringa sintetica fissa: ogni misura usa lo stesso input.',
-    run: 'Esegui il confronto reale',
+    run: 'Misura',
     running: 'Calcolo in corso…',
     failed: 'Misurazione interrotta (tempo massimo o memoria insufficiente): resta valida la stima analitica.',
     limits:
@@ -268,7 +268,7 @@ const en: Catalog = {
     title: 'Developer lab: real cost on this device',
     intro:
       'Really runs MD5, SHA-256, bcrypt and Argon2id with the selected parameters in a Web Worker on a fixed synthetic string: every measurement uses the same input.',
-    run: 'Run the real comparison',
+    run: 'Measure',
     running: 'Computing…',
     failed: 'Measurement stopped (timeout or not enough memory): the analytical estimate still applies.',
     limits:
