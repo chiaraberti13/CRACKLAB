@@ -16,7 +16,9 @@ Aggiornata il 30 novembre 2026 a partire da `a111ea5`. Competenze di riferimento
 
 **Tranche verifica IAM (2026-12-05).** Tre esercizi IT/EN su privilegio minimo, deny-by-default e limiti di ambito, con spiegazione di ogni opzione e ripasso collegato al laboratorio. 114 test verdi, typecheck, lint senza errori (avviso Fast Refresh preesistente), build verde. E2E differiti.
 
-**Punto di ripresa.** Guida IAM, simulazione dedicata, sessioni, passkey e detection.
+**Tranche autenticazione moderna e sessioni (2026-12-05).** Arricchimento del modulo di guida «Attacchi online» con il vocabolario di autenticazione moderna e sicurezza delle sessioni: nuovo caso limite sui fattori resistenti al phishing (passkey/WebAuthn), estensione della correlazione e della checklist «dopo» con revoca/durata delle sessioni, quattro nuovi termini di glossario (`passkey`, `webauthn`, `phishing-resistant`, `session-revocation`) definiti IT/EN. Parità IT/EN mantenuta (test di parità lunghezza array per modulo verdi). 114 test verdi in 22 file, typecheck, lint (solo avviso Fast Refresh preesistente) e build con pagine statiche verdi. E2E differiti. Resta come tranche successiva la simulazione IAM/detection dedicata (accoppia `sim/catalog.ts`, `Simulate.tsx`, `assessment/catalog.ts`, i gate `toBe(6)` e le fixture e2e/pagine statiche).
+
+**Punto di ripresa.** Simulazione IAM/detection dedicata (vedi tranche sopra); poi guida IAM autonoma e modulo detection.
 
 ### Criteri di chiusura della fase 0–1
 
@@ -26,7 +28,7 @@ Aggiornata il 30 novembre 2026 a partire da `a111ea5`. Competenze di riferimento
 | EV-01 | FEATURE_DONE | P0       | EV-00      | Standard didattico e di scenario condiviso, riferimenti consultati in sola lettura                      | [LEARNING_MODEL.md](LEARNING_MODEL.md), [SCENARIO_STANDARD.md](SCENARIO_STANDARD.md)       |
 | EV-02 | FEATURE_DONE | P0       | EV-01      | Navigazione a sette macrosezioni con alias `ROUTE_ALIASES`, deep link, Back/Forward e offline invariati | `src/navigation.test.ts`; e2e `navigation.spec.ts` e regressione (73 verdi)                |
 | EV-03 | FEATURE_DONE | P0       | EV-02      | Fetta verticale completa (guida, strumento, laboratorio, simulazione, glossario, verifica)              | test del motore e dei cataloghi, parità IT/EN, e2e rete e axe; revisione umana da svolgere |
-| EV-04 | PARTIAL         | P1       | EV-03      | Espansione ai moduli, ai laboratori e ai casi del mandato                                               | matrice di copertura aggiornata                                                            |
+| EV-04 | PARTIAL      | P1       | EV-03      | Espansione ai moduli, ai laboratori e ai casi del mandato                                               | matrice di copertura aggiornata                                                            |
 | EV-05 | TODO         | P1       | EV-04      | Consolidamento: ricerca globale, percorsi, feedback, progressi non sensibili, accessibilità             | axe + prova tastiera                                                                       |
 | EV-06 | TODO         | P2       | EV-05      | Collegamenti tra applicazioni facoltativi (dataset fittizio CyberLab Enterprise)                        | nessuna dipendenza obbligatoria                                                            |
 | EV-07 | TODO         | P0       | EV-06      | Audit finale e rilascio                                                                                 | tutte le verifiche applicabili                                                             |
