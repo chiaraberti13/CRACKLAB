@@ -35,6 +35,8 @@ export type TriageRole = 'hr-operator' | 'hr-admin' | 'service' | 'helpdesk';
 export interface TriageAccount {
   account: string;
   role: TriageRole;
+  /** Directory group memberships (synthetic). The role is read from here, never from the name. */
+  groups: readonly string[];
   /** Whether the role grants elevated rights that must be verified in the directory. */
   elevated: boolean;
 }
@@ -75,24 +77,35 @@ export const TRIAGE_EVENTS: Readonly<Record<TriageVariantId, readonly TriageEven
 
 /** Role matrix: the role is looked up, never inferred from the account name. */
 export const TRIAGE_ACCOUNTS: readonly TriageAccount[] = [
-  { account: acct('marco.rossi'), role: 'hr-admin', elevated: true },
-  { account: acct('anna.verdi'), role: 'hr-operator', elevated: false },
-  { account: acct('luca.neri'), role: 'helpdesk', elevated: false },
-  { account: acct('svc-backup'), role: 'service', elevated: false }
+  { account: acct('marco.rossi'), role: 'hr-admin', groups: ['Domain Users', 'HR-Admins'], elevated: true },
+  { account: acct('anna.verdi'), role: 'hr-operator', groups: ['Domain Users', 'HR-Operators'], elevated: false },
+  { account: acct('luca.neri'), role: 'helpdesk', groups: ['Domain Users', 'Helpdesk'], elevated: false },
+  { account: acct('svc-backup'), role: 'service', groups: ['Backup-Service'], elevated: false }
 ];
 
 export interface TriageFilter {
+  eventId: 4624 | 4625 | 'all';
   account: string | 'all';
   source: string | 'all';
   host: string | 'all';
   logonType: TriageLogonType | 'all';
 }
 
-export const EMPTY_FILTER: TriageFilter = { account: 'all', source: 'all', host: 'all', logonType: 'all' };
+/** Groups that grant elevated rights under the synthetic policy. */
+export const TRIAGE_PRIVILEGED_GROUPS: readonly string[] = ['HR-Admins'];
+
+export const EMPTY_FILTER: TriageFilter = {
+  eventId: 'all',
+  account: 'all',
+  source: 'all',
+  host: 'all',
+  logonType: 'all'
+};
 
 export function filterTriage(events: readonly TriageEvent[], f: TriageFilter): TriageEvent[] {
   return events.filter(
     (e) =>
+      (f.eventId === 'all' || e.id === f.eventId) &&
       (f.account === 'all' || e.account === f.account) &&
       (f.source === 'all' || e.source === f.source) &&
       (f.host === 'all' || e.host === f.host) &&
@@ -306,4 +319,141 @@ export function buildReport(state: InvestigationState): string {
     `## Decision: ${state.decision ?? 'none'}`
   ];
   return lines.join('\n');
+}
+
+// --- Event Viewer rendering model (the shape of a real Security-log event) ---
+
+export const TRIAGE_T0 = '2026-01-15T09:00:00Z';
+export const TRIAGE_DOMAIN = 'CORP';
+export const TRIAGE_PROVIDER = 'Microsoft-Windows-Security-Auditing';
+
+export function triageDateTime(t: number): string {
+  const d = new Date(Date.parse(TRIAGE_T0) + t * 1000);
+  return d
+    .toISOString()
+    .replace('T', ' ')
+    .replace(/\.\d+Z$/, ' UTC');
+}
+
+export type DetailSectionKey =
+  'subject' | 'logonInfo' | 'accountFailed' | 'newLogon' | 'failure' | 'process' | 'network' | 'auth';
+export type DetailFieldKey =
+  | 'securityId'
+  | 'accountName'
+  | 'accountDomain'
+  | 'logonId'
+  | 'logonType'
+  | 'failureReason'
+  | 'status'
+  | 'subStatus'
+  | 'callerPid'
+  | 'callerName'
+  | 'workstation'
+  | 'sourceAddress'
+  | 'sourcePort'
+  | 'logonProcess'
+  | 'authPackage'
+  | 'packageName'
+  | 'keyLength';
+
+export interface EventDetails {
+  /** `failed` = 4625 text, `success` = 4624 text. */
+  kind: 'failed' | 'success';
+  sections: { key: DetailSectionKey; fields: [DetailFieldKey, string][] }[];
+}
+
+const hex = (n: number) => '0x' + n.toString(16).toUpperCase();
+const sidFor = (account: string) => {
+  const i = TRIAGE_ACCOUNTS.findIndex((a) => a.account === account);
+  return i < 0 ? 'S-1-0-0' : 'S-1-5-21-1000000001-2000000002-3000000003-' + (1104 + i);
+};
+const local = (account: string) => account.split('@')[0] ?? account;
+
+/**
+ * Field-by-field content of events 4625/4624, following the layout Windows writes in the
+ * Security log. Every value is synthetic (invented SIDs, documentation-range addresses); the
+ * field names and the status codes (0xC000006D / 0xC000006A) are the documented ones.
+ */
+export function eventDetails(e: TriageEvent): EventDetails {
+  const interactive = e.logonType === 2 || e.logonType === 10;
+  const subject: [DetailFieldKey, string][] = [
+    ['securityId', 'S-1-5-18'],
+    ['accountName', e.host + '$'],
+    ['accountDomain', TRIAGE_DOMAIN],
+    ['logonId', '0x3E7']
+  ];
+  const process: [DetailFieldKey, string][] = interactive
+    ? [
+        ['callerPid', hex(0x2f4 + e.t)],
+        ['callerName', 'C:\\Windows\\System32\\winlogon.exe']
+      ]
+    : [
+        ['callerPid', '0x0'],
+        ['callerName', '-']
+      ];
+  const network: [DetailFieldKey, string][] = [
+    ['workstation', interactive ? e.host : 'WKS-' + e.source.split('.').pop()],
+    ['sourceAddress', interactive ? '127.0.0.1' : e.source],
+    ['sourcePort', interactive ? '0' : String(49152 + (e.t % 1000))]
+  ];
+  const auth: [DetailFieldKey, string][] = interactive
+    ? [
+        ['logonProcess', 'User32'],
+        ['authPackage', 'Negotiate'],
+        ['packageName', '-'],
+        ['keyLength', '0']
+      ]
+    : [
+        ['logonProcess', 'NtLmSsp'],
+        ['authPackage', 'NTLM'],
+        ['packageName', e.id === 4624 ? 'NTLM V2' : '-'],
+        ['keyLength', e.id === 4624 ? '128' : '0']
+      ];
+  if (e.id === 4625) {
+    return {
+      kind: 'failed',
+      sections: [
+        { key: 'subject', fields: subject },
+        { key: 'logonInfo', fields: [['logonType', String(e.logonType)]] },
+        {
+          key: 'accountFailed',
+          fields: [
+            ['securityId', 'S-1-0-0'],
+            ['accountName', local(e.account)],
+            ['accountDomain', TRIAGE_DOMAIN]
+          ]
+        },
+        {
+          key: 'failure',
+          fields: [
+            ['failureReason', '%%2313'],
+            ['status', '0xC000006D'],
+            ['subStatus', '0xC000006A']
+          ]
+        },
+        { key: 'process', fields: process },
+        { key: 'network', fields: network },
+        { key: 'auth', fields: auth }
+      ]
+    };
+  }
+  return {
+    kind: 'success',
+    sections: [
+      { key: 'subject', fields: subject },
+      { key: 'logonInfo', fields: [['logonType', String(e.logonType)]] },
+      {
+        key: 'newLogon',
+        fields: [
+          ['securityId', sidFor(e.account)],
+          ['accountName', local(e.account)],
+          ['accountDomain', TRIAGE_DOMAIN],
+          ['logonId', hex(0x1a2b00 + e.t)]
+        ]
+      },
+      { key: 'process', fields: process },
+      { key: 'network', fields: network },
+      { key: 'auth', fields: auth }
+    ]
+  };
 }

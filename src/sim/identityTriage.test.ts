@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  eventDetails,
+  triageDateTime,
   buildReport,
   correlate,
   minuteBuckets,
@@ -100,7 +102,12 @@ describe('investigation workspace', () => {
     const other = burst.find((e) => e.account === 'svc-backup@corp.example')!;
     expect(Math.abs(other.t - 150)).toBe(0); // inside the burst window
     expect(correlate(other, a)).toBe('other-account');
-    expect(correlate(burst.find((e) => e.host === 'FILE-02')!, a)).toBe('other-host');
+    expect(
+      correlate(
+        burst.find((e) => e.host === 'FILE-02')!,
+        a
+      )
+    ).toBe('other-host');
     expect(relatedIds).toHaveLength(7);
   });
 
@@ -156,5 +163,34 @@ describe('investigation workspace', () => {
     const report = buildReport(state);
     expect(report.indexOf('## Evidence (facts)')).toBeLessThan(report.indexOf('## Hypotheses (not facts)'));
     expect(report).toContain('user-typo-2');
+  });
+
+  it('renders a 4625 with the documented fields and status codes, and a 4624 with the new-logon block', () => {
+    const f = eventDetails(burst[0]!);
+    expect(f.kind).toBe('failed');
+    expect(f.sections.map((x) => x.key)).toEqual([
+      'subject',
+      'logonInfo',
+      'accountFailed',
+      'failure',
+      'process',
+      'network',
+      'auth'
+    ]);
+    const failure = f.sections.find((x) => x.key === 'failure')!.fields;
+    expect(failure).toContainEqual(['status', '0xC000006D']);
+    expect(failure).toContainEqual(['subStatus', '0xC000006A']);
+    const ok = eventDetails(burst.find((e) => e.id === 4624 && e.account.startsWith('marco'))!);
+    expect(ok.kind).toBe('success');
+    expect(ok.sections.map((x) => x.key)).toContain('newLogon');
+    expect(ok.sections.find((x) => x.key === 'network')!.fields).toContainEqual(['sourceAddress', '192.0.2.45']);
+  });
+
+  it('formats UTC date-times and keeps SIDs synthetic', () => {
+    expect(triageDateTime(231)).toBe('2026-01-15 09:03:51 UTC');
+    const sid = eventDetails(burst.find((e) => e.id === 4624 && e.account.startsWith('marco'))!).sections.find(
+      (x) => x.key === 'newLogon'
+    )!.fields[0]![1];
+    expect(sid).toMatch(/^S-1-5-21-1000000001-2000000002-3000000003-\d+$/);
   });
 });

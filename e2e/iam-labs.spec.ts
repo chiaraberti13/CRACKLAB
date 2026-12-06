@@ -86,12 +86,28 @@ for (const lab of labs) {
 }
 
 test.describe('identity triage simulation', () => {
-  test('filter, decide, compare; declaring a compromise is flagged; no external request', async ({ page }) => {
+  const app = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
+
+  test('Event Viewer: filter, read the event text, copy to notebook; declaring is flagged; no external request', async ({
+    page
+  }) => {
     const external = await trackExternalRequests(page);
     await page.goto('/simula/identity-triage/');
-    await expect(page.getByRole('heading', { name: /Triage di identità/ }).first()).toBeVisible();
+    await expect(page.getByText('Evento da investigare')).toBeVisible();
+    await page.getByRole('button', { name: 'Apri il Visualizzatore eventi' }).click();
+    await page.getByRole('button', { name: 'Filtra registro corrente…' }).click();
     await page.getByLabel(/^Host/).selectOption('FILE-02');
-    await expect(page.getByText('1 eventi · 1 falliti · 0 riusciti')).toBeVisible();
+    await expect(page.getByText('Sicurezza · 1 eventi')).toBeVisible();
+    await page.getByRole('button', { name: 'Cancella filtro' }).click();
+    await expect(page.getByText('Sicurezza · 10 eventi')).toBeVisible();
+    await page.getByRole('button', { name: /elevated-burst-1$/ }).click();
+    await expect(page.getByText('Impossibile eseguire l’accesso di un account.')).toBeVisible();
+    await expect(page.getByText('0xC000006D')).toBeVisible();
+    await page.getByRole('button', { name: 'Dettagli', exact: true }).click();
+    await expect(page.getByText('failure.subStatus')).toBeVisible();
+    await page.getByRole('button', { name: 'Copia nel taccuino' }).click();
+    await app(page, 'Taccuino');
+    await expect(page.getByText(/elevated-burst-1 · 2026-01-15 09:00:00 UTC/)).toBeVisible();
     await page.getByRole('radio', { name: 'Dichiara l’account compromesso' }).check();
     await page.getByRole('button', { name: 'Confronta' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'più di quanto le evidenze' })).toBeVisible();
@@ -100,29 +116,49 @@ test.describe('identity triage simulation', () => {
     expect(external).toEqual([]);
   });
 
+  test('the directory shows the role only in Member Of, never from the name', async ({ page }) => {
+    await page.goto('/simula/identity-triage/');
+    await app(page, 'Utenti e gruppi');
+    await page.getByRole('button', { name: 'marco.rossi@corp.example' }).click();
+    await expect(page.getByText('HR-Admins')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Membro di', exact: true }).click();
+    await expect(page.getByText(/HR-Admins/)).toBeVisible();
+  });
+
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [320, 1280]) {
-      test(`identity triage has no WCAG A/AA violations after comparing (${theme}, ${width}px)`, async ({ page }) => {
+      test(`identity triage desktop has no WCAG A/AA violations in every app (${theme}, ${width}px)`, async ({
+        page
+      }) => {
         await page.emulateMedia({ colorScheme: theme });
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/simula/identity-triage/');
-        await page.getByRole('button', { name: 'Ispeziona elevated-burst-1', exact: true }).click();
-        await page.getByRole('button', { name: 'Aggiungi al taccuino' }).click();
-        await page.getByRole('button', { name: 'Controlla il ruolo di marco.rossi@corp.example' }).click();
+        const axe = async () => {
+          const results = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+            .analyze();
+          expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+        };
+        await expect(page.getByText('Evento da investigare')).toBeVisible();
+        await axe();
+        await app(page, 'Visualizzatore eventi');
+        await page.getByRole('button', { name: 'Filtra registro corrente…' }).click();
+        await page.getByRole('button', { name: /elevated-burst-1$/ }).click();
+        await page.getByRole('button', { name: 'Copia nel taccuino' }).click();
+        await axe();
+        await page.getByRole('button', { name: 'Dettagli', exact: true }).click();
+        await axe();
+        await app(page, 'Utenti e gruppi');
+        await page.getByRole('button', { name: 'marco.rossi@corp.example' }).click();
+        await page.getByRole('button', { name: 'Membro di', exact: true }).click();
+        await axe();
+        await app(page, 'Taccuino');
         await page.getByRole('checkbox', { name: 'Errore dell’utente' }).check();
         await page.getByRole('radio', { name: 'Verifica con l’utente e il ruolo, poi escala' }).check();
         await page.getByRole('button', { name: 'Confronta' }).click();
-        await expect(page.getByText('Cosa calcola la regola')).toBeVisible();
         await expect(page.getByText(/criteri su 6 soddisfatti/)).toBeVisible();
-        const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-        expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+        await axe();
       });
     }
   }
-
-  test('the event viewer marks an event close in time as not correlated', async ({ page }) => {
-    await page.goto('/simula/identity-triage/');
-    await page.getByRole('button', { name: 'Ispeziona elevated-burst-6' }).click();
-    await expect(page.getByText('Non correlato: altro account, solo vicino nel tempo')).toBeVisible();
-  });
 });
