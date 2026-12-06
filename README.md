@@ -45,8 +45,6 @@ It is deliberately **not a cracker**: there is no input for third-party hashes, 
 
 The interface follows the browser language on the first visit if it supports Italian or English, with Italian as the fallback. You can switch languages at any time. The browser tab title follows the interface language.
 
-![Cost comparison and authentication experiment](assets/media/cracklab-demo.gif)
-
 [Salt and predictability (IT)](docs/research/salt-e-prevedibilita.md) · [From first factor to session (IT)](docs/research/dal-primo-fattore-alla-sessione.md) · [Comparison clip](assets/media/confronto.mp4) · [MFA clip](assets/media/secondo-fattore.mp4)
 
 ## 🗺️ Architecture Diagram
