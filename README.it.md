@@ -44,8 +44,6 @@ Non è un cracker, per scelta architetturale: nessun input di hash di terzi, nes
 
 Alla prima visita l’interfaccia segue la lingua del browser se è italiano o inglese. Negli altri casi usa l’italiano. Puoi cambiare lingua in ogni momento e il titolo della scheda del browser segue la tua scelta.
 
-![Confronto dei costi e dei fattori di accesso](assets/media/cracklab-demo.gif)
-
 [Salt e prevedibilità](docs/research/salt-e-prevedibilita.md) · [Dal primo fattore alla sessione](docs/research/dal-primo-fattore-alla-sessione.md) · [Clip del confronto](assets/media/confronto.mp4) · [Clip MFA](assets/media/secondo-fattore.mp4)
 
 ## 🗺️ Diagramma dell’architettura
