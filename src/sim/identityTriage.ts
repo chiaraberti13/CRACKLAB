@@ -19,6 +19,8 @@ export type TriageVariantId = (typeof triageVariantIds)[number];
 export type TriageLogonType = 2 | 3 | 10;
 
 export interface TriageEvent {
+  /** Stable id within a case (`<variant>-<n>`), used by the evidence notebook. */
+  eid: string;
   /** Seconds since the start of the window (synthetic). */
   t: number;
   id: 4624 | 4625;
@@ -39,6 +41,7 @@ export interface TriageAccount {
 
 const acct = (name: string) => name + '@corp.example';
 const failure = (t: number, account: string, source: string, logonType: TriageLogonType): TriageEvent => ({
+  eid: '',
   t,
   id: 4625,
   account,
@@ -51,19 +54,21 @@ function build(): Record<TriageVariantId, TriageEvent[]> {
   const target = acct('marco.rossi');
   const burst: TriageEvent[] = [
     ...[0, 41, 80, 118, 160, 205].map((t) => failure(t, target, '192.0.2.45', 3)),
-    { t: 231, id: 4624, account: target, host: TRIAGE_HOST, source: '192.0.2.45', logonType: 3 },
+    { eid: '', t: 231, id: 4624, account: target, host: TRIAGE_HOST, source: '192.0.2.45', logonType: 3 },
     // Unrelated events: a different account, address and host. They are NOT correlated by proximity alone.
     failure(150, acct('svc-backup'), '203.0.113.9', 3),
-    { t: 190, id: 4624, account: acct('anna.verdi'), host: TRIAGE_HOST, source: '192.0.2.60', logonType: 2 },
-    { t: 120, id: 4625, account: acct('luca.neri'), host: 'FILE-02', source: '198.51.100.7', logonType: 3 }
+    { eid: '', t: 190, id: 4624, account: acct('anna.verdi'), host: TRIAGE_HOST, source: '192.0.2.60', logonType: 2 },
+    { eid: '', t: 120, id: 4625, account: acct('luca.neri'), host: 'FILE-02', source: '198.51.100.7', logonType: 3 }
   ];
   const typo: TriageEvent[] = [
     ...[0, 30, 62].map((t) => failure(t, acct('anna.verdi'), '192.0.2.60', 2)),
-    { t: 95, id: 4624, account: acct('anna.verdi'), host: TRIAGE_HOST, source: '192.0.2.60', logonType: 2 },
+    { eid: '', t: 95, id: 4624, account: acct('anna.verdi'), host: TRIAGE_HOST, source: '192.0.2.60', logonType: 2 },
     failure(40, acct('svc-backup'), '203.0.113.9', 3)
   ];
   const byTime = (a: TriageEvent, b: TriageEvent) => a.t - b.t;
-  return { 'elevated-burst': burst.sort(byTime), 'user-typo': typo.sort(byTime) };
+  const id = (v: TriageVariantId, list: TriageEvent[]) =>
+    list.sort(byTime).map((e, i) => ({ ...e, eid: v + '-' + (i + 1) }));
+  return { 'elevated-burst': id('elevated-burst', burst), 'user-typo': id('user-typo', typo) };
 }
 
 export const TRIAGE_EVENTS: Readonly<Record<TriageVariantId, readonly TriageEvent[]>> = build();
@@ -181,4 +186,124 @@ export function triageTimestamp(t: number): string {
   const m = Math.floor(t / 60);
   const s = t % 60;
   return 'T+' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+// --- Investigation workspace: monitor, correlation, notebook and reasoning rubric ---
+
+export interface MinuteBucket {
+  minute: number;
+  failed: number;
+  success: number;
+}
+
+/** Per-minute counts over the whole window (zero-filled), for the monitor chart and its table equivalent. */
+export function minuteBuckets(events: readonly TriageEvent[]): MinuteBucket[] {
+  const last = Math.max(0, ...events.map((e) => Math.floor(e.t / 60)));
+  return Array.from({ length: last + 1 }, (_, minute) => ({
+    minute,
+    failed: events.filter((e) => e.id === 4625 && Math.floor(e.t / 60) === minute).length,
+    success: events.filter((e) => e.id === 4624 && Math.floor(e.t / 60) === minute).length
+  }));
+}
+
+export type CorrelationKey = 'related' | 'other-account' | 'other-host';
+
+/**
+ * Whether an event belongs to the sequence under investigation. Closeness in time is
+ * deliberately NOT a criterion: an event is related only through the same account.
+ */
+export function correlate(event: TriageEvent, assessment: TriageAssessment): CorrelationKey {
+  if (event.account === assessment.account) return 'related';
+  return event.host === TRIAGE_HOST ? 'other-account' : 'other-host';
+}
+
+export const triageHypotheses = ['credential-guessing', 'user-error', 'service-misconfig', 'shared-address'] as const;
+export type TriageHypothesis = (typeof triageHypotheses)[number];
+export const triageConfidences = ['low', 'medium', 'high'] as const;
+export type UserConfidence = (typeof triageConfidences)[number];
+
+/** The hypothesis the evidence best supports in each case; the others stay possible alternatives. */
+export const PRIMARY_HYPOTHESIS: Record<TriageVariantId, TriageHypothesis> = {
+  'elevated-burst': 'credential-guessing',
+  'user-typo': 'user-error'
+};
+
+export interface InvestigationState {
+  variant: TriageVariantId;
+  /** Event ids the learner put in the notebook as facts. */
+  collected: readonly string[];
+  /** Whether the learner opened the role of the account under investigation. */
+  roleChecked: boolean;
+  hypotheses: readonly TriageHypothesis[];
+  confidence: UserConfidence | null;
+  decision: TriageDecision | null;
+}
+
+export const rubricKeys = [
+  'evidence-complete',
+  'evidence-clean',
+  'role-checked',
+  'hypotheses-balanced',
+  'confidence-calibrated',
+  'decision-proportionate'
+] as const;
+export type RubricKey = (typeof rubricKeys)[number];
+
+export interface RubricResult {
+  met: Record<RubricKey, boolean>;
+  score: number;
+  total: number;
+}
+
+/**
+ * Deterministic rubric for the quality of reasoning, not only the final choice. Each
+ * criterion is met or not; the score is shown with its denominator. It measures progress
+ * in this simulation, not real-world skill.
+ */
+export function scoreInvestigation(state: InvestigationState): RubricResult {
+  const events = TRIAGE_EVENTS[state.variant];
+  const a = assessTriage(events);
+  const related = events.filter((e) => correlate(e, a) === 'related').map((e) => e.eid);
+  const collected = new Set(state.collected);
+  const met: Record<RubricKey, boolean> = {
+    'evidence-complete': related.every((id) => collected.has(id)),
+    'evidence-clean': state.collected.length > 0 && state.collected.every((id) => related.includes(id)),
+    'role-checked': state.roleChecked,
+    'hypotheses-balanced': state.hypotheses.includes(PRIMARY_HYPOTHESIS[state.variant]) && state.hypotheses.length >= 2,
+    // Data is always incomplete here (see `missing`), so claiming high confidence is not calibrated.
+    'confidence-calibrated': state.confidence !== null && state.confidence !== 'high',
+    'decision-proportionate': state.decision !== null && judgeDecision(state.decision, a) === 'proportionate'
+  };
+  const score = rubricKeys.filter((k) => met[k]).length;
+  return { met, score, total: rubricKeys.length };
+}
+
+/** Local Markdown report of the investigation. Plain text built from synthetic ids only. */
+export function buildReport(state: InvestigationState): string {
+  const events = TRIAGE_EVENTS[state.variant];
+  const a = assessTriage(events);
+  const lines = [
+    '# Identity triage report (synthetic)',
+    '',
+    `- Case: ${state.variant} · dataset ${TRIAGE_DATASET_VERSION} · host ${TRIAGE_HOST}`,
+    `- Account under review: ${a.account}`,
+    '',
+    '## Evidence (facts)',
+    ...state.collected.map((id) => {
+      const e = events.find((x) => x.eid === id);
+      return e
+        ? `- ${e.eid}: ${triageTimestamp(e.t)} · ${e.id} · ${e.account} · ${e.source} · type ${e.logonType}`
+        : `- ${id}`;
+    }),
+    '',
+    '## Hypotheses (not facts)',
+    ...state.hypotheses.map((h) => `- ${h}`),
+    `- Confidence: ${state.confidence ?? 'not set'}`,
+    '',
+    '## Gaps',
+    ...a.missing.map((m) => `- ${m}`),
+    '',
+    `## Decision: ${state.decision ?? 'none'}`
+  ];
+  return lines.join('\n');
 }

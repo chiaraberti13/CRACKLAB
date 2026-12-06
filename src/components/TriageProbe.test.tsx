@@ -41,4 +41,29 @@ describe('TriageProbe', () => {
     fireEvent.click(screen.getByRole('button', { name: ui.compare }));
     expect(screen.getByRole('status').textContent).toBe(ui.verdicts.proportionate);
   });
+
+  it('scores a complete investigation 6/6 and keeps facts apart from hypotheses', () => {
+    const ui = triageUi.en;
+    render(createElement(TriageProbe, { language: 'en' }));
+    // The related sequence is the 7 events of marco.rossi; the unrelated ones are never added.
+    for (const n of [1, 2, 3, 4, 7, 9, 10]) {
+      fireEvent.click(screen.getByRole('button', { name: `${ui.viewer.selectRow} elevated-burst-${n}` }));
+      fireEvent.click(screen.getByRole('button', { name: ui.viewer.add }));
+    }
+    fireEvent.click(screen.getByRole('button', { name: ui.checkRole('marco.rossi@corp.example') }));
+    fireEvent.click(screen.getByRole('checkbox', { name: ui.notebook.hypothesisNames['credential-guessing'] }));
+    fireEvent.click(screen.getByRole('checkbox', { name: ui.notebook.hypothesisNames['user-error'] }));
+    fireEvent.change(screen.getByLabelText(new RegExp(ui.notebook.confidenceLabel)), { target: { value: 'medium' } });
+    fireEvent.click(screen.getByRole('radio', { name: ui.decisions['verify-escalate'] }));
+    fireEvent.click(screen.getByRole('button', { name: ui.compare }));
+    expect(screen.getByText(ui.rubric.score(6, 6))).toBeDefined();
+    expect(screen.getByText(ui.report.title)).toBeDefined();
+  });
+
+  it('shows the unrelated event as not correlated, however close in time', () => {
+    const ui = triageUi.en;
+    render(createElement(TriageProbe, { language: 'en' }));
+    fireEvent.click(screen.getByRole('button', { name: `${ui.viewer.selectRow} elevated-burst-6` }));
+    expect(screen.getByText(ui.viewer.correlation['other-account'])).toBeDefined();
+  });
 });

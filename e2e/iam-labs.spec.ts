@@ -106,12 +106,23 @@ test.describe('identity triage simulation', () => {
         await page.emulateMedia({ colorScheme: theme });
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/simula/identity-triage/');
+        await page.getByRole('button', { name: 'Ispeziona elevated-burst-1', exact: true }).click();
+        await page.getByRole('button', { name: 'Aggiungi al taccuino' }).click();
+        await page.getByRole('button', { name: 'Controlla il ruolo di marco.rossi@corp.example' }).click();
+        await page.getByRole('checkbox', { name: 'Errore dell’utente' }).check();
         await page.getByRole('radio', { name: 'Verifica con l’utente e il ruolo, poi escala' }).check();
         await page.getByRole('button', { name: 'Confronta' }).click();
         await expect(page.getByText('Cosa calcola la regola')).toBeVisible();
+        await expect(page.getByText(/criteri su 6 soddisfatti/)).toBeVisible();
         const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
         expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
       });
     }
   }
+
+  test('the event viewer marks an event close in time as not correlated', async ({ page }) => {
+    await page.goto('/simula/identity-triage/');
+    await page.getByRole('button', { name: 'Ispeziona elevated-burst-6' }).click();
+    await expect(page.getByText('Non correlato: altro account, solo vicino nel tempo')).toBeVisible();
+  });
 });

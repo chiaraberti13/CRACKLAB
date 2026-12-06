@@ -1,5 +1,14 @@
 import type { Language } from '../store';
-import type { TriageDecision, TriageRole, TriageVariantId, TriageVerdictKey } from './identityTriage';
+import type {
+  CorrelationKey,
+  RubricKey,
+  TriageDecision,
+  TriageHypothesis,
+  TriageRole,
+  TriageVariantId,
+  TriageVerdictKey,
+  UserConfidence
+} from './identityTriage';
 
 /** UI copy of the identity triage probe. Both languages share the same type, so a missing key fails typecheck. */
 export interface TriageUi {
@@ -33,6 +42,57 @@ export interface TriageUi {
   missingTitle: string;
   missing: Record<'mfa-state' | 'source-reputation' | 'user-confirmation' | 'directory-membership', string>;
   limit: string;
+  monitor: {
+    title: string;
+    failed: string;
+    success: string;
+    hosts: string;
+    chartLabel: string;
+    tableSummary: string;
+    minute: string;
+  };
+  viewer: {
+    hint: string;
+    selectRow: string;
+    detailTitle: string;
+    fields: {
+      eid: string;
+      time: string;
+      event: string;
+      account: string;
+      host: string;
+      source: string;
+      logon: string;
+      correlation: string;
+    };
+    correlation: Record<CorrelationKey, string>;
+    add: string;
+    remove: string;
+    inNotebook: string;
+    noneSelected: string;
+  };
+  checkRole: (account: string) => string;
+  roleChecked: string;
+  notebook: {
+    title: string;
+    factsTitle: string;
+    factsEmpty: string;
+    hypothesesTitle: string;
+    hypothesesNote: string;
+    hypothesisNames: Record<TriageHypothesis, string>;
+    confidenceLabel: string;
+    confidenceNames: Record<UserConfidence, string>;
+    unset: string;
+  };
+  rubric: {
+    title: string;
+    names: Record<RubricKey, string>;
+    score: (n: number, total: number) => string;
+    met: string;
+    notMet: string;
+    note: string;
+  };
+  report: { title: string; download: string; fileName: string };
 }
 
 export const triageUi: Record<Language, TriageUi> = {
@@ -89,7 +149,78 @@ export const triageUi: Record<Language, TriageUi> = {
       'user-confirmation': 'La conferma dell’utente sul proprio comportamento',
       'directory-membership': 'L’appartenenza reale ai gruppi nella directory'
     },
-    limit: 'Un accesso riuscito dopo molti errori non dimostra da solo una compromissione, né la esclude.'
+    limit: 'Un accesso riuscito dopo molti errori non dimostra da solo una compromissione, né la esclude.',
+    monitor: {
+      title: 'Authentication Monitor',
+      failed: 'Accessi falliti',
+      success: 'Accessi riusciti',
+      hosts: 'Host coinvolti',
+      chartLabel: 'Eventi di accesso per minuto: falliti (pieno) e riusciti (contorno)',
+      tableSummary: 'Tabella equivalente del grafico',
+      minute: 'Minuto'
+    },
+    viewer: {
+      hint: 'Seleziona un evento per ispezionarlo; aggiungi al taccuino solo ciò che consideri un fatto correlato.',
+      selectRow: 'Ispeziona',
+      detailTitle: 'Dettaglio evento (normalizzato)',
+      fields: {
+        eid: 'ID',
+        time: 'Tempo',
+        event: 'Evento',
+        account: 'Account',
+        host: 'Host',
+        source: 'Sorgente',
+        logon: 'Tipo di accesso',
+        correlation: 'Correlazione'
+      },
+      correlation: {
+        related: 'Correlato: stesso account della sequenza in esame',
+        'other-account': 'Non correlato: altro account, solo vicino nel tempo',
+        'other-host': 'Non correlato: altro host e altro account'
+      },
+      add: 'Aggiungi al taccuino',
+      remove: 'Rimuovi dal taccuino',
+      inNotebook: 'Nel taccuino',
+      noneSelected: 'Nessun evento selezionato.'
+    },
+    checkRole: (a) => `Controlla il ruolo di ${a}`,
+    roleChecked: 'Ruolo controllato',
+    notebook: {
+      title: 'Taccuino delle evidenze',
+      factsTitle: 'Fatti (eventi osservati)',
+      factsEmpty: 'Ancora nessun fatto raccolto.',
+      hypothesesTitle: 'Ipotesi (non sono fatti)',
+      hypothesesNote: 'Seleziona le ipotesi che i dati rendono plausibili, comprese le alternative.',
+      hypothesisNames: {
+        'credential-guessing': 'Tentativi di indovinare la password',
+        'user-error': 'Errore dell’utente',
+        'service-misconfig': 'Servizio o client mal configurato',
+        'shared-address': 'Più utenti dietro lo stesso indirizzo'
+      },
+      confidenceLabel: 'Confidenza nella tua ipotesi principale',
+      confidenceNames: { low: 'Bassa', medium: 'Media', high: 'Alta' },
+      unset: 'Scegli…'
+    },
+    rubric: {
+      title: 'Qualità del ragionamento',
+      names: {
+        'evidence-complete': 'Hai raccolto tutti gli eventi della sequenza',
+        'evidence-clean': 'Non hai incluso eventi non correlati',
+        'role-checked': 'Hai controllato il ruolo dell’account',
+        'hypotheses-balanced': 'Hai considerato l’ipotesi principale e almeno un’alternativa',
+        'confidence-calibrated': 'La confidenza non è «alta» pur con dati mancanti',
+        'decision-proportionate': 'La decisione è proporzionata alle evidenze'
+      },
+      score: (n, t) => `${n} criteri su ${t} soddisfatti`,
+      met: 'Soddisfatto',
+      notMet: 'Non soddisfatto',
+      note: 'Misura il progresso in questa simulazione, non una competenza reale.'
+    },
+    report: {
+      title: 'Anteprima del report locale',
+      download: 'Scarica il report (Markdown)',
+      fileName: 'identity-triage-report.md'
+    }
   },
   en: {
     title: 'Identity triage · PC-HR-07',
@@ -145,6 +276,77 @@ export const triageUi: Record<Language, TriageUi> = {
       'user-confirmation': 'The user’s own confirmation of their behaviour',
       'directory-membership': 'The real group membership in the directory'
     },
-    limit: 'A successful sign-in after many failures neither proves a compromise on its own nor rules one out.'
+    limit: 'A successful sign-in after many failures neither proves a compromise on its own nor rules one out.',
+    monitor: {
+      title: 'Authentication Monitor',
+      failed: 'Failed sign-ins',
+      success: 'Successful sign-ins',
+      hosts: 'Hosts involved',
+      chartLabel: 'Sign-in events per minute: failed (filled) and successful (outline)',
+      tableSummary: 'Chart table equivalent',
+      minute: 'Minute'
+    },
+    viewer: {
+      hint: 'Select an event to inspect it; add to the notebook only what you consider a related fact.',
+      selectRow: 'Inspect',
+      detailTitle: 'Event detail (normalized)',
+      fields: {
+        eid: 'ID',
+        time: 'Time',
+        event: 'Event',
+        account: 'Account',
+        host: 'Host',
+        source: 'Source',
+        logon: 'Logon type',
+        correlation: 'Correlation'
+      },
+      correlation: {
+        related: 'Related: same account as the sequence under review',
+        'other-account': 'Not related: another account, only close in time',
+        'other-host': 'Not related: another host and another account'
+      },
+      add: 'Add to notebook',
+      remove: 'Remove from notebook',
+      inNotebook: 'In notebook',
+      noneSelected: 'No event selected.'
+    },
+    checkRole: (a) => `Check the role of ${a}`,
+    roleChecked: 'Role checked',
+    notebook: {
+      title: 'Evidence notebook',
+      factsTitle: 'Facts (observed events)',
+      factsEmpty: 'No facts collected yet.',
+      hypothesesTitle: 'Hypotheses (not facts)',
+      hypothesesNote: 'Select the hypotheses the data makes plausible, alternatives included.',
+      hypothesisNames: {
+        'credential-guessing': 'Password-guessing attempts',
+        'user-error': 'User error',
+        'service-misconfig': 'Misconfigured service or client',
+        'shared-address': 'Several users behind one address'
+      },
+      confidenceLabel: 'Confidence in your main hypothesis',
+      confidenceNames: { low: 'Low', medium: 'Medium', high: 'High' },
+      unset: 'Choose…'
+    },
+    rubric: {
+      title: 'Quality of reasoning',
+      names: {
+        'evidence-complete': 'You collected every event of the sequence',
+        'evidence-clean': 'You included no unrelated events',
+        'role-checked': 'You checked the account’s role',
+        'hypotheses-balanced': 'You considered the main hypothesis and at least one alternative',
+        'confidence-calibrated': 'Confidence is not “high” despite missing data',
+        'decision-proportionate': 'The decision is proportionate to the evidence'
+      },
+      score: (n, t) => `${n} of ${t} criteria met`,
+      met: 'Met',
+      notMet: 'Not met',
+      note: 'It measures progress in this simulation, not real-world skill.'
+    },
+    report: {
+      title: 'Local report preview',
+      download: 'Download the report (Markdown)',
+      fileName: 'identity-triage-report.md'
+    }
   }
 };

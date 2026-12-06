@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildReport,
+  correlate,
+  minuteBuckets,
+  scoreInvestigation,
   EMPTY_FILTER,
   TRIAGE_ACCOUNTS,
   TRIAGE_EVENTS,
@@ -78,5 +82,79 @@ describe('identity triage engine', () => {
         expect(e.source).toMatch(/^(192\.0\.2|198\.51\.100|203\.0\.113)\./);
         expect(e.account).toMatch(/@corp\.example$/);
       }
+  });
+});
+
+describe('investigation workspace', () => {
+  const burst = TRIAGE_EVENTS['elevated-burst'];
+  const a = assessTriage(burst);
+  const relatedIds = burst.filter((e) => correlate(e, a) === 'related').map((e) => e.eid);
+
+  it('gives events stable unique ids', () => {
+    const ids = burst.map((e) => e.eid);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids[0]).toBe('elevated-burst-1');
+  });
+
+  it('correlates through the account, never through closeness in time', () => {
+    const other = burst.find((e) => e.account === 'svc-backup@corp.example')!;
+    expect(Math.abs(other.t - 150)).toBe(0); // inside the burst window
+    expect(correlate(other, a)).toBe('other-account');
+    expect(correlate(burst.find((e) => e.host === 'FILE-02')!, a)).toBe('other-host');
+    expect(relatedIds).toHaveLength(7);
+  });
+
+  it('builds per-minute buckets that add up to the events', () => {
+    const b = minuteBuckets(burst);
+    expect(b.reduce((n, x) => n + x.failed + x.success, 0)).toBe(burst.length);
+    expect(b).toHaveLength(4);
+  });
+
+  it('scores a complete, calibrated investigation 6/6', () => {
+    const r = scoreInvestigation({
+      variant: 'elevated-burst',
+      collected: relatedIds,
+      roleChecked: true,
+      hypotheses: ['credential-guessing', 'user-error'],
+      confidence: 'medium',
+      decision: 'verify-escalate'
+    });
+    expect(r.score).toBe(6);
+    expect(r.total).toBe(6);
+  });
+
+  it('penalises time-adjacent evidence, unchecked role, overconfidence and over-claiming', () => {
+    const r = scoreInvestigation({
+      variant: 'elevated-burst',
+      collected: [...relatedIds.slice(0, 3), burst.find((e) => e.account === 'svc-backup@corp.example')!.eid],
+      roleChecked: false,
+      hypotheses: ['credential-guessing'],
+      confidence: 'high',
+      decision: 'declare-compromise'
+    });
+    expect(r.met).toEqual({
+      'evidence-complete': false,
+      'evidence-clean': false,
+      'role-checked': false,
+      'hypotheses-balanced': false,
+      'confidence-calibrated': false,
+      'decision-proportionate': false
+    });
+    expect(r.score).toBe(0);
+  });
+
+  it('is deterministic and the report lists facts apart from hypotheses', () => {
+    const state = {
+      variant: 'user-typo' as const,
+      collected: ['user-typo-2'],
+      roleChecked: true,
+      hypotheses: ['user-error' as const],
+      confidence: 'low' as const,
+      decision: 'close' as const
+    };
+    expect(scoreInvestigation(state)).toEqual(scoreInvestigation(state));
+    const report = buildReport(state);
+    expect(report.indexOf('## Evidence (facts)')).toBeLessThan(report.indexOf('## Hypotheses (not facts)'));
+    expect(report).toContain('user-typo-2');
   });
 });
