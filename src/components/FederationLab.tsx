@@ -86,7 +86,7 @@ export function FederationLab({ language }: { language: Language }) {
           <span className="flex-1 truncate rounded-pill border border-code-muted/30 px-3 py-0.5 font-mono text-xs text-code-muted">
             {FED_EXPECTED_AUDIENCE}/callback
           </span>
-          <span className="rounded-pill bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">{b.tag}</span>
+          <span className="rounded-pill bg-code-ink px-2 py-0.5 text-xs font-semibold text-code-bg">{b.tag}</span>
         </div>
         <div className="border-b border-code-muted/30 px-3 py-1 text-xs text-code-muted">
           <span className="font-semibold">{b.addressLabel}:</span> {FED_TRUSTED_ISSUER} → {FED_EXPECTED_AUDIENCE}
@@ -106,9 +106,7 @@ export function FederationLab({ language }: { language: Language }) {
               </div>
             ))}
           </dl>
-          <p
-            className={`mt-2 text-xs ${analysis.checks.find((c) => c.id === 'signature')?.pass ? 'text-defense' : 'text-attack'}`}
-          >
+          <p className="mt-2 text-xs font-semibold text-code-ink">
             {analysis.checks.find((c) => c.id === 'signature')?.pass ? b.sigValid : b.sigInvalid}
           </p>
         </div>
@@ -171,7 +169,7 @@ export function FederationLab({ language }: { language: Language }) {
               {analysis.checks.map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-3 border-b border-stroke py-1 text-sm">
                   <span>{ui.checkNames[c.id]}</span>
-                  <span className={`font-mono text-xs ${c.pass ? 'text-defense' : 'text-attack'}`}>
+                  <span className="font-mono text-xs font-semibold text-code-ink">
                     {c.pass ? ui.checkPass : ui.checkFail}
                   </span>
                 </li>
