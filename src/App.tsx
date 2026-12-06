@@ -21,21 +21,9 @@ import { hrefFor, parsePath, SECTIONS, type Section } from './navigation';
 
 // Brand mark: the cracking hourglass (time and cost — the app's core metaphor),
 // white on the shared primary tile (.ds-brand-mark), with one grain of defender sand.
+// Font Awesome Free, CC BY 4.0 — https://fontawesome.com/
 function BrandMark() {
-  return (
-    <svg viewBox="0 0 32 32" focusable="false" aria-hidden="true">
-      <path
-        d="M10 6 L22 6 L16 16 L22 26 L10 26 L16 16 Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-      <path d="M12.6 24.2 L19.4 24.2 L16 18.8 Z" fill="currentColor" />
-      <circle cx="16" cy="11.2" r="1.3" fill="currentColor" />
-    </svg>
-  );
+  return (<svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M192 32c-35.3 0-64 28.7-64 64l0 64 192 0c35.3 0 64 28.7 64 64l0 224c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 224c0-35.3 28.7-64 64-64l0-64c0-70.7 57.3-128 128-128 63.5 0 116.1 46.1 126.2 106.7 2.9 17.4-8.8 33.9-26.3 36.9s-33.9-8.8-36.9-26.3C250 55.1 223.7 32 192 32zm40 328c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0z" fill="currentColor" /></svg>);
 }
 
 const Learn = lazy(() => import('./components/Learn').then(({ Learn }) => ({ default: Learn })));
