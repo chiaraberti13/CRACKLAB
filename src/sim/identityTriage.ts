@@ -1,0 +1,184 @@
+/**
+ * Identity triage — deterministic engine and synthetic datasets (case CL-G01).
+ *
+ * A fixed, versioned set of events in the shape of Windows Security events 4625
+ * (failed logon) and 4624 (successful logon) on a synthetic host, plus a role matrix
+ * for the accounts involved. Everything is SYNTHETIC: `.example` domains and RFC 5737
+ * addresses only. Nothing is read from a real system or sent anywhere. The engine
+ * classifies the *shape* of the evidence and recommends a next step; it never declares
+ * a compromise, because a success after failures does not prove one.
+ */
+
+export const TRIAGE_DATASET_VERSION = '2026-12-06.1';
+export const TRIAGE_HOST = 'PC-HR-07';
+
+export const triageVariantIds = ['elevated-burst', 'user-typo'] as const;
+export type TriageVariantId = (typeof triageVariantIds)[number];
+
+/** 2 = interactive, 3 = network, 10 = remote interactive (RDP). */
+export type TriageLogonType = 2 | 3 | 10;
+
+export interface TriageEvent {
+  /** Seconds since the start of the window (synthetic). */
+  t: number;
+  id: 4624 | 4625;
+  account: string;
+  host: string;
+  source: string;
+  logonType: TriageLogonType;
+}
+
+export type TriageRole = 'hr-operator' | 'hr-admin' | 'service' | 'helpdesk';
+
+export interface TriageAccount {
+  account: string;
+  role: TriageRole;
+  /** Whether the role grants elevated rights that must be verified in the directory. */
+  elevated: boolean;
+}
+
+const acct = (name: string) => name + '@corp.example';
+const failure = (t: number, account: string, source: string, logonType: TriageLogonType): TriageEvent => ({
+  t,
+  id: 4625,
+  account,
+  host: TRIAGE_HOST,
+  source,
+  logonType
+});
+
+function build(): Record<TriageVariantId, TriageEvent[]> {
+  const target = acct('marco.rossi');
+  const burst: TriageEvent[] = [
+    ...[0, 41, 80, 118, 160, 205].map((t) => failure(t, target, '192.0.2.45', 3)),
+    { t: 231, id: 4624, account: target, host: TRIAGE_HOST, source: '192.0.2.45', logonType: 3 },
+    // Unrelated events: a different account, address and host. They are NOT correlated by proximity alone.
+    failure(150, acct('svc-backup'), '203.0.113.9', 3),
+    { t: 190, id: 4624, account: acct('anna.verdi'), host: TRIAGE_HOST, source: '192.0.2.60', logonType: 2 },
+    { t: 120, id: 4625, account: acct('luca.neri'), host: 'FILE-02', source: '198.51.100.7', logonType: 3 }
+  ];
+  const typo: TriageEvent[] = [
+    ...[0, 30, 62].map((t) => failure(t, acct('anna.verdi'), '192.0.2.60', 2)),
+    { t: 95, id: 4624, account: acct('anna.verdi'), host: TRIAGE_HOST, source: '192.0.2.60', logonType: 2 },
+    failure(40, acct('svc-backup'), '203.0.113.9', 3)
+  ];
+  const byTime = (a: TriageEvent, b: TriageEvent) => a.t - b.t;
+  return { 'elevated-burst': burst.sort(byTime), 'user-typo': typo.sort(byTime) };
+}
+
+export const TRIAGE_EVENTS: Readonly<Record<TriageVariantId, readonly TriageEvent[]>> = build();
+
+/** Role matrix: the role is looked up, never inferred from the account name. */
+export const TRIAGE_ACCOUNTS: readonly TriageAccount[] = [
+  { account: acct('marco.rossi'), role: 'hr-admin', elevated: true },
+  { account: acct('anna.verdi'), role: 'hr-operator', elevated: false },
+  { account: acct('luca.neri'), role: 'helpdesk', elevated: false },
+  { account: acct('svc-backup'), role: 'service', elevated: false }
+];
+
+export interface TriageFilter {
+  account: string | 'all';
+  source: string | 'all';
+  host: string | 'all';
+  logonType: TriageLogonType | 'all';
+}
+
+export const EMPTY_FILTER: TriageFilter = { account: 'all', source: 'all', host: 'all', logonType: 'all' };
+
+export function filterTriage(events: readonly TriageEvent[], f: TriageFilter): TriageEvent[] {
+  return events.filter(
+    (e) =>
+      (f.account === 'all' || e.account === f.account) &&
+      (f.source === 'all' || e.source === f.source) &&
+      (f.host === 'all' || e.host === f.host) &&
+      (f.logonType === 'all' || e.logonType === f.logonType)
+  );
+}
+
+export function distinct<K extends keyof TriageEvent>(events: readonly TriageEvent[], key: K): TriageEvent[K][] {
+  return [...new Set(events.map((e) => e[key]))];
+}
+
+export function roleOf(account: string): TriageAccount | undefined {
+  return TRIAGE_ACCOUNTS.find((a) => a.account === account);
+}
+
+export const triageDecisions = ['close', 'verify-escalate', 'declare-compromise'] as const;
+export type TriageDecision = (typeof triageDecisions)[number];
+
+export type TriageSignal = 'burst-then-success' | 'user-error-shape';
+export type TriageConfidence = 'low' | 'medium';
+
+export interface TriageAssessment {
+  signal: TriageSignal;
+  /** The account the signal concerns. */
+  account: string;
+  failures: number;
+  /** Seconds between the first failure and the success, when one follows. */
+  windowSeconds: number | null;
+  sameSource: boolean;
+  elevated: boolean;
+  confidence: TriageConfidence;
+  recommended: TriageDecision;
+  /** Events in the window that the signal does not involve (not correlated by time alone). */
+  unrelated: number;
+  /** What the dataset cannot show, as language-independent keys. */
+  missing: ('mfa-state' | 'source-reputation' | 'user-confirmation' | 'directory-membership')[];
+}
+
+const BURST_FAILURES = 5;
+const BURST_WINDOW_SECONDS = 300;
+
+/**
+ * Find the account with the most failures, then decide on the shape. A burst of at
+ * least five failures within five minutes from one source, followed by a success from
+ * that same source, is suspicious but unconfirmed: the recommended step is to verify
+ * and escalate (never to declare). A short, same-host, interactive sequence from one
+ * source is the shape of a user error and can be closed.
+ */
+export function assessTriage(events: readonly TriageEvent[]): TriageAssessment {
+  const counts = new Map<string, number>();
+  for (const e of events) if (e.id === 4625) counts.set(e.account, (counts.get(e.account) ?? 0) + 1);
+  const [account = ''] = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] ?? [];
+  const own = events.filter((e) => e.account === account);
+  const fails = own.filter((e) => e.id === 4625);
+  const success = own.find((e) => e.id === 4624 && e.t > (fails[fails.length - 1]?.t ?? -1));
+  const windowSeconds = success && fails.length ? success.t - fails[0]!.t : null;
+  const sameSource = !!success && fails.every((f) => f.source === success.source);
+  const elevated = roleOf(account)?.elevated ?? false;
+  const burst =
+    fails.length >= BURST_FAILURES &&
+    sameSource &&
+    windowSeconds !== null &&
+    windowSeconds <= BURST_WINDOW_SECONDS &&
+    fails.every((f) => f.logonType !== 2);
+  return {
+    signal: burst ? 'burst-then-success' : 'user-error-shape',
+    account,
+    failures: fails.length,
+    windowSeconds,
+    sameSource,
+    elevated,
+    confidence: burst && elevated ? 'medium' : 'low',
+    recommended: burst ? 'verify-escalate' : 'close',
+    unrelated: events.length - own.length,
+    missing: burst
+      ? ['mfa-state', 'source-reputation', 'user-confirmation', 'directory-membership']
+      : ['user-confirmation']
+  };
+}
+
+export type TriageVerdictKey = 'proportionate' | 'under-reaction' | 'over-claim';
+
+/** Judge a learner's decision against the engine's recommendation. Never reveals more than the rule. */
+export function judgeDecision(decision: TriageDecision, assessment: TriageAssessment): TriageVerdictKey {
+  if (decision === assessment.recommended) return 'proportionate';
+  if (decision === 'declare-compromise') return 'over-claim';
+  return 'under-reaction';
+}
+
+export function triageTimestamp(t: number): string {
+  const m = Math.floor(t / 60);
+  const s = t % 60;
+  return 'T+' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}

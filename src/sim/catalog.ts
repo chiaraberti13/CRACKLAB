@@ -24,7 +24,8 @@ export const scenarioIds = [
   'time-and-cost',
   'pwned-example',
   'app-password-policy',
-  'incident-artifacts'
+  'incident-artifacts',
+  'identity-triage'
 ] as const;
 export type ScenarioId = (typeof scenarioIds)[number];
 
@@ -35,7 +36,7 @@ export type CaseType = 'cracking' | 'online' | 'exposure' | 'policy' | 'artifact
 export const caseTypes: readonly CaseType[] = ['cracking', 'online', 'exposure', 'policy', 'artifact'] as const;
 
 /** Which live control a scenario shows. Each maps to a real pure engine. */
-export type ProbeKind = 'offline' | 'log' | 'estimate' | 'exposure' | 'policy' | 'inert';
+export type ProbeKind = 'offline' | 'log' | 'estimate' | 'exposure' | 'policy' | 'inert' | 'triage';
 
 /** A judged claim can be well founded, risky/dangerous, or only verifiable elsewhere. */
 export type Verdict = 'sound' | 'risky' | 'ambiguous';
@@ -56,7 +57,8 @@ export const scenarioMeta: Record<ScenarioId, ScenarioMeta> = {
   'time-and-cost': { type: 'cracking', difficulty: 'advanced', probe: 'estimate', guesses: 3e11 },
   'pwned-example': { type: 'exposure', difficulty: 'base', probe: 'exposure' },
   'app-password-policy': { type: 'policy', difficulty: 'intermediate', probe: 'policy' },
-  'incident-artifacts': { type: 'artifact', difficulty: 'advanced', probe: 'inert' }
+  'incident-artifacts': { type: 'artifact', difficulty: 'advanced', probe: 'inert' },
+  'identity-triage': { type: 'online', difficulty: 'advanced', probe: 'triage' }
 };
 
 /**
@@ -71,7 +73,8 @@ export const studyModuleFor: Record<ScenarioId, string> = {
   'time-and-cost': 'time-and-cost',
   'pwned-example': 'breach-exposure',
   'app-password-policy': 'password-policy',
-  'incident-artifacts': 'incident-artifacts'
+  'incident-artifacts': 'incident-artifacts',
+  'identity-triage': 'iam-detection'
 };
 
 export interface SimCase {
@@ -332,6 +335,47 @@ const it: Record<ScenarioId, Scenario> = {
         action: 'Verifica il dominio reale fuori banda e non aprire il link.'
       }
     ]
+  },
+  'identity-triage': {
+    title: 'Triage di identità: raffica di errori e un accesso',
+    summary: 'Filtra gli eventi, controlla il ruolo e scegli un passo proporzionato.',
+    context:
+      'Sul PC-HR-07 del dominio corp.example il registro mostra molti errori di accesso e un accesso riuscito. Devi capire se chiudere il caso, verificare ed escalare o altro, leggendo eventi e ruoli.',
+    dataNote:
+      'Eventi, account (@corp.example), host e indirizzi (RFC 5737) sono sintetici. Nessun sistema reale è letto o contattato; la regola valuta la forma dei dati, non l’intento.',
+    probeIntro:
+      'Scegli il caso, filtra per account, sorgente, host e tipo di accesso, consulta la matrice dei ruoli, poi decidi e confronta con la regola.',
+    cases: [
+      {
+        verdict: 'sound',
+        claim:
+          'Una raffica di errori seguita da un accesso, su un account con ruolo elevato, va verificata ed escalata con le evidenze.',
+        observe:
+          'Nel caso «Raffica poi accesso» sei errori in rete dalla stessa sorgente precedono un 4624 e l’account ha privilegi elevati.',
+        meaning: 'La forma è sospetta e l’impatto potenziale è alto: la confidenza è media, non conclusiva.',
+        cannot: 'Non puoi concludere una compromissione: mancano stato MFA, conferma dell’utente e gruppi reali.',
+        action:
+          'Contatta l’utente, controlla il secondo fattore e l’appartenenza ai gruppi, poi escala con evidenze e lacune.'
+      },
+      {
+        verdict: 'risky',
+        claim: 'Un accesso riuscito dopo molti errori dimostra che l’account è compromesso.',
+        observe:
+          'Il registro mostra la sequenza 4625…4624 ma non dice chi ha digitato la password né se c’era un secondo fattore.',
+        meaning: 'Il successo dopo gli errori è un indizio che merita verifica, non una prova.',
+        cannot: 'Non puoi concludere intento, attore o compromissione dai soli eventi.',
+        action: 'Raccogli le evidenze mancanti e dichiara solo ciò che i dati sostengono.'
+      },
+      {
+        verdict: 'ambiguous',
+        claim: 'Tre errori interattivi e poi un accesso dalla stessa postazione sono un errore di digitazione.',
+        observe:
+          'Nel caso «Errori di digitazione» i tre 4625 sono di tipo 2 dalla stessa sorgente, seguiti da un 4624.',
+        meaning: 'È la forma tipica di un errore dell’utente, compatibile anche con altre cause.',
+        cannot: 'Non puoi escludere un abuso senza la conferma dell’utente.',
+        action: 'Chiudi come errore probabile e annota il falso positivo; riapri se emergono altri segnali.'
+      }
+    ]
   }
 };
 
@@ -545,6 +589,45 @@ const en: Record<ScenarioId, Scenario> = {
         meaning: 'It is a classic lookalike: the visible label does not match the destination.',
         cannot: 'You cannot conclude it is the legitimate site from the label alone.',
         action: 'Verify the real domain out of band and do not open the link.'
+      }
+    ]
+  },
+  'identity-triage': {
+    title: 'Identity triage: a burst of failures and a sign-in',
+    summary: 'Filter the events, check the role and choose a proportionate step.',
+    context:
+      'On PC-HR-07 in the corp.example domain the log shows many failed sign-ins and one successful one. You must decide whether to close the case, verify and escalate, or something else, reading events and roles.',
+    dataNote:
+      'Events, accounts (@corp.example), hosts and addresses (RFC 5737) are synthetic. No real system is read or contacted; the rule judges the shape of the data, not intent.',
+    probeIntro:
+      'Pick the case, filter by account, source, host and logon type, read the role matrix, then decide and compare with the rule.',
+    cases: [
+      {
+        verdict: 'sound',
+        claim:
+          'A burst of failures followed by a sign-in, on an account with an elevated role, should be verified and escalated with the evidence.',
+        observe:
+          'In the “Burst then sign-in” case six network failures from one source precede a 4624 and the account has elevated rights.',
+        meaning: 'The shape is suspicious and the potential impact is high: confidence is medium, not conclusive.',
+        cannot: 'You cannot conclude a compromise: MFA state, the user’s confirmation and real groups are missing.',
+        action: 'Contact the user, check the second factor and group membership, then escalate with evidence and gaps.'
+      },
+      {
+        verdict: 'risky',
+        claim: 'A successful sign-in after many failures proves the account is compromised.',
+        observe:
+          'The log shows the 4625…4624 sequence but not who typed the password or whether a second factor applied.',
+        meaning: 'Success after failures is a clue that deserves verification, not proof.',
+        cannot: 'You cannot conclude intent, actor or compromise from events alone.',
+        action: 'Collect the missing evidence and declare only what the data supports.'
+      },
+      {
+        verdict: 'ambiguous',
+        claim: 'Three interactive failures then a sign-in from the same workstation are a typing mistake.',
+        observe: 'In the “Typing mistakes” case the three 4625 events are type 2 from one source, followed by a 4624.',
+        meaning: 'It is the usual shape of a user error, though other causes fit too.',
+        cannot: 'You cannot rule out misuse without the user’s confirmation.',
+        action: 'Close as a probable error and note the false positive; reopen if other signals appear.'
       }
     ]
   }

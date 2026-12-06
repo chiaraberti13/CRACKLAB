@@ -40,7 +40,15 @@ export const glossaryIds = [
   'passkey',
   'webauthn',
   'phishing-resistant',
-  'session-revocation'
+  'session-revocation',
+  'iam',
+  'authorization',
+  'siem',
+  'correlation',
+  'baseline',
+  'least-privilege',
+  'separation-of-duties',
+  'escalation'
 ] as const;
 export type GlossaryId = (typeof glossaryIds)[number];
 
@@ -186,6 +194,46 @@ const it: Record<GlossaryId, GlossaryEntry> = {
     term: 'Revoca della sessione',
     definition:
       'Invalidazione dei token o dei cookie di sessione attivi dopo un cambio password o un sospetto di compromissione. Una durata breve e la revoca limitano l’uso di una sessione sottratta.'
+  },
+  iam: {
+    term: 'IAM (gestione di identità e accessi)',
+    definition:
+      'Insieme di processi e strumenti che stabiliscono chi è un’identità, come si autentica e a cosa può accedere. Comprende ciclo di vita degli account, ruoli, revisione degli accessi e tracciamento.'
+  },
+  authorization: {
+    term: 'Autorizzazione',
+    definition:
+      'Decisione su cosa un’identità già autenticata può fare. Autenticare risponde a «chi sei?», autorizzare a «cosa puoi fare?»: un account valido può comunque non avere alcun permesso.'
+  },
+  siem: {
+    term: 'SIEM',
+    definition:
+      'Sistema che raccoglie e normalizza eventi da molte fonti, li correla e genera segnalazioni. Mostra evidenze e avvisi, ma l’interpretazione resta all’analista.'
+  },
+  correlation: {
+    term: 'Correlazione',
+    definition:
+      'Collegamento di eventi diversi per account, sorgente, host o tempo. Eventi vicini nel tempo non sono automaticamente collegati: serve un elemento comune verificabile.'
+  },
+  baseline: {
+    term: 'Baseline',
+    definition:
+      'Comportamento normale osservato per un account, un host o un servizio. Senza baseline non si distingue un’anomalia da un’abitudine insolita ma legittima.'
+  },
+  'least-privilege': {
+    term: 'Privilegio minimo',
+    definition:
+      'Principio per cui un’identità riceve solo i permessi necessari al proprio compito e per il tempo necessario. Riduce l’impatto di un account compromesso o usato per errore.'
+  },
+  'separation-of-duties': {
+    term: 'Separazione dei compiti',
+    definition:
+      'Controllo che impedisce a una sola identità di completare da sola un’operazione sensibile, per esempio richiedere e approvare lo stesso accesso. Riduce errori e abusi.'
+  },
+  escalation: {
+    term: 'Escalation',
+    definition:
+      'Passaggio motivato di un caso a un livello con più competenza o autorità, con le evidenze raccolte e le lacune note. Si escala per verificare, non per dichiarare una colpa.'
   }
 };
 
@@ -324,6 +372,46 @@ const en: Record<GlossaryId, GlossaryEntry> = {
     term: 'Session revocation',
     definition:
       'Invalidating active session tokens or cookies after a password change or a suspected compromise. A short lifetime and revocation limit the use of a stolen session.'
+  },
+  iam: {
+    term: 'IAM (identity and access management)',
+    definition:
+      'The processes and tools that establish who an identity is, how it authenticates and what it can reach. It covers the account lifecycle, roles, access reviews and tracing.'
+  },
+  authorization: {
+    term: 'Authorization',
+    definition:
+      'The decision about what an already authenticated identity may do. Authentication answers “who are you?”, authorization “what may you do?”: a valid account can still hold no permission at all.'
+  },
+  siem: {
+    term: 'SIEM',
+    definition:
+      'A system that collects and normalizes events from many sources, correlates them and raises alerts. It surfaces evidence and alerts, but interpretation stays with the analyst.'
+  },
+  correlation: {
+    term: 'Correlation',
+    definition:
+      'Linking different events by account, source, host or time. Events close in time are not automatically related: a verifiable common element is needed.'
+  },
+  baseline: {
+    term: 'Baseline',
+    definition:
+      'The normal behaviour observed for an account, host or service. Without a baseline an anomaly cannot be told from an unusual but legitimate habit.'
+  },
+  'least-privilege': {
+    term: 'Least privilege',
+    definition:
+      'The principle that an identity receives only the permissions its task needs, for as long as it needs them. It limits the impact of a compromised or misused account.'
+  },
+  'separation-of-duties': {
+    term: 'Separation of duties',
+    definition:
+      'A control that stops a single identity from completing a sensitive operation alone, for example requesting and approving the same access. It reduces errors and abuse.'
+  },
+  escalation: {
+    term: 'Escalation',
+    definition:
+      'The reasoned hand-over of a case to a level with more expertise or authority, with the evidence gathered and the known gaps. You escalate to verify, not to assign blame.'
   }
 };
 

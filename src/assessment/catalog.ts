@@ -18,7 +18,8 @@ export const exerciseGroups = [
   'password-policy',
   'incident-artifacts',
   'auth-events',
-  'iam'
+  'iam',
+  'iam-detection'
 ] as const;
 export type ExerciseGroup = (typeof exerciseGroups)[number];
 
@@ -39,7 +40,10 @@ export const exerciseGroup: Record<ExerciseId, ExerciseGroup> = {
   'success-after-failures': 'auth-events',
   'iam-minimum': 'iam',
   'iam-denied': 'iam',
-  'iam-scope': 'iam'
+  'iam-scope': 'iam',
+  'triage-role-name': 'iam-detection',
+  'triage-adjacent-events': 'iam-detection',
+  'triage-escalate': 'iam-detection'
 };
 
 /** Guide module a group points to (the lab group points to the online-attacks module). */
@@ -51,7 +55,8 @@ export const groupModule: Record<ExerciseGroup, StudyModuleId | null> = {
   'password-policy': 'password-policy',
   'incident-artifacts': 'incident-artifacts',
   'auth-events': 'online-attacks',
-  iam: null
+  iam: null,
+  'iam-detection': 'iam-detection'
 };
 
 export interface Option {
@@ -81,10 +86,64 @@ export const answers: Record<ExerciseId, 0 | 1 | 2> = {
   'success-after-failures': 2,
   'iam-minimum': 1,
   'iam-denied': 0,
-  'iam-scope': 2
+  'iam-scope': 2,
+  'triage-role-name': 2,
+  'triage-adjacent-events': 0,
+  'triage-escalate': 1
 };
 
 const it: Record<ExerciseId, Exercise> = {
+  'triage-role-name': {
+    scenario:
+      'In un registro compare l’account admin.stampe@corp.example. Un collega dice: «Con quel nome ha di sicuro privilegi da amministratore».',
+    question: 'Come stabilisci i suoi privilegi?',
+    options: [
+      {
+        text: 'Dal nome: contiene «admin»',
+        why: 'Il nome non è una prova: può essere fuorviante o un’eredità storica.'
+      },
+      { text: 'Dal numero di accessi che ha effettuato', why: 'La frequenza d’uso non indica i permessi assegnati.' },
+      {
+        text: 'Dalla matrice dei ruoli o dalla directory',
+        why: 'Ruolo e gruppi si verificano nella fonte autorevole, non si deducono dal nome.'
+      }
+    ]
+  },
+  'triage-adjacent-events': {
+    scenario:
+      'Mentre analizzi sei errori di accesso di un account, nella stessa finestra compare un errore di un altro account da un host diverso e un indirizzo diverso.',
+    question: 'Come tratti quell’evento?',
+    options: [
+      {
+        text: 'Lo tieni separato finché non emerge un elemento comune verificabile',
+        why: 'La vicinanza nel tempo da sola non basta per correlare.'
+      },
+      {
+        text: 'Lo includi nel caso perché è vicino nel tempo',
+        why: 'Eventi ravvicinati non sono automaticamente collegati.'
+      },
+      { text: 'Lo scarti come irrilevante', why: 'Va annotato: potrebbe diventare rilevante con nuove evidenze.' }
+    ]
+  },
+  'triage-escalate': {
+    scenario:
+      'Sei errori in rete da una stessa sorgente precedono un accesso riuscito su un account con ruolo elevato. Non conosci lo stato dell’MFA né la versione dei fatti dell’utente.',
+    question: 'Qual è il passo più proporzionato?',
+    options: [
+      {
+        text: 'Dichiarare l’account compromesso',
+        why: 'Le evidenze non dimostrano la compromissione: mancano MFA, utente e gruppi.'
+      },
+      {
+        text: 'Verificare con l’utente e il ruolo, poi escalare con evidenze e lacune',
+        why: 'Il ruolo elevato aumenta l’impatto potenziale; si verifica senza affermare più del dimostrato.'
+      },
+      {
+        text: 'Chiudere il caso come errore dell’utente',
+        why: 'Troppo leggero per un ruolo elevato e una raffica in rete dalla stessa sorgente.'
+      }
+    ]
+  },
   'iam-minimum': {
     scenario:
       'Un analista deve assegnare ticket. Il ruolo Analista consente lettura e assegnazione; Amministratore aggiunge gestione utenti.',
@@ -304,6 +363,57 @@ const it: Record<ExerciseId, Exercise> = {
 };
 
 const en: Record<ExerciseId, Exercise> = {
+  'triage-role-name': {
+    scenario:
+      'A log shows the account admin.print@corp.example. A colleague says: “With that name it surely has administrator privileges”.',
+    question: 'How do you establish its privileges?',
+    options: [
+      {
+        text: 'From the name: it contains “admin”',
+        why: 'The name is not proof: it can be misleading or a historical leftover.'
+      },
+      { text: 'From how many sign-ins it has made', why: 'Frequency of use does not indicate assigned permissions.' },
+      {
+        text: 'From the role matrix or the directory',
+        why: 'Role and groups are verified in the authoritative source, not inferred from the name.'
+      }
+    ]
+  },
+  'triage-adjacent-events': {
+    scenario:
+      'While analysing six failed sign-ins for one account, the same window shows a failure for another account from a different host and address.',
+    question: 'How do you treat that event?',
+    options: [
+      {
+        text: 'Keep it separate until a verifiable common element appears',
+        why: 'Closeness in time alone is not enough to correlate.'
+      },
+      {
+        text: 'Include it in the case because it is close in time',
+        why: 'Events close together are not automatically related.'
+      },
+      { text: 'Discard it as irrelevant', why: 'It should be noted: it may become relevant with new evidence.' }
+    ]
+  },
+  'triage-escalate': {
+    scenario:
+      'Six network failures from one source precede a successful sign-in on an account with an elevated role. You do not know the MFA state or the user’s account of events.',
+    question: 'What is the most proportionate step?',
+    options: [
+      {
+        text: 'Declare the account compromised',
+        why: 'The evidence does not show a compromise: MFA, the user and groups are missing.'
+      },
+      {
+        text: 'Verify with the user and the role, then escalate with evidence and gaps',
+        why: 'The elevated role raises potential impact; you verify without claiming more than is shown.'
+      },
+      {
+        text: 'Close the case as a user error',
+        why: 'Too light for an elevated role and a network burst from a single source.'
+      }
+    ]
+  },
   'iam-minimum': {
     scenario:
       'An analyst needs to assign tickets. Analyst grants read and assign; Administrator also grants user management.',
@@ -555,7 +665,8 @@ export const assessmentUi: Record<Language, AssessmentUi> = {
       'password-policy': 'Password policy',
       'incident-artifacts': 'Artefatti di incidente',
       'auth-events': 'Eventi di autenticazione',
-      iam: 'IAM e privilegio minimo'
+      iam: 'IAM e privilegio minimo',
+      'iam-detection': 'Identità e rilevamento'
     },
     answerButton: 'Rispondi',
     correct: 'Risposta corretta.',
@@ -585,7 +696,8 @@ export const assessmentUi: Record<Language, AssessmentUi> = {
       'password-policy': 'Password policy',
       'incident-artifacts': 'Incident artifacts',
       'auth-events': 'Authentication events',
-      iam: 'IAM and least privilege'
+      iam: 'IAM and least privilege',
+      'iam-detection': 'Identity and detection'
     },
     answerButton: 'Answer',
     correct: 'Correct answer.',

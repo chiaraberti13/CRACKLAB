@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { InfoNote } from './InfoNote';
+import { TriageProbe } from './TriageProbe';
 import {
   caseTypes,
   difficulties,
@@ -475,6 +476,8 @@ function Probe({ id, ui, t, language }: { id: ScenarioId; ui: SimulateUi; t: Cat
       return <PolicyProbe ui={ui} />;
     case 'inert':
       return <CommandBuilderProbe ui={ui} />;
+    case 'triage':
+      return <TriageProbe language={language} />;
   }
 }
 

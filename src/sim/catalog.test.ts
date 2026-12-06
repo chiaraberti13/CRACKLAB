@@ -40,7 +40,7 @@ function allText(): string {
 
 describe('simulation catalog integrity', () => {
   it('keeps the id lists, metadata and both languages in sync', () => {
-    expect(scenarioIds.length).toBe(6);
+    expect(scenarioIds.length).toBe(7);
     const ids = [...scenarioIds].sort();
     expect(Object.keys(scenarioMeta).sort()).toEqual(ids);
     for (const language of languages) {

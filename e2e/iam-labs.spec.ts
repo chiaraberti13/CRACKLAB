@@ -84,3 +84,34 @@ for (const lab of labs) {
     }
   }
 }
+
+test.describe('identity triage simulation', () => {
+  test('filter, decide, compare; declaring a compromise is flagged; no external request', async ({ page }) => {
+    const external = await trackExternalRequests(page);
+    await page.goto('/simula/identity-triage/');
+    await expect(page.getByRole('heading', { name: /Triage di identità/ }).first()).toBeVisible();
+    await page.getByLabel(/^Host/).selectOption('FILE-02');
+    await expect(page.getByText('1 eventi · 1 falliti · 0 riusciti')).toBeVisible();
+    await page.getByRole('radio', { name: 'Dichiara l’account compromesso' }).check();
+    await page.getByRole('button', { name: 'Confronta' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'più di quanto le evidenze' })).toBeVisible();
+    await page.getByRole('button', { name: 'Azzera' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'evidenze' })).toHaveCount(0);
+    expect(external).toEqual([]);
+  });
+
+  for (const theme of ['light', 'dark'] as const) {
+    for (const width of [320, 1280]) {
+      test(`identity triage has no WCAG A/AA violations after comparing (${theme}, ${width}px)`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: theme });
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto('/simula/identity-triage/');
+        await page.getByRole('radio', { name: 'Verifica con l’utente e il ruolo, poi escala' }).check();
+        await page.getByRole('button', { name: 'Confronta' }).click();
+        await expect(page.getByText('Cosa calcola la regola')).toBeVisible();
+        const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+        expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+      });
+    }
+  }
+});

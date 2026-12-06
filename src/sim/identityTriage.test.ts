@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest';
+import {
+  EMPTY_FILTER,
+  TRIAGE_ACCOUNTS,
+  TRIAGE_EVENTS,
+  assessTriage,
+  distinct,
+  filterTriage,
+  judgeDecision,
+  roleOf,
+  triageTimestamp,
+  triageVariantIds
+} from './identityTriage';
+
+describe('identity triage engine', () => {
+  it('flags the elevated burst as suspicious but unconfirmed and recommends verification', () => {
+    const a = assessTriage(TRIAGE_EVENTS['elevated-burst']);
+    expect(a.signal).toBe('burst-then-success');
+    expect(a.account).toBe('marco.rossi@corp.example');
+    expect(a.failures).toBe(6);
+    expect(a.windowSeconds).toBe(231);
+    expect(a.elevated).toBe(true);
+    expect(a.confidence).toBe('medium');
+    expect(a.recommended).toBe('verify-escalate');
+    expect(a.unrelated).toBe(3);
+    expect(a.missing).toContain('mfa-state');
+  });
+
+  it('reads the typo variant as a user error that can be closed', () => {
+    const a = assessTriage(TRIAGE_EVENTS['user-typo']);
+    expect(a.signal).toBe('user-error-shape');
+    expect(a.recommended).toBe('close');
+    expect(a.confidence).toBe('low');
+  });
+
+  it('never recommends declaring a compromise', () => {
+    for (const id of triageVariantIds)
+      expect(assessTriage(TRIAGE_EVENTS[id]).recommended).not.toBe('declare-compromise');
+  });
+
+  it('judges proportionate, under-reaction and over-claim distinctly', () => {
+    const a = assessTriage(TRIAGE_EVENTS['elevated-burst']);
+    expect(judgeDecision('verify-escalate', a)).toBe('proportionate');
+    expect(judgeDecision('close', a)).toBe('under-reaction');
+    expect(judgeDecision('declare-compromise', a)).toBe('over-claim');
+    const b = assessTriage(TRIAGE_EVENTS['user-typo']);
+    expect(judgeDecision('close', b)).toBe('proportionate');
+    expect(judgeDecision('verify-escalate', b)).toBe('under-reaction');
+  });
+
+  it('filters by account, source, host and logon type, and replays deterministically', () => {
+    const ev = TRIAGE_EVENTS['elevated-burst'];
+    expect(filterTriage(ev, EMPTY_FILTER)).toHaveLength(ev.length);
+    expect(filterTriage(ev, { ...EMPTY_FILTER, source: '192.0.2.45' })).toHaveLength(7);
+    expect(filterTriage(ev, { ...EMPTY_FILTER, host: 'FILE-02' })).toHaveLength(1);
+    expect(filterTriage(ev, { ...EMPTY_FILTER, logonType: 2 })).toHaveLength(1);
+    expect(assessTriage(ev)).toEqual(assessTriage(ev));
+    expect(distinct(ev, 'host')).toEqual(['PC-HR-07', 'FILE-02']);
+  });
+
+  it('looks the role up in the matrix instead of inferring it from the name', () => {
+    expect(roleOf('svc-backup@corp.example')?.role).toBe('service');
+    expect(roleOf('unknown@corp.example')).toBeUndefined();
+    expect(TRIAGE_ACCOUNTS.filter((x) => x.elevated)).toHaveLength(1);
+  });
+
+  it('formats relative timestamps and keeps events ordered', () => {
+    expect(triageTimestamp(231)).toBe('T+03:51');
+    for (const id of triageVariantIds) {
+      const ts = TRIAGE_EVENTS[id].map((e) => e.t);
+      expect(ts).toEqual([...ts].sort((x, y) => x - y));
+    }
+  });
+
+  it('uses only RFC 5737 addresses and .example accounts', () => {
+    for (const id of triageVariantIds)
+      for (const e of TRIAGE_EVENTS[id]) {
+        expect(e.source).toMatch(/^(192\.0\.2|198\.51\.100|203\.0\.113)\./);
+        expect(e.account).toMatch(/@corp\.example$/);
+      }
+  });
+});

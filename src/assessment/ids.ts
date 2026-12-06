@@ -13,6 +13,9 @@ export const exerciseIds = [
   'success-after-failures',
   'iam-minimum',
   'iam-denied',
-  'iam-scope'
+  'iam-scope',
+  'triage-role-name',
+  'triage-adjacent-events',
+  'triage-escalate'
 ] as const;
 export type ExerciseId = (typeof exerciseIds)[number];
