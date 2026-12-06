@@ -52,7 +52,7 @@ export function SiemLab({ language }: { language: Language }) {
             <span className="h-2.5 w-2.5 rounded-full bg-code-muted/50" />
           </span>
           <span className="font-mono text-xs text-code-muted">{c.name}</span>
-          <span className="ml-auto rounded-pill bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">
+          <span className="ml-auto rounded-pill bg-code-ink px-2 py-0.5 text-xs font-semibold text-code-bg">
             {c.tag}
           </span>
         </div>
@@ -72,7 +72,7 @@ export function SiemLab({ language }: { language: Language }) {
 
           {/* Event stream. */}
           <h3 className="mt-4 text-sm font-semibold text-code-ink">{c.streamTitle}</h3>
-          <div className="mt-2 overflow-x-auto">
+          <div className="mt-2 overflow-x-auto" role="region" aria-label={c.streamTitle} tabIndex={0}>
             <table className="w-full border-collapse font-mono text-xs">
               <thead>
                 <tr className="border-b border-code-muted/30 text-left text-code-muted">
@@ -96,7 +96,9 @@ export function SiemLab({ language }: { language: Language }) {
                     <td className="py-1 pr-3 text-code-muted">{clock(e.t)}</td>
                     <td className="py-1 pr-3">{e.source}</td>
                     <td className="py-1 pr-3">{e.user}</td>
-                    <td className={`py-1 ${e.outcome === 'failed' ? 'text-attack' : 'text-code-muted'}`}>
+                    <td
+                      className={`py-1 ${e.outcome === 'failed' ? 'font-semibold text-code-ink' : 'text-code-muted'}`}
+                    >
                       {c.outcome[e.outcome]}
                     </td>
                   </tr>
@@ -111,7 +113,7 @@ export function SiemLab({ language }: { language: Language }) {
       <fieldset disabled={revealed} className="mt-4">
         <legend>{ui.prompt}</legend>
         <p className="text-sm text-ink-muted">{ui.promptHint}</p>
-        <div className="mt-2 overflow-x-auto">
+        <div className="mt-2 overflow-x-auto" role="region" aria-label={ui.prompt} tabIndex={0}>
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-stroke text-left text-ink-secondary">
@@ -158,13 +160,7 @@ export function SiemLab({ language }: { language: Language }) {
                   <td className="py-1 pr-3 font-mono">{s.failed}</td>
                   <td className="py-1 pr-3 font-mono">{s.users}</td>
                   <td className="py-1 pr-3 font-mono">{s.peakPerMinute}</td>
-                  {revealed && (
-                    <td
-                      className={`py-1 ${s.signal === 'spraying' ? 'text-attack' : s.signal === 'stuffing' ? 'text-attack' : 'text-defense'}`}
-                    >
-                      {ui.signalNames[s.signal]}
-                    </td>
-                  )}
+                  {revealed && <td className="py-1 font-semibold">{ui.signalNames[s.signal]}</td>}
                 </tr>
               ))}
             </tbody>

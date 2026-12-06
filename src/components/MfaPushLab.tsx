@@ -7,7 +7,14 @@ import {
   mfaVariantIds,
   type MfaVariantId
 } from '../labs/mfaPush';
-import { correctAction, mfaActions, mfaFeedback, mfaLabUi, mfaReferences, type MfaAction } from '../labs/mfaPushCatalog';
+import {
+  correctAction,
+  mfaActions,
+  mfaFeedback,
+  mfaLabUi,
+  mfaReferences,
+  type MfaAction
+} from '../labs/mfaPushCatalog';
 import type { Language } from '../store';
 
 export const MFA_LAB_TITLE = { it: mfaLabUi.it.title, en: mfaLabUi.en.title };

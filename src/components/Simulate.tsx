@@ -82,7 +82,7 @@ function SimWindow({
           <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
         </span>
         <span className="font-mono text-sm">{title}</span>
-        <span className="ml-auto rounded-pill bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">
+        <span className="ml-auto rounded-pill bg-code-ink px-2 py-0.5 text-xs font-semibold text-code-bg">
           {simTag}
         </span>
       </div>
@@ -135,7 +135,7 @@ function LogInspector({ ui }: { ui: SimulateUi }) {
   const [source, setSource] = useState<string>('all');
   const rows = filterAccessLog(accessLog, { outcome, source });
   const summary = summariseLog(rows);
-  const outcomeClass = (value: Outcome) => (value === 'success' ? 'text-defense' : 'text-attack');
+  const outcomeClass = (_value: Outcome) => 'text-code-ink';
   return (
     <section className="mt-5 border-t border-stroke pt-4" aria-label={ui.probe.inspectorTitle}>
       <h4 className="font-semibold text-ink-primary">{ui.probe.inspectorTitle}</h4>
@@ -164,7 +164,7 @@ function LogInspector({ ui }: { ui: SimulateUi }) {
         path={ui.probe.consolePath}
         bodyLabel={ui.probe.inspectorTitle}
       >
-        <p className="font-mono text-sm text-defense" aria-live="polite">
+        <p className="font-mono text-sm text-code-ink" aria-live="polite">
           {ui.probe.inspectorSummary(String(summary.attempts), String(summary.users), String(summary.sources))}
         </p>
         {rows.length === 0 ? (
