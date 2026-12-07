@@ -23,7 +23,14 @@ import { hrefFor, parsePath, SECTIONS, type Section } from './navigation';
 // white on the shared primary tile (.ds-brand-mark), with one grain of defender sand.
 // Font Awesome Free, CC BY 4.0 — https://fontawesome.com/
 function BrandMark() {
-  return (<svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M192 32c-35.3 0-64 28.7-64 64l0 64 192 0c35.3 0 64 28.7 64 64l0 224c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 224c0-35.3 28.7-64 64-64l0-64c0-70.7 57.3-128 128-128 63.5 0 116.1 46.1 126.2 106.7 2.9 17.4-8.8 33.9-26.3 36.9s-33.9-8.8-36.9-26.3C250 55.1 223.7 32 192 32zm40 328c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0z" fill="currentColor" /></svg>);
+  return (
+    <svg viewBox="0 0 384 512" aria-hidden="true" focusable="false">
+      <path
+        d="M192 32c-35.3 0-64 28.7-64 64l0 64 192 0c35.3 0 64 28.7 64 64l0 224c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 224c0-35.3 28.7-64 64-64l0-64c0-70.7 57.3-128 128-128 63.5 0 116.1 46.1 126.2 106.7 2.9 17.4-8.8 33.9-26.3 36.9s-33.9-8.8-36.9-26.3C250 55.1 223.7 32 192 32zm40 328c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0z"
+        fill="currentColor"
+      />
+    </svg>
+  );
 }
 
 const Learn = lazy(() => import('./components/Learn').then(({ Learn }) => ({ default: Learn })));
@@ -70,6 +77,7 @@ export default function App() {
     document.title = page === 'hibp' ? 'Pwned Passwords · CrackLab' : pageTitle;
   }, [page, pageTitle]);
   const inputId = useId();
+  const isHome = page === 'overview' || page === 'unknown';
 
   const sectionLabels: Record<Section, string> = {
     overview: t.navigation.overview,
@@ -117,8 +125,16 @@ export default function App() {
       />
 
       <main id="main" className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
-        <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
-        <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
+        {isHome ? (
+          <>
+            <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
+            <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
+          </>
+        ) : (
+          <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">
+            {page === 'hibp' ? 'Pwned Passwords' : sectionLabels[page as Section]}
+          </h1>
+        )}
 
         {page !== 'overview' && page !== 'unknown' ? (
           <Suspense
@@ -150,7 +166,7 @@ export default function App() {
               <h2 id="how-it-works" className="text-sm font-semibold uppercase tracking-wide text-ink-muted">
                 {t.howItWorks.title}
               </h2>
-              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {guide.map(([id, body]) => (
                   <li key={id}>
                     <a
@@ -247,7 +263,7 @@ export default function App() {
               )}
             </div>
 
-            <section className="mt-8 grid gap-4 sm:grid-cols-2">
+            <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-stroke bg-surface p-4">
                 <h2 className="font-semibold text-ink-primary">{t.lessonTitle}</h2>
                 <p className="mt-2 text-sm text-ink-secondary">{t.lessonBody}</p>

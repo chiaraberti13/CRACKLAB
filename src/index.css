@@ -142,7 +142,6 @@ h2 {
 
 /* Controls: real buttons with a comfortable 44px touch target, 16px text so
    iOS never zooms the viewport on focus, and clear hover/active feedback. */
-.panel select,
 .action {
   display: inline-flex;
   align-items: center;
@@ -160,7 +159,6 @@ h2 {
     border-color 0.15s ease,
     background-color 0.15s ease;
 }
-.panel select:hover,
 .action:hover {
   border-color: var(--color-accent);
 }
@@ -177,7 +175,11 @@ h2 {
 .panel label.block {
   display: block;
 }
-.panel label.block select,
+.panel .ds-select {
+  width: auto;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+}
+.panel label.block .ds-select,
 .panel input[type='range'] {
   max-width: 100%;
 }
@@ -198,12 +200,6 @@ h2 {
 .panel input[type='password']::placeholder,
 .panel input[type='text']::placeholder {
   color: var(--color-code-muted);
-}
-.panel input[type='checkbox'] {
-  width: 1.15rem;
-  height: 1.15rem;
-  vertical-align: -0.2rem;
-  accent-color: var(--color-accent);
 }
 
 /* ---- Responsive comparison: a table on wide screens, stacked cards on phones.
@@ -296,4 +292,21 @@ h2 {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Touch ergonomics: text links in related-link rows and lab navigation keep a 44 px target.
+   Inline links inside running prose are intentionally left untouched. */
+main nav:not(.ds-tabs) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-control-min);
+}
+
+/* Range sliders: full-width track with a 44 px touch band, in the system accent. */
+.panel input[type='range'] {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  min-height: var(--ds-control-min);
+  accent-color: var(--ds-primary);
 }

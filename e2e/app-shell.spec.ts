@@ -39,8 +39,13 @@ test('the language toggle switches the interface', async ({ page }) => {
   await expect(page).toHaveTitle('CrackLab — credential attack simulator');
   await page.getByRole('link', { name: 'Tools', exact: true }).click();
   await expect(page).toHaveTitle('Developer lab · CrackLab');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tools');
   await page.getByRole('button', { name: 'Italiano' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Strumenti');
+  await page.getByRole('link', { name: 'Panoramica', exact: true }).click();
   await expect(page.getByText(/non predice quando/i)).toBeVisible();
+  await expect(page).toHaveTitle('CrackLab — simulatore di attacchi alle credenziali');
+  await page.getByRole('link', { name: 'Strumenti', exact: true }).click();
   await expect(page).toHaveTitle('Laboratorio sviluppatori · CrackLab');
 });
 

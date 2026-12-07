@@ -146,11 +146,7 @@ export function SiemLab({ language }: { language: Language }) {
                     <button
                       type="button"
                       aria-pressed={picked === s.source}
-                      className={`rounded-pill border px-2 py-0.5 font-mono text-xs transition-colors ${
-                        picked === s.source
-                          ? 'border-accent bg-accent-soft text-accent'
-                          : 'border-stroke hover:border-stroke-strong'
-                      }`}
+                      className="ds-btn ds-btn--sm font-mono"
                       onClick={() => setPicked(picked === s.source ? null : s.source)}
                     >
                       {s.source}

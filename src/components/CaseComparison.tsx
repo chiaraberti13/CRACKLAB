@@ -46,7 +46,7 @@ export function CaseComparison({ language, online }: { language: Language; onlin
           </p>
           <label className="block">
             {it ? 'Registro' : 'Log'}{' '}
-            <select value={log} onChange={(e) => setLog(e.target.value as LogCase)}>
+            <select className="ds-select" value={log} onChange={(e) => setLog(e.target.value as LogCase)}>
               <option value="dictionary">{it ? 'Dizionario' : 'Dictionary'}</option>
               <option value="stuffing">Credential stuffing</option>
               <option value="spraying">Password spraying</option>
@@ -54,7 +54,7 @@ export function CaseComparison({ language, online }: { language: Language; onlin
           </label>
           <label className="block">
             {it ? 'Controllo applicato' : 'Applied control'}{' '}
-            <select value={control} onChange={(e) => setControl(e.target.value as Defense)}>
+            <select className="ds-select" value={control} onChange={(e) => setControl(e.target.value as Defense)}>
               {[
                 ['observe', it ? 'Sola osservazione' : 'Observe only'],
                 ['lockout', it ? 'Blocco dopo 5 errori' : 'Lock after 5 failures'],
@@ -84,18 +84,23 @@ export function CaseComparison({ language, online }: { language: Language; onlin
           </p>
           <label className="block">
             {it ? 'Spazio illustrativo' : 'Illustrative space'}{' '}
-            <select value={strategy} onChange={(e) => setStrategy(e.target.value as Strategy)}>
+            <select className="ds-select" value={strategy} onChange={(e) => setStrategy(e.target.value as Strategy)}>
               <option value="dictionary">{it ? 'Dizionario di 8 voci' : 'Dictionary of 8 entries'}</option>
               <option value="mask">{it ? 'Maschera 4 × 4' : 'Mask 4 × 4'}</option>
               <option value="exhaustive">{it ? 'Esaustivo 4³' : 'Exhaustive 4³'}</option>
             </select>
           </label>
           <label className="block">
-            <input type="checkbox" checked={unique} onChange={(e) => setUnique(e.target.checked)} />{' '}
+            <input
+              className="ds-check"
+              type="checkbox"
+              checked={unique}
+              onChange={(e) => setUnique(e.target.checked)}
+            />{' '}
             {it ? 'Salt distinti per record' : 'Distinct salts per record'}
           </label>
           <label className="block">
-            <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />{' '}
+            <input className="ds-check" type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />{' '}
             {it ? 'KDF con costo 10' : 'KDF with cost 10'}
           </label>
         </>

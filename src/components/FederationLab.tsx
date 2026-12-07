@@ -83,7 +83,10 @@ export function FederationLab({ language }: { language: Language }) {
             <span className="h-2.5 w-2.5 rounded-full bg-code-muted/50" />
             <span className="h-2.5 w-2.5 rounded-full bg-code-muted/50" />
           </span>
-          <span className="flex-1 truncate rounded-pill border border-code-muted/30 px-3 py-0.5 font-mono text-xs text-code-muted">
+          <span
+            title={FED_EXPECTED_AUDIENCE + '/callback'}
+            className="flex-1 truncate rounded-pill border border-code-muted/30 px-3 py-0.5 font-mono text-xs text-code-muted"
+          >
             {FED_EXPECTED_AUDIENCE}/callback
           </span>
           <span className="rounded-pill bg-code-ink px-2 py-0.5 text-xs font-semibold text-code-bg">{b.tag}</span>

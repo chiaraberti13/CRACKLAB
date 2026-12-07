@@ -50,7 +50,7 @@ function Window({
 }) {
   return (
     <div className="overflow-hidden rounded-card border border-stroke-strong" role="group" aria-label={title}>
-      <div className="flex items-center gap-2 bg-code-bg px-3 py-2 text-code-ink">
+      <div className="flex flex-wrap items-center gap-2 bg-code-bg px-3 py-2 text-code-ink">
         <span aria-hidden="true" className="flex gap-1">
           <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
           <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
@@ -77,8 +77,7 @@ function Window({
 }
 
 const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
-const pill =
-  'min-h-11 rounded-card border border-stroke-strong px-3 text-sm aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent';
+const pill = 'ds-btn ds-btn--sm';
 
 /**
  * Identity incident workspace (case CL-G01) as a small simulated desktop: a sign-in monitor with an
@@ -144,7 +143,7 @@ export function TriageProbe({ language }: { language: Language }) {
   ) => (
     <label className="block text-sm">
       {label}{' '}
-      <select value={String(filter[key])} onChange={(e) => setF(key, e.target.value)}>
+      <select className="ds-select" value={String(filter[key])} onChange={(e) => setF(key, e.target.value)}>
         <option value="all">{ui.filters.all}</option>
         {options.map((o) => (
           <option key={o} value={String(o)}>
@@ -207,7 +206,7 @@ export function TriageProbe({ language }: { language: Language }) {
               key={id}
               type="button"
               aria-pressed={variant === id}
-              className={pill + ' rounded-pill'}
+              className={pill}
               onClick={() => {
                 setVariant(id);
                 reset();
@@ -586,6 +585,7 @@ export function TriageProbe({ language }: { language: Language }) {
                 {triageHypotheses.map((h) => (
                   <label key={h} className="flex min-h-11 items-center gap-2">
                     <input
+                      className="ds-check"
                       type="checkbox"
                       checked={hypotheses.includes(h)}
                       onChange={() => setHypotheses((l) => toggle(l, h))}
@@ -596,6 +596,7 @@ export function TriageProbe({ language }: { language: Language }) {
                 <label className="mt-1 block text-sm">
                   {ui.notebook.confidenceLabel}{' '}
                   <select
+                    className="ds-select"
                     value={confidence ?? ''}
                     onChange={(e) => setConfidence((e.target.value || null) as UserConfidence | null)}
                   >
@@ -613,6 +614,7 @@ export function TriageProbe({ language }: { language: Language }) {
                 {triageDecisions.map((x) => (
                   <label key={x} className="flex min-h-11 items-center gap-2">
                     <input
+                      className="ds-check"
                       type="radio"
                       name="triage-decision"
                       checked={decision === x}
@@ -622,16 +624,16 @@ export function TriageProbe({ language }: { language: Language }) {
                   </label>
                 ))}
               </fieldset>
-              <div className="mt-2 flex gap-2">
+              <div className="mt-2 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  className="min-h-11 px-4"
+                  className="ds-btn ds-btn-primary"
                   disabled={decision === null || revealed}
                   onClick={() => setRevealed(true)}
                 >
                   {ui.compare}
                 </button>
-                <button type="button" className="min-h-11 px-4" onClick={reset}>
+                <button type="button" className="ds-btn" onClick={reset}>
                   {ui.reset}
                 </button>
               </div>

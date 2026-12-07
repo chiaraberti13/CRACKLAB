@@ -62,6 +62,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
         <label className="block">
           {it ? 'Algoritmo' : 'Algorithm'}{' '}
           <select
+            className="ds-select"
             value={selection}
             onChange={(e) => {
               select(e.target.value as typeof selection);
@@ -94,6 +95,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
             <label className="block">
               Argon2id · {it ? 'iterazioni' : 'iterations'}{' '}
               <select
+                className="ds-select"
                 value={iterations}
                 onChange={(e) => {
                   setIterations(Number(e.target.value));
@@ -118,6 +120,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
           <label>
             bcrypt · {it ? 'costo' : 'cost'}{' '}
             <select
+              className="ds-select"
               value={cost}
               onChange={(e) => {
                 setCost(Number(e.target.value));

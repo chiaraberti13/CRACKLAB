@@ -84,7 +84,7 @@ function Exercise({ id, language }: { id: LessonId; language: Language }) {
         <div className="scene-step">
           <h3>{lesson.evidence}</h3>
           <label className="block">
-            <input type="checkbox" checked={guard} onChange={(e) => setGuard(e.target.checked)} />{' '}
+            <input className="ds-check" type="checkbox" checked={guard} onChange={(e) => setGuard(e.target.checked)} />{' '}
             {controls[language][lessonIds.indexOf(id)]}
           </label>
           <dl aria-live="polite" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -178,86 +178,40 @@ export function Learn({ language }: { language: Language }) {
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);
+  const inLab = Boolean(id || isEventLab || isIamLab || isMfaLab || isSiemLab || isFedLab);
+  const entries = [
+    ...lessonIds.map((k) => ({ slug: k, title: lessons[language][k].title, current: k === id })),
+    { slug: AUTH_LAB_SLUG, title: eventLab.title, current: isEventLab },
+    { slug: IAM_LAB_SLUG, title: iamTitle[language], current: isIamLab },
+    { slug: MFA_LAB_SLUG, title: MFA_LAB_TITLE[language], current: isMfaLab },
+    { slug: SIEM_LAB_SLUG, title: SIEM_LAB_TITLE[language], current: isSiemLab },
+    { slug: FED_LAB_SLUG, title: FED_LAB_TITLE[language], current: isFedLab }
+  ];
   return (
     <>
       <nav aria-label={copy.title} className="panel">
-        {!id && !isEventLab && !isIamLab && !isMfaLab && !isSiemLab && !isFedLab && (
+        {!inLab && (
           <>
             <h2>{copy.title}</h2>
             <p>{slug ? copy.missingLesson : copy.introduction}</p>
           </>
         )}
-        <ul
-          className={
-            id || isEventLab || isIamLab || isMfaLab || isSiemLab || isFedLab
-              ? 'space-y-2'
-              : 'grid gap-2 sm:grid-cols-2'
-          }
-        >
-          {lessonIds.map((k) => (
-            <li key={k}>
+        <ul className={inLab ? 'flex flex-wrap gap-x-2 gap-y-1' : 'grid grid-cols-1 gap-2 sm:grid-cols-2'}>
+          {entries.map((entry) => (
+            <li key={entry.slug}>
               <a
-                href={'/laboratori/' + k + '/'}
-                aria-current={k === id ? 'page' : undefined}
+                href={'/laboratori/' + entry.slug + '/'}
+                aria-current={entry.current ? 'page' : undefined}
                 className={
-                  id || isEventLab || isIamLab || isMfaLab || isSiemLab || isFedLab
-                    ? 'inline-block py-1 aria-[current=page]:font-semibold'
+                  inLab
+                    ? 'inline-flex min-h-11 items-center rounded-lg px-3 aria-[current=page]:bg-accent-soft aria-[current=page]:font-semibold'
                     : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
                 }
               >
-                {lessons[language][k].title}
+                {entry.title}
               </a>
             </li>
           ))}
-          <li>
-            <a
-              href={'/laboratori/' + AUTH_LAB_SLUG + '/'}
-              aria-current={isEventLab ? 'page' : undefined}
-              className={
-                id || isEventLab || isIamLab || isMfaLab || isSiemLab || isFedLab
-                  ? 'inline-block py-1 aria-[current=page]:font-semibold'
-                  : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
-              }
-            >
-              {eventLab.title}
-            </a>
-          </li>
-          <li>
-            <a
-              className="inline-block py-2"
-              href={'/laboratori/' + IAM_LAB_SLUG + '/'}
-              aria-current={isIamLab ? 'page' : undefined}
-            >
-              {iamTitle[language]}
-            </a>
-          </li>
-          <li>
-            <a
-              className="inline-block py-2"
-              href={'/laboratori/' + MFA_LAB_SLUG + '/'}
-              aria-current={isMfaLab ? 'page' : undefined}
-            >
-              {MFA_LAB_TITLE[language]}
-            </a>
-          </li>
-          <li>
-            <a
-              className="inline-block py-2"
-              href={'/laboratori/' + SIEM_LAB_SLUG + '/'}
-              aria-current={isSiemLab ? 'page' : undefined}
-            >
-              {SIEM_LAB_TITLE[language]}
-            </a>
-          </li>
-          <li>
-            <a
-              className="inline-block py-2"
-              href={'/laboratori/' + FED_LAB_SLUG + '/'}
-              aria-current={isFedLab ? 'page' : undefined}
-            >
-              {FED_LAB_TITLE[language]}
-            </a>
-          </li>
         </ul>
       </nav>
       {id && <Exercise id={id} language={language} />}

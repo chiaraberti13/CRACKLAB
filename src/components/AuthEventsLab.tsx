@@ -79,7 +79,7 @@ export function AuthEventsLab({ language }: { language: Language }) {
 
       <div className="mt-4 overflow-hidden rounded-card border border-stroke-strong">
         {/* Title bar — reads as an application window in both themes (always-dark code surface). */}
-        <div className="flex items-center gap-2 bg-code-bg px-3 py-2 text-code-ink">
+        <div className="flex flex-wrap items-center gap-2 bg-code-bg px-3 py-2 text-code-ink">
           <span aria-hidden="true" className="flex gap-1">
             <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
             <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
@@ -127,7 +127,7 @@ export function AuthEventsLab({ language }: { language: Language }) {
                       <td className="px-2 py-1 font-mono">
                         <button
                           type="button"
-                          className="w-full text-left"
+                          className="flex min-h-11 w-full items-center text-left"
                           aria-label={`${timestamp(e.t).slice(11, 19)} ${ui.eventNames[e.id]}`}
                           onClick={() => setSelected(index)}
                         >

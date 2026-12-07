@@ -96,7 +96,7 @@ function Checklist({ module: m, ui }: { module: StudyModule; ui: StudyUi }) {
   return (
     <section className="panel" aria-label={ui.checklistTitle}>
       <h3 className="mt-0!">{ui.checklistTitle}</h3>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {groups.map(([title, items, warn]) => (
           <div key={title}>
             <h4 className={`text-xs font-semibold uppercase tracking-wide ${warn ? 'text-attack' : 'text-ink-muted'}`}>
@@ -200,7 +200,7 @@ function Index({ language }: { language: Language }) {
         <p>{ui.intro}</p>
         <p className="mt-2 text-sm text-ink-muted">{ui.moduleCount(studyModuleIds.length)}</p>
       </section>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {studyModuleIds.map((id) => {
           const m = studyModules[language][id];
           const meta = scenarioMeta[moduleScenario[id]];

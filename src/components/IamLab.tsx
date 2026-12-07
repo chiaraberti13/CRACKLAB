@@ -37,7 +37,7 @@ export function IamLab({ language }: { language: Language }) {
       <label className="block">
         {t('Missione', 'Mission')}
         <select
-          className="block w-full"
+          className="ds-select block w-full"
           value={permission}
           onChange={(event) => {
             setPermission(event.target.value as Permission);
@@ -54,7 +54,7 @@ export function IamLab({ language }: { language: Language }) {
       <label className="block">
         {t('Ruolo assegnato', 'Assigned role')}
         <select
-          className="block w-full"
+          className="ds-select block w-full"
           value={role}
           onChange={(event) => {
             setRole(event.target.value as Role);
