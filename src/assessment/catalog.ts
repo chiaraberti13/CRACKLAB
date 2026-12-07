@@ -99,12 +99,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Come stabilisci i suoi privilegi?',
     options: [
       {
-        text: 'Dal nome: contiene «admin»',
+        text: 'Dal nome: contiene «admin», quindi è amministratore',
         why: 'Il nome non è una prova: può essere fuorviante o un’eredità storica.'
       },
-      { text: 'Dal numero di accessi che ha effettuato', why: 'La frequenza d’uso non indica i permessi assegnati.' },
       {
-        text: 'Dalla matrice dei ruoli o dalla directory',
+        text: 'Dal numero di accessi che ha effettuato di recente',
+        why: 'La frequenza d’uso non indica i permessi assegnati.'
+      },
+      {
+        text: 'Dalla directory: i gruppi di cui è membro',
         why: 'Ruolo e gruppi si verificano nella fonte autorevole, non si deducono dal nome.'
       }
     ]
@@ -115,14 +118,17 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Come tratti quell’evento?',
     options: [
       {
-        text: 'Lo tieni separato finché non emerge un elemento comune verificabile',
+        text: 'Lo tieni separato finché non emerge un nesso',
         why: 'La vicinanza nel tempo da sola non basta per correlare.'
       },
       {
-        text: 'Lo includi nel caso perché è vicino nel tempo',
+        text: 'Lo includi nel caso perché cade nella stessa finestra',
         why: 'Eventi ravvicinati non sono automaticamente collegati.'
       },
-      { text: 'Lo scarti come irrilevante', why: 'Va annotato: potrebbe diventare rilevante con nuove evidenze.' }
+      {
+        text: 'Lo scarti perché riguarda un altro account',
+        why: 'Va annotato: potrebbe diventare rilevante con nuove evidenze.'
+      }
     ]
   },
   'triage-escalate': {
@@ -131,15 +137,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Qual è il passo più proporzionato?',
     options: [
       {
-        text: 'Dichiarare l’account compromesso',
+        text: 'Dichiarare compromesso l’account e avviare il ripristino',
         why: 'Le evidenze non dimostrano la compromissione: mancano MFA, utente e gruppi.'
       },
       {
-        text: 'Verificare con l’utente e il ruolo, poi escalare con evidenze e lacune',
+        text: 'Verificare utente e ruolo, poi escalare con le lacune',
         why: 'Il ruolo elevato aumenta l’impatto potenziale; si verifica senza affermare più del dimostrato.'
       },
       {
-        text: 'Chiudere il caso come errore dell’utente',
+        text: 'Chiudere il caso come errore dell’utente e annotarlo',
         why: 'Troppo leggero per un ruolo elevato e una raffica in rete dalla stessa sorgente.'
       }
     ]
@@ -369,12 +375,15 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'How do you establish its privileges?',
     options: [
       {
-        text: 'From the name: it contains “admin”',
+        text: 'From the name: it contains “admin”, so it is an administrator',
         why: 'The name is not proof: it can be misleading or a historical leftover.'
       },
-      { text: 'From how many sign-ins it has made', why: 'Frequency of use does not indicate assigned permissions.' },
       {
-        text: 'From the role matrix or the directory',
+        text: 'From how many sign-ins it has made recently',
+        why: 'Frequency of use does not indicate assigned permissions.'
+      },
+      {
+        text: 'From the directory: the groups it belongs to',
         why: 'Role and groups are verified in the authoritative source, not inferred from the name.'
       }
     ]
@@ -385,14 +394,17 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'How do you treat that event?',
     options: [
       {
-        text: 'Keep it separate until a verifiable common element appears',
+        text: 'Keep it separate until a link emerges',
         why: 'Closeness in time alone is not enough to correlate.'
       },
       {
-        text: 'Include it in the case because it is close in time',
+        text: 'Include it because it falls in the same window',
         why: 'Events close together are not automatically related.'
       },
-      { text: 'Discard it as irrelevant', why: 'It should be noted: it may become relevant with new evidence.' }
+      {
+        text: 'Discard it because it concerns another account',
+        why: 'It should be noted: it may become relevant with new evidence.'
+      }
     ]
   },
   'triage-escalate': {
@@ -401,15 +413,15 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'What is the most proportionate step?',
     options: [
       {
-        text: 'Declare the account compromised',
+        text: 'Declare the account compromised and start recovery',
         why: 'The evidence does not show a compromise: MFA, the user and groups are missing.'
       },
       {
-        text: 'Verify with the user and the role, then escalate with evidence and gaps',
+        text: 'Verify user and role, then escalate with the gaps',
         why: 'The elevated role raises potential impact; you verify without claiming more than is shown.'
       },
       {
-        text: 'Close the case as a user error',
+        text: 'Close the case as a user error and note it',
         why: 'Too light for an elevated role and a network burst from a single source.'
       }
     ]
