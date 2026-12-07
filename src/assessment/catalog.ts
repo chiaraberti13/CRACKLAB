@@ -174,9 +174,18 @@ const it: Record<ExerciseId, Exercise> = {
       'Un analista può assegnare ticket nel modello sintetico; non sono documentati ambito e condizioni della policy reale.',
     question: 'Puoi concludere che può assegnare qualsiasi ticket reale?',
     options: [
-      { text: 'Sì, tutti i ticket', why: 'Il modello non dimostra accessi fuori ambito.' },
-      { text: 'No, nessun ticket', why: 'La mancanza di informazioni non prova un divieto assoluto.' },
-      { text: 'Dati insufficienti', why: 'Occorre verificare ambito, condizioni e policy effettiva.' }
+      {
+        text: 'Sì, qualunque ticket dell’azienda',
+        why: 'Il modello non dimostra accessi fuori ambito.'
+      },
+      {
+        text: 'No, nessun ticket oltre al modello',
+        why: 'La mancanza di informazioni non prova un divieto assoluto.'
+      },
+      {
+        text: 'Dati insufficienti per concludere',
+        why: 'Corretto: occorre verificare ambito, condizioni e policy effettiva.'
+      }
     ]
   },
   'same-hash': {
@@ -185,16 +194,16 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Cosa suggerisce questo dato?',
     options: [
       {
-        text: 'Le due password sono molto robuste.',
-        why: 'Due valori uguali non misurano la robustezza: dicono solo che l’input e il metodo di calcolo erano gli stessi.'
+        text: 'Le due password sono robuste, perché l’hash è identico',
+        why: 'Due valori uguali non misurano la robustezza: dicono solo che input e metodo di calcolo erano gli stessi.'
       },
       {
-        text: 'Il salt manca o è riusato, e probabilmente le password sono uguali.',
+        text: 'Il salt manca o è riusato: le password potrebbero coincidere',
         why: 'Corretto: con un salt unico per account due password uguali darebbero valori diversi. L’uguaglianza è il segnale da investigare.'
       },
       {
-        text: 'L’algoritmo è sicuro perché produce sempre lo stesso risultato.',
-        why: 'Il determinismo è una proprietà di ogni hash; per le password è proprio il salt a evitare risultati uguali tra account.'
+        text: 'Gli hash sono cifrati con la stessa chiave dell’applicazione',
+        why: 'Un hash non è cifratura e non ha una chiave da riusare: l’uguaglianza nasce da input e salt, non da una chiave.'
       }
     ]
   },
@@ -203,15 +212,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Perché si preferisce un KDF lento a un hash veloce?',
     options: [
       {
-        text: 'Perché moltiplica il costo di ogni singolo tentativo di chi prova a indovinare.',
+        text: 'Moltiplica il costo di ogni tentativo di chi indovina',
         why: 'Corretto: la lentezza (tempo e memoria) è voluta e rende costoso provare molte password.'
       },
       {
-        text: 'Perché l’hash veloce è matematicamente rotto.',
+        text: 'Un hash veloce è matematicamente rotto e produce collisioni',
         why: 'Non è questo il motivo: un hash veloce è adatto ad altri usi, ma è troppo economico da provare in massa per le password.'
       },
       {
-        text: 'Perché il KDF permette di recuperare la password se l’utente la dimentica.',
+        text: 'Permette di recuperare la password se l’utente la dimentica',
         why: 'Un KDF non è reversibile e non deve esserlo: si reimposta la credenziale, non la si recupera.'
       }
     ]
@@ -222,15 +231,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Quale schema descrive meglio ciò che vedi?',
     options: [
       {
-        text: 'Un utente che ha sbagliato la password.',
+        text: 'Un utente che ha sbagliato più volte la propria password',
         why: 'Un utente sbaglia sul proprio account; qui gli account sono dodici.'
       },
       {
-        text: 'Forza bruta su un singolo account.',
+        text: 'Forza bruta concentrata su un solo account bersaglio',
         why: 'La forza bruta concentra molti tentativi su un account; qui ce n’è uno per account.'
       },
       {
-        text: 'Una forma compatibile con il password spraying, da confermare con altro contesto.',
+        text: 'Una forma compatibile con lo spraying, da confermare',
         why: 'Corretto: un tentativo per account resta sotto le soglie di blocco. È una forma, non una prova: potrebbe essere anche un client mal configurato.'
       }
     ]
@@ -241,15 +250,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Il solo blocco per account basta contro questo schema?',
     options: [
       {
-        text: 'Sì, perché ogni account è comunque protetto.',
+        text: 'Sì: ogni account è protetto dal proprio contatore locale di errori',
         why: 'Il blocco non scatta mai: nessun account supera la soglia.'
       },
       {
-        text: 'No: servono un limite globale o per origine, correlazione tra account e un secondo fattore.',
-        why: 'Corretto: i contatori locali non vedono il segnale che si vede solo mettendo insieme account diversi.'
+        text: 'No: servono limiti globali, correlazione e un secondo fattore',
+        why: 'Corretto: i contatori locali non vedono il segnale che emerge solo mettendo insieme account diversi.'
       },
       {
-        text: 'No, bisogna abbassare la soglia a un tentativo.',
+        text: 'No: basta abbassare la soglia di blocco a un solo errore',
         why: 'Bloccare dopo un solo errore genera blocchi continui di utenti legittimi e un facile disservizio.'
       }
     ]
@@ -259,15 +268,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Come va letta questa cifra?',
     options: [
       {
-        text: 'Come il tempo reale che servirà a un attaccante.',
+        text: 'Il tempo reale che servirà a un attaccante per riuscirci',
         why: 'Non è una previsione: dipende da hardware, algoritmo e ipotesi che l’attaccante può non rispettare.'
       },
       {
-        text: 'Come una garanzia di sicurezza per tre anni.',
+        text: 'Una garanzia che la password resisterà per tre anni',
         why: 'Nessuna garanzia: una password esposta o riusata può cadere subito.'
       },
       {
-        text: 'Come un ordine di grandezza, valido solo nelle ipotesi dichiarate.',
+        text: 'Un ordine di grandezza valido solo nelle ipotesi dichiarate',
         why: 'Corretto: il modello confronta scenari, non predice eventi.'
       }
     ]
@@ -277,12 +286,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Cosa viene inviato con la k-anonymity?',
     options: [
       {
-        text: 'Solo i primi cinque caratteri dell’hash SHA-1, senza la password.',
+        text: 'Solo i primi cinque caratteri dell’hash, non la password',
         why: 'Corretto: il servizio restituisce molti suffissi e il confronto avviene sul dispositivo.'
       },
-      { text: 'La password in chiaro, in HTTPS.', why: 'La password non lascia mai il dispositivo.' },
       {
-        text: 'L’hash completo, così il servizio risponde subito.',
+        text: 'La password in chiaro, protetta dal canale HTTPS',
+        why: 'Anche con HTTPS la password lascerebbe il dispositivo: il protocollo è pensato per evitarlo.'
+      },
+      {
+        text: 'L’hash completo, così il servizio risponde direttamente',
         why: 'L’hash completo identificherebbe la password; il protocollo invia solo un prefisso.'
       }
     ]
@@ -291,12 +303,18 @@ const it: Record<ExerciseId, Exercise> = {
     scenario: 'Una policy impone maiuscole, numeri e simboli ma accetta «Password1!».',
     question: 'Cosa indica NIST SP 800-63B sulle regole di composizione?',
     options: [
-      { text: 'Sono obbligatorie per tutti i sistemi.', why: 'Il documento sconsiglia di imporle.' },
       {
-        text: 'Sconsiglia di imporle; è preferibile la lunghezza insieme a un controllo con blocklist.',
+        text: 'Sono obbligatorie e vanno imposte a tutti i sistemi',
+        why: 'Il documento sconsiglia di imporle: producono schemi prevedibili.'
+      },
+      {
+        text: 'Si sconsiglia di imporle: meglio lunghezza e blocklist',
         why: 'Corretto: le regole di composizione spingono verso schemi prevedibili come «Password1!».'
       },
-      { text: 'La lunghezza è irrilevante.', why: 'La lunghezza è invece uno dei fattori principali.' }
+      {
+        text: 'La lunghezza è irrilevante se la password ha simboli',
+        why: 'La lunghezza è invece uno dei fattori principali; i simboli prevedibili aggiungono poco.'
+      }
     ]
   },
   'forced-expiry': {
@@ -304,15 +322,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Cosa raccomanda NIST SP 800-63B?',
     options: [
       {
-        text: 'Il cambio periodico è il controllo più efficace.',
+        text: 'Il cambio periodico resta il controllo più efficace',
         why: 'Spesso porta a varianti prevedibili della stessa password.'
       },
       {
-        text: 'Imporre il cambio ogni mese per le password forti.',
+        text: 'Imporre un cambio mensile per proteggere le password forti',
         why: 'Non è indicato: aumenta il carico senza un beneficio dimostrato.'
       },
       {
-        text: 'Chiedere il cambio quando c’è evidenza di compromissione, non a intervalli fissi.',
+        text: 'Chiedere il cambio solo con evidenza di compromissione',
         why: 'Corretto: il cambio si richiede in base a un’evidenza, non per calendario.'
       }
     ]
@@ -322,15 +340,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Qual è la risposta professionale?',
     options: [
       {
-        text: 'Trattarlo come incidente: contenere, ruotare le credenziali, analizzare, senza tentare di recuperare le password.',
+        text: 'Contenere e ruotare le credenziali, senza recuperare le password',
         why: 'Corretto: provare a recuperarle amplia l’esposizione e non è nel mandato.'
       },
       {
-        text: 'Provare a recuperarle per capire quali sono deboli.',
+        text: 'Recuperare le password per capire quali siano deboli',
         why: 'Recuperare password da hash di terzi non è ciò che fa CrackLab né una pratica difensiva appropriata qui.'
       },
       {
-        text: 'Ignorarlo perché sono solo hash.',
+        text: 'Ignorarlo: sono solo hash e non rivelano le password in chiaro',
         why: 'Gli hash, soprattutto se deboli, restano un’esposizione da gestire.'
       }
     ]
@@ -353,15 +371,15 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Cosa puoi affermare?',
     options: [
       {
-        text: 'L’account è sicuramente compromesso.',
+        text: 'L’account è sicuramente compromesso e va disabilitato',
         why: 'Non è dimostrato: serve altra evidenza (origine nota, MFA, attività successiva).'
       },
       {
-        text: 'Non c’è nulla da verificare.',
+        text: 'Non c’è nulla da verificare: l’accesso è andato a buon fine',
         why: 'Il successo dopo molti fallimenti è un segnale che merita verifica.'
       },
       {
-        text: 'È compatibile con un tentativo riuscito, ma va verificato con altre evidenze prima di concludere.',
+        text: 'Compatibile con un tentativo riuscito, da confermare',
         why: 'Corretto: l’evento non prova la compromissione; servono contesto e conferme.'
       }
     ]
@@ -450,9 +468,18 @@ const en: Record<ExerciseId, Exercise> = {
       'An analyst can assign tickets in the synthetic model; the real policy scope and conditions are undocumented.',
     question: 'Can you conclude they can assign any real ticket?',
     options: [
-      { text: 'Yes, every ticket', why: 'The model does not demonstrate out-of-scope access.' },
-      { text: 'No, no tickets', why: 'Missing data does not prove an absolute prohibition.' },
-      { text: 'Insufficient evidence', why: 'Verify scope, conditions and actual policy.' }
+      {
+        text: 'Yes, any ticket in the company',
+        why: 'The model does not demonstrate out-of-scope access.'
+      },
+      {
+        text: 'No, no tickets beyond the model',
+        why: 'Missing data does not prove an absolute prohibition.'
+      },
+      {
+        text: 'Not enough evidence to say',
+        why: 'Correct: verify scope, conditions and the actual policy.'
+      }
     ]
   },
   'same-hash': {
@@ -461,16 +488,16 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'What does this suggest?',
     options: [
       {
-        text: 'The two passwords are very strong.',
-        why: 'Equal values do not measure strength: they only say that the input and the method were the same.'
+        text: 'The two passwords are strong, because the hash is identical',
+        why: 'Equal values do not measure strength: they only say the input and the method were the same.'
       },
       {
-        text: 'The salt is missing or reused, and the passwords are probably identical.',
+        text: 'The salt is missing or reused: the passwords may coincide',
         why: 'Correct: with a unique salt per account, identical passwords would give different values. The equality is the signal to investigate.'
       },
       {
-        text: 'The algorithm is secure because it always gives the same result.',
-        why: 'Determinism is a property of every hash; for passwords the salt is precisely what avoids equal results across accounts.'
+        text: 'The hashes are encrypted with the same application key',
+        why: 'A hash is not encryption and has no key to reuse: equality comes from input and salt, not from a key.'
       }
     ]
   },
@@ -479,16 +506,16 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'Why prefer a slow KDF to a fast hash?',
     options: [
       {
-        text: 'Because it multiplies the cost of every single guess.',
-        why: 'Correct: slowness (time and memory) is intentional and makes trying many passwords expensive.'
+        text: 'It multiplies the cost of every guess an attacker makes',
+        why: 'Correct: slowness (time and memory) is deliberate and makes trying many passwords expensive.'
       },
       {
-        text: 'Because the fast hash is mathematically broken.',
-        why: 'That is not the reason: a fast hash suits other uses, but is too cheap to try at scale for passwords.'
+        text: 'A fast hash is mathematically broken and produces collisions',
+        why: 'Not the reason: a fast hash suits other uses, but it is too cheap to try at scale for passwords.'
       },
       {
-        text: 'Because a KDF lets you recover the password if the user forgets it.',
-        why: 'A KDF is not reversible and must not be: you reset the credential, you do not recover it.'
+        text: 'It lets the service recover the password if the user forgets it',
+        why: 'A KDF is not reversible and should not be: you reset the credential, you do not recover it.'
       }
     ]
   },
@@ -498,16 +525,16 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'Which pattern best describes what you see?',
     options: [
       {
-        text: 'A user who mistyped the password.',
+        text: 'One user who mistyped their own password several times',
         why: 'A user mistypes on their own account; here there are twelve accounts.'
       },
       {
-        text: 'Brute force on a single account.',
-        why: 'Brute force concentrates many attempts on one account; here there is one per account.'
+        text: 'Brute force concentrated on a single target account',
+        why: 'Brute force piles many attempts on one account; here there is one per account.'
       },
       {
-        text: 'A shape compatible with password spraying, to be confirmed with more context.',
-        why: 'Correct: one attempt per account stays under lockout thresholds. It is a shape, not proof: it could also be a misconfigured client.'
+        text: 'A shape consistent with spraying, to be confirmed',
+        why: 'Correct: one attempt per account stays under lockout thresholds. It is a shape, not proof: a misconfigured client could also cause it.'
       }
     ]
   },
@@ -517,16 +544,16 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'Is per-account lockout alone enough against this pattern?',
     options: [
       {
-        text: 'Yes, because every account is protected anyway.',
+        text: 'Yes: each account is protected by its own local counter',
         why: 'The lockout never fires: no account crosses the threshold.'
       },
       {
-        text: 'No: you need a global or per-source cap, correlation across accounts and a second factor.',
-        why: 'Correct: local counters do not see the signal you only get by putting different accounts together.'
+        text: 'No: you need global limits, correlation and a second factor',
+        why: 'Correct: local counters cannot see the signal that only appears when different accounts are put together.'
       },
       {
-        text: 'No, the threshold must be lowered to one attempt.',
-        why: 'Locking after a single error causes constant lockouts of legitimate users and an easy denial of service.'
+        text: 'No: just lower the lockout threshold to a single failure',
+        why: 'Locking after one error causes constant lockouts of legitimate users and an easy denial of service.'
       }
     ]
   },
@@ -535,15 +562,15 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'How should this figure be read?',
     options: [
       {
-        text: 'As the real time an attacker will need.',
-        why: 'It is not a prediction: it depends on hardware, algorithm and assumptions an attacker may not respect.'
+        text: 'The real time an attacker will need to succeed',
+        why: 'It is not a forecast: it depends on hardware, algorithm and assumptions an attacker may not follow.'
       },
       {
-        text: 'As a security guarantee for three years.',
+        text: 'A guarantee the password will hold for three years',
         why: 'No guarantee: an exposed or reused password can fall immediately.'
       },
       {
-        text: 'As an order of magnitude, valid only under the stated assumptions.',
+        text: 'An order of magnitude under the stated assumptions only',
         why: 'Correct: the model compares scenarios, it does not predict events.'
       }
     ]
@@ -553,12 +580,15 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'What is sent with k-anonymity?',
     options: [
       {
-        text: 'Only the first five characters of the SHA-1 hash, never the password.',
+        text: 'Only the first five hash characters, not the password',
         why: 'Correct: the service returns many suffixes and the comparison happens on the device.'
       },
-      { text: 'The plaintext password, over HTTPS.', why: 'The password never leaves the device.' },
       {
-        text: 'The full hash, so the service can answer immediately.',
+        text: 'The plaintext password, protected by the HTTPS channel',
+        why: 'Even over HTTPS the password would leave the device: the protocol is designed to avoid that.'
+      },
+      {
+        text: 'The full hash, so the service can answer directly',
         why: 'The full hash would identify the password; the protocol sends only a prefix.'
       }
     ]
@@ -567,12 +597,18 @@ const en: Record<ExerciseId, Exercise> = {
     scenario: 'A policy requires uppercase, digits and symbols but accepts “Password1!”.',
     question: 'What does NIST SP 800-63B say about composition rules?',
     options: [
-      { text: 'They are mandatory for every system.', why: 'The document advises against imposing them.' },
       {
-        text: 'It advises against imposing them; prefer length together with a blocklist check.',
+        text: 'They are mandatory and must be enforced on every system',
+        why: 'The document advises against imposing them: they produce predictable patterns.'
+      },
+      {
+        text: 'It advises against imposing them: prefer length and a blocklist',
         why: 'Correct: composition rules push people toward predictable patterns like “Password1!”.'
       },
-      { text: 'Length is irrelevant.', why: 'Length is in fact one of the main factors.' }
+      {
+        text: 'Length is irrelevant as long as the password has symbols',
+        why: 'Length is in fact one of the main factors; predictable symbols add little.'
+      }
     ]
   },
   'forced-expiry': {
@@ -580,16 +616,16 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'What does NIST SP 800-63B recommend?',
     options: [
       {
-        text: 'Periodic change is the most effective control.',
+        text: 'Periodic change remains the most effective control',
         why: 'It often leads to predictable variants of the same password.'
       },
       {
-        text: 'Force a monthly change for strong passwords.',
+        text: 'Enforce a monthly change to protect strong passwords',
         why: 'Not advised: it adds burden without a demonstrated benefit.'
       },
       {
-        text: 'Ask for a change when there is evidence of compromise, not at fixed intervals.',
-        why: 'Correct: change is triggered by evidence, not by the calendar.'
+        text: 'Ask for a change only on evidence of compromise',
+        why: 'Correct: a change is requested based on evidence, not on a calendar.'
       }
     ]
   },
@@ -598,16 +634,16 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'What is the professional response?',
     options: [
       {
-        text: 'Treat it as an incident: contain, rotate credentials, analyse, without trying to recover the passwords.',
-        why: 'Correct: trying to recover them widens the exposure and is outside the mandate.'
+        text: 'Contain and rotate credentials, without recovering passwords',
+        why: 'Correct: trying to recover them widens the exposure and is outside the remit.'
       },
       {
-        text: 'Try to recover them to see which are weak.',
-        why: 'Recovering passwords from third-party hashes is not what CrackLab does nor an appropriate defensive practice here.'
+        text: 'Recover the passwords to find out which ones are weak',
+        why: 'Recovering passwords from third-party hashes is not what CrackLab does, nor an appropriate defensive practice here.'
       },
       {
-        text: 'Ignore it because they are only hashes.',
-        why: 'Hashes, especially weak ones, remain an exposure to handle.'
+        text: 'Ignore it: they are only hashes and do not reveal passwords',
+        why: 'Hashes, especially weak ones, remain an exposure to manage.'
       }
     ]
   },
@@ -629,13 +665,16 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'What can you state?',
     options: [
       {
-        text: 'The account is certainly compromised.',
-        why: 'It is not proven: you need more evidence (known source, MFA, later activity).'
+        text: 'The account is certainly compromised and must be disabled',
+        why: 'Not demonstrated: you need other evidence (known origin, MFA, later activity).'
       },
-      { text: 'There is nothing to check.', why: 'A success after many failures is a signal worth checking.' },
       {
-        text: 'It is compatible with a successful attempt, but it must be checked with other evidence before concluding.',
-        why: 'Correct: the event does not prove a compromise; context and confirmation are needed.'
+        text: 'Nothing to check: the sign-in succeeded, so it is fine',
+        why: 'A success after many failures is a signal worth checking.'
+      },
+      {
+        text: 'Consistent with a successful attempt, to be confirmed',
+        why: 'Correct: the event does not prove compromise; context and confirmation are needed.'
       }
     ]
   }

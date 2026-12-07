@@ -56,4 +56,23 @@ describe('assessment catalog', () => {
     expect(keys(assessmentUi.en).sort()).toEqual(keys(assessmentUi.it).sort());
     expect(assessmentUi.it.progress(1, 11, 1)).toContain('11');
   });
+
+  it('does not let option length give away the correct answer (DF-01)', () => {
+    // Chance level for three options is 1/3 (about 5.7 of 17). Fail well above it, with a little slack.
+    for (const language of languages) {
+      const longest = exerciseIds.filter((id) => {
+        const lengths = exercises[language][id].options.map((o) => o.text.length);
+        return lengths[answers[id]] === Math.max(...lengths);
+      });
+      expect(longest.length, `${language}: ${longest.join(', ')}`).toBeLessThanOrEqual(
+        Math.ceil(exerciseIds.length * 0.4)
+      );
+      // The correct option must never be longer than the longest distractor by more than 25%.
+      for (const id of exerciseIds) {
+        const lengths = exercises[language][id].options.map((o) => o.text.length);
+        const others = lengths.filter((_, index) => index !== answers[id]);
+        expect(lengths[answers[id]], `${language}/${id}`).toBeLessThanOrEqual(Math.max(...others) * 1.25);
+      }
+    }
+  });
 });
