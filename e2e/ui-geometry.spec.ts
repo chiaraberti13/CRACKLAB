@@ -47,3 +47,37 @@ test('every page exposes exactly one h1 that names the section', async ({ page }
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
   }
 });
+
+// Zoom 200 % of a 1280 px window is a 640 px CSS viewport; text scaling is emulated with a 200 % root
+// font size. Neither may produce horizontal overflow outside intentionally scrollable regions.
+for (const [label, width, scale] of [
+  ['zoom 200 %', 640, 1],
+  ['zoom 400 %', 320, 1],
+  ['text scaling 200 % on a phone', 390, 2]
+] as const) {
+  test(`no horizontal overflow with ${label}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const route of routes) {
+      await page.goto(route);
+      await page.addStyleTag({ content: `html{font-size:${16 * scale}px !important}` });
+      const overflow = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const off: string[] = [];
+        for (const el of document.body.querySelectorAll('*')) {
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height || el.closest('svg,.sr-only,.ds-sr-only,.ds-skip,.ds-dialog,dialog,[hidden]'))
+            continue;
+          let scrolls = false;
+          for (let p = el.parentElement; p; p = p.parentElement) {
+            const o = getComputedStyle(p).overflowX;
+            if (o === 'auto' || o === 'scroll') scrolls = true;
+          }
+          if ((r.right > vw + 1 || r.left < -1) && !scrolls) off.push(el.tagName + ' ' + Math.round(r.right));
+        }
+        return { doc: document.documentElement.scrollWidth - vw, off };
+      });
+      expect(overflow.doc, route).toBeLessThanOrEqual(1);
+      expect(overflow.off, route).toEqual([]);
+    }
+  });
+}

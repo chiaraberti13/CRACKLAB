@@ -45,13 +45,13 @@ export function SiemLab({ language }: { language: Language }) {
 
       {/* SIEM console — always-dark code surface, window chrome in both themes. */}
       <div className="mt-4 overflow-hidden rounded-card border border-stroke-strong bg-code-bg text-code-ink shadow-lg">
-        <div className="flex items-center gap-2 border-b border-code-muted/30 px-3 py-2">
+        <div className="flex flex-wrap items-center gap-2 border-b border-code-muted/30 px-3 py-2">
           <span aria-hidden="true" className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-code-muted/50" />
             <span className="h-2.5 w-2.5 rounded-full bg-code-muted/50" />
             <span className="h-2.5 w-2.5 rounded-full bg-code-muted/50" />
           </span>
-          <span className="font-mono text-xs text-code-muted">{c.name}</span>
+          <span className="min-w-0 break-words font-mono text-xs text-code-muted">{c.name}</span>
           <span className="ml-auto rounded-pill bg-code-ink px-2 py-0.5 text-xs font-semibold text-code-bg">
             {c.tag}
           </span>

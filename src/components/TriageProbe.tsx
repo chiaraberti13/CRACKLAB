@@ -56,7 +56,7 @@ function Window({
           <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
           <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
         </span>
-        <span className="font-mono text-sm">{title}</span>
+        <span className="min-w-0 break-words font-mono text-sm">{title}</span>
         <span className="ml-auto rounded-pill bg-code-ink px-2 py-0.5 text-xs font-semibold text-code-bg">
           {simTag}
         </span>
@@ -283,7 +283,7 @@ export function TriageProbe({ language }: { language: Language }) {
               </svg>
               <details className="text-xs">
                 <summary className="min-h-11 cursor-pointer py-2">{ui.monitor.tableSummary}</summary>
-                <table className="w-full font-mono">
+                <table className="w-full table-fixed font-mono">
                   <thead>
                     <tr className="text-left text-ink-secondary">
                       <th scope="col">{ui.monitor.minute}</th>

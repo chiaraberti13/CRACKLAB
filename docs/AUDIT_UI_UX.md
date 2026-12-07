@@ -18,8 +18,7 @@ Interaction Designer, Design System Specialist, Accessibility Specialist, Fronte
   simulazione triage: nessun overflow; l'intestazione occupa 57 px (9–15 % dell'altezza).
 - **axe WCAG A/AA** in Light/Dark × 320/1280 sui mockup (già in `e2e/iam-labs.spec.ts`) e sui percorsi esistenti.
 - Screenshot di riferimento prima/dopo conservati nello scratchpad della sessione (non versionati).
-- Limiti dichiarati: solo Chromium (Firefox/WebKit non disponibili → DS-05); zoom 200 % e text scaling coperti
-  solo dalla misura a 320 px equivalente, non da una scansione dedicata (DS-03); nessuna prova con tecnologie
+- Limiti dichiarati: solo Chromium (Firefox/WebKit non disponibili → DS-05); zoom 200 % e text scaling ora coperti (UX-12); nessuna prova con tecnologie
   assistive reali né revisione umana.
 
 ## Difetti e correzioni
@@ -36,6 +35,7 @@ Interaction Designer, Design System Specialist, Accessibility Specialist, Fronte
 | UX-08 | P3       | Barra degli indirizzi del mockup SSO: l'URL è troncato a 320 px.                                                                                                                                                                                                                   | ACCEPTED          | Comportamento fedele a una vera barra degli indirizzi; aggiunto `title` con l'URL completo.                                                                                                                         |
 | UX-09 | P2       | Intestazione del kit: tab 28 px, marchio 36 px, selettori lingua/tema 32 px (< 44 px). Rispettano WCAG 2.2 AA 2.5.8 (minimo 24 px) ma non lo standard interno da 44 px.                                                                                                            | UPSTREAM          | Fuori perimetro: `src/ds/` è canonico e deve restare identico (`ds:check`). Da proporre nel repository canonico (DS-12).                                                                                            |
 | UX-10 | P3       | Su schermi ≥ 1920 px il contenuto resta a 768 px (colonna stretta, ampi margini).                                                                                                                                                                                                  | OPEN              | Valutare larghezze per tipo di pagina (DS-13); non regressione, scelta del kit.                                                                                                                                     |
+| UX-12 | P2 | Con testo al 200 % su telefono, titoli delle finestre simulate, valori delle claim SSO e tabella del monitor sforavano (fino a +230 px); 10 casi su 19 rotte × 5 modalità. | FIXED | `min-w-0 break-words` sui titoli, `break-all` sui valori mono, barre che vanno a capo, `table-fixed`. Verifica: 0 casi su zoom 200 %/400 %, testo 200 %, landscape 844×390 con testo 150 %, Light/Dark. Regressione in `e2e/ui-geometry.spec.ts`. |
 | UX-11 | P2       | La scansione di localStorage per la lingua usava una chiave sbagliata nel primo passaggio (tutte le pagine «IT» erano in EN).                                                                                                                                                      | FIXED (strumento) | Chiave corretta `cracklab:prefs`; passaggio di verifica IT+EN a 320/1280.                                                                                                                                           |
 
 ## Risultati del passaggio di verifica

@@ -77,7 +77,7 @@ export function FederationLab({ language }: { language: Language }) {
 
       {/* Browser mockup — always-dark code surface, window chrome in both themes. */}
       <div className="mt-4 overflow-hidden rounded-card border border-stroke-strong bg-code-bg text-code-ink shadow-lg">
-        <div className="flex items-center gap-2 border-b border-code-muted/30 px-3 py-2">
+        <div className="flex flex-wrap items-center gap-2 border-b border-code-muted/30 px-3 py-2">
           <span aria-hidden="true" className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-code-muted/50" />
             <span className="h-2.5 w-2.5 rounded-full bg-code-muted/50" />
@@ -119,15 +119,15 @@ export function FederationLab({ language }: { language: Language }) {
       <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         <div className="flex justify-between gap-3 border-b border-stroke py-1">
           <dt className="text-ink-secondary">{ui.context.trusted}</dt>
-          <dd className="font-mono text-xs">{FED_TRUSTED_ISSUER}</dd>
+          <dd className="min-w-0 break-all font-mono text-xs">{FED_TRUSTED_ISSUER}</dd>
         </div>
         <div className="flex justify-between gap-3 border-b border-stroke py-1">
           <dt className="text-ink-secondary">{ui.context.expected}</dt>
-          <dd className="font-mono text-xs">{FED_EXPECTED_AUDIENCE}</dd>
+          <dd className="min-w-0 break-all font-mono text-xs">{FED_EXPECTED_AUDIENCE}</dd>
         </div>
         <div className="flex justify-between gap-3 border-b border-stroke py-1 sm:col-span-2">
           <dt className="text-ink-secondary">{ui.context.seen}</dt>
-          <dd className="font-mono text-xs">{FED_SEEN_JTI.join(', ')}</dd>
+          <dd className="min-w-0 break-all font-mono text-xs">{FED_SEEN_JTI.join(', ')}</dd>
         </div>
       </dl>
 
