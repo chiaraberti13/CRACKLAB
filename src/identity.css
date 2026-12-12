@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Product-identity layer for CRACKLAB (the "Identity & Credentials Lab").
+   Built ONLY on the canonical Studio DS tokens (src/ds/*); the vendored DS files
+   are NOT touched (ds:check / ds:contrast keep passing). CRACKLAB keeps the
+   shared cyan palette — that is what aligns the suite — and takes its personality
+   from the IDENTITY / AUTHENTICATION motif: monospace status chips, callouts that
+   glow, and the family's interaction/animation layer (focus, hover, press).
+
+   Motion contract: every transition and animation lives inside
+   `@media (prefers-reduced-motion: no-preference)`. No new fonts, no network
+   requests (JetBrains Mono is already bundled). No entrance animations on React
+   nodes (avoids re-render flicker); the motion here is interaction feedback.
+   ========================================================================== */
+
+/* ---- System callouts: DS left rule + tint, plus a soft inner glow in the
+   callout's own hue (`--_ink` set per data-kind by the DS). ---- */
+.ds-callout,
+.ds-alert{box-shadow:inset 3px 0 14px -8px var(--_ink)}
+
+/* ==========================================================================
+   Status language — severity / result chips on the canonical semantic token
+   pairs (ink + soft, asserted by ds:contrast) with a glowing dot.
+   ========================================================================== */
+.sev{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font-family:'JetBrains Mono Variable',ui-monospace,monospace;font-weight:700;
+  font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:var(--ds-radius-pill);
+  border:1px solid var(--ds-stroke-strong);color:var(--ds-ink-2);background:transparent}
+.sev::before{content:"";width:8px;height:8px;border-radius:50%;
+  background:currentColor;box-shadow:0 0 8px currentColor}
+.sev-critical{color:var(--ds-danger);border-color:var(--ds-danger);background:var(--ds-danger-soft)}
+.sev-high{color:var(--ds-warning);border-color:var(--ds-warning);background:var(--ds-warning-soft)}
+.sev-medium{color:var(--ds-info);border-color:var(--ds-info);background:var(--ds-info-soft)}
+.sev-low{color:var(--ds-success);border-color:var(--ds-success);background:var(--ds-success-soft)}
+.sev-info{color:var(--ds-violet);border-color:var(--ds-violet);background:var(--ds-violet-soft)}
+
+.mono{font-family:'JetBrains Mono Variable',ui-monospace,monospace}
+
+/* ==========================================================================
+   Motion & focus — full-motion users only.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference){
+  .ds-btn:focus-visible,
+  input:focus-visible,select:focus-visible,textarea:focus-visible,
+  [role="button"]:focus-visible{box-shadow:0 0 0 4px var(--ds-accent-soft)}
+
+  .ds-btn:not(.ds-btn-primary):not(.ds-btn--icon),
+  .ds-tab,.ds-seg{transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease,background-color .14s ease,color .14s ease}
+  .ds-btn:not(.ds-btn-primary):not(.ds-btn--icon):hover:not(:disabled){
+    transform:translateY(-1px);border-color:var(--ds-stroke-strong);
+    box-shadow:0 8px 20px -14px var(--ds-accent)}
+
+  .ds-btn{transition:transform .1s ease}
+  .ds-btn:active:not(:disabled){transform:translateY(0) scale(.97)}
+
+  .ds-btn-primary:hover:not(:disabled){box-shadow:0 0 0 3px var(--ds-accent-soft),0 10px 24px -16px var(--ds-accent)}
+
+  .ds-callout{transition:box-shadow .16s ease}
+  .ds-callout:hover{box-shadow:inset 3px 0 18px -6px var(--_ink)}
+}

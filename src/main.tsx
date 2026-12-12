@@ -5,6 +5,7 @@ import { applyPreferences } from './preferences';
 import { initTheme } from './ds';
 import { readLegacyTheme, useStore } from './store';
 import './index.css';
+import './identity.css';
 
 // Apply the detected (or persisted) language and the theme before the first render so
 // the opening paint already matches the user agent, instead of flashing the
