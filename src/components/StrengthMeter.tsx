@@ -1,8 +1,10 @@
 import { benchmarks, pricing } from '../model/data';
 import { estimateAll, lookupBenchmark, lookupPricing, magnitudeKey } from '../model/estimate';
-import type { DataKind, Scenario } from '../model/types';
+import { kindClasses } from '../model/chart';
+import type { Scenario } from '../model/types';
 import { localeFor, useCatalog } from '../i18n';
 import type { Language } from '../store';
+import { MagnitudeBars, type BarDatum } from './MagnitudeBars';
 
 interface StrengthMeterProps {
   guesses: number;
@@ -19,12 +21,6 @@ function formatCost(usd: number, language: Language): string {
   }).format(usd);
 }
 
-function kindClasses(kind: DataKind): string {
-  if (kind === 'measured') return 'bg-defense-soft text-defense';
-  if (kind === 'derived') return 'bg-accent-soft text-accent';
-  return 'bg-assumption-soft text-assumption';
-}
-
 /**
  * The "Prova" comparison: the same estimated guess count run against four storage
  * algorithms, reported as an order of magnitude plus an illustrative cost. Every
@@ -35,6 +31,24 @@ export function StrengthMeter({ guesses, scenario, language }: StrengthMeterProp
   const estimates = estimateAll(guesses, scenario, benchmarks, pricing);
   const price = lookupPricing(pricing, scenario);
 
+  const isFast = (algorithm: (typeof estimates)[number]['algorithm']) => algorithm === 'md5' || algorithm === 'sha256';
+  const timeBars: BarDatum[] = estimates.map((e) => ({
+    id: e.algorithm,
+    label: t.algorithm[e.algorithm],
+    value: e.seconds,
+    valueText: t.magnitude[magnitudeKey(e.seconds)],
+    tone: isFast(e.algorithm) ? 'attack' : 'defense',
+    badge: { text: t.kind[e.hashrateKind], className: kindClasses(e.hashrateKind) }
+  }));
+  const costBars: BarDatum[] = estimates.map((e) => ({
+    id: e.algorithm,
+    label: t.algorithm[e.algorithm],
+    value: e.usd,
+    valueText: formatCost(e.usd, language),
+    tone: isFast(e.algorithm) ? 'attack' : 'defense',
+    badge: { text: t.kind[e.priceKind], className: kindClasses(e.priceKind) }
+  }));
+
   return (
     <section aria-labelledby="comparison-heading" className="rounded-xl border border-stroke bg-surface p-4 sm:p-6">
       <h2 id="comparison-heading" className="text-lg font-semibold text-ink-primary">
@@ -42,7 +56,10 @@ export function StrengthMeter({ guesses, scenario, language }: StrengthMeterProp
       </h2>
       <p className="mt-1 text-sm text-ink-secondary">{t.comparisonIntro}</p>
 
-      <div className="mt-4 overflow-x-auto">
+      <MagnitudeBars title={t.chart.relativeTime} scaleNote={t.chart.scaleNote} data={timeBars} />
+      <MagnitudeBars title={t.chart.relativeCost} scaleNote={t.chart.scaleNote} data={costBars} />
+
+      <div className="mt-6 overflow-x-auto">
         <table className="cmp w-full border-collapse text-left text-sm">
           <thead>
             <tr className="text-ink-muted">

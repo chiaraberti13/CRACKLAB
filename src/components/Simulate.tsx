@@ -36,6 +36,8 @@ import {
 } from '../sim/mockups';
 import { benchmarks, pricing } from '../model/data';
 import { estimateAll, magnitudeKey } from '../model/estimate';
+import { kindClasses } from '../model/chart';
+import { MagnitudeBars, type BarDatum } from './MagnitudeBars';
 import { SCENARIOS, type Scenario as AttackScenario } from '../model/types';
 import { localeFor, useCatalog } from '../i18n';
 import type { Catalog } from '../i18n';
@@ -218,6 +220,23 @@ function EstimateProbe({
       notation: 'compact',
       maximumFractionDigits: 2
     }).format(usd);
+  const isFast = (algorithm: (typeof estimates)[number]['algorithm']) => algorithm === 'md5' || algorithm === 'sha256';
+  const timeBars: BarDatum[] = estimates.map((e) => ({
+    id: e.algorithm,
+    label: t.algorithm[e.algorithm],
+    value: e.seconds,
+    valueText: t.magnitude[magnitudeKey(e.seconds)],
+    tone: isFast(e.algorithm) ? 'attack' : 'defense',
+    badge: { text: t.kind[e.hashrateKind], className: kindClasses(e.hashrateKind) }
+  }));
+  const costBars: BarDatum[] = estimates.map((e) => ({
+    id: e.algorithm,
+    label: t.algorithm[e.algorithm],
+    value: e.usd,
+    valueText: cost(e.usd),
+    tone: isFast(e.algorithm) ? 'attack' : 'defense',
+    badge: { text: t.kind[e.priceKind], className: kindClasses(e.priceKind) }
+  }));
   return (
     <>
       <label className="block">
@@ -230,26 +249,10 @@ function EstimateProbe({
           ))}
         </select>
       </label>
-      <dl aria-live="polite" className="mt-2">
-        {estimates.map((e) => (
-          <div
-            key={e.algorithm}
-            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-stroke py-2"
-          >
-            <dt className="font-mono font-medium text-ink-primary">{t.algorithm[e.algorithm]}</dt>
-            <dd className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="text-ink-secondary">
-                {t.timeLabel}:{' '}
-                <span className="font-semibold text-defense">{t.magnitude[magnitudeKey(e.seconds)]}</span>
-              </span>
-              <span className="font-mono text-ink-secondary">{cost(e.usd)}</span>
-              <span className="rounded bg-assumption-soft px-2 py-0.5 text-xs font-medium text-assumption">
-                {t.kind[e.hashrateKind]}
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <div aria-live="polite">
+        <MagnitudeBars title={t.chart.relativeTime} scaleNote={t.chart.scaleNote} data={timeBars} />
+        <MagnitudeBars title={t.chart.relativeCost} scaleNote={t.chart.scaleNote} data={costBars} />
+      </div>
       <p className="mt-3 text-xs text-ink-muted">{t.notAPrediction}</p>
     </>
   );

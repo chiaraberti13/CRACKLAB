@@ -8,6 +8,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Added
 
+- Result visualization: a reusable comparative bar chart shows the attack time and illustrative cost of the four storage algorithms (MD5, SHA-256, bcrypt, Argon2id) side by side, in the "Prova" comparison and in the Simulate time/cost scenario. Bars sit on a shared order-of-magnitude scale (each step ×10); the exact value, a provenance badge (measured / derived / assumption) and the algorithm name are always printed as text beside each bar, so the chart is fully usable with colour removed and by screen readers. Fast hashes (attacker tone, diagonal texture) read differently from slow KDFs (defender tone) without relying on colour, in both themes. Same model figures, a new shape — no estimate or formula changes.
 - Consistent page shell: the full `CrackLab` title and tagline hero now appears only on the home screen. Each sub-page (Learn, Design, Simulate, Study, Pwned Passwords) leads with its own section heading and carries a single screen-reader `<h1>` (`Section · CrackLab`), removing the repeated hero so content starts at the top. Presentation only — the model, estimates, privacy guarantees and content are unchanged.
 - Professional UX/UI redesign: a cooler blue-graphite dark theme and a clean cool light theme, both with a fully
   WCAG AA-verified token palette (text and UI contrast checked in each theme); a fluid headline scale, shared
@@ -40,6 +41,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Italiano
 
+- Visualizzazione dei risultati: un grafico a barre comparativo riusabile mostra fianco a fianco il tempo e il costo illustrativo dell'attacco per i quattro algoritmi di conservazione (MD5, SHA-256, bcrypt, Argon2id), nel confronto di «Prova» e nello scenario tempo/costo di «Simula». Le barre sono su una scala condivisa a ordini di grandezza (ogni passo ×10); il valore esatto, l'etichetta di provenienza (misurato / derivato / ipotesi) e il nome dell'algoritmo sono sempre riportati come testo accanto a ogni barra, così il grafico resta pienamente leggibile senza colore e con screen reader. Gli hash veloci (tono attaccante, texture diagonale) si distinguono dai KDF lenti (tono difensore) anche senza colore, nei due temi. Stessi numeri del modello, nuova forma: nessuna modifica a stime o formule.
 - Struttura di pagina coerente: il titolo `CrackLab` con tagline compare ora solo nella home. Ogni sotto-pagina (Capisci, Progetta, Simula, Studia, Pwned Passwords) si apre con il proprio titolo di sezione e mantiene un unico `<h1>` per screen reader (`Sezione · CrackLab`), eliminando l'hero ripetuto così il contenuto parte dall'alto. Solo presentazione: modello, stime, garanzie di privacy e contenuti restano invariati.
 - Redesign UX/UI professionale: tema scuro blu-grafite più freddo e tema chiaro pulito, entrambi con palette di
   token verificata WCAG AA (contrasto di testo e UI controllato in ciascun tema); scala dei titoli fluida, token

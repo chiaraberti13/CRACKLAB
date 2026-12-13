@@ -58,6 +58,11 @@ export interface Catalog {
   adviceBody: string;
   clearAll: string;
   notAPrediction: string;
+  chart: {
+    relativeTime: string;
+    relativeCost: string;
+    scaleNote: string;
+  };
   magnitude: Record<MagnitudeKey, string>;
   kind: Record<DataKind, string>;
   algorithm: Record<Algorithm, string>;
@@ -130,6 +135,12 @@ const it: Catalog = {
   clearAll: 'Svuota tutto',
   notAPrediction:
     'Ordine di grandezza illustrativo su assunzioni dichiarate: non è una previsione di quando la password verrà scoperta.',
+  chart: {
+    relativeTime: 'Tempo relativo',
+    relativeCost: 'Costo relativo',
+    scaleNote:
+      'Barre su scala a ordini di grandezza (ogni passo è ×10): servono a confrontare, non a leggere il valore esatto, che è sempre riportato accanto.'
+  },
   magnitude: {
     instant: 'istantaneo',
     seconds: 'secondi',
@@ -236,6 +247,12 @@ const en: Catalog = {
   clearAll: 'Clear all',
   notAPrediction:
     'Illustrative order of magnitude on declared assumptions: not a prediction of when the password will be discovered.',
+  chart: {
+    relativeTime: 'Relative time',
+    relativeCost: 'Relative cost',
+    scaleNote:
+      'Bars on an order-of-magnitude scale (each step is ×10): they are for comparison, not for reading the exact value, which is always shown beside each bar.'
+  },
   magnitude: {
     instant: 'instant',
     seconds: 'seconds',
