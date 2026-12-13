@@ -40,6 +40,11 @@ export interface Catalog {
     languageLabel: string;
     themeLabel: string;
   };
+  footer: {
+    summary: string;
+    source: string;
+    license: string;
+  };
   warning: string;
   sampleLabel: string;
   samplePlaceholder: string;
@@ -111,6 +116,11 @@ const it: Catalog = {
     darkTheme: 'Tema scuro',
     languageLabel: 'Lingua',
     themeLabel: 'Tema'
+  },
+  footer: {
+    summary: 'Strumento didattico a scopo educativo. Tutti i dati sono sintetici: nessun attacco reale, nessuna rete.',
+    source: 'Codice sorgente',
+    license: 'Licenza GPL-3.0'
   },
   tagline: 'Non predice quando cadrà la tua password. Ti mostra cosa cambia davvero il costo di un attacco.',
   warning: 'Usa un esempio o una variazione inventata, non una password che usi davvero.',
@@ -223,6 +233,11 @@ const en: Catalog = {
     darkTheme: 'Dark theme',
     languageLabel: 'Language',
     themeLabel: 'Theme'
+  },
+  footer: {
+    summary: 'An educational tool. All data is synthetic: no real attacks, no network.',
+    source: 'Source code',
+    license: 'GPL-3.0 licence'
   },
   tagline: "It doesn't predict when your password will fall. It shows what really changes the cost of an attack.",
   warning: 'Use an example or an invented variation, not a password you actually use.',

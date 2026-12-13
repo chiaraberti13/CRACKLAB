@@ -375,6 +375,28 @@ export default function App() {
           </>
         )}
       </main>
+
+      <footer className="mt-8 border-t border-stroke">
+        <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-pretty">{t.footer.summary}</p>
+          <nav aria-label={t.appName} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href="https://github.com/chiaraberti13/CRACKLAB"
+              className="text-ink-secondary underline-offset-2 hover:text-accent hover:underline"
+            >
+              {t.footer.source}
+            </a>
+            <a
+              href="https://github.com/chiaraberti13/CRACKLAB/blob/main/LICENSE"
+              className="text-ink-secondary underline-offset-2 hover:text-accent hover:underline"
+            >
+              {t.footer.license}
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>{language === 'it' ? 'IT' : 'EN'}</span>
+          </nav>
+        </div>
+      </footer>
     </div>
   );
 }

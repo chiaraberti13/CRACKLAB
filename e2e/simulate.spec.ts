@@ -91,9 +91,10 @@ test('the inert artifact scenario exposes no live link or command', async ({ pag
   await page.goto('/simula/incident-artifacts/');
   // The command is plain text inside a <pre>, never an anchor or a runnable control.
   await expect(page.getByText('hashcat -m 0')).toBeVisible();
-  // The only anchors on the page are the internal navigation ones (back + nav), all same-origin.
+  // Inside the scenario content, the only anchors are internal navigation ones,
+  // all same-origin (the global footer's source/licence links are app chrome).
   const externalHosts = await page.evaluate(() =>
-    [...document.querySelectorAll('a[href]')]
+    [...document.querySelectorAll('main a[href]')]
       .map((a) => new URL((a as HTMLAnchorElement).href).host)
       .filter((host) => host !== location.host)
   );
@@ -119,9 +120,10 @@ test('the command builder assembles flags live and shows a simulated, inert stat
   await expect(page.getByText(ui.probe.cmdOutputTitle)).toBeVisible();
   await expect(page.getByText(ui.probe.cmdRows.recovered).locator('..')).toContainText('(illustrativo)');
 
-  // Still no runnable control or external link anywhere on the page.
+  // Still no runnable control or external link inside the scenario content
+  // (the global footer's source/licence links are app chrome, not the artifact).
   const externalHosts = await page.evaluate(() =>
-    [...document.querySelectorAll('a[href]')]
+    [...document.querySelectorAll('main a[href]')]
       .map((a) => new URL((a as HTMLAnchorElement).href).host)
       .filter((host) => host !== location.host)
   );

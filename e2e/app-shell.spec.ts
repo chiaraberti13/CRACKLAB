@@ -46,6 +46,21 @@ test('the comparison bars reflect the figures: a slow KDF differs from a fast ha
   expect(argonWidth).toBeGreaterThan(md5Width);
 });
 
+test('the global footer carries the synthetic-data note, source and licence', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toBeVisible();
+  await expect(footer).toContainText(/dati sono sintetici|data is synthetic/i);
+  await expect(footer.getByRole('link', { name: /codice sorgente|source code/i })).toHaveAttribute(
+    'href',
+    'https://github.com/chiaraberti13/CRACKLAB'
+  );
+  await expect(footer.getByRole('link', { name: /gpl-3\.0/i })).toBeVisible();
+  // The footer is global: present on a sub-page too.
+  await page.goto('/simula/');
+  await expect(page.getByRole('contentinfo')).toContainText(/dati sono sintetici|data is synthetic/i);
+});
+
 test('the home guides a first-time visitor to a path and an example', async ({ page }) => {
   await page.goto('/');
   // The plain-language "How it works" guide frames the three paths up front.
