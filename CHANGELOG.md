@@ -34,6 +34,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Fixed
 
+- The sample-password field now follows the theme: in light mode it is a light surface with dark text (previously an always-dark code surface that clashed with the page). The dark code surface is kept only for read-only value/command displays.
 - Unify the recurring navigation microcopy: Simulate and Study now use the same "Back to the index" wording, and the cross-links read in parallel ("Open the linked study module" / "Open the linked simulation").
 - Restore only valid preferences and keep the interface usable when browser storage is blocked.
 - Load the Learn, Design and breach-check routes separately and enforce their JavaScript budgets.
@@ -61,6 +62,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 - Indice bilingue degli esperimenti e titoli delle schede localizzati.
 - Ripristino delle sole preferenze valide, anche con gestione dello storage bloccato, e caricamento separato dei percorsi con budget verificato.
 
+- Il campo della password di prova segue ora il tema: in modalità chiara è una superficie chiara con testo scuro (prima era una superficie scura da «codice» che stonava con la pagina). La superficie scura resta solo per i display di valori/comandi in sola lettura.
 - Microcopy di navigazione uniforme: Simula e Studia usano la stessa dicitura «Torna all'indice» e i collegamenti incrociati sono paralleli («Apri il modulo di studio collegato» / «Apri la simulazione collegata»).
 - Il menu mobile si chiude con Escape e riporta il focus al pulsante di apertura.
 - Laboratorio sviluppatori: esecuzione reale di MD5, SHA-256, bcrypt e Argon2id in un Web Worker su stringa sintetica, con limiti di parametri e timeout; risultati etichettati misurato/derivato.

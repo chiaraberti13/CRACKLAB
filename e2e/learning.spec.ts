@@ -90,6 +90,9 @@ test('offline reload includes unvisited lesson and strength dictionaries', async
 });
 
 test('developer controls invalidate the report and preserve the memory bound', async ({ page }) => {
+  // Zero the theme-token transition so the later axe scan never catches an accent
+  // colour mid-way between the dark and light palettes.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/progetta/');
   await page.getByRole('combobox', { name: 'Algoritmo', exact: true }).selectOption('argon2id');
   await page.getByRole('slider').focus();
