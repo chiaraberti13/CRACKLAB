@@ -33,6 +33,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Fixed
 
+- Unify the recurring navigation microcopy: Simulate and Study now use the same "Back to the index" wording, and the cross-links read in parallel ("Open the linked study module" / "Open the linked simulation").
 - Restore only valid preferences and keep the interface usable when browser storage is blocked.
 - Load the Learn, Design and breach-check routes separately and enforce their JavaScript budgets.
 
@@ -58,6 +59,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 - Indice bilingue degli esperimenti e titoli delle schede localizzati.
 - Ripristino delle sole preferenze valide, anche con gestione dello storage bloccato, e caricamento separato dei percorsi con budget verificato.
 
+- Microcopy di navigazione uniforme: Simula e Studia usano la stessa dicitura «Torna all'indice» e i collegamenti incrociati sono paralleli («Apri il modulo di studio collegato» / «Apri la simulazione collegata»).
 - Il menu mobile si chiude con Escape e riporta il focus al pulsante di apertura.
 - Laboratorio sviluppatori: esecuzione reale di MD5, SHA-256, bcrypt e Argon2id in un Web Worker su stringa sintetica, con limiti di parametri e timeout; risultati etichettati misurato/derivato.
 - Dettagli IT/EN delle stime con parametri, hardware, fonti, date, prezzi e formule.
