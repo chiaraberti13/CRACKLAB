@@ -44,6 +44,21 @@ test('the completed local lab result has no WCAG A/AA violations in dark mode', 
 });
 
 for (const theme of ['light', 'dark'] as const) {
+  for (const width of [390, 1280]) {
+    test(`the Learn card index has no WCAG A/AA violations at ${width}px in ${theme} mode`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/capisci/');
+      await expect(page.getByRole('heading', { name: /esperimenti guidati|guided experiments/i })).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+    });
+  }
+}
+
+for (const theme of ['light', 'dark'] as const) {
   test('the optional check form has no WCAG A/AA violations in ' + theme + ' mode', async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
     await page.goto('/hibp/');

@@ -1,4 +1,5 @@
 import { CaseComparison } from './CaseComparison';
+import { SectionIcon } from './icons';
 import { useEffect, useState } from 'react';
 import { lessonIds, lessonIndex, lessons, type LessonId } from '../lessons/catalog';
 import { scene } from '../lessons/scene';
@@ -149,34 +150,57 @@ export function Learn({ language }: { language: Language }) {
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);
+  if (id) {
+    // A lesson is open: the index becomes a compact side navigation.
+    return (
+      <>
+        <nav aria-label={copy.title} className="panel">
+          <ul className="space-y-2">
+            {lessonIds.map((k) => (
+              <li key={k}>
+                <a
+                  href={'/capisci/' + k + '/'}
+                  aria-current={k === id ? 'page' : undefined}
+                  className="inline-block py-1 aria-[current=page]:font-semibold"
+                >
+                  {lessons[language][k].title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Exercise id={id} language={language} />
+      </>
+    );
+  }
+  // The index: a card grid consistent with the Simulate and Study sections.
   return (
-    <>
-      <nav aria-label={copy.title} className="panel">
-        {!id && (
-          <>
-            <h2>{copy.title}</h2>
-            <p>{slug ? copy.missingLesson : copy.introduction}</p>
-          </>
-        )}
-        <ul className={id ? 'space-y-2' : 'grid gap-2 sm:grid-cols-2'}>
-          {lessonIds.map((k) => (
-            <li key={k}>
-              <a
-                href={'/capisci/' + k + '/'}
-                aria-current={k === id ? 'page' : undefined}
-                className={
-                  id
-                    ? 'inline-block py-1 aria-[current=page]:font-semibold'
-                    : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
-                }
-              >
-                {lessons[language][k].title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      {id && <Exercise id={id} language={language} />}
-    </>
+    <nav aria-label={copy.title} className="mt-2">
+      <h2 className="flex items-center gap-2.5 text-lg font-semibold text-ink-primary">
+        <SectionIcon section="capisci" className="h-6 w-6 shrink-0 text-accent" />
+        {copy.title}
+      </h2>
+      <p className="mt-1 text-ink-secondary">{slug ? copy.missingLesson : copy.introduction}</p>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        {lessonIds.map((k) => (
+          <li key={k}>
+            <a
+              href={'/capisci/' + k + '/'}
+              className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
+            >
+              <span className="flex items-start gap-2.5">
+                <SectionIcon section="capisci" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                <span className="font-semibold text-ink-primary">{lessons[language][k].title}</span>
+              </span>
+              <span className="mt-auto flex flex-wrap gap-2 pt-1">
+                <span className="inline-block rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
+                  {controls[language][lessonIds.indexOf(k)]}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

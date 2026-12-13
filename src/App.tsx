@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { SampleResult } from './components/SampleResult';
+import { SectionIcon } from './components/icons';
 import { useCatalog } from './i18n';
 import { SCENARIOS } from './model/types';
 import type { Scenario } from './model/types';
@@ -261,7 +262,10 @@ export default function App() {
                       aria-current={section === path ? 'page' : undefined}
                       className="flex h-full flex-col rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent aria-[current=page]:border-accent"
                     >
-                      <span className="font-semibold text-ink-primary">{name}</span>
+                      <span className="flex items-center gap-2.5 font-semibold text-ink-primary">
+                        <SectionIcon section={path} className="h-5 w-5 shrink-0 text-accent" />
+                        {name}
+                      </span>
                       <span className="mt-1 text-sm text-ink-secondary">{body}</span>
                     </a>
                   </li>
