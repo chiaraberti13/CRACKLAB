@@ -8,6 +8,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Added
 
+- Consistent page shell: the full `CrackLab` title and tagline hero now appears only on the home screen. Each sub-page (Learn, Design, Simulate, Study, Pwned Passwords) leads with its own section heading and carries a single screen-reader `<h1>` (`Section · CrackLab`), removing the repeated hero so content starts at the top. Presentation only — the model, estimates, privacy guarantees and content are unchanged.
 - Professional UX/UI redesign: a cooler blue-graphite dark theme and a clean cool light theme, both with a fully
   WCAG AA-verified token palette (text and UI contrast checked in each theme); a fluid headline scale, shared
   elevation and shape tokens, and an always-dark code/value surface. A sticky header carries an inline-SVG brand
@@ -39,6 +40,7 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ### Italiano
 
+- Struttura di pagina coerente: il titolo `CrackLab` con tagline compare ora solo nella home. Ogni sotto-pagina (Capisci, Progetta, Simula, Studia, Pwned Passwords) si apre con il proprio titolo di sezione e mantiene un unico `<h1>` per screen reader (`Sezione · CrackLab`), eliminando l'hero ripetuto così il contenuto parte dall'alto. Solo presentazione: modello, stime, garanzie di privacy e contenuti restano invariati.
 - Redesign UX/UI professionale: tema scuro blu-grafite più freddo e tema chiaro pulito, entrambi con palette di
   token verificata WCAG AA (contrasto di testo e UI controllato in ciascun tema); scala dei titoli fluida, token
   condivisi di forma ed elevazione e superficie del codice/valore sempre scura. Header sticky con brand mark in SVG

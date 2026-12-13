@@ -40,8 +40,22 @@ test('the language toggle switches the interface', async ({ page }) => {
   await page.getByRole('link', { name: 'Design', exact: true }).click();
   await expect(page).toHaveTitle('Developer lab · CrackLab');
   await page.getByRole('button', { name: 'Italiano' }).click();
-  await expect(page.getByText(/non predice quando/i)).toBeVisible();
+  // On a sub-page the home tagline is gone; the section heading reflects the language.
+  await expect(page.getByRole('heading', { name: /laboratorio sviluppatori/i })).toBeVisible();
   await expect(page).toHaveTitle('Laboratorio sviluppatori · CrackLab');
+});
+
+test('sub-pages drop the repeated hero and lead with the section heading', async ({ page }) => {
+  await page.goto('/simula/');
+  // The home hero tagline is not repeated on a sub-page.
+  await expect(page.getByText(/non predice quando|does(n.t| not) predict/i)).toHaveCount(0);
+  // The visible main heading is the section's own title, not the repeated app name.
+  await expect(page.getByRole('heading', { name: /simulazioni pratiche|practice simulations/i })).toBeVisible();
+  // A single page-level <h1> still names the page for assistive tech, and it is
+  // the section name rather than the repeated hero.
+  const h1 = page.getByRole('heading', { level: 1 });
+  await expect(h1).toHaveCount(1);
+  await expect(h1).toHaveText(/^Simula · CrackLab$/);
 });
 
 test('benchmark details follow the scenario and work on a narrow viewport', async ({ page }) => {

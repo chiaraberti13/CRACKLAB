@@ -129,6 +129,26 @@ export default function App() {
     ['studia', t.navigation.study, t.howItWorks.study]
   ];
 
+  // The full product hero (big title + tagline) belongs on the home screen only.
+  // On every other path the section carries its own visible heading, so repeating
+  // the hero there only pushes the real content below the fold. The page still
+  // keeps a single, screen-reader-only <h1> naming the section, so the heading
+  // order stays correct for assistive technology.
+  const subSections = ['hibp', 'capisci', 'progetta', 'simula', 'studia'];
+  const isSubPage = subSections.includes(section);
+  const sectionName =
+    section === 'capisci'
+      ? t.navigation.learn
+      : section === 'progetta'
+        ? t.navigation.design
+        : section === 'simula'
+          ? t.navigation.simulate
+          : section === 'studia'
+            ? t.navigation.study
+            : section === 'hibp'
+              ? 'Pwned Passwords'
+              : t.appName;
+
   return (
     <div className="min-h-dvh overflow-x-hidden">
       <a
@@ -184,10 +204,18 @@ export default function App() {
       </header>
 
       <main id="main" className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
-        <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
-        <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
+        {isSubPage ? (
+          <h1 className="sr-only">
+            {sectionName} · {t.appName}
+          </h1>
+        ) : (
+          <>
+            <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
+            <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
+          </>
+        )}
 
-        <nav className="my-5 hidden flex-wrap gap-4 sm:flex" aria-label={t.navigation.label}>
+        <nav className="mb-5 mt-4 hidden flex-wrap gap-4 sm:flex" aria-label={t.navigation.label}>
           {paths.map(([path, label]) => (
             <a
               className="path-link"
@@ -199,11 +227,7 @@ export default function App() {
             </a>
           ))}
         </nav>
-        {section === 'hibp' ||
-        section === 'capisci' ||
-        section === 'progetta' ||
-        section === 'simula' ||
-        section === 'studia' ? (
+        {isSubPage ? (
           <Suspense
             fallback={
               <p role="status" className="mt-6 text-ink-secondary">
