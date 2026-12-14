@@ -168,20 +168,28 @@ describe('investigation workspace', () => {
   it('renders a 4625 with the documented fields and status codes, and a 4624 with the new-logon block', () => {
     const f = eventDetails(burst[0]!);
     expect(f.kind).toBe('failed');
+    // A real 4625 shows a bare "Logon Type:" line (key `logonLine`, no section header) and an
+    // "Account For Which Logon Failed:" block — verified on Microsoft Learn (event-4625).
     expect(f.sections.map((x) => x.key)).toEqual([
       'subject',
-      'logonInfo',
+      'logonLine',
       'accountFailed',
       'failure',
       'process',
       'network',
       'auth'
     ]);
+    // Documented failure pattern: Status 0xC000006D with Sub Status 0xC000006A.
     const failure = f.sections.find((x) => x.key === 'failure')!.fields;
     expect(failure).toContainEqual(['status', '0xC000006D']);
     expect(failure).toContainEqual(['subStatus', '0xC000006A']);
+    // Subject is LocalSystem (S-1-5-18, Logon ID 0x3E7); the failed target SID is the Null SID.
+    expect(f.sections.find((x) => x.key === 'subject')!.fields).toContainEqual(['securityId', 'S-1-5-18']);
+    expect(f.sections.find((x) => x.key === 'accountFailed')!.fields).toContainEqual(['securityId', 'S-1-0-0']);
     const ok = eventDetails(burst.find((e) => e.id === 4624 && e.account.startsWith('marco'))!);
     expect(ok.kind).toBe('success');
+    // A 4624 keeps "Logon Information:" (logonInfo) and uses the "New Logon:" block.
+    expect(ok.sections.map((x) => x.key)).toContain('logonInfo');
     expect(ok.sections.map((x) => x.key)).toContain('newLogon');
     expect(ok.sections.find((x) => x.key === 'network')!.fields).toContainEqual(['sourceAddress', '192.0.2.45']);
   });

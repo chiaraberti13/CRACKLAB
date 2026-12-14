@@ -130,7 +130,9 @@ test.describe('identity triage simulation', () => {
       test(`identity triage desktop has no WCAG A/AA violations in every app (${theme}, ${width}px)`, async ({
         page
       }) => {
-        await page.emulateMedia({ colorScheme: theme });
+        // Reduce motion so axe samples the settled colours, not a frame of the design-system
+        // interaction transition (identity.css animates .ds-btn/.ds-tab under no-preference only).
+        await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/simula/identity-triage/');
         const axe = async () => {

@@ -96,6 +96,8 @@ export const desktopUi: Record<Language, DesktopUi> = {
       intro: { failed: 'Impossibile eseguire l’accesso di un account.', success: 'Accesso di un account eseguito.' },
       sections: {
         subject: 'Soggetto:',
+        // In a 4625 the "Logon Type:" line has no header of its own (verified on Microsoft Learn).
+        logonLine: '',
         logonInfo: 'Informazioni di accesso:',
         accountFailed: 'Account per cui l’accesso non è riuscito:',
         newLogon: 'Nuovo accesso:',
@@ -130,7 +132,7 @@ export const desktopUi: Record<Language, DesktopUi> = {
       inNotebook: 'Nel taccuino',
       selectHint: 'Seleziona un evento nell’elenco per leggerne il testo.',
       friendlyView: 'Dati dell’evento',
-      note: 'Strumento simulato: i campi seguono quelli documentati degli eventi 4625/4624; i valori sono inventati.'
+      note: 'Strumento simulato: campi, sezioni e codici seguono la documentazione Microsoft degli eventi 4625/4624 (verificata); i valori sono inventati.'
     },
     directory: {
       windowTitle: 'Utenti e gruppi della directory (simulato)',
@@ -189,6 +191,8 @@ export const desktopUi: Record<Language, DesktopUi> = {
       intro: { failed: 'An account failed to log on.', success: 'An account was successfully logged on.' },
       sections: {
         subject: 'Subject:',
+        // In a 4625 the "Logon Type:" line has no header of its own (verified on Microsoft Learn).
+        logonLine: '',
         logonInfo: 'Logon Information:',
         accountFailed: 'Account For Which Logon Failed:',
         newLogon: 'New Logon:',
@@ -223,7 +227,7 @@ export const desktopUi: Record<Language, DesktopUi> = {
       inNotebook: 'In notebook',
       selectHint: 'Select an event in the list to read its text.',
       friendlyView: 'Event data',
-      note: 'Simulated tool: the fields follow the documented ones of events 4625/4624; the values are invented.'
+      note: 'Simulated tool: fields, sections and codes follow the documented Microsoft events 4625/4624 (verified); the values are invented.'
     },
     directory: {
       windowTitle: 'Directory users and groups (simulated)',

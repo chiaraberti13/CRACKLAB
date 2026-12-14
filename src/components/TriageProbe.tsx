@@ -160,19 +160,24 @@ export function TriageProbe({ language }: { language: Language }) {
     return evTab === 'general' ? (
       <div className="font-mono text-xs">
         <p className="font-semibold">{d.viewer.intro[det.kind]}</p>
-        {det.sections.map((s) => (
-          <div key={s.key} className="mt-2">
-            <p className="font-semibold">{d.viewer.sections[s.key]}</p>
-            <dl className="ml-4 grid grid-cols-[auto_1fr] gap-x-3">
-              {s.fields.map(([k, v]) => (
-                <div key={k} className="contents">
-                  <dt className="text-ink-secondary">{d.viewer.fields[k]}:</dt>
-                  <dd className="break-all">{val(v)}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
+        {det.sections.map((s) => {
+          // A section with an empty header (the 4625 "Logon Type:" line) renders as a bare
+          // top-level field row, matching how Windows writes that event.
+          const heading = d.viewer.sections[s.key];
+          return (
+            <div key={s.key} className="mt-2">
+              {heading && <p className="font-semibold">{heading}</p>}
+              <dl className={(heading ? 'ml-4 ' : '') + 'grid grid-cols-[auto_1fr] gap-x-3'}>
+                {s.fields.map(([k, v]) => (
+                  <div key={k} className="contents">
+                    <dt className="text-ink-secondary">{d.viewer.fields[k]}:</dt>
+                    <dd className="break-all">{val(v)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          );
+        })}
       </div>
     ) : (
       <div className="font-mono text-xs">

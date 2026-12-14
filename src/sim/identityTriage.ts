@@ -336,7 +336,7 @@ export function triageDateTime(t: number): string {
 }
 
 export type DetailSectionKey =
-  'subject' | 'logonInfo' | 'accountFailed' | 'newLogon' | 'failure' | 'process' | 'network' | 'auth';
+  'subject' | 'logonLine' | 'logonInfo' | 'accountFailed' | 'newLogon' | 'failure' | 'process' | 'network' | 'auth';
 export type DetailFieldKey =
   | 'securityId'
   | 'accountName'
@@ -372,7 +372,13 @@ const local = (account: string) => account.split('@')[0] ?? account;
 /**
  * Field-by-field content of events 4625/4624, following the layout Windows writes in the
  * Security log. Every value is synthetic (invented SIDs, documentation-range addresses); the
- * field names and the status codes (0xC000006D / 0xC000006A) are the documented ones.
+ * field names, section layout and status codes are verified against Microsoft Learn
+ * (event-4625 and event-4624, 2026-12-14). Confirmed there: Subject SID S-1-5-18 / Logon ID
+ * 0x3E7, the failed-logon target SID S-1-0-0, Status 0xC000006D with Sub Status 0xC000006A
+ * ("bad username or authentication information" / "bad password"), Logon Types 2/3/7/10, and
+ * the interactive 4624 auth fields (Logon Process User32, Package Negotiate, Key Length 0).
+ * 4624 carries a "Logon Information:" section and a "New Logon:" block; 4625 shows a bare
+ * "Logon Type:" line and an "Account For Which Logon Failed:" block.
  */
 export function eventDetails(e: TriageEvent): EventDetails {
   const interactive = e.logonType === 2 || e.logonType === 10;
@@ -414,7 +420,9 @@ export function eventDetails(e: TriageEvent): EventDetails {
       kind: 'failed',
       sections: [
         { key: 'subject', fields: subject },
-        { key: 'logonInfo', fields: [['logonType', String(e.logonType)]] },
+        // In a real 4625 the "Logon Type:" line stands on its own, with no section header
+        // (unlike 4624, where it lives under "Logon Information:"). Verified on Microsoft Learn.
+        { key: 'logonLine', fields: [['logonType', String(e.logonType)]] },
         {
           key: 'accountFailed',
           fields: [
