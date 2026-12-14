@@ -93,3 +93,13 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 - The application is static and client-side: it introduces no backend, telemetry, credential collection,
   real cracking, or offensive traffic. The sample password is held in memory only and never persisted.
+- Patch two development-only transitive advisories surfaced on a fresh clean install (not shipped in the
+  production browser bundle): `cross-spawn` 7.0.6 → 7.1.2 (GHSA-ghv9-86vm-4v8m / -m6qr-m48x-3xhh /
+  -w3gc-668g-rf8f) and `minimatch` 11.0.9 → 11.0.13 (GHSA-3924-r96c-gp9w), via `npm audit fix` without
+  `--force` (lockfile only, no declared dependency changed). `npm audit` reports 0 vulnerabilities.
+
+### Italiano
+
+- Corrette due vulnerabilità di dipendenze transitive solo di sviluppo emerse in clean install (assenti dal
+  bundle di produzione): `cross-spawn` 7.0.6 → 7.1.2 e `minimatch` 11.0.9 → 11.0.13, con `npm audit fix`
+  senza `--force` (modificato solo il lockfile). `npm audit` riporta 0 vulnerabilità.
