@@ -8,6 +8,7 @@ import {
   analyzeFederation,
   correctFedDecision,
   fedClaims,
+  fedEncodedToken,
   fedVariantIds,
   type FedDecision,
   type FedVariantId
@@ -37,6 +38,7 @@ export function FederationLab({ language }: { language: Language }) {
   const token = FED_TOKENS[variant];
   const analysis = useMemo(() => analyzeFederation(token), [token]);
   const claims = useMemo(() => fedClaims(token), [token]);
+  const encoded = useMemo(() => fedEncodedToken(token), [token]);
   const parts = useMemo(() => fedFeedback(language, analysis, claims), [language, analysis, claims]);
   const correct = correctFedDecision(analysis);
 
@@ -98,6 +100,23 @@ export function FederationLab({ language }: { language: Language }) {
         <div className="p-3">
           <p className="text-xs text-code-muted">{b.flowNote}</p>
           <h3 className="mt-2 text-sm font-semibold text-code-ink">{b.tokenTitle}</h3>
+
+          {/* Encoded token — three dot-separated parts, as a real JWT inspector shows it. */}
+          <h4 className="mt-3 text-xs font-semibold text-code-muted">{b.encodedTitle}</h4>
+          <p className="mt-1 break-all font-mono text-[0.7rem] leading-relaxed">
+            <span title={b.headerTitle} className="text-code-ink">
+              {encoded.header}
+            </span>
+            <span className="text-code-muted">.</span>
+            <span title={b.payloadTitle} className="text-code-ink">
+              {encoded.payload}
+            </span>
+            <span className="text-code-muted">.</span>
+            <span title={b.signatureTitle} className="text-code-ink">
+              {encoded.signature || '—'}
+            </span>
+          </p>
+          <p className="mt-1 text-[0.7rem] text-code-muted">{b.encodedNote}</p>
 
           {/* Decoded claims inspector. */}
           <h4 className="mt-3 text-xs font-semibold text-code-muted">{b.claimsTitle}</h4>

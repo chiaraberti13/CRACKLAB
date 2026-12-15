@@ -34,6 +34,7 @@ export function MfaPushLab({ language }: { language: Language }) {
   const [selected, setSelected] = useState<number | null>(null);
   const [decision, setDecision] = useState<MfaAction | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const [entry, setEntry] = useState('');
   const requests = MFA_DATASETS[variant];
   const analysis = useMemo(() => analyzeMfa(requests), [requests]);
   const parts = useMemo(() => mfaFeedback(language, analysis), [language, analysis]);
@@ -44,6 +45,12 @@ export function MfaPushLab({ language }: { language: Language }) {
     setSelected(null);
     setDecision(null);
     setRevealed(false);
+    setEntry('');
+  }
+
+  function selectRequest(index: number) {
+    setSelected((cur) => (cur === index ? null : index));
+    setEntry('');
   }
 
   const m = ui.metrics;
@@ -92,7 +99,7 @@ export function MfaPushLab({ language }: { language: Language }) {
           {/* Status bar. */}
           <div className="flex items-center justify-between px-1 pb-2 text-xs text-code-muted">
             <span className="font-mono">{clock(requests[0]?.t ?? 0)}</span>
-            <span className="rounded-pill bg-accent-soft px-2 py-0.5 font-semibold text-accent">{p.statusTag}</span>
+            <span className="rounded-pill bg-code-ink px-2 py-0.5 font-semibold text-code-bg">{p.statusTag}</span>
           </div>
           <h3 className="px-1 text-sm font-semibold text-code-ink">{p.lockTitle}</h3>
           {requests.length > 1 && <p className="px-1 text-xs text-code-muted">{p.stackNote(requests.length)}</p>}
@@ -106,11 +113,10 @@ export function MfaPushLab({ language }: { language: Language }) {
                   <button
                     type="button"
                     aria-expanded={open}
-                    aria-label={`${clock(r.t)} — ${p.pushBody.replace('{app}', r.app)}`}
                     className={`w-full rounded-card border px-3 py-2 text-left transition-colors ${
                       open ? 'border-accent bg-accent-soft/20' : 'border-code-muted/30 hover:border-code-muted/60'
                     }`}
-                    onClick={() => setSelected(open ? null : index)}
+                    onClick={() => selectRequest(index)}
                   >
                     <span className="flex items-center justify-between gap-2">
                       <span className="text-sm font-semibold text-code-ink">{p.pushApp}</span>
@@ -139,12 +145,65 @@ export function MfaPushLab({ language }: { language: Language }) {
             })}
           </ul>
 
+          {/* Number-matching challenge for the selected request (outside the toggle button so its
+              keypad is interactive). Modern authenticator push asks the user to enter the number
+              shown on the sign-in screen — present only for a sign-in the user actually started. */}
+          {selected !== null &&
+            (() => {
+              const r = requests[selected]!;
+              const matched = entry.length === 2 && Number(entry) === r.matchNumber;
+              return (
+                <div className="mt-3 rounded-card border border-code-muted/30 p-3">
+                  <h4 className="text-xs font-semibold text-code-ink">{p.matchTitle}</h4>
+                  {r.userInitiated ? (
+                    <div className="mt-2 rounded border border-code-muted/40 px-2 py-1 text-xs">
+                      <span className="block text-code-muted">{p.signInScreenTitle}</span>
+                      <span className="block text-code-ink">
+                        {p.signInScreenPrompt}{' '}
+                        <span className="font-mono text-base font-semibold">{r.matchNumber}</span>
+                      </span>
+                    </div>
+                  ) : (
+                    <p className="mt-2 text-xs text-code-muted">{p.noScreenNote}</p>
+                  )}
+                  <p className="mt-2 text-xs text-code-muted">{p.matchInstruction}</p>
+                  <div className="mt-2" role="group" aria-label={p.keypadLabel}>
+                    <div className="grid grid-cols-5 gap-1">
+                      {Array.from({ length: 10 }, (_, d) => (
+                        <button
+                          key={d}
+                          type="button"
+                          className="ds-btn ds-btn--sm font-mono"
+                          onClick={() => setEntry((e) => (e.length >= 2 ? String(d) : e + String(d)))}
+                        >
+                          {d}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="mt-2 text-xs">
+                    <span className="text-code-muted">{p.entryLabel}: </span>
+                    <span className="font-mono text-code-ink">{entry || '—'}</span>
+                    <button type="button" className="ds-btn ds-btn--sm ml-2" onClick={() => setEntry('')}>
+                      {p.clearEntry}
+                    </button>
+                  </p>
+                  {entry.length === 2 && (
+                    <p role="status" className="mt-1 text-xs font-semibold text-code-ink">
+                      {matched ? p.matchYes : p.matchNo}
+                    </p>
+                  )}
+                  <p className="mt-2 text-[0.7rem] text-code-muted">{p.matchNote}</p>
+                </div>
+              );
+            })()}
+
           {/* Inert on-phone buttons, decorative: the real decision is made below. */}
           <div className="mt-3 flex gap-2" aria-hidden="true">
             <span className="flex-1 rounded-pill border border-code-muted/30 py-1 text-center text-xs text-code-muted">
               {p.deny}
             </span>
-            <span className="flex-1 rounded-pill bg-accent-soft py-1 text-center text-xs font-semibold text-accent">
+            <span className="flex-1 rounded-pill bg-code-ink py-1 text-center text-xs font-semibold text-code-bg">
               {p.approve}
             </span>
           </div>

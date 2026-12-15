@@ -39,6 +39,17 @@ export interface MfaLabUi {
     deny: string;
     report: string;
     inertNote: string;
+    matchTitle: string;
+    matchInstruction: string;
+    signInScreenTitle: string;
+    signInScreenPrompt: string;
+    noScreenNote: string;
+    keypadLabel: string;
+    entryLabel: string;
+    clearEntry: string;
+    matchYes: string;
+    matchNo: string;
+    matchNote: string;
   };
   decideLegend: string;
   actions: Record<MfaAction, string>;
@@ -97,7 +108,19 @@ export const mfaLabUi: Record<Language, MfaLabUi> = {
       approve: 'Approva',
       deny: 'Rifiuta',
       report: 'Rifiuta e segnala',
-      inertNote: 'In questa simulazione nessun pulsante approva o invia nulla davvero.'
+      inertNote: 'In questa simulazione nessun pulsante approva o invia nulla davvero.',
+      matchTitle: 'Corrispondenza numerica',
+      matchInstruction: 'Per approvare, inserisci il numero mostrato nella schermata di accesso.',
+      signInScreenTitle: 'Schermata di accesso',
+      signInScreenPrompt: 'Inserisci questo numero nell’app:',
+      noScreenNote: 'Non hai avviato alcun accesso: nessuna schermata ti sta mostrando un numero da inserire. Senza il numero non puoi (e non devi) approvare.',
+      keypadLabel: 'Tastierino',
+      entryLabel: 'Numero inserito',
+      clearEntry: 'Cancella',
+      matchYes: 'Corrisponde al numero richiesto.',
+      matchNo: 'Non corrisponde al numero richiesto.',
+      matchNote:
+        'La corrispondenza numerica impedisce l’approvazione «alla cieca»: puoi completarla solo se stai davvero guardando la schermata di accesso che mostra il numero.'
     },
     decideLegend: 'Qual è l’azione più sicura?',
     actions: {
@@ -182,7 +205,20 @@ export const mfaLabUi: Record<Language, MfaLabUi> = {
       approve: 'Approve',
       deny: 'Deny',
       report: 'Deny and report',
-      inertNote: 'In this simulation no button really approves or sends anything.'
+      inertNote: 'In this simulation no button really approves or sends anything.',
+      matchTitle: 'Number matching',
+      matchInstruction: 'To approve, enter the number shown on the sign-in screen.',
+      signInScreenTitle: 'Sign-in screen',
+      signInScreenPrompt: 'Enter this number in the app:',
+      noScreenNote:
+        'You did not start any sign-in: no screen is showing you a number to enter. Without the number you cannot (and should not) approve.',
+      keypadLabel: 'Keypad',
+      entryLabel: 'Entered number',
+      clearEntry: 'Clear',
+      matchYes: 'Matches the requested number.',
+      matchNo: 'Does not match the requested number.',
+      matchNote:
+        'Number matching prevents a blind approval: you can only complete it if you are actually looking at the sign-in screen that shows the number.'
     },
     decideLegend: 'What is the safest action?',
     actions: {

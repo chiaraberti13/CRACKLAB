@@ -58,6 +58,19 @@ export function SiemLab({ language }: { language: Language }) {
         </div>
         <div className="border-b border-code-muted/30 px-3 py-1 font-mono text-xs text-code-muted">{c.path}</div>
 
+        {/* Query bar and time range — a SIEM console is query-driven (read-only here). */}
+        <div className="border-b border-code-muted/30 px-3 py-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="shrink-0 text-xs font-semibold text-code-muted">{c.queryLabel}</span>
+            <code className="min-w-0 flex-1 whitespace-pre-wrap break-words rounded border border-code-muted/30 px-2 py-1 font-mono text-[0.7rem] text-code-ink">
+              {c.query}
+            </code>
+            <span className="shrink-0 rounded-pill border border-code-muted/30 px-2 py-0.5 text-[0.7rem] text-code-muted">
+              {c.timeRangeLabel}: {c.timeRange}
+            </span>
+          </div>
+        </div>
+
         <div className="p-3">
           {/* Metric tiles. */}
           <h3 className="sr-only">{c.tilesTitle}</h3>
@@ -85,6 +98,9 @@ export function SiemLab({ language }: { language: Language }) {
                   <th scope="col" className="py-1 pr-3 font-medium">
                     {c.columns.user}
                   </th>
+                  <th scope="col" className="py-1 pr-3 font-medium">
+                    {c.columns.result}
+                  </th>
                   <th scope="col" className="py-1 font-medium">
                     {c.columns.outcome}
                   </th>
@@ -96,6 +112,7 @@ export function SiemLab({ language }: { language: Language }) {
                     <td className="py-1 pr-3 text-code-muted">{clock(e.t)}</td>
                     <td className="py-1 pr-3">{e.source}</td>
                     <td className="py-1 pr-3">{e.user}</td>
+                    <td className="py-1 pr-3 text-code-muted">{e.outcome === 'failed' ? '50126' : '0'}</td>
                     <td
                       className={`py-1 ${e.outcome === 'failed' ? 'font-semibold text-code-ink' : 'text-code-muted'}`}
                     >
@@ -106,6 +123,7 @@ export function SiemLab({ language }: { language: Language }) {
               </tbody>
             </table>
           </div>
+          <p className="mt-2 text-[0.7rem] text-code-muted">{c.resultCodeNote}</p>
         </div>
       </div>
 

@@ -29,7 +29,7 @@ describe('MfaPushLab', () => {
     // Before any tap the phone shows a hint and no "started by you" verdict line.
     expect(screen.getByText(ui.phone.tapHint)).toBeDefined();
     expect(screen.queryByText(ui.phone.initiatedYes)).toBeNull();
-    const card = screen.getAllByRole('button').find((b) => b.getAttribute('aria-label')?.includes('Corp VPN'));
+    const card = screen.getAllByRole('button').find((b) => b.textContent?.includes('Corp VPN'));
     expect(card).toBeDefined();
     fireEvent.click(card!);
     // The expected request is one the user started, so the context states it explicitly.

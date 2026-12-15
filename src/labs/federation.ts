@@ -172,3 +172,50 @@ export function fedClaims(token: FedToken): Record<string, string> {
     alg: token.alg
   };
 }
+
+/** The decoded JOSE header, as a real JWT inspector shows it. */
+export function fedHeader(token: FedToken): Record<string, string> {
+  return { alg: token.alg, typ: 'JWT' };
+}
+
+/** The decoded payload with numeric epoch claims, as a real JWT payload carries them. */
+export function fedPayload(token: FedToken): Record<string, string | number> {
+  const epoch = (seconds: number) => Math.floor((Date.parse(FED_NOW) + seconds * 1000) / 1000);
+  return {
+    iss: token.issuer,
+    aud: token.audience,
+    sub: token.subject,
+    iat: epoch(token.iat),
+    exp: epoch(token.exp),
+    jti: token.jti
+  };
+}
+
+/** Minimal base64url of an ASCII string. Pure, dependency-free, for the illustrative encoding. */
+function b64url(input: string): string {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  let out = '';
+  for (let i = 0; i < input.length; i += 3) {
+    const a = input.charCodeAt(i);
+    const b = i + 1 < input.length ? input.charCodeAt(i + 1) : NaN;
+    const c = i + 2 < input.length ? input.charCodeAt(i + 2) : NaN;
+    out += alphabet[a >> 2];
+    out += alphabet[((a & 3) << 4) | (Number.isNaN(b) ? 0 : b >> 4)];
+    out += Number.isNaN(b) ? '' : alphabet[((b & 15) << 2) | (Number.isNaN(c) ? 0 : c >> 6)];
+    out += Number.isNaN(c) ? '' : alphabet[c & 63];
+  }
+  return out;
+}
+
+/**
+ * The encoded token as the inspector receives it: `header.payload.signature`. The header and
+ * payload are a faithful base64url of their JSON; the signature segment is illustrative (never a
+ * real signature) and is empty when the token is unsigned (alg=none), as a real JWT would be.
+ */
+export function fedEncodedToken(token: FedToken): { header: string; payload: string; signature: string } {
+  return {
+    header: b64url(JSON.stringify(fedHeader(token))),
+    payload: b64url(JSON.stringify(fedPayload(token))),
+    signature: token.alg === 'none' ? '' : b64url('sig-' + token.jti).slice(0, 24)
+  };
+}

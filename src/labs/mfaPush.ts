@@ -9,7 +9,7 @@
  */
 
 export const MFA_LAB_SLUG = 'richieste-mfa';
-export const MFA_DATASET_VERSION = '2026-12-05.1';
+export const MFA_DATASET_VERSION = '2026-12-15.1';
 
 /** Start of the simulated clock (evening, local-looking but stored as UTC). */
 export const MFA_T0 = '2026-02-10T21:30:00Z';
@@ -30,6 +30,18 @@ export interface PushRequest {
   device: string;
   /** Whether the user just started this exact sign-in. The single most important field. */
   userInitiated: boolean;
+  /**
+   * Two-digit number-matching challenge (10–99), as modern authenticator push shows. The user is
+   * asked to enter this number. It is shown on the real sign-in screen ONLY for a sign-in the user
+   * actually started (`userInitiated`), so for an unsolicited request the user has no legitimate
+   * screen telling them the number — which is exactly why number matching defeats blind approval.
+   */
+  matchNumber: number;
+}
+
+/** Deterministic two-digit (10–99) number-matching value for a request. */
+function twoDigit(seed: number): number {
+  return 10 + (((seed * 37 + 11) % 90) + 90) % 90;
 }
 
 export const mfaPatterns = ['expected', 'fatigue-like', 'unusual-location', 'insufficient'] as const;
@@ -62,7 +74,15 @@ export function mfaTimestamp(t: number): string {
 const build = (): Record<MfaVariantId, readonly PushRequest[]> => {
   // Expected: the user is signing in to the VPN right now; one request they started.
   const expected: PushRequest[] = [
-    { t: 0, app: 'Corp VPN', location: 'Milan, IT', ip: '203.0.113.10', device: 'Windows · Chrome', userInitiated: true }
+    {
+      t: 0,
+      app: 'Corp VPN',
+      location: 'Milan, IT',
+      ip: '203.0.113.10',
+      device: 'Windows · Chrome',
+      userInitiated: true,
+      matchNumber: twoDigit(1)
+    }
   ];
 
   // Fatigue: six requests in ninety seconds that the user did not start (MFA bombing).
@@ -72,17 +92,26 @@ const build = (): Record<MfaVariantId, readonly PushRequest[]> => {
     location: 'Sofia, BG',
     ip: '198.51.100.200',
     device: 'Windows · Chrome',
-    userInitiated: false
+    userInitiated: false,
+    matchNumber: twoDigit(100 + i)
   }));
 
   // Travel: one request from an unusual location that the user did not knowingly start.
   const travel: PushRequest[] = [
-    { t: 0, app: 'Email', location: 'Dublin, IE', ip: '203.0.113.55', device: 'iOS · Safari', userInitiated: false }
+    {
+      t: 0,
+      app: 'Email',
+      location: 'Dublin, IE',
+      ip: '203.0.113.55',
+      device: 'iOS · Safari',
+      userInitiated: false,
+      matchNumber: twoDigit(200)
+    }
   ];
 
   // Insufficient: one request with almost no context.
   const insufficient: PushRequest[] = [
-    { t: 0, app: 'Portal', location: '', ip: '198.51.100.9', device: '', userInitiated: false }
+    { t: 0, app: 'Portal', location: '', ip: '198.51.100.9', device: '', userInitiated: false, matchNumber: twoDigit(300) }
   ];
 
   return { expected, fatigue, travel, insufficient };

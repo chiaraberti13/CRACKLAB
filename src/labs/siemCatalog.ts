@@ -17,9 +17,14 @@ export interface SiemLabUi {
     name: string;
     path: string;
     tag: string;
+    queryLabel: string;
+    query: string;
+    timeRangeLabel: string;
+    timeRange: string;
     streamTitle: string;
-    columns: { time: string; source: string; user: string; outcome: string };
+    columns: { time: string; source: string; user: string; result: string; outcome: string };
     outcome: { failed: string; success: string };
+    resultCodeNote: string;
     tilesTitle: string;
   };
   tiles: { events: string; failed: string; sources: string; users: string };
@@ -62,9 +67,15 @@ export const siemLabUi: Record<Language, SiemLabUi> = {
       name: 'cracklab · siem',
       path: 'auth-events · sso.northwind.example',
       tag: 'Simulazione',
+      queryLabel: 'Query',
+      query: 'SigninLogs | where AppDisplayName == "SSO" | project TimeGenerated, IPAddress, UserPrincipalName, ResultType | sort by TimeGenerated asc',
+      timeRangeLabel: 'Intervallo',
+      timeRange: 'Ultimi 15 minuti',
       streamTitle: 'Flusso eventi',
-      columns: { time: 'Orario (UTC)', source: 'Sorgente', user: 'Utente', outcome: 'Esito' },
+      columns: { time: 'Orario (UTC)', source: 'Sorgente', user: 'Utente', result: 'ResultType', outcome: 'Esito' },
       outcome: { failed: 'fallito', success: 'riuscito' },
+      resultCodeNote:
+        'ResultType: codici di esito del sign-in documentati (0 = riuscito; 50126 = nome utente o password non validi).',
       tilesTitle: 'Metriche'
     },
     tiles: { events: 'Eventi', failed: 'Falliti', sources: 'Sorgenti', users: 'Account distinti' },
@@ -120,9 +131,15 @@ export const siemLabUi: Record<Language, SiemLabUi> = {
       name: 'cracklab · siem',
       path: 'auth-events · sso.northwind.example',
       tag: 'Simulation',
+      queryLabel: 'Query',
+      query: 'SigninLogs | where AppDisplayName == "SSO" | project TimeGenerated, IPAddress, UserPrincipalName, ResultType | sort by TimeGenerated asc',
+      timeRangeLabel: 'Time range',
+      timeRange: 'Last 15 minutes',
       streamTitle: 'Event stream',
-      columns: { time: 'Time (UTC)', source: 'Source', user: 'User', outcome: 'Outcome' },
+      columns: { time: 'Time (UTC)', source: 'Source', user: 'User', result: 'ResultType', outcome: 'Outcome' },
       outcome: { failed: 'failed', success: 'success' },
+      resultCodeNote:
+        'ResultType: documented sign-in result codes (0 = success; 50126 = invalid username or password).',
       tilesTitle: 'Metrics'
     },
     tiles: { events: 'Events', failed: 'Failed', sources: 'Sources', users: 'Distinct accounts' },
@@ -180,6 +197,10 @@ export const siemReferences: readonly { label: string; url: string }[] = [
   {
     label: 'NIST SP 800-63B — Digital Identity Guidelines (throttling and monitoring)',
     url: 'https://pages.nist.gov/800-63-3/sp800-63b.html'
+  },
+  {
+    label: 'Microsoft Entra — Sign-in error codes (ResultType), e.g. 50126',
+    url: 'https://learn.microsoft.com/entra/identity-platform/reference-error-codes'
   }
 ];
 

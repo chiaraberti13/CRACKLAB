@@ -13,7 +13,8 @@ const labs = [
   { slug: 'accesso-federato', heading: 'Ispezione accesso federato (SSO)' },
   { slug: 'portale-accessi', heading: 'Portale di accesso: fattori e resistenza al phishing' },
   { slug: 'vault-password', heading: 'Vault: salute delle credenziali' },
-  { slug: 'console-iam', heading: 'Console IAM: ruoli e separazione dei compiti' }
+  { slug: 'console-iam', heading: 'Console IAM: ruoli e separazione dei compiti' },
+  { slug: 'richieste-mfa', heading: 'Richieste di approvazione MFA' }
 ];
 
 async function trackExternalRequests(page: Page): Promise<string[]> {
@@ -30,6 +31,9 @@ test.describe('SIEM correlation lab', () => {
     const external = await trackExternalRequests(page);
     await page.goto('/laboratori/correlazione-siem/');
     await expect(page.getByRole('heading', { name: labs[0]!.heading })).toBeVisible();
+    // The console is query-driven and shows documented sign-in result codes.
+    await expect(page.getByText(/ResultType/).first()).toBeVisible();
+    await expect(page.getByText('50126').first()).toBeVisible();
     const compare = page.getByRole('button', { name: 'Confronta' });
     await expect(compare).toBeDisabled();
     await page.getByRole('button', { name: SPRAYING_SOURCE }).click();
@@ -53,6 +57,8 @@ test.describe('federated sign-in lab', () => {
     const external = await trackExternalRequests(page);
     await page.goto('/laboratori/accesso-federato/');
     await expect(page.getByRole('heading', { name: labs[1]!.heading })).toBeVisible();
+    // The inspector shows the encoded token as three dot-separated parts.
+    await expect(page.getByText('Token codificato')).toBeVisible();
     const compare = page.getByRole('button', { name: 'Confronta' });
     await expect(compare).toBeDisabled();
     await page.getByRole('button', { name: 'Accetta l’accesso' }).click();
@@ -144,6 +150,30 @@ test.describe('IAM console lab', () => {
     await page.getByRole('button', { name: 'Revoca' }).first().click();
     await expect(page.getByRole('status')).toContainText('1 utenti in violazione');
     await expect(page.getByText(/Revocato «/)).toBeVisible();
+    expect(external).toEqual([]);
+  });
+});
+
+test.describe('MFA push lab — number matching', () => {
+  test('a user-initiated request shows the number to enter and confirms a match; no external request', async ({
+    page
+  }) => {
+    const external = await trackExternalRequests(page);
+    await page.goto('/laboratori/richieste-mfa/');
+    await expect(page.getByRole('heading', { name: labs[5]!.heading })).toBeVisible();
+
+    // The "expected" case is a sign-in the user started: open its request and read the number.
+    await page.getByRole('button', { name: /Approvi l’accesso/ }).first().click();
+    await expect(page.getByText(/Corrispondenza numerica/)).toBeVisible();
+    const screen = page.getByText(/Inserisci questo numero nell’app:/);
+    await expect(screen).toBeVisible();
+    const shown = (await screen.innerText()).match(/(\d{2})/)![1]!;
+
+    // Enter the two digits on the keypad: the UI confirms the match.
+    const keypad = page.getByRole('group', { name: 'Tastierino' });
+    await keypad.getByRole('button', { name: shown[0]!, exact: true }).click();
+    await keypad.getByRole('button', { name: shown[1]!, exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Corrisponde al numero richiesto' })).toBeVisible();
     expect(external).toEqual([]);
   });
 });

@@ -28,6 +28,15 @@ describe('mfaPush engine', () => {
     expect(mfaTimestamp(0)).toBe('2026-02-10T21:30:00.000Z');
   });
 
+  it('gives every request a two-digit (10-99) number-matching value', () => {
+    for (const id of mfaVariantIds) {
+      for (const r of MFA_DATASETS[id]) {
+        expect(r.matchNumber).toBeGreaterThanOrEqual(10);
+        expect(r.matchNumber).toBeLessThanOrEqual(99);
+      }
+    }
+  });
+
   it('uses only synthetic documentation addresses (RFC 5737)', () => {
     const ips = mfaVariantIds.flatMap((id) => MFA_DATASETS[id].map((r) => r.ip));
     for (const ip of ips) {

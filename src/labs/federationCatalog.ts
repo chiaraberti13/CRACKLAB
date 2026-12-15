@@ -19,6 +19,11 @@ export interface FedLabUi {
     addressLabel: string;
     flowNote: string;
     tokenTitle: string;
+    encodedTitle: string;
+    encodedNote: string;
+    headerTitle: string;
+    payloadTitle: string;
+    signatureTitle: string;
     claimsTitle: string;
     sigValid: string;
     sigInvalid: string;
@@ -68,6 +73,11 @@ export const fedLabUi: Record<Language, FedLabUi> = {
       addressLabel: 'Reindirizzamento SSO',
       flowNote: 'Flusso: il servizio ha rimandato all’IdP e ha ricevuto in risposta questo token.',
       tokenTitle: 'Token di identità ricevuto',
+      encodedTitle: 'Token codificato',
+      encodedNote: 'Tre parti separate da un punto: header.payload.firma (codifica illustrativa, non una firma reale).',
+      headerTitle: 'Header',
+      payloadTitle: 'Payload',
+      signatureTitle: 'Firma',
       claimsTitle: 'Claim decodificate',
       sigValid: 'firma: verificata rispetto alla chiave pubblicata dell’IdP',
       sigInvalid: 'firma: assente o non verificabile',
@@ -152,6 +162,11 @@ export const fedLabUi: Record<Language, FedLabUi> = {
       addressLabel: 'SSO redirect',
       flowNote: 'Flow: the service redirected to the IdP and received this token in response.',
       tokenTitle: 'Received identity token',
+      encodedTitle: 'Encoded token',
+      encodedNote: 'Three dot-separated parts: header.payload.signature (illustrative encoding, not a real signature).',
+      headerTitle: 'Header',
+      payloadTitle: 'Payload',
+      signatureTitle: 'Signature',
       claimsTitle: 'Decoded claims',
       sigValid: 'signature: verified against the IdP’s published key',
       sigInvalid: 'signature: missing or not verifiable',
