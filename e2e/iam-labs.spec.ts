@@ -10,7 +10,8 @@ import { expect, test, type Page } from '@playwright/test';
 const SPRAYING_SOURCE = '198.51.100.23';
 const labs = [
   { slug: 'correlazione-siem', heading: 'Correlazione eventi SIEM' },
-  { slug: 'accesso-federato', heading: 'Ispezione accesso federato (SSO)' }
+  { slug: 'accesso-federato', heading: 'Ispezione accesso federato (SSO)' },
+  { slug: 'portale-accessi', heading: 'Portale di accesso: fattori e resistenza al phishing' }
 ];
 
 async function trackExternalRequests(page: Page): Promise<string[]> {
@@ -69,11 +70,44 @@ test.describe('federated sign-in lab', () => {
   });
 });
 
+test.describe('access portal lab', () => {
+  test('a passkey blocks the phisher, and a weak recovery reopens the door; no external request', async ({ page }) => {
+    const external = await trackExternalRequests(page);
+    await page.goto('/laboratori/portale-accessi/');
+    await expect(page.getByRole('heading', { name: labs[2]!.heading })).toBeVisible();
+
+    // Account requires a passkey, recovery is strong, and the phisher attempts the sign-in.
+    await page.getByRole('button', { name: 'Passkey (WebAuthn)' }).click();
+    await page.getByRole('button', { name: /^Attaccante/ }).click();
+    await page.getByRole('button', { name: 'Continua' }).click();
+    await page.getByRole('button', { name: 'Avvia l’accesso' }).click();
+    await expect(page.getByRole('status')).toContainText('Accesso bloccato');
+
+    // A phishable recovery path reopens access past the passkey.
+    await page.getByRole('button', { name: 'Link via email' }).click();
+    await page.getByRole('button', { name: 'Continua' }).click();
+    await page.getByRole('button', { name: 'Avvia l’accesso' }).click();
+    await expect(page.getByRole('status')).toContainText('Accesso consentito');
+    await page.getByRole('button', { name: 'Esci' }).click();
+    await expect(page.getByText(/Sessione terminata/)).toBeVisible();
+    expect(external).toEqual([]);
+  });
+
+  test('password only lets a phisher who holds the password straight in', async ({ page }) => {
+    await page.goto('/laboratori/portale-accessi/');
+    await page.getByRole('button', { name: /^Attaccante/ }).click();
+    await page.getByRole('button', { name: 'Continua' }).click();
+    await page.getByRole('button', { name: 'Avvia l’accesso' }).click();
+    await expect(page.getByRole('status')).toContainText('Accesso consentito');
+    await expect(page.getByText(/nessun secondo ostacolo/)).toBeVisible();
+  });
+});
+
 for (const lab of labs) {
   for (const theme of ['light', 'dark'] as const) {
     for (const width of [320, 1280]) {
       test(`${lab.slug} has no WCAG A/AA violations (${theme}, ${width}px)`, async ({ page }) => {
-        await page.emulateMedia({ colorScheme: theme });
+        await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`/laboratori/${lab.slug}/`);
         await expect(page.getByRole('heading', { name: lab.heading })).toBeVisible();

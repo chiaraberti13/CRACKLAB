@@ -13,6 +13,8 @@ import { SiemLab, SIEM_LAB_TITLE } from './SiemLab';
 import { SIEM_LAB_SLUG } from '../labs/siem';
 import { FederationLab, FED_LAB_TITLE } from './FederationLab';
 import { FED_LAB_SLUG } from '../labs/federation';
+import { AccessPortalLab, PORTAL_LAB_TITLE } from './AccessPortalLab';
+import { PORTAL_LAB_SLUG } from '../labs/accessPortal';
 const controls = {
   it: ['Salt unici', 'Salt unico', 'Correlazione tra account', 'Secondo fattore richiesto'],
   en: ['Unique salts', 'Unique salt', 'Cross-account correlation', 'Second factor required']
@@ -160,6 +162,7 @@ export function Learn({ language }: { language: Language }) {
   const isMfaLab = slug === MFA_LAB_SLUG;
   const isSiemLab = slug === SIEM_LAB_SLUG;
   const isFedLab = slug === FED_LAB_SLUG;
+  const isPortalLab = slug === PORTAL_LAB_SLUG;
   const copy = lessonIndex[language];
   const eventLab = labUi[language];
   const title = id
@@ -174,18 +177,21 @@ export function Learn({ language }: { language: Language }) {
             ? SIEM_LAB_TITLE[language]
             : isFedLab
               ? FED_LAB_TITLE[language]
-              : copy.title;
+              : isPortalLab
+                ? PORTAL_LAB_TITLE[language]
+                : copy.title;
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);
-  const inLab = Boolean(id || isEventLab || isIamLab || isMfaLab || isSiemLab || isFedLab);
+  const inLab = Boolean(id || isEventLab || isIamLab || isMfaLab || isSiemLab || isFedLab || isPortalLab);
   const entries = [
     ...lessonIds.map((k) => ({ slug: k, title: lessons[language][k].title, current: k === id })),
     { slug: AUTH_LAB_SLUG, title: eventLab.title, current: isEventLab },
     { slug: IAM_LAB_SLUG, title: iamTitle[language], current: isIamLab },
     { slug: MFA_LAB_SLUG, title: MFA_LAB_TITLE[language], current: isMfaLab },
     { slug: SIEM_LAB_SLUG, title: SIEM_LAB_TITLE[language], current: isSiemLab },
-    { slug: FED_LAB_SLUG, title: FED_LAB_TITLE[language], current: isFedLab }
+    { slug: FED_LAB_SLUG, title: FED_LAB_TITLE[language], current: isFedLab },
+    { slug: PORTAL_LAB_SLUG, title: PORTAL_LAB_TITLE[language], current: isPortalLab }
   ];
   return (
     <>
@@ -220,6 +226,7 @@ export function Learn({ language }: { language: Language }) {
       {isMfaLab && <MfaPushLab language={language} />}
       {isSiemLab && <SiemLab language={language} />}
       {isFedLab && <FederationLab language={language} />}
+      {isPortalLab && <AccessPortalLab language={language} />}
     </>
   );
 }
