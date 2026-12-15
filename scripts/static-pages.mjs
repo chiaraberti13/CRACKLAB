@@ -53,6 +53,11 @@ const routes = [
     'Console IAM: ruoli e separazione dei compiti',
     'Console di governance sintetica: esamina utenti e ruoli, individua le combinazioni tossiche e correggile con assegnazioni e revoche tracciate.'
   ],
+  [
+    'laboratori/taccuino-caso',
+    'Taccuino del caso e replay della decisione',
+    'Raccogli le evidenze di un incidente sintetico, riproduci il caso passo per passo e genera un report Markdown/JSON con redazione.'
+  ],
   ...lessonIds.map((id) => ['laboratori/' + id, lessons.it[id].title, lessons.it[id].explanation]),
   ...scenarioIds.map((id) => ['simula/' + id, scenarios.it[id].title, scenarios.it[id].summary]),
   ...studyModuleIds.map((id) => ['guida/' + id, studyModules.it[id].title, studyModules.it[id].summary])

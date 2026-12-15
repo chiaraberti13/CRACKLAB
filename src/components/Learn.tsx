@@ -19,6 +19,8 @@ import { VaultLab, VAULT_LAB_TITLE } from './VaultLab';
 import { VAULT_LAB_SLUG } from '../labs/vault';
 import { IamConsoleLab, IAM_CONSOLE_TITLE } from './IamConsoleLab';
 import { IAM_CONSOLE_SLUG } from '../labs/iamConsole';
+import { CaseReplayLab, CASE_REPLAY_TITLE } from './CaseReplayLab';
+import { CASE_REPLAY_SLUG } from '../labs/caseReplay';
 const controls = {
   it: ['Salt unici', 'Salt unico', 'Correlazione tra account', 'Secondo fattore richiesto'],
   en: ['Unique salts', 'Unique salt', 'Cross-account correlation', 'Second factor required']
@@ -169,6 +171,7 @@ export function Learn({ language }: { language: Language }) {
   const isPortalLab = slug === PORTAL_LAB_SLUG;
   const isVaultLab = slug === VAULT_LAB_SLUG;
   const isIamConsole = slug === IAM_CONSOLE_SLUG;
+  const isCaseReplay = slug === CASE_REPLAY_SLUG;
   const copy = lessonIndex[language];
   const eventLab = labUi[language];
   const title = id
@@ -189,7 +192,9 @@ export function Learn({ language }: { language: Language }) {
                   ? VAULT_LAB_TITLE[language]
                   : isIamConsole
                     ? IAM_CONSOLE_TITLE[language]
-                    : copy.title;
+                    : isCaseReplay
+                      ? CASE_REPLAY_TITLE[language]
+                      : copy.title;
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);
@@ -202,7 +207,8 @@ export function Learn({ language }: { language: Language }) {
       isFedLab ||
       isPortalLab ||
       isVaultLab ||
-      isIamConsole
+      isIamConsole ||
+      isCaseReplay
   );
   const entries = [
     ...lessonIds.map((k) => ({ slug: k, title: lessons[language][k].title, current: k === id })),
@@ -213,7 +219,8 @@ export function Learn({ language }: { language: Language }) {
     { slug: FED_LAB_SLUG, title: FED_LAB_TITLE[language], current: isFedLab },
     { slug: PORTAL_LAB_SLUG, title: PORTAL_LAB_TITLE[language], current: isPortalLab },
     { slug: VAULT_LAB_SLUG, title: VAULT_LAB_TITLE[language], current: isVaultLab },
-    { slug: IAM_CONSOLE_SLUG, title: IAM_CONSOLE_TITLE[language], current: isIamConsole }
+    { slug: IAM_CONSOLE_SLUG, title: IAM_CONSOLE_TITLE[language], current: isIamConsole },
+    { slug: CASE_REPLAY_SLUG, title: CASE_REPLAY_TITLE[language], current: isCaseReplay }
   ];
   return (
     <>
@@ -251,6 +258,7 @@ export function Learn({ language }: { language: Language }) {
       {isPortalLab && <AccessPortalLab language={language} />}
       {isVaultLab && <VaultLab language={language} />}
       {isIamConsole && <IamConsoleLab language={language} />}
+      {isCaseReplay && <CaseReplayLab language={language} />}
     </>
   );
 }

@@ -14,7 +14,8 @@ const labs = [
   { slug: 'portale-accessi', heading: 'Portale di accesso: fattori e resistenza al phishing' },
   { slug: 'vault-password', heading: 'Vault: salute delle credenziali' },
   { slug: 'console-iam', heading: 'Console IAM: ruoli e separazione dei compiti' },
-  { slug: 'richieste-mfa', heading: 'Richieste di approvazione MFA' }
+  { slug: 'richieste-mfa', heading: 'Richieste di approvazione MFA' },
+  { slug: 'taccuino-caso', heading: 'Taccuino del caso e replay della decisione' }
 ];
 
 async function trackExternalRequests(page: Page): Promise<string[]> {
@@ -174,6 +175,33 @@ test.describe('MFA push lab — number matching', () => {
     await keypad.getByRole('button', { name: shown[0]!, exact: true }).click();
     await keypad.getByRole('button', { name: shown[1]!, exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Corrisponde al numero richiesto' })).toBeVisible();
+    expect(external).toEqual([]);
+  });
+});
+
+test.describe('case notebook / decision replay lab', () => {
+  test('replay, an overclaim is explained, and the report redacts identifiers; no external request', async ({
+    page
+  }) => {
+    const external = await trackExternalRequests(page);
+    await page.goto('/laboratori/taccuino-caso/');
+    await expect(page.getByRole('heading', { name: labs[6]!.heading })).toBeVisible();
+
+    // Add two evidence items to the notebook.
+    await page.getByRole('button', { name: 'Aggiungi al taccuino' }).first().click();
+    await page.getByRole('button', { name: 'Aggiungi al taccuino' }).first().click();
+    await expect(page.getByText(/Nel taccuino: E1/)).toBeVisible();
+
+    // Declaring a compromise is an overclaim the tool explains.
+    await page.getByRole('button', { name: 'Dichiara compromesso' }).click();
+    await page.getByRole('button', { name: 'Confronta con la decisione giustificata' }).click();
+    await expect(page.getByText(/Hai concluso più di quanto l’evidenza sostenga/)).toBeVisible();
+
+    // Build the report, turn on redaction, and confirm identifiers are removed from the preview.
+    const preview = page.locator('pre');
+    await page.getByText(/Reda gli identificatori sintetici/).click();
+    await expect(preview).toContainText('redatto');
+    await expect(preview).not.toContainText('marco.rossi');
     expect(external).toEqual([]);
   });
 });
