@@ -11,7 +11,9 @@ const SPRAYING_SOURCE = '198.51.100.23';
 const labs = [
   { slug: 'correlazione-siem', heading: 'Correlazione eventi SIEM' },
   { slug: 'accesso-federato', heading: 'Ispezione accesso federato (SSO)' },
-  { slug: 'portale-accessi', heading: 'Portale di accesso: fattori e resistenza al phishing' }
+  { slug: 'portale-accessi', heading: 'Portale di accesso: fattori e resistenza al phishing' },
+  { slug: 'vault-password', heading: 'Vault: salute delle credenziali' },
+  { slug: 'console-iam', heading: 'Console IAM: ruoli e separazione dei compiti' }
 ];
 
 async function trackExternalRequests(page: Page): Promise<string[]> {
@@ -100,6 +102,49 @@ test.describe('access portal lab', () => {
     await page.getByRole('button', { name: 'Avvia l’accesso' }).click();
     await expect(page.getByRole('status')).toContainText('Accesso consentito');
     await expect(page.getByText(/nessun secondo ostacolo/)).toBeVisible();
+  });
+});
+
+test.describe('password vault lab', () => {
+  test('reveal a password, fix a reused entry and watch the issue clear; no external request', async ({ page }) => {
+    const external = await trackExternalRequests(page);
+    await page.goto('/laboratori/vault-password/');
+    await expect(page.getByRole('heading', { name: labs[3]!.heading })).toBeVisible();
+
+    // The first entry (Northwind Mail) reuses a breached password across three services.
+    await page.getByRole('button', { name: /Northwind Mail/ }).click();
+    await page.getByRole('button', { name: 'Mostra' }).click();
+    await expect(page.getByText('Estate2023!').first()).toBeVisible();
+    await expect(page.getByText(/La stessa password protegge più account/)).toBeVisible();
+
+    // Generate a strong, unique password for this entry: reuse and exposure clear.
+    await page.getByRole('button', { name: 'Genera una password forte' }).click();
+    await expect(page.getByText('Estate2023!')).toHaveCount(0);
+    await expect(page.getByText(/La stessa password protegge più account/)).toHaveCount(0);
+    expect(external).toEqual([]);
+  });
+});
+
+test.describe('IAM console lab', () => {
+  test('revoke a role to clear a separation-of-duties violation; it is logged; no external request', async ({
+    page
+  }) => {
+    const external = await trackExternalRequests(page);
+    await page.goto('/laboratori/console-iam/');
+    await expect(page.getByRole('heading', { name: labs[4]!.heading })).toBeVisible();
+
+    // Marco Rossi holds Accounts Payable + Payment Approver: a toxic combination. The seed
+    // directory has two users in violation (Marco and Giulia).
+    await page.getByRole('button', { name: /Marco Rossi/ }).click();
+    await expect(page.getByText(/Crea fornitore \+ Approva pagamento/)).toBeVisible();
+    await expect(page.getByRole('status')).toContainText('2 utenti in violazione');
+
+    // Revoke the excess role: Marco's violation clears, leaving one user in violation, and the
+    // revocation is written to the audit trail.
+    await page.getByRole('button', { name: 'Revoca' }).first().click();
+    await expect(page.getByRole('status')).toContainText('1 utenti in violazione');
+    await expect(page.getByText(/Revocato «/)).toBeVisible();
+    expect(external).toEqual([]);
   });
 });
 

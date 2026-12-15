@@ -43,6 +43,16 @@ const routes = [
     'Portale di accesso: fattori e resistenza al phishing',
     'Portale di accesso sintetico: configura fattori e recupero, scegli chi accede e osserva perché una passkey resiste al phishing.'
   ],
+  [
+    'laboratori/vault-password',
+    'Vault: salute delle credenziali',
+    'Password manager sintetico: individua password riutilizzate, deboli, esposte o vecchie e correggile osservando il punteggio di salute.'
+  ],
+  [
+    'laboratori/console-iam',
+    'Console IAM: ruoli e separazione dei compiti',
+    'Console di governance sintetica: esamina utenti e ruoli, individua le combinazioni tossiche e correggile con assegnazioni e revoche tracciate.'
+  ],
   ...lessonIds.map((id) => ['laboratori/' + id, lessons.it[id].title, lessons.it[id].explanation]),
   ...scenarioIds.map((id) => ['simula/' + id, scenarios.it[id].title, scenarios.it[id].summary]),
   ...studyModuleIds.map((id) => ['guida/' + id, studyModules.it[id].title, studyModules.it[id].summary])
