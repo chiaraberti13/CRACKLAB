@@ -15,7 +15,9 @@ const labs = [
   { slug: 'vault-password', heading: 'Vault: salute delle credenziali' },
   { slug: 'console-iam', heading: 'Console IAM: ruoli e separazione dei compiti' },
   { slug: 'richieste-mfa', heading: 'Richieste di approvazione MFA' },
-  { slug: 'taccuino-caso', heading: 'Taccuino del caso e replay della decisione' }
+  { slug: 'taccuino-caso', heading: 'Taccuino del caso e replay della decisione' },
+  { slug: 'accesso-condizionale', heading: 'Accesso condizionale: zero trust e strumento «What If»' },
+  { slug: 'blocco-account', heading: 'Policy di blocco account: soglia, durata e spraying' }
 ];
 
 async function trackExternalRequests(page: Page): Promise<string[]> {
@@ -202,6 +204,46 @@ test.describe('case notebook / decision replay lab', () => {
     await page.getByText(/Reda gli identificatori sintetici/).click();
     await expect(preview).toContainText('redatto');
     await expect(preview).not.toContainText('marco.rossi');
+    expect(external).toEqual([]);
+  });
+});
+
+test.describe('conditional-access (zero trust) lab', () => {
+  test('a high-risk sign-in is blocked by the risk policy; no external request', async ({ page }) => {
+    const external = await trackExternalRequests(page);
+    await page.goto('/laboratori/accesso-condizionale/');
+    await expect(page.getByRole('heading', { name: labs[7]!.heading })).toBeVisible();
+    // Enable the risk-based policy, set the sign-in risk to high, and run the What If evaluator.
+    await page.getByRole('button', { name: /Policy basata sul rischio/ }).click();
+    await page.getByRole('button', { name: 'Alto', exact: true }).click();
+    await page.getByRole('button', { name: 'Simula l’accesso (What If)' }).click();
+    await expect(page.getByRole('status')).toContainText('Accesso bloccato');
+    expect(external).toEqual([]);
+  });
+
+  test('with no policy even the worst case is allowed (password only)', async ({ page }) => {
+    await page.goto('/laboratori/accesso-condizionale/');
+    await page.getByRole('button', { name: 'Alto', exact: true }).click();
+    await page.getByRole('button', { name: 'Simula l’accesso (What If)' }).click();
+    await expect(page.getByRole('status')).toContainText('Accesso consentito');
+  });
+});
+
+test.describe('account-lockout policy lab', () => {
+  test('per-account lockout is evaded by spraying but smart lockout catches it; no external request', async ({
+    page
+  }) => {
+    const external = await trackExternalRequests(page);
+    await page.goto('/laboratori/blocco-account/');
+    await expect(page.getByRole('heading', { name: labs[8]!.heading })).toBeVisible();
+    // Default threshold 5, smart off: spraying evades the per-account counter.
+    await page.getByRole('button', { name: /Password spraying/ }).click();
+    await page.getByRole('button', { name: 'Simula', exact: true }).click();
+    await expect(page.getByRole('status')).toContainText('Blocco aggirato');
+    // Turn on smart/global lockout and the same spraying is detected.
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Simula', exact: true }).click();
+    await expect(page.getByRole('status')).toContainText('Account bloccato');
     expect(external).toEqual([]);
   });
 });

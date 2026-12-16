@@ -21,6 +21,10 @@ import { IamConsoleLab, IAM_CONSOLE_TITLE } from './IamConsoleLab';
 import { IAM_CONSOLE_SLUG } from '../labs/iamConsole';
 import { CaseReplayLab, CASE_REPLAY_TITLE } from './CaseReplayLab';
 import { CASE_REPLAY_SLUG } from '../labs/caseReplay';
+import { ConditionalAccessLab, CA_LAB_TITLE } from './ConditionalAccessLab';
+import { CA_LAB_SLUG } from '../labs/conditionalAccess';
+import { LockoutLab, LOCKOUT_LAB_TITLE } from './LockoutLab';
+import { LOCKOUT_LAB_SLUG } from '../labs/lockout';
 const controls = {
   it: ['Salt unici', 'Salt unico', 'Correlazione tra account', 'Secondo fattore richiesto'],
   en: ['Unique salts', 'Unique salt', 'Cross-account correlation', 'Second factor required']
@@ -172,6 +176,8 @@ export function Learn({ language }: { language: Language }) {
   const isVaultLab = slug === VAULT_LAB_SLUG;
   const isIamConsole = slug === IAM_CONSOLE_SLUG;
   const isCaseReplay = slug === CASE_REPLAY_SLUG;
+  const isCaLab = slug === CA_LAB_SLUG;
+  const isLockoutLab = slug === LOCKOUT_LAB_SLUG;
   const copy = lessonIndex[language];
   const eventLab = labUi[language];
   const title = id
@@ -194,7 +200,11 @@ export function Learn({ language }: { language: Language }) {
                     ? IAM_CONSOLE_TITLE[language]
                     : isCaseReplay
                       ? CASE_REPLAY_TITLE[language]
-                      : copy.title;
+                      : isCaLab
+                        ? CA_LAB_TITLE[language]
+                        : isLockoutLab
+                          ? LOCKOUT_LAB_TITLE[language]
+                          : copy.title;
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);
@@ -208,7 +218,9 @@ export function Learn({ language }: { language: Language }) {
       isPortalLab ||
       isVaultLab ||
       isIamConsole ||
-      isCaseReplay
+      isCaseReplay ||
+      isCaLab ||
+      isLockoutLab
   );
   const entries = [
     ...lessonIds.map((k) => ({ slug: k, title: lessons[language][k].title, current: k === id })),
@@ -220,7 +232,9 @@ export function Learn({ language }: { language: Language }) {
     { slug: PORTAL_LAB_SLUG, title: PORTAL_LAB_TITLE[language], current: isPortalLab },
     { slug: VAULT_LAB_SLUG, title: VAULT_LAB_TITLE[language], current: isVaultLab },
     { slug: IAM_CONSOLE_SLUG, title: IAM_CONSOLE_TITLE[language], current: isIamConsole },
-    { slug: CASE_REPLAY_SLUG, title: CASE_REPLAY_TITLE[language], current: isCaseReplay }
+    { slug: CASE_REPLAY_SLUG, title: CASE_REPLAY_TITLE[language], current: isCaseReplay },
+    { slug: CA_LAB_SLUG, title: CA_LAB_TITLE[language], current: isCaLab },
+    { slug: LOCKOUT_LAB_SLUG, title: LOCKOUT_LAB_TITLE[language], current: isLockoutLab }
   ];
   return (
     <>
@@ -259,6 +273,8 @@ export function Learn({ language }: { language: Language }) {
       {isVaultLab && <VaultLab language={language} />}
       {isIamConsole && <IamConsoleLab language={language} />}
       {isCaseReplay && <CaseReplayLab language={language} />}
+      {isCaLab && <ConditionalAccessLab language={language} />}
+      {isLockoutLab && <LockoutLab language={language} />}
     </>
   );
 }

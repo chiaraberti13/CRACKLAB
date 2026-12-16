@@ -58,6 +58,16 @@ const routes = [
     'Taccuino del caso e replay della decisione',
     'Raccogli le evidenze di un incidente sintetico, riproduci il caso passo per passo e genera un report Markdown/JSON con redazione.'
   ],
+  [
+    'laboratori/accesso-condizionale',
+    'Accesso condizionale: zero trust e strumento «What If»',
+    'Console sintetica di accesso condizionale: attiva le policy, simula un accesso con lo strumento «What If» e osserva perché la password non basta.'
+  ],
+  [
+    'laboratori/blocco-account',
+    'Policy di blocco account: soglia, durata e spraying',
+    'Editor sintetico della policy di blocco: imposta soglia e durata, scegli un attacco e osserva quando il blocco scatta, quando è aggirato e quando danneggia un utente.'
+  ],
   ...lessonIds.map((id) => ['laboratori/' + id, lessons.it[id].title, lessons.it[id].explanation]),
   ...scenarioIds.map((id) => ['simula/' + id, scenarios.it[id].title, scenarios.it[id].summary]),
   ...studyModuleIds.map((id) => ['guida/' + id, studyModules.it[id].title, studyModules.it[id].summary])
