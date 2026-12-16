@@ -92,6 +92,97 @@ export const answers: Record<ExerciseId, 0 | 1 | 2> = {
   'triage-escalate': 1
 };
 
+/**
+ * Controlled vocabulary of the conceptual errors each distractor is built on (DF-02).
+ * The first seven are the misconceptions AGENTS.md requires to be represented; AGENTS.md
+ * lists them as examples ("quali"), so the remaining five name the domain-specific errors
+ * the identity/authentication scenarios also need. `canonicalMisconceptions` is asserted to
+ * be fully covered by `catalog.test.ts`.
+ */
+export const misconceptions = [
+  'hashing-vs-encryption',
+  'authn-vs-authz',
+  'complex-vs-unpredictable',
+  'correlation-vs-causation',
+  'mfa-vs-absolute',
+  'excessive-privilege',
+  'event-misinterpretation',
+  'estimate-as-certainty',
+  'channel-vs-exposure',
+  'least-privilege-vs-function',
+  'scope-overgeneralization',
+  'dismiss-exposure'
+] as const;
+export type Misconception = (typeof misconceptions)[number];
+
+/** The seven conceptual errors AGENTS.md requires every exercise set to represent. */
+export const canonicalMisconceptions: readonly Misconception[] = [
+  'hashing-vs-encryption',
+  'authn-vs-authz',
+  'complex-vs-unpredictable',
+  'correlation-vs-causation',
+  'mfa-vs-absolute',
+  'excessive-privilege',
+  'event-misinterpretation'
+];
+
+/**
+ * Language-independent map of every DISTRACTOR option (never the correct index) to the
+ * conceptual error it embodies, so the mapping cannot drift between IT and EN. Used to
+ * surface the error type in feedback and to measure misconception coverage in tests.
+ */
+export const distractorMisconceptions: Record<ExerciseId, Partial<Record<0 | 1 | 2, Misconception>>> = {
+  'same-hash': { 0: 'event-misinterpretation', 2: 'hashing-vs-encryption' },
+  'slow-kdf': { 1: 'hashing-vs-encryption', 2: 'hashing-vs-encryption' },
+  'spray-shape': { 0: 'event-misinterpretation', 1: 'event-misinterpretation' },
+  'lockout-limit': { 0: 'correlation-vs-causation', 2: 'mfa-vs-absolute' },
+  'time-estimate': { 0: 'estimate-as-certainty', 1: 'estimate-as-certainty' },
+  'k-anonymity': { 1: 'channel-vs-exposure', 2: 'channel-vs-exposure' },
+  'composition-rules': { 0: 'complex-vs-unpredictable', 2: 'complex-vs-unpredictable' },
+  'forced-expiry': { 0: 'complex-vs-unpredictable', 1: 'complex-vs-unpredictable' },
+  'leaked-hashes': { 1: 'scope-overgeneralization', 2: 'dismiss-exposure' },
+  'status-bad-password': { 0: 'event-misinterpretation', 2: 'event-misinterpretation' },
+  'success-after-failures': { 0: 'correlation-vs-causation', 1: 'event-misinterpretation' },
+  'iam-minimum': { 0: 'excessive-privilege', 2: 'least-privilege-vs-function' },
+  'iam-denied': { 1: 'authn-vs-authz', 2: 'authn-vs-authz' },
+  'iam-scope': { 0: 'scope-overgeneralization', 1: 'scope-overgeneralization' },
+  'triage-role-name': { 0: 'event-misinterpretation', 1: 'event-misinterpretation' },
+  'triage-adjacent-events': { 1: 'correlation-vs-causation', 2: 'event-misinterpretation' },
+  'triage-escalate': { 0: 'correlation-vs-causation', 2: 'event-misinterpretation' }
+};
+
+/** Short, learner-facing name of each conceptual error, shown next to a wrong option. */
+export const misconceptionLabels: Record<Language, Record<Misconception, string>> = {
+  it: {
+    'hashing-vs-encryption': 'Hashing confuso con cifratura',
+    'authn-vs-authz': 'Autenticazione confusa con autorizzazione',
+    'complex-vs-unpredictable': 'Password complessa confusa con imprevedibile',
+    'correlation-vs-causation': 'Correlazione scambiata per causa',
+    'mfa-vs-absolute': 'MFA considerata protezione assoluta',
+    'excessive-privilege': 'Privilegi eccessivi',
+    'event-misinterpretation': 'Interpretazione errata dell’evidenza',
+    'estimate-as-certainty': 'Stima scambiata per previsione certa',
+    'channel-vs-exposure': 'Canale cifrato confuso con dato non esposto',
+    'least-privilege-vs-function': 'Privilegio minimo che però non consente la missione',
+    'scope-overgeneralization': 'Conclusione oltre l’ambito dell’evidenza',
+    'dismiss-exposure': 'Esposizione reale minimizzata'
+  },
+  en: {
+    'hashing-vs-encryption': 'Hashing confused with encryption',
+    'authn-vs-authz': 'Authentication confused with authorization',
+    'complex-vs-unpredictable': 'Complex password confused with unpredictable',
+    'correlation-vs-causation': 'Correlation mistaken for cause',
+    'mfa-vs-absolute': 'MFA treated as absolute protection',
+    'excessive-privilege': 'Excessive privilege',
+    'event-misinterpretation': 'Misreading the evidence',
+    'estimate-as-certainty': 'Estimate mistaken for a certain forecast',
+    'channel-vs-exposure': 'Encrypted channel confused with unexposed data',
+    'least-privilege-vs-function': 'Least privilege that fails the task',
+    'scope-overgeneralization': 'Conclusion beyond the evidence scope',
+    'dismiss-exposure': 'A real exposure dismissed'
+  }
+};
+
 const it: Record<ExerciseId, Exercise> = {
   'triage-role-name': {
     scenario:
@@ -165,8 +256,14 @@ const it: Record<ExerciseId, Exercise> = {
     question: 'Quale esito è appropriato?',
     options: [
       { text: 'Operazione negata', why: 'Il ruolo non possiede il permesso richiesto.' },
-      { text: 'Operazione consentita', why: 'La lettura non implica autorizzazione alla modifica.' },
-      { text: 'Aumentare automaticamente i privilegi', why: 'La modifica del ruolo richiede autorizzazione separata.' }
+      {
+        text: 'Operazione consentita: l’utente è autenticato',
+        why: 'Essere autenticati non basta: l’autorizzazione dipende dai permessi del ruolo, non dall’identità.'
+      },
+      {
+        text: 'Consentita, perché il lettore può già vedere quei ticket',
+        why: 'Vedere (lettura) non implica modificare (assegnazione): sono permessi distinti.'
+      }
     ]
   },
   'iam-scope': {
@@ -258,8 +355,8 @@ const it: Record<ExerciseId, Exercise> = {
         why: 'Corretto: i contatori locali non vedono il segnale che emerge solo mettendo insieme account diversi.'
       },
       {
-        text: 'No: basta abbassare la soglia di blocco a un solo errore',
-        why: 'Bloccare dopo un solo errore genera blocchi continui di utenti legittimi e un facile disservizio.'
+        text: 'No, ma basta imporre l’MFA: da sola elimina del tutto il rischio',
+        why: 'L’MFA riduce molto il rischio ma non è assoluta (phishing del codice, push bombing, fatica da notifiche): resta un livello, non la soluzione unica.'
       }
     ]
   },
@@ -459,8 +556,14 @@ const en: Record<ExerciseId, Exercise> = {
     question: 'Which outcome is appropriate?',
     options: [
       { text: 'Operation denied', why: 'The role lacks the required permission.' },
-      { text: 'Operation allowed', why: 'Read access does not imply modification rights.' },
-      { text: 'Automatically elevate privileges', why: 'Role changes require separate authorization.' }
+      {
+        text: 'Operation allowed: the user is authenticated',
+        why: 'Being authenticated is not enough: authorization depends on the role’s permissions, not on identity.'
+      },
+      {
+        text: 'Allowed, because the viewer can already see those tickets',
+        why: 'Seeing (read) does not imply modifying (assignment): they are distinct permissions.'
+      }
     ]
   },
   'iam-scope': {
@@ -552,8 +655,8 @@ const en: Record<ExerciseId, Exercise> = {
         why: 'Correct: local counters cannot see the signal that only appears when different accounts are put together.'
       },
       {
-        text: 'No: just lower the lockout threshold to a single failure',
-        why: 'Locking after one error causes constant lockouts of legitimate users and an easy denial of service.'
+        text: 'No, but just enforce MFA: on its own it removes the risk entirely',
+        why: 'MFA greatly reduces risk but is not absolute (code phishing, push bombing, notification fatigue): it is one layer, not the sole fix.'
       }
     ]
   },
@@ -691,6 +794,7 @@ export interface AssessmentUi {
   correct: string;
   wrong: string;
   explanationsTitle: string;
+  misconceptionPrefix: string;
   yourChoice: string;
   reviewTitle: string;
   reviewEmpty: string;
@@ -723,6 +827,7 @@ export const assessmentUi: Record<Language, AssessmentUi> = {
     correct: 'Risposta corretta.',
     wrong: 'Risposta non corretta.',
     explanationsTitle: 'Spiegazione di ogni opzione',
+    misconceptionPrefix: 'Errore concettuale',
     yourChoice: 'La tua scelta',
     reviewTitle: 'Ripasso',
     reviewEmpty: 'Nessun esercizio da ripassare: le risposte sbagliate compaiono qui.',
@@ -754,6 +859,7 @@ export const assessmentUi: Record<Language, AssessmentUi> = {
     correct: 'Correct answer.',
     wrong: 'Incorrect answer.',
     explanationsTitle: 'Explanation of every option',
+    misconceptionPrefix: 'Conceptual error',
     yourChoice: 'Your choice',
     reviewTitle: 'Review',
     reviewEmpty: 'Nothing to review: wrong answers appear here.',

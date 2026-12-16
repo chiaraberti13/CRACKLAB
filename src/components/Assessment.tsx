@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import {
   answers,
   assessmentUi,
+  distractorMisconceptions,
   exerciseGroup,
   exerciseGroups,
   exerciseIds,
   exercises,
   groupModule,
+  misconceptionLabels,
   type ExerciseId
 } from '../assessment/catalog';
 import { studyModules } from '../study/catalog';
@@ -58,15 +60,23 @@ function ExerciseCard({ id, language }: { id: ExerciseId; language: Language }) 
           </p>
           <h4 className="mt-2 text-sm font-semibold">{ui.explanationsTitle}</h4>
           <ul className="mt-1 space-y-2">
-            {exercise.options.map((option, index) => (
-              <li key={index} className="assess-why text-sm text-ink-secondary">
-                <strong>
-                  {index === right ? '✓ ' : '✗ '}
-                  {index === choice ? ui.yourChoice + ': ' : ''}
-                </strong>
-                {option.text} — {option.why}
-              </li>
-            ))}
+            {exercise.options.map((option, index) => {
+              const misconception = distractorMisconceptions[id][index as 0 | 1 | 2];
+              return (
+                <li key={index} className="assess-why text-sm text-ink-secondary">
+                  <strong>
+                    {index === right ? '✓ ' : '✗ '}
+                    {index === choice ? ui.yourChoice + ': ' : ''}
+                  </strong>
+                  {option.text} — {option.why}
+                  {misconception && (
+                    <span className="mt-1 block text-xs text-ink-muted">
+                      {ui.misconceptionPrefix}: {misconceptionLabels[language][misconception]}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}

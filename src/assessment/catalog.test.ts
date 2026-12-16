@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { studyModuleIds } from '../study/catalog';
-import { answers, assessmentUi, exerciseGroup, exerciseGroups, exerciseIds, exercises, groupModule } from './catalog';
+import {
+  answers,
+  assessmentUi,
+  canonicalMisconceptions,
+  distractorMisconceptions,
+  exerciseGroup,
+  exerciseGroups,
+  exerciseIds,
+  exercises,
+  groupModule,
+  misconceptionLabels,
+  misconceptions
+} from './catalog';
 
 const languages = ['it', 'en'] as const;
 
@@ -55,6 +67,31 @@ describe('assessment catalog', () => {
         : [prefix];
     expect(keys(assessmentUi.en).sort()).toEqual(keys(assessmentUi.it).sort());
     expect(assessmentUi.it.progress(1, 11, 1)).toContain('11');
+  });
+
+  it('maps every distractor to a conceptual error and never the correct option (DF-02)', () => {
+    for (const id of exerciseIds) {
+      const map = distractorMisconceptions[id];
+      // Exactly the two non-correct indices are tagged; the correct one is never tagged.
+      const tagged = Object.keys(map)
+        .map(Number)
+        .sort((a, b) => a - b);
+      const expected = [0, 1, 2].filter((index) => index !== answers[id]);
+      expect(tagged, id).toEqual(expected);
+      expect(map[answers[id]], `${id} correct option must not be tagged`).toBeUndefined();
+      for (const value of Object.values(map)) expect(misconceptions).toContain(value);
+    }
+  });
+
+  it('covers every conceptual error AGENTS.md requires (DF-02)', () => {
+    const used = new Set(Object.values(distractorMisconceptions).flatMap((m) => Object.values(m)));
+    for (const canonical of canonicalMisconceptions)
+      expect(used, `missing coverage of ${canonical}`).toContain(canonical);
+    // Every vocabulary entry is actually used (no dead categories) and has a label in both languages.
+    for (const m of misconceptions) {
+      expect(used, `unused misconception ${m}`).toContain(m);
+      for (const language of languages) expect(misconceptionLabels[language][m].length).toBeGreaterThan(5);
+    }
   });
 
   it('does not let option length give away the correct answer (DF-01)', () => {
