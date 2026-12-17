@@ -88,7 +88,8 @@ export const vaultLabUi: Record<Language, VaultLabUi> = {
     },
     dashboardTitle: 'Rapporto di sicurezza',
     scoreLabel: 'Punteggio di salute',
-    scoreNote: 'Modello trasparente: ogni problema sottrae punti (esposizione e riuso pesano di più). Non è una garanzia di sicurezza.',
+    scoreNote:
+      'Modello trasparente: ogni problema sottrae punti (esposizione e riuso pesano di più). Non è una garanzia di sicurezza.',
     totalsTitle: 'Problemi nel vault',
     feedbackTitle: 'Feedback in sei parti',
     parts: [
@@ -164,7 +165,8 @@ export const vaultLabUi: Record<Language, VaultLabUi> = {
     },
     dashboardTitle: 'Security report',
     scoreLabel: 'Health score',
-    scoreNote: 'Transparent model: each issue subtracts points (exposure and reuse weigh most). It is not a security guarantee.',
+    scoreNote:
+      'Transparent model: each issue subtracts points (exposure and reuse weigh most). It is not a security guarantee.',
     totalsTitle: 'Issues in the vault',
     feedbackTitle: 'Six-part feedback',
     parts: [

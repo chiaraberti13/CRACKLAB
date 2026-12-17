@@ -263,12 +263,20 @@ export function CaseReplayLab({ language }: { language: Language }) {
             ))}
           </fieldset>
           <label className="flex items-center gap-2 text-sm">
-            <input className="ds-check" type="checkbox" checked={redact} onChange={(e) => setRedact(e.target.checked)} />
+            <input
+              className="ds-check"
+              type="checkbox"
+              checked={redact}
+              onChange={(e) => setRedact(e.target.checked)}
+            />
             {ui.report.redactLabel}
           </label>
         </div>
         <h4 className="mt-3 text-sm font-semibold">{ui.report.previewLabel}</h4>
-        <pre className="mt-1 overflow-x-auto rounded-card border border-stroke bg-code-bg p-3 font-mono text-xs text-code-ink" tabIndex={0}>
+        <pre
+          className="mt-1 overflow-x-auto rounded-card border border-stroke bg-code-bg p-3 font-mono text-xs text-code-ink"
+          tabIndex={0}
+        >
           {report}
         </pre>
         <a

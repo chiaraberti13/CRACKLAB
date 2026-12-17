@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  LEGIT_MISTYPES,
-  analyzeLockout,
-  lockoutPosture,
-  resetWithinDuration,
-  type LockoutConfig
-} from './lockout';
+import { LEGIT_MISTYPES, analyzeLockout, lockoutPosture, resetWithinDuration, type LockoutConfig } from './lockout';
 
 const cfg = (over: Partial<LockoutConfig> = {}): LockoutConfig => ({
   threshold: 5,

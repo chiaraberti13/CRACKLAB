@@ -18,7 +18,7 @@ import type { Scenario } from './model/types';
 import { MAX_SAMPLE_LENGTH } from './strength/limits';
 import { applyPreferences } from './preferences';
 import { useStore } from './store';
-import { hrefFor, parsePath, SECTIONS, type Section } from './navigation';
+import { hrefFor, parsePath, SECTIONS, SECTION_PATH, type Section } from './navigation';
 
 // Brand mark: the cracking hourglass (time and cost — the app's core metaphor),
 // white on the shared primary tile (.ds-brand-mark), with one grain of defender sand.
@@ -116,20 +116,8 @@ export default function App() {
   // the hero there only pushes the real content below the fold. The page still
   // keeps a single, screen-reader-only <h1> naming the section, so the heading
   // order stays correct for assistive technology.
-  const subSections = ['hibp', 'capisci', 'progetta', 'simula', 'studia'];
-  const isSubPage = subSections.includes(section);
-  const sectionName =
-    section === 'capisci'
-      ? t.navigation.learn
-      : section === 'progetta'
-        ? t.navigation.design
-        : section === 'simula'
-          ? t.navigation.simulate
-          : section === 'studia'
-            ? t.navigation.study
-            : section === 'hibp'
-              ? 'Pwned Passwords'
-              : t.appName;
+  const isSubPage = !isHome;
+  const sectionName = page === 'hibp' ? 'Pwned Passwords' : isSubPage ? sectionLabels[page as Section] : t.appName;
 
   return (
     <div className="min-h-dvh overflow-x-hidden">
@@ -157,9 +145,7 @@ export default function App() {
 
       <main id="main" className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
         {isSubPage ? (
-          <h1 className="sr-only">
-            {sectionName} · {t.appName}
-          </h1>
+          <h1 className="sr-only">{sectionName}</h1>
         ) : (
           <>
             <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
@@ -167,18 +153,6 @@ export default function App() {
           </>
         )}
 
-        <nav className="mb-5 mt-4 hidden flex-wrap gap-4 sm:flex" aria-label={t.navigation.label}>
-          {paths.map(([path, label]) => (
-            <a
-              className="path-link"
-              key={path}
-              aria-current={section === path ? 'page' : undefined}
-              href={'/' + path + (path ? '/' : '')}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
         {isSubPage ? (
           <Suspense
             fallback={
@@ -218,8 +192,8 @@ export default function App() {
                       className="flex h-full flex-col rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent aria-[current=page]:border-accent"
                     >
                       <span className="flex items-center gap-2.5 font-semibold text-ink-primary">
-                        <SectionIcon section={path} className="h-5 w-5 shrink-0 text-accent" />
-                        {name}
+                        <SectionIcon section={SECTION_PATH[id]} className="h-5 w-5 shrink-0 text-accent" />
+                        {sectionLabels[id]}
                       </span>
                       <span className="mt-1 text-sm text-ink-secondary">{body}</span>
                     </a>

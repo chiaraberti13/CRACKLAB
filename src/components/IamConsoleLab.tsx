@@ -178,10 +178,7 @@ export function IamConsoleLab({ language }: { language: Language }) {
       {/* Access review summary. */}
       <section className="mt-4" aria-label={ui.reviewTitle} aria-live="polite">
         <h3>{ui.reviewTitle}</h3>
-        <p
-          role="status"
-          className={`sev ${analysis.totalViolations === 0 ? 'sev-low' : 'sev-high'} font-semibold`}
-        >
+        <p role="status" className={`sev ${analysis.totalViolations === 0 ? 'sev-low' : 'sev-high'} font-semibold`}>
           {analysis.totalViolations === 0
             ? ui.reviewClean
             : ui.reviewScore(analysis.usersInViolation, analysis.totalViolations)}
@@ -215,9 +212,7 @@ export function IamConsoleLab({ language }: { language: Language }) {
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-sm text-ink-muted">
-          {ui.provenance.replace('{version}', IAM_CONSOLE_DATASET_VERSION)}
-        </p>
+        <p className="mt-3 text-sm text-ink-muted">{ui.provenance.replace('{version}', IAM_CONSOLE_DATASET_VERSION)}</p>
       </section>
 
       <div className="mt-4 flex flex-wrap gap-2">

@@ -164,7 +164,10 @@ export function buildCaseReport(input: ReportInput): string {
         title: strings.title,
         dataset: CASE_REPLAY_DATASET_VERSION,
         decision: decision ? strings.decisionNames[decision] : null,
-        justified: { decision: strings.decisionNames[justified.decision], confidence: strings.confidenceNames[justified.confidence] },
+        justified: {
+          decision: strings.decisionNames[justified.decision],
+          confidence: strings.confidenceNames[justified.confidence]
+        },
         rationale,
         evidence: items
       },

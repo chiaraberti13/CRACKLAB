@@ -1,5 +1,13 @@
 import type { Language } from '../store';
-import type { ActorId, FactorId, PortalAnalysis, PortalConfig, PortalOutcome, PortalReason, RecoveryId } from './accessPortal';
+import type {
+  ActorId,
+  FactorId,
+  PortalAnalysis,
+  PortalConfig,
+  PortalOutcome,
+  PortalReason,
+  RecoveryId
+} from './accessPortal';
 
 /**
  * Bilingual copy for the access-portal lab. The outcome, reason and posture come from the engine
@@ -150,7 +158,8 @@ export const portalLabUi: Record<Language, PortalLabUi> = {
       expires: 'Scadenza sessione',
       expiresValue: '2026-02-11 17:05 UTC (8 ore)',
       logout: 'Esci',
-      endedNote: 'Sessione terminata: il token di sessione è stato revocato. Un nuovo accesso richiede di nuovo i fattori.'
+      endedNote:
+        'Sessione terminata: il token di sessione è stato revocato. Un nuovo accesso richiede di nuovo i fattori.'
     },
     feedbackTitle: 'Feedback in sei parti',
     parts: [
@@ -242,7 +251,8 @@ export const portalLabUi: Record<Language, PortalLabUi> = {
     },
     postureLabel: 'Account posture',
     postureSecure: 'An attacker with the password and a phishing proxy is blocked.',
-    postureWeak: 'An attacker with the password and a phishing proxy can get in, or lure the user into letting them in.',
+    postureWeak:
+      'An attacker with the password and a phishing proxy can get in, or lure the user into letting them in.',
     session: {
       title: 'Active session',
       device: 'Device',

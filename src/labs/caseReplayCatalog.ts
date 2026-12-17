@@ -90,12 +90,14 @@ const itEvidence: Record<string, LocalizedEvidence> = {
   E2: {
     label: 'Raffica di 4625',
     observation: 'In circa due minuti si contano 8 eventi 4625 consecutivi dallo stesso host.',
-    interpretation: 'Una raffica ravvicinata è compatibile con tentativi ripetuti, ma anche con un client mal configurato.'
+    interpretation:
+      'Una raffica ravvicinata è compatibile con tentativi ripetuti, ma anche con un client mal configurato.'
   },
   E3: {
     label: 'Accesso riuscito',
     observation: 'Subito dopo la raffica compare un evento 4624 (accesso riuscito) per lo stesso account.',
-    interpretation: 'La sequenza raffica→successo attira l’attenzione, ma non prova che il successo sia dell’attaccante.'
+    interpretation:
+      'La sequenza raffica→successo attira l’attenzione, ma non prova che il successo sia dell’attaccante.'
   },
   E4: {
     label: 'Account privilegiato',
@@ -104,7 +106,8 @@ const itEvidence: Record<string, LocalizedEvidence> = {
   },
   E5: {
     label: 'L’utente risponde',
-    observation: 'Contattato, l’utente riferisce di aver digitato più volte la password sbagliata dopo un cambio recente.',
+    observation:
+      'Contattato, l’utente riferisce di aver digitato più volte la password sbagliata dopo un cambio recente.',
     interpretation: 'Spiegazione benigna plausibile e non esclusa: tiene bassa la confidenza.'
   },
   E6: {
@@ -184,7 +187,8 @@ export const caseReplayUi: Record<Language, CaseReplayUi> = {
     },
     replay: {
       title: 'Replay della decisione',
-      intro: 'Scorri le evidenze nell’ordine in cui sono emerse. A ogni passo vedi la decisione giustificata dalle sole evidenze disponibili fino a quel momento.',
+      intro:
+        'Scorri le evidenze nell’ordine in cui sono emerse. A ogni passo vedi la decisione giustificata dalle sole evidenze disponibili fino a quel momento.',
       step: (i, n) => `Passo ${i} di ${n}`,
       justifiedLabel: 'Decisione giustificata ora',
       bestAlternative: 'Alternativa migliore a questo stadio',
@@ -313,7 +317,8 @@ export const caseReplayUi: Record<Language, CaseReplayUi> = {
     },
     replay: {
       title: 'Decision replay',
-      intro: 'Step through the evidence in the order it emerged. At each step you see the decision justified by only the evidence available so far.',
+      intro:
+        'Step through the evidence in the order it emerged. At each step you see the decision justified by only the evidence available so far.',
       step: (i, n) => `Step ${i} of ${n}`,
       justifiedLabel: 'Decision justified now',
       bestAlternative: 'Best alternative at this stage',

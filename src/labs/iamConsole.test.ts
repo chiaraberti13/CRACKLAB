@@ -33,9 +33,7 @@ describe('IAM console engine', () => {
   });
 
   it('flags the manage-roles + approve-payment toxic combination', () => {
-    expect(userViolations(user(['it-admin', 'payment-approver']))).toEqual(
-      expect.arrayContaining(['sod-admin'])
-    );
+    expect(userViolations(user(['it-admin', 'payment-approver']))).toEqual(expect.arrayContaining(['sod-admin']));
   });
 
   it('reports the seed directory: Marco and Giulia in violation, Luca clean', () => {

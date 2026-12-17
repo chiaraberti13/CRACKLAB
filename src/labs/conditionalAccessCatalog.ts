@@ -126,8 +126,10 @@ export const caLabUi: Record<Language, CaLabUi> = {
     verdictNotApplied: 'non applicata',
     verdictControl: { allow: 'consente', 'require-mfa': 'richiede MFA', block: 'blocca' },
     postureLabel: 'Postura zero trust',
-    postureZeroTrust: 'L’accesso ad alto rischio da dispositivo non gestito e rete non attendibile è bloccato, mentre l’utente conforme entra.',
-    postureWeak: 'L’accesso nel caso peggiore (rischio alto, dispositivo non gestito, rete non attendibile) non è bloccato: la postura non è ancora zero trust.',
+    postureZeroTrust:
+      'L’accesso ad alto rischio da dispositivo non gestito e rete non attendibile è bloccato, mentre l’utente conforme entra.',
+    postureWeak:
+      'L’accesso nel caso peggiore (rischio alto, dispositivo non gestito, rete non attendibile) non è bloccato: la postura non è ancora zero trust.',
     feedbackTitle: 'Feedback in sei parti',
     parts: [
       'Osservazione',
@@ -214,8 +216,10 @@ export const caLabUi: Record<Language, CaLabUi> = {
     verdictNotApplied: 'not applied',
     verdictControl: { allow: 'allows', 'require-mfa': 'requires MFA', block: 'blocks' },
     postureLabel: 'Zero-trust posture',
-    postureZeroTrust: 'A high-risk sign-in from an unmanaged device and untrusted network is blocked, while the compliant user still gets in.',
-    postureWeak: 'The worst-case sign-in (high risk, unmanaged device, untrusted network) is not blocked: the posture is not zero trust yet.',
+    postureZeroTrust:
+      'A high-risk sign-in from an unmanaged device and untrusted network is blocked, while the compliant user still gets in.',
+    postureWeak:
+      'The worst-case sign-in (high risk, unmanaged device, untrusted network) is not blocked: the posture is not zero trust yet.',
     feedbackTitle: 'Six-part feedback',
     parts: [
       'Observation',

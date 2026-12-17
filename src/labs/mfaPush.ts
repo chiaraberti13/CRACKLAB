@@ -41,7 +41,7 @@ export interface PushRequest {
 
 /** Deterministic two-digit (10–99) number-matching value for a request. */
 function twoDigit(seed: number): number {
-  return 10 + (((seed * 37 + 11) % 90) + 90) % 90;
+  return 10 + ((((seed * 37 + 11) % 90) + 90) % 90);
 }
 
 export const mfaPatterns = ['expected', 'fatigue-like', 'unusual-location', 'insufficient'] as const;
@@ -111,7 +111,15 @@ const build = (): Record<MfaVariantId, readonly PushRequest[]> => {
 
   // Insufficient: one request with almost no context.
   const insufficient: PushRequest[] = [
-    { t: 0, app: 'Portal', location: '', ip: '198.51.100.9', device: '', userInitiated: false, matchNumber: twoDigit(300) }
+    {
+      t: 0,
+      app: 'Portal',
+      location: '',
+      ip: '198.51.100.9',
+      device: '',
+      userInitiated: false,
+      matchNumber: twoDigit(300)
+    }
   ];
 
   return { expected, fatigue, travel, insufficient };

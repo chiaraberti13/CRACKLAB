@@ -1,4 +1,3 @@
-
 <p align="center"><img src="assets/banner.svg" alt="CrackLab" width="100%"></p>
 
 <p align="center"><a href="README.md">🇬🇧 English</a> · <a href="README.it.md">🇮🇹 Italiano</a></p>

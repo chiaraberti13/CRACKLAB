@@ -90,7 +90,12 @@ export interface IamAnalysis {
 /** The seed directory. Two users carry a textbook SoD violation; one is clean. */
 export const iamSeed: readonly IamUser[] = [
   { id: 'marco', name: 'Marco Rossi', department: 'Finance', roles: ['ap-clerk', 'payment-approver'] },
-  { id: 'giulia', name: 'Giulia Bianchi', department: 'IT Service Desk', roles: ['access-requester', 'access-approver'] },
+  {
+    id: 'giulia',
+    name: 'Giulia Bianchi',
+    department: 'IT Service Desk',
+    roles: ['access-requester', 'access-approver']
+  },
   { id: 'luca', name: 'Luca Verdi', department: 'Internal Audit', roles: ['auditor'] },
   { id: 'sara', name: 'Sara Neri', department: 'Finance', roles: ['payment-approver'] },
   { id: 'admin', name: 'Admin Service', department: 'IT', roles: ['it-admin'] }

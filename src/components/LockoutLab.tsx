@@ -39,7 +39,10 @@ export function LockoutLab({ language }: { language: Language }) {
   );
   const analysis = useMemo(() => analyzeLockout(config, attack), [config, attack]);
   const posture = useMemo(() => lockoutPosture(config), [config]);
-  const parts = useMemo(() => lockoutFeedback(language, analysis, config, posture), [language, analysis, config, posture]);
+  const parts = useMemo(
+    () => lockoutFeedback(language, analysis, config, posture),
+    [language, analysis, config, posture]
+  );
   const resetOk = resetWithinDuration(config);
 
   const outcomeTone =

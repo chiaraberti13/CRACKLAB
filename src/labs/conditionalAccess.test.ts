@@ -12,7 +12,11 @@ import {
   type SignInContext
 } from './conditionalAccess';
 
-const ctx = (risk: SignInContext['risk'], device: SignInContext['device'], location: SignInContext['location']): SignInContext => ({
+const ctx = (
+  risk: SignInContext['risk'],
+  device: SignInContext['device'],
+  location: SignInContext['location']
+): SignInContext => ({
   risk,
   device,
   location
@@ -97,6 +101,8 @@ describe('conditional-access engine', () => {
 
   it('keeps verdicts in catalog order regardless of the order policies were enabled', () => {
     const a = analyzeCA(['block-untrusted', 'mfa-all'], ctx('none', 'compliant', 'trusted'));
-    expect(a.verdicts.map((v) => v.id)).toEqual(caPolicyIds.filter((id) => ['block-untrusted', 'mfa-all'].includes(id)));
+    expect(a.verdicts.map((v) => v.id)).toEqual(
+      caPolicyIds.filter((id) => ['block-untrusted', 'mfa-all'].includes(id))
+    );
   });
 });

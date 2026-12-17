@@ -47,11 +47,7 @@ export function AccessPortalLab({ language }: { language: Language }) {
   }
 
   const outcomeTone =
-    analysis.outcome === 'granted'
-      ? 'sev-high'
-      : analysis.outcome === 'blocked'
-        ? 'sev-low'
-        : 'sev-medium';
+    analysis.outcome === 'granted' ? 'sev-high' : analysis.outcome === 'blocked' ? 'sev-low' : 'sev-medium';
 
   return (
     <article className="panel">
@@ -173,11 +169,7 @@ export function AccessPortalLab({ language }: { language: Language }) {
               <p id="portal-password-note" className="mt-1 text-[11px] text-code-muted">
                 {p.passwordInert}
               </p>
-              <button
-                type="button"
-                className="ds-btn ds-btn-primary mt-4 w-full"
-                onClick={() => setStep('challenge')}
-              >
+              <button type="button" className="ds-btn ds-btn-primary mt-4 w-full" onClick={() => setStep('challenge')}>
                 {p.continueBtn}
               </button>
             </div>

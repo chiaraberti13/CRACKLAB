@@ -218,7 +218,7 @@ export function Learn({ language }: { language: Language }) {
             {lessonIds.map((k) => (
               <li key={k}>
                 <a
-                  href={'/capisci/' + k + '/'}
+                  href={'/laboratori/' + k + '/'}
                   aria-current={k === id ? 'page' : undefined}
                   className="inline-block py-1 aria-[current=page]:font-semibold"
                 >
@@ -232,6 +232,31 @@ export function Learn({ language }: { language: Language }) {
       </>
     );
   }
+  // A simulated lab is open at its own slug: render the matching tool.
+  const lab = isEventLab ? (
+    <AuthEventsLab language={language} />
+  ) : isIamLab ? (
+    <IamLab language={language} />
+  ) : isMfaLab ? (
+    <MfaPushLab language={language} />
+  ) : isSiemLab ? (
+    <SiemLab language={language} />
+  ) : isFedLab ? (
+    <FederationLab language={language} />
+  ) : isPortalLab ? (
+    <AccessPortalLab language={language} />
+  ) : isVaultLab ? (
+    <VaultLab language={language} />
+  ) : isIamConsole ? (
+    <IamConsoleLab language={language} />
+  ) : isCaseReplay ? (
+    <CaseReplayLab language={language} />
+  ) : isCaLab ? (
+    <ConditionalAccessLab language={language} />
+  ) : isLockoutLab ? (
+    <LockoutLab language={language} />
+  ) : null;
+  if (lab) return lab;
   // The index: a card grid consistent with the Simulate and Study sections.
   return (
     <nav aria-label={copy.title} className="mt-2">
@@ -244,7 +269,7 @@ export function Learn({ language }: { language: Language }) {
         {lessonIds.map((k) => (
           <li key={k}>
             <a
-              href={'/capisci/' + k + '/'}
+              href={'/laboratori/' + k + '/'}
               className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
             >
               <span className="flex items-start gap-2.5">

@@ -100,7 +100,7 @@ test('sub-pages drop the repeated hero and lead with the section heading', async
   // the section name rather than the repeated hero.
   const h1 = page.getByRole('heading', { level: 1 });
   await expect(h1).toHaveCount(1);
-  await expect(h1).toHaveText(/^Simula · CrackLab$/);
+  await expect(h1).toHaveText(/^Simulazioni$/);
 });
 
 test('benchmark details follow the scenario and work on a narrow viewport', async ({ page }) => {

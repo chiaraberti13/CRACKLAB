@@ -89,7 +89,8 @@ export const iamConsoleUi: Record<Language, IamConsoleUi> = {
       'sod-admin': 'Gestisci ruoli + Approva pagamento'
     },
     sodRationale: {
-      'sod-pay': 'Chi crea un fornitore e ne approva il pagamento può pagare un fornitore fittizio senza un secondo controllo.',
+      'sod-pay':
+        'Chi crea un fornitore e ne approva il pagamento può pagare un fornitore fittizio senza un secondo controllo.',
       'sod-access': 'Chi richiede un accesso e lo approva può concedersi da solo qualsiasi privilegio.',
       'sod-admin': 'Chi gestisce i ruoli e approva i pagamenti può auto-assegnarsi l’approvazione di una spesa.'
     },
@@ -179,7 +180,8 @@ export const iamConsoleUi: Record<Language, IamConsoleUi> = {
     auditAssign: (role, user) => `Assigned “${role}” to ${user}`,
     auditRevoke: (role, user) => `Revoked “${role}” from ${user}`,
     reviewTitle: 'Access review',
-    reviewScore: (inViolation, total) => `${inViolation} users in violation, ${total} total separation-of-duties violations.`,
+    reviewScore: (inViolation, total) =>
+      `${inViolation} users in violation, ${total} total separation-of-duties violations.`,
     reviewClean: 'No violations: separation of duties holds across the whole directory.',
     feedbackTitle: 'Six-part feedback',
     parts: [

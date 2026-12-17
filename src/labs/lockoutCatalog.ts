@@ -1,5 +1,12 @@
 import type { Language } from '../store';
-import type { AttackId, LockoutAnalysis, LockoutConfig, LockoutOutcome, LockoutPosture, LockoutReason } from './lockout';
+import type {
+  AttackId,
+  LockoutAnalysis,
+  LockoutConfig,
+  LockoutOutcome,
+  LockoutPosture,
+  LockoutReason
+} from './lockout';
 
 /**
  * Bilingual copy for the account-lockout-policy lab. The outcome, posture and whether the attacker
@@ -106,7 +113,8 @@ export const lockoutLabUi: Record<Language, LockoutLabUi> = {
       'brute-locked': 'Dopo N tentativi falliti l’account si blocca: la forza bruta su un singolo account è fermata.',
       'spray-evades': 'Un tentativo per account resta sotto la soglia: il contatore per-account non scatta mai.',
       'smart-correlated': 'Il blocco intelligente correla i fallimenti tra account e posizioni e rileva lo spraying.',
-      'spray-threshold-dos': 'Con soglia 1 ogni account si blocca al primo errore: l’attaccante non entra ma blocchi l’intera directory.',
+      'spray-threshold-dos':
+        'Con soglia 1 ogni account si blocca al primo errore: l’attaccante non entra ma blocchi l’intera directory.',
       'legit-locked': 'La soglia è così bassa da bloccare un utente legittimo che sbaglia qualche volta.',
       'legit-ok': 'La soglia lascia margine agli errori di battitura dell’utente legittimo.'
     },
@@ -156,8 +164,7 @@ export const lockoutLabUi: Record<Language, LockoutLabUi> = {
     smartLabel: 'Smart/global lockout (correlate across accounts and locations)',
     smartBrief:
       'A smart lockout correlates failed attempts across accounts and locations, not an isolated per-account counter.',
-    resetWarning:
-      'Warning: the reset window should not exceed the lockout duration (a constraint of the real policy).',
+    resetWarning: 'Warning: the reset window should not exceed the lockout duration (a constraint of the real policy).',
     attackLegend: 'Profile to simulate',
     attacks: {
       'brute-single': {
@@ -188,7 +195,8 @@ export const lockoutLabUi: Record<Language, LockoutLabUi> = {
       'brute-locked': 'After N failed attempts the account locks: single-account brute force is stopped.',
       'spray-evades': 'One attempt per account stays under the threshold: the per-account counter never fires.',
       'smart-correlated': 'The smart lockout correlates failures across accounts and locations and detects spraying.',
-      'spray-threshold-dos': 'With a threshold of 1 every account locks on its first error: the attacker is out but you lock the whole directory.',
+      'spray-threshold-dos':
+        'With a threshold of 1 every account locks on its first error: the attacker is out but you lock the whole directory.',
       'legit-locked': 'The threshold is so low it locks out a legitimate user who mistypes a few times.',
       'legit-ok': 'The threshold leaves room for the legitimate user’s typos.'
     },

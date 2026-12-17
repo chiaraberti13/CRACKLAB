@@ -175,9 +175,7 @@ export function ConditionalAccessLab({ language }: { language: Language }) {
                   <li key={v.id} className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold">{ui.policies[v.id].name}:</span>
                     <span>{ui.verdictControl[v.control]}</span>
-                    <span
-                      className={`sev ${v.applied ? 'sev-high' : 'sev-low'}`}
-                    >
+                    <span className={`sev ${v.applied ? 'sev-high' : 'sev-low'}`}>
                       {v.applied ? ui.verdictApplied : ui.verdictNotApplied}
                     </span>
                   </li>

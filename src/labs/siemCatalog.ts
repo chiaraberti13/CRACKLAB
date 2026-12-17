@@ -68,7 +68,8 @@ export const siemLabUi: Record<Language, SiemLabUi> = {
       path: 'auth-events · sso.northwind.example',
       tag: 'Simulazione',
       queryLabel: 'Query',
-      query: 'SigninLogs | where AppDisplayName == "SSO" | project TimeGenerated, IPAddress, UserPrincipalName, ResultType | sort by TimeGenerated asc',
+      query:
+        'SigninLogs | where AppDisplayName == "SSO" | project TimeGenerated, IPAddress, UserPrincipalName, ResultType | sort by TimeGenerated asc',
       timeRangeLabel: 'Intervallo',
       timeRange: 'Ultimi 15 minuti',
       streamTitle: 'Flusso eventi',
@@ -132,7 +133,8 @@ export const siemLabUi: Record<Language, SiemLabUi> = {
       path: 'auth-events · sso.northwind.example',
       tag: 'Simulation',
       queryLabel: 'Query',
-      query: 'SigninLogs | where AppDisplayName == "SSO" | project TimeGenerated, IPAddress, UserPrincipalName, ResultType | sort by TimeGenerated asc',
+      query:
+        'SigninLogs | where AppDisplayName == "SSO" | project TimeGenerated, IPAddress, UserPrincipalName, ResultType | sort by TimeGenerated asc',
       timeRangeLabel: 'Time range',
       timeRange: 'Last 15 minutes',
       streamTitle: 'Event stream',

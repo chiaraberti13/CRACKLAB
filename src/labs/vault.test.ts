@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  analyzeVault,
-  generatedPassword,
-  rotateEntry,
-  setTwoFactor,
-  vaultSeed,
-  type VaultEntry
-} from './vault';
+import { analyzeVault, generatedPassword, rotateEntry, setTwoFactor, vaultSeed, type VaultEntry } from './vault';
 
 describe('vault engine', () => {
   it('counts reuse across entries that share an exact password', () => {
@@ -42,7 +35,17 @@ describe('vault engine', () => {
     expect(audit.score).toBeGreaterThanOrEqual(0);
     expect(audit.score).toBeLessThan(100);
     const clean: VaultEntry[] = [
-      { id: 'a', service: 'A', url: 'a.example', username: 'u', password: 'rk7$Qv2mL>pX9fZ#', strength: 'strong', breached: false, twoFactor: true, ageMonths: 1 }
+      {
+        id: 'a',
+        service: 'A',
+        url: 'a.example',
+        username: 'u',
+        password: 'rk7$Qv2mL>pX9fZ#',
+        strength: 'strong',
+        breached: false,
+        twoFactor: true,
+        ageMonths: 1
+      }
     ];
     expect(analyzeVault(clean).score).toBe(100);
   });

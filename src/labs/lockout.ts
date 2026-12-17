@@ -76,13 +76,15 @@ export function analyzeLockout(config: LockoutConfig, attack: AttackId): Lockout
 
   if (attack === 'brute-single') {
     // Many guesses against one account: a per-account counter is exactly what this attack hits.
-    if (t === 0) return { outcome: 'not-triggered', reason: 'no-threshold', attackerStopped: false, legitImpact: false };
+    if (t === 0)
+      return { outcome: 'not-triggered', reason: 'no-threshold', attackerStopped: false, legitImpact: false };
     return { outcome: 'locked', reason: 'brute-locked', attackerStopped: true, legitImpact: false };
   }
 
   if (attack === 'spray') {
     // One attempt per account: a smart/global lockout correlates it; a per-account counter does not.
-    if (config.smart) return { outcome: 'locked', reason: 'smart-correlated', attackerStopped: true, legitImpact: false };
+    if (config.smart)
+      return { outcome: 'locked', reason: 'smart-correlated', attackerStopped: true, legitImpact: false };
     if (t === 1)
       // A threshold of one failure locks every targeted account on its single failure: the attacker
       // is stopped but the whole directory is locked out — a self-inflicted denial of service.

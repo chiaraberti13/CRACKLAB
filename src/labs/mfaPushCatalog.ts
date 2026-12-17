@@ -57,7 +57,15 @@ export interface MfaLabUi {
   reset: string;
   computedTitle: string;
   computedNote: string;
-  metrics: { count: string; locations: string; window: string; maxPerMinute: string; initiated: string; yes: string; no: string };
+  metrics: {
+    count: string;
+    locations: string;
+    window: string;
+    maxPerMinute: string;
+    initiated: string;
+    yes: string;
+    no: string;
+  };
   verdict: (chosen: MfaAction, correct: MfaAction) => string;
   classification: string;
   patternNames: Record<MfaPattern, string>;
@@ -113,7 +121,8 @@ export const mfaLabUi: Record<Language, MfaLabUi> = {
       matchInstruction: 'Per approvare, inserisci il numero mostrato nella schermata di accesso.',
       signInScreenTitle: 'Schermata di accesso',
       signInScreenPrompt: 'Inserisci questo numero nell’app:',
-      noScreenNote: 'Non hai avviato alcun accesso: nessuna schermata ti sta mostrando un numero da inserire. Senza il numero non puoi (e non devi) approvare.',
+      noScreenNote:
+        'Non hai avviato alcun accesso: nessuna schermata ti sta mostrando un numero da inserire. Senza il numero non puoi (e non devi) approvare.',
       keypadLabel: 'Tastierino',
       entryLabel: 'Numero inserito',
       clearEntry: 'Cancella',

@@ -26,7 +26,16 @@ export default defineConfig({
       // i18n and lesson catalogs. The simulation *logic* in sim/ (teachingCases,
       // probes, kdfBench) stays fully in the gate.
       include: ['src/model/**/*.{ts,tsx}', 'src/sim/**/*.{ts,tsx}'],
-      exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/*.d.ts', 'src/**/data/**', 'src/sim/catalog.ts'],
+      exclude: [
+        'src/**/*.{test,spec}.{ts,tsx}',
+        'src/**/*.d.ts',
+        'src/**/data/**',
+        // UI-content catalogs (bilingual copy), reviewed by their own parity/synthetic
+        // checks and kept outside the denominator like the i18n and lesson catalogs.
+        'src/sim/catalog.ts',
+        'src/sim/triageCatalog.ts',
+        'src/sim/desktopCatalog.ts'
+      ],
       reportsDirectory: 'coverage',
       reporter: ['text', 'html', 'lcov', 'json-summary'],
       reportOnFailure: true,

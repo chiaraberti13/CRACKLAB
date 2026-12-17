@@ -166,7 +166,10 @@ test.describe('MFA push lab — number matching', () => {
     await expect(page.getByRole('heading', { name: labs[5]!.heading })).toBeVisible();
 
     // The "expected" case is a sign-in the user started: open its request and read the number.
-    await page.getByRole('button', { name: /Approvi l’accesso/ }).first().click();
+    await page
+      .getByRole('button', { name: /Approvi l’accesso/ })
+      .first()
+      .click();
     await expect(page.getByText(/Corrispondenza numerica/)).toBeVisible();
     const screen = page.getByText(/Inserisci questo numero nell’app:/);
     await expect(screen).toBeVisible();

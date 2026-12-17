@@ -119,8 +119,7 @@ export function analyzeCA(enabled: readonly CaPolicyId[], ctx: SignInContext): C
     return { outcome, reason: enabled.length === 0 ? 'no-policy' : 'allow-verified', decisive: null, verdicts };
   }
 
-  const decisive =
-    DECISIVE_ORDER.find((id) => verdicts.some((v) => v.id === id && v.control === outcome)) ?? null;
+  const decisive = DECISIVE_ORDER.find((id) => verdicts.some((v) => v.id === id && v.control === outcome)) ?? null;
   const reason: CaReason = outcome === 'block' ? (decisive ? BLOCK_REASON[decisive]! : 'blocked-risk') : 'mfa-required';
   return { outcome, reason, decisive, verdicts };
 }
