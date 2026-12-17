@@ -41,6 +41,10 @@ export interface Catalog {
     closeMenu: string;
     languageLabel: string;
     themeLabel: string;
+    groupLearn: string;
+    groupPractice: string;
+    groupTools: string;
+    groupVerify: string;
   };
   footer: {
     summary: string;
@@ -124,7 +128,11 @@ const it: Catalog = {
     openMenu: 'Apri menu',
     closeMenu: 'Chiudi menu',
     languageLabel: 'Lingua',
-    themeLabel: 'Tema'
+    themeLabel: 'Tema',
+    groupLearn: 'Impara',
+    groupPractice: 'Pratica',
+    groupTools: 'Strumenti',
+    groupVerify: 'Verifica'
   },
   footer: {
     summary: 'Strumento didattico a scopo educativo. Tutti i dati sono sintetici: nessun attacco reale, nessuna rete.',
@@ -247,7 +255,11 @@ const en: Catalog = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     languageLabel: 'Language',
-    themeLabel: 'Theme'
+    themeLabel: 'Theme',
+    groupLearn: 'Learn',
+    groupPractice: 'Practice',
+    groupTools: 'Tools',
+    groupVerify: 'Verify'
   },
   footer: {
     summary: 'An educational tool. All data is synthetic: no real attacks, no network.',

@@ -18,7 +18,7 @@ import type { Scenario } from './model/types';
 import { MAX_SAMPLE_LENGTH } from './strength/limits';
 import { applyPreferences } from './preferences';
 import { useStore } from './store';
-import { hrefFor, parsePath, SECTIONS, SECTION_PATH, type Section } from './navigation';
+import { hrefFor, parsePath, SECTION_PATH, type Section } from './navigation';
 
 // Brand mark: the cracking hourglass (time and cost — the app's core metaphor),
 // white on the shared primary tile (.ds-brand-mark), with one grain of defender sand.
@@ -100,6 +100,16 @@ export default function App() {
     assessment: t.navigation.assessment
   };
 
+  // The seven sections are clustered into four macro-areas in the header, so the navigation reads
+  // as a short set of themes (Learn · Practice · Tools · Verify) while every destination stays
+  // individually clickable. The order here is the order shown; each group lists its own sections.
+  const navGroups: { group: string; sections: Section[] }[] = [
+    { group: t.navigation.groupLearn, sections: ['overview', 'guide', 'glossary'] },
+    { group: t.navigation.groupPractice, sections: ['labs', 'simulate'] },
+    { group: t.navigation.groupTools, sections: ['tools'] },
+    { group: t.navigation.groupVerify, sections: ['assessment'] }
+  ];
+
   // Plain-language guide to the paths, shown on the home screen so a first-time
   // visitor grasps what the app does — and where to go — at a glance.
   const guide: [Section, string][] = [
@@ -132,13 +142,18 @@ export default function App() {
         lang={language}
         onLangChange={setLanguage}
         brand={{ mark: <BrandMark />, title: t.appName, href: '/', ariaLabel: t.appName }}
-        items={SECTIONS.map((id) => ({
-          id,
-          icon: SECTION_ICONS[id],
-          label: sectionLabels[id],
-          href: hrefFor(id),
-          current: page === id
-        }))}
+        items={navGroups.flatMap(({ group, sections }) =>
+          sections.map((id, index) => ({
+            id,
+            icon: SECTION_ICONS[id],
+            label: sectionLabels[id],
+            href: hrefFor(id),
+            current: page === id,
+            // The cluster heading rides on the first destination of each macro-area, so the
+            // seven sections stay individually visible while reading as four grouped areas.
+            groupLabel: index === 0 ? group : undefined
+          }))
+        )}
         navLabel={t.navigation.label}
         collapse="md"
       />
