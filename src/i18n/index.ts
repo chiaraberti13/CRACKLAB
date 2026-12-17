@@ -43,6 +43,10 @@ export interface Catalog {
     themeLabel: string;
   };
   warning: string;
+  footer: {
+    environment: string;
+    storage: string;
+  };
   sampleLabel: string;
   samplePlaceholder: string;
   examplesLabel: string;
@@ -114,6 +118,10 @@ const it: Catalog = {
   },
   tagline: 'Non predice quando cadrà la tua password. Ti mostra cosa cambia davvero il costo di un attacco.',
   warning: 'Usa un esempio o una variazione inventata, non una password che usi davvero.',
+  footer: {
+    environment: 'Ambiente didattico · Dati sintetici · Solo difesa',
+    storage: 'Progressi e preferenze salvati solo nel browser'
+  },
   sampleLabel: 'Password di prova',
   samplePlaceholder: 'Scrivi un esempio inventato…',
   examplesLabel: 'Oppure prova un esempio precaricato',
@@ -222,6 +230,10 @@ const en: Catalog = {
   },
   tagline: "It doesn't predict when your password will fall. It shows what really changes the cost of an attack.",
   warning: 'Use an example or an invented variation, not a password you actually use.',
+  footer: {
+    environment: 'Educational environment · Synthetic data · Defense only',
+    storage: 'Progress and preferences stored in the browser only'
+  },
   sampleLabel: 'Sample password',
   samplePlaceholder: 'Type an invented example…',
   examplesLabel: 'Or try a preloaded example',

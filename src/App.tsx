@@ -276,6 +276,11 @@ export default function App() {
           </>
         )}
       </main>
+
+      <footer className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-between gap-3 border-t border-stroke px-4 py-5 text-sm text-ink-muted">
+        <span>{t.footer.environment}</span>
+        <span>{t.footer.storage}</span>
+      </footer>
     </div>
   );
 }
