@@ -42,6 +42,11 @@ export interface Catalog {
     languageLabel: string;
     themeLabel: string;
   };
+  footer: {
+    summary: string;
+    source: string;
+    license: string;
+  };
   warning: string;
   footer: {
     environment: string;
@@ -64,6 +69,11 @@ export interface Catalog {
   adviceBody: string;
   clearAll: string;
   notAPrediction: string;
+  chart: {
+    relativeTime: string;
+    relativeCost: string;
+    scaleNote: string;
+  };
   magnitude: Record<MagnitudeKey, string>;
   kind: Record<DataKind, string>;
   algorithm: Record<Algorithm, string>;
@@ -116,6 +126,11 @@ const it: Catalog = {
     languageLabel: 'Lingua',
     themeLabel: 'Tema'
   },
+  footer: {
+    summary: 'Strumento didattico a scopo educativo. Tutti i dati sono sintetici: nessun attacco reale, nessuna rete.',
+    source: 'Codice sorgente',
+    license: 'Licenza GPL-3.0'
+  },
   tagline: 'Non predice quando cadrà la tua password. Ti mostra cosa cambia davvero il costo di un attacco.',
   warning: 'Usa un esempio o una variazione inventata, non una password che usi davvero.',
   footer: {
@@ -143,6 +158,12 @@ const it: Catalog = {
   clearAll: 'Svuota tutto',
   notAPrediction:
     'Ordine di grandezza illustrativo su assunzioni dichiarate: non è una previsione di quando la password verrà scoperta.',
+  chart: {
+    relativeTime: 'Tempo relativo',
+    relativeCost: 'Costo relativo',
+    scaleNote:
+      'Barre su scala a ordini di grandezza (ogni passo è ×10): servono a confrontare, non a leggere il valore esatto, che è sempre riportato accanto.'
+  },
   magnitude: {
     instant: 'istantaneo',
     seconds: 'secondi',
@@ -228,6 +249,11 @@ const en: Catalog = {
     languageLabel: 'Language',
     themeLabel: 'Theme'
   },
+  footer: {
+    summary: 'An educational tool. All data is synthetic: no real attacks, no network.',
+    source: 'Source code',
+    license: 'GPL-3.0 licence'
+  },
   tagline: "It doesn't predict when your password will fall. It shows what really changes the cost of an attack.",
   warning: 'Use an example or an invented variation, not a password you actually use.',
   footer: {
@@ -255,6 +281,12 @@ const en: Catalog = {
   clearAll: 'Clear all',
   notAPrediction:
     'Illustrative order of magnitude on declared assumptions: not a prediction of when the password will be discovered.',
+  chart: {
+    relativeTime: 'Relative time',
+    relativeCost: 'Relative cost',
+    scaleNote:
+      'Bars on an order-of-magnitude scale (each step is ×10): they are for comparison, not for reading the exact value, which is always shown beside each bar.'
+  },
   magnitude: {
     instant: 'instant',
     seconds: 'seconds',

@@ -15,6 +15,50 @@ test('a preloaded example produces the four-algorithm comparison', async ({ page
   }
   // The provenance legend explains the measured/derived/assumption badges.
   await expect(page.getByText(/ogni cifra dichiara la sua origine|every figure declares its origin/i)).toBeVisible();
+
+  // The comparative bars present the same figures visually, with a text value
+  // beside every bar so the chart is usable without colour.
+  const timeChart = page.getByRole('group', { name: /tempo relativo|relative time/i });
+  const costChart = page.getByRole('group', { name: /costo relativo|relative cost/i });
+  await expect(timeChart).toBeVisible();
+  await expect(costChart).toBeVisible();
+  // Each chart carries the four algorithms, a text value per row and the scale note.
+  await expect(timeChart.getByRole('listitem')).toHaveCount(4);
+  await expect(costChart.getByRole('listitem')).toHaveCount(4);
+  await expect(costChart.getByRole('listitem').filter({ hasText: 'Argon2id' })).toContainText(/USD/);
+  await expect(timeChart).toContainText(/ordini di grandezza|order-of-magnitude/i);
+});
+
+test('the comparison bars reflect the figures: a slow KDF differs from a fast hash', async ({ page }) => {
+  await page.goto('/');
+  // A medium example gives the slow KDFs a measurable (non-instant) time.
+  await page.getByRole('button', { name: /parola \+ numeri|word \+ numbers/i }).click();
+  const timeChart = page.getByRole('group', { name: /tempo relativo|relative time/i });
+  await expect(timeChart).toBeVisible();
+  const md5Time = timeChart.getByRole('listitem').filter({ hasText: 'MD5' });
+  const argonTime = timeChart.getByRole('listitem').filter({ hasText: 'Argon2id' });
+  // The text equivalents differ — the chart is legible with colour removed.
+  await expect(md5Time).toContainText(/istantaneo|instant/i);
+  await expect(argonTime).not.toContainText(/istantaneo|instant/i);
+  // The slow KDF's bar is visibly longer than the fast hash's (order-of-magnitude scale).
+  const md5Width = await md5Time.locator('.bar-fill').evaluate((el) => (el as HTMLElement).offsetWidth);
+  const argonWidth = await argonTime.locator('.bar-fill').evaluate((el) => (el as HTMLElement).offsetWidth);
+  expect(argonWidth).toBeGreaterThan(md5Width);
+});
+
+test('the global footer carries the synthetic-data note, source and licence', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toBeVisible();
+  await expect(footer).toContainText(/dati sono sintetici|data is synthetic/i);
+  await expect(footer.getByRole('link', { name: /codice sorgente|source code/i })).toHaveAttribute(
+    'href',
+    'https://github.com/chiaraberti13/CRACKLAB'
+  );
+  await expect(footer.getByRole('link', { name: /gpl-3\.0/i })).toBeVisible();
+  // The footer is global: present on a sub-page too.
+  await page.goto('/simula/');
+  await expect(page.getByRole('contentinfo')).toContainText(/dati sono sintetici|data is synthetic/i);
 });
 
 test('the home guides a first-time visitor to a path and an example', async ({ page }) => {
@@ -41,12 +85,22 @@ test('the language toggle switches the interface', async ({ page }) => {
   await expect(page).toHaveTitle('Developer lab · CrackLab');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tools');
   await page.getByRole('button', { name: 'Italiano' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Strumenti');
-  await page.getByRole('link', { name: 'Panoramica', exact: true }).click();
-  await expect(page.getByText(/non predice quando/i)).toBeVisible();
-  await expect(page).toHaveTitle('CrackLab — simulatore di attacchi alle credenziali');
-  await page.getByRole('link', { name: 'Strumenti', exact: true }).click();
+  // On a sub-page the home tagline is gone; the section heading reflects the language.
+  await expect(page.getByRole('heading', { name: /laboratorio sviluppatori/i })).toBeVisible();
   await expect(page).toHaveTitle('Laboratorio sviluppatori · CrackLab');
+});
+
+test('sub-pages drop the repeated hero and lead with the section heading', async ({ page }) => {
+  await page.goto('/simula/');
+  // The home hero tagline is not repeated on a sub-page.
+  await expect(page.getByText(/non predice quando|does(n.t| not) predict/i)).toHaveCount(0);
+  // The visible main heading is the section's own title, not the repeated app name.
+  await expect(page.getByRole('heading', { name: /simulazioni pratiche|practice simulations/i })).toBeVisible();
+  // A single page-level <h1> still names the page for assistive tech, and it is
+  // the section name rather than the repeated hero.
+  const h1 = page.getByRole('heading', { level: 1 });
+  await expect(h1).toHaveCount(1);
+  await expect(h1).toHaveText(/^Simula · CrackLab$/);
 });
 
 test('benchmark details follow the scenario and work on a narrow viewport', async ({ page }) => {

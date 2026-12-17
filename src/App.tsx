@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { AppHeader } from './ds';
 import { SampleResult } from './components/SampleResult';
+import { SectionIcon } from './components/icons';
 import { useCatalog } from './i18n';
 import { SCENARIOS } from './model/types';
 import type { Scenario } from './model/types';
@@ -24,11 +25,21 @@ import { hrefFor, parsePath, SECTIONS, type Section } from './navigation';
 // Font Awesome Free, CC BY 4.0 — https://fontawesome.com/
 function BrandMark() {
   return (
-    <svg viewBox="0 0 384 512" aria-hidden="true" focusable="false">
-      <path
-        d="M192 32c-35.3 0-64 28.7-64 64l0 64 192 0c35.3 0 64 28.7 64 64l0 224c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 224c0-35.3 28.7-64 64-64l0-64c0-70.7 57.3-128 128-128 63.5 0 116.1 46.1 126.2 106.7 2.9 17.4-8.8 33.9-26.3 36.9s-33.9-8.8-36.9-26.3C250 55.1 223.7 32 192 32zm40 328c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0z"
-        fill="currentColor"
+    <svg className="brand-mark" viewBox="0 0 32 32" role="img" aria-hidden="true" focusable="false">
+      <rect
+        x="1.25"
+        y="1.25"
+        width="29.5"
+        height="29.5"
+        rx="8"
+        fill="var(--color-surface-subtle)"
+        stroke="var(--color-stroke-strong)"
+        strokeWidth="1.5"
       />
+      <rect x="9.5" y="7.7" width="13" height="2.1" rx="1.05" fill="var(--color-accent)" />
+      <rect x="9.5" y="22.2" width="13" height="2.1" rx="1.05" fill="var(--color-accent)" />
+      <path d="M11.4 10 L20.6 10 L16 16 Z" fill="var(--color-accent)" fillOpacity="0.35" />
+      <path d="M16 16 L20.6 22 L11.4 22 Z" fill="var(--color-accent)" />
     </svg>
   );
 }
@@ -100,6 +111,26 @@ export default function App() {
     ['assessment', t.howItWorks.assessment]
   ];
 
+  // The full product hero (big title + tagline) belongs on the home screen only.
+  // On every other path the section carries its own visible heading, so repeating
+  // the hero there only pushes the real content below the fold. The page still
+  // keeps a single, screen-reader-only <h1> naming the section, so the heading
+  // order stays correct for assistive technology.
+  const subSections = ['hibp', 'capisci', 'progetta', 'simula', 'studia'];
+  const isSubPage = subSections.includes(section);
+  const sectionName =
+    section === 'capisci'
+      ? t.navigation.learn
+      : section === 'progetta'
+        ? t.navigation.design
+        : section === 'simula'
+          ? t.navigation.simulate
+          : section === 'studia'
+            ? t.navigation.study
+            : section === 'hibp'
+              ? 'Pwned Passwords'
+              : t.appName;
+
   return (
     <div className="min-h-dvh overflow-x-hidden">
       <a
@@ -125,18 +156,30 @@ export default function App() {
       />
 
       <main id="main" className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
-        {isHome ? (
+        {isSubPage ? (
+          <h1 className="sr-only">
+            {sectionName} · {t.appName}
+          </h1>
+        ) : (
           <>
             <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
             <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
           </>
-        ) : (
-          <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">
-            {page === 'hibp' ? 'Pwned Passwords' : sectionLabels[page as Section]}
-          </h1>
         )}
 
-        {page !== 'overview' && page !== 'unknown' ? (
+        <nav className="mb-5 mt-4 hidden flex-wrap gap-4 sm:flex" aria-label={t.navigation.label}>
+          {paths.map(([path, label]) => (
+            <a
+              className="path-link"
+              key={path}
+              aria-current={section === path ? 'page' : undefined}
+              href={'/' + path + (path ? '/' : '')}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        {isSubPage ? (
           <Suspense
             fallback={
               <p role="status" className="mt-6 text-ink-secondary">
@@ -174,7 +217,10 @@ export default function App() {
                       aria-current={page === id ? 'page' : undefined}
                       className="flex h-full flex-col rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent aria-[current=page]:border-accent"
                     >
-                      <span className="font-semibold text-ink-primary">{sectionLabels[id]}</span>
+                      <span className="flex items-center gap-2.5 font-semibold text-ink-primary">
+                        <SectionIcon section={path} className="h-5 w-5 shrink-0 text-accent" />
+                        {name}
+                      </span>
                       <span className="mt-1 text-sm text-ink-secondary">{body}</span>
                     </a>
                   </li>
@@ -208,7 +254,7 @@ export default function App() {
                 spellCheck={false}
                 autoCorrect="off"
                 autoCapitalize="off"
-                className="ds-input mt-1 w-full font-mono"
+                className="mt-1 min-h-11 w-full rounded-lg border border-stroke-strong bg-surface px-3 py-2 font-mono text-ink-primary placeholder:text-ink-muted"
               />
 
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -277,9 +323,26 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-between gap-3 border-t border-stroke px-4 py-5 text-sm text-ink-muted">
-        <span>{t.footer.environment}</span>
-        <span>{t.footer.storage}</span>
+      <footer className="mt-8 border-t border-stroke">
+        <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-pretty">{t.footer.summary}</p>
+          <nav aria-label={t.appName} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href="https://github.com/chiaraberti13/CRACKLAB"
+              className="text-ink-secondary underline-offset-2 hover:text-accent hover:underline"
+            >
+              {t.footer.source}
+            </a>
+            <a
+              href="https://github.com/chiaraberti13/CRACKLAB/blob/main/LICENSE"
+              className="text-ink-secondary underline-offset-2 hover:text-accent hover:underline"
+            >
+              {t.footer.license}
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>{language === 'it' ? 'IT' : 'EN'}</span>
+          </nav>
+        </div>
       </footer>
     </div>
   );

@@ -90,6 +90,9 @@ test('offline reload includes unvisited lesson and strength dictionaries', async
 });
 
 test('developer controls invalidate the report and preserve the memory bound', async ({ page }) => {
+  // Zero the theme-token transition so the later axe scan never catches an accent
+  // colour mid-way between the dark and light palettes.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/progetta/');
   await page.getByRole('combobox', { name: 'Algoritmo', exact: true }).selectOption('argon2id');
   await page.getByRole('slider').focus();
@@ -106,7 +109,10 @@ test('developer controls invalidate the report and preserve the memory bound', a
   await expect(report).toHaveCount(0);
   await page.getByRole('button', { name: 'Genera esempio' }).click();
   expect((await page.locator('output').innerText()).split('-')).toHaveLength(12);
-  await page.getByRole('button', { name: 'Modalità chiara' }).click();
+  await page.getByRole('button', { name: 'Tema chiaro' }).click();
+  // Wait for the theme to actually apply before scanning, so axe never evaluates
+  // contrast mid-transition between the dark and light token sets.
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
 });
 

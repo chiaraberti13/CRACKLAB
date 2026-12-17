@@ -51,6 +51,12 @@ meant to be replaced by measured benchmarks via PR. See `src/model/data/README.m
 Costs are illustrative (cloud prices vary by time, region and availability). The in-browser KDF benchmark answers
 "how expensive is one verification _here_?" and is never auto-converted into an attacker-performance prediction.
 
+### Independent review (CL-05)
+
+The starting package for the independent review of the assumptions (formula, 12 benchmarks, 3 prices, provenance,
+review questions) is in [research/model-review-dossier.md](research/model-review-dossier.md). The dossier itself is in
+Italian, matching the other research documents.
+
 ## Italiano
 
 Il modello è il cuore contestabile e trasparente di CrackLab, versionato e modificabile via pull request.
@@ -89,3 +95,8 @@ Monotonie attese, property-based (`fast-check`), presenza di `source`/`date`/`ki
 
 I costi sono illustrativi; il benchmark KDF nel browser risponde a "quanto costa una verifica _qui_?" e non diventa
 mai automaticamente una previsione sulle prestazioni dell'attaccante.
+
+### Revisione indipendente (CL-05)
+
+Il pacchetto di partenza per la revisione indipendente delle ipotesi (formula, 12 benchmark, 3 prezzi, provenienza,
+domande di revisione) è in [research/model-review-dossier.md](research/model-review-dossier.md).

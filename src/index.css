@@ -294,19 +294,32 @@ h2 {
   }
 }
 
-/* Touch ergonomics: text links in related-link rows and lab navigation keep a 44 px target.
-   Inline links inside running prose are intentionally left untouched. */
-main nav:not(.ds-tabs) a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--ds-control-min);
+/* Comparative bars (CL-20): the time/cost of the four algorithms on a shared
+   order-of-magnitude scale. The bar length and the always-present text value
+   carry the meaning; colour (attack red / defender amber) only reinforces it,
+   and a diagonal texture on the attack bars keeps the two readable without
+   colour. No animation, so no reduced-motion concern. */
+.bar-track {
+  position: relative;
+  height: 0.6rem;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
 }
-
-/* Range sliders: full-width track with a 44 px touch band, in the system accent. */
-.panel input[type='range'] {
-  display: block;
-  width: 100%;
-  max-width: 22rem;
-  min-height: var(--ds-control-min);
-  accent-color: var(--ds-primary);
+.bar-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: var(--color-defense);
+}
+.bar-fill--attack {
+  background-color: var(--color-attack);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.28) 0,
+    rgba(255, 255, 255, 0.28) 3px,
+    transparent 3px,
+    transparent 7px
+  );
 }

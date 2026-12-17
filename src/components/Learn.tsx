@@ -1,4 +1,5 @@
 import { CaseComparison } from './CaseComparison';
+import { SectionIcon } from './icons';
 import { useEffect, useState } from 'react';
 import { lessonIds, lessonIndex, lessons, type LessonId } from '../lessons/catalog';
 import { scene } from '../lessons/scene';
@@ -208,73 +209,57 @@ export function Learn({ language }: { language: Language }) {
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);
-  const inLab = Boolean(
-    id ||
-      isEventLab ||
-      isIamLab ||
-      isMfaLab ||
-      isSiemLab ||
-      isFedLab ||
-      isPortalLab ||
-      isVaultLab ||
-      isIamConsole ||
-      isCaseReplay ||
-      isCaLab ||
-      isLockoutLab
-  );
-  const entries = [
-    ...lessonIds.map((k) => ({ slug: k, title: lessons[language][k].title, current: k === id })),
-    { slug: AUTH_LAB_SLUG, title: eventLab.title, current: isEventLab },
-    { slug: IAM_LAB_SLUG, title: iamTitle[language], current: isIamLab },
-    { slug: MFA_LAB_SLUG, title: MFA_LAB_TITLE[language], current: isMfaLab },
-    { slug: SIEM_LAB_SLUG, title: SIEM_LAB_TITLE[language], current: isSiemLab },
-    { slug: FED_LAB_SLUG, title: FED_LAB_TITLE[language], current: isFedLab },
-    { slug: PORTAL_LAB_SLUG, title: PORTAL_LAB_TITLE[language], current: isPortalLab },
-    { slug: VAULT_LAB_SLUG, title: VAULT_LAB_TITLE[language], current: isVaultLab },
-    { slug: IAM_CONSOLE_SLUG, title: IAM_CONSOLE_TITLE[language], current: isIamConsole },
-    { slug: CASE_REPLAY_SLUG, title: CASE_REPLAY_TITLE[language], current: isCaseReplay },
-    { slug: CA_LAB_SLUG, title: CA_LAB_TITLE[language], current: isCaLab },
-    { slug: LOCKOUT_LAB_SLUG, title: LOCKOUT_LAB_TITLE[language], current: isLockoutLab }
-  ];
+  if (id) {
+    // A lesson is open: the index becomes a compact side navigation.
+    return (
+      <>
+        <nav aria-label={copy.title} className="panel">
+          <ul className="space-y-2">
+            {lessonIds.map((k) => (
+              <li key={k}>
+                <a
+                  href={'/capisci/' + k + '/'}
+                  aria-current={k === id ? 'page' : undefined}
+                  className="inline-block py-1 aria-[current=page]:font-semibold"
+                >
+                  {lessons[language][k].title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Exercise id={id} language={language} />
+      </>
+    );
+  }
+  // The index: a card grid consistent with the Simulate and Study sections.
   return (
-    <>
-      <nav aria-label={copy.title} className="panel">
-        {!inLab && (
-          <>
-            <h2>{copy.title}</h2>
-            <p>{slug ? copy.missingLesson : copy.introduction}</p>
-          </>
-        )}
-        <ul className={inLab ? 'flex flex-wrap gap-x-2 gap-y-1' : 'grid grid-cols-1 gap-2 sm:grid-cols-2'}>
-          {entries.map((entry) => (
-            <li key={entry.slug}>
-              <a
-                href={'/laboratori/' + entry.slug + '/'}
-                aria-current={entry.current ? 'page' : undefined}
-                className={
-                  inLab
-                    ? 'inline-flex min-h-11 items-center rounded-lg px-3 aria-[current=page]:bg-accent-soft aria-[current=page]:font-semibold'
-                    : 'flex h-full min-h-11 items-center rounded-lg border border-stroke px-3 py-2 hover:border-accent'
-                }
-              >
-                {entry.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      {id && <Exercise id={id} language={language} />}
-      {isEventLab && <AuthEventsLab language={language} />}
-      {isIamLab && <IamLab language={language} />}
-      {isMfaLab && <MfaPushLab language={language} />}
-      {isSiemLab && <SiemLab language={language} />}
-      {isFedLab && <FederationLab language={language} />}
-      {isPortalLab && <AccessPortalLab language={language} />}
-      {isVaultLab && <VaultLab language={language} />}
-      {isIamConsole && <IamConsoleLab language={language} />}
-      {isCaseReplay && <CaseReplayLab language={language} />}
-      {isCaLab && <ConditionalAccessLab language={language} />}
-      {isLockoutLab && <LockoutLab language={language} />}
-    </>
+    <nav aria-label={copy.title} className="mt-2">
+      <h2 className="flex items-center gap-2.5 text-lg font-semibold text-ink-primary">
+        <SectionIcon section="capisci" className="h-6 w-6 shrink-0 text-accent" />
+        {copy.title}
+      </h2>
+      <p className="mt-1 text-ink-secondary">{slug ? copy.missingLesson : copy.introduction}</p>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        {lessonIds.map((k) => (
+          <li key={k}>
+            <a
+              href={'/capisci/' + k + '/'}
+              className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
+            >
+              <span className="flex items-start gap-2.5">
+                <SectionIcon section="capisci" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                <span className="font-semibold text-ink-primary">{lessons[language][k].title}</span>
+              </span>
+              <span className="mt-auto flex flex-wrap gap-2 pt-1">
+                <span className="inline-block rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
+                  {controls[language][lessonIds.indexOf(k)]}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
