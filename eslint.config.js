@@ -121,9 +121,10 @@ export default tseslint.config(
   {
     // The store owns the only approved persistence boundary: a versioned,
     // allowlisted preference schema (language, theme, scenario) that never
-    // touches the sample input. It keeps the storage-identifier restrictions off
-    // but all other guardrails on.
-    files: ['src/store.ts'],
+    // touches the sample input. `src/ds/theme.ts` is the second approved boundary: it
+    // stores only the `ds-theme` key ("light" | "dark"). Both keep the storage-identifier
+    // restrictions off but all other guardrails on.
+    files: ['src/store.ts', 'src/ds/theme.ts'],
     rules: {
       'no-restricted-syntax': ['error', ...unsafeFrontendSyntax, ...restrictedPersistenceSyntax.slice(2)]
     }

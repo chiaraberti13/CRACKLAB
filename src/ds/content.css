@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Studio Design System · content.css
+   Cross-application content normalisation. Import it UNLAYERED, after components.css
+   (`@import './ds/content.css';`): unlike the component layer it must win over
+   framework utilities, because these few properties have to be identical everywhere:
+     - heading weight (one weight for every heading, whatever utility the page used);
+     - form-field geometry and stroke (44 px, 16 px text so iOS never zooms, strong stroke
+       so the field edge keeps 3:1 against its surface);
+     - table header weight.
+   Sizes, spacing and colours of content stay with the application: they follow the content.
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+}
+th {
+  font-weight: 700;
+}
+input:not(
+    [type='checkbox'],
+    [type='radio'],
+    [type='range'],
+    [type='file'],
+    [type='color'],
+    [type='hidden'],
+    [type='submit'],
+    [type='button'],
+    [type='reset'],
+    [type='image']
+  ),
+select,
+textarea {
+  min-height: var(--ds-control-min);
+  border-color: var(--ds-stroke-strong);
+  border-radius: var(--ds-radius-control);
+  font-size: var(--ds-text-base);
+}
+
+/* Links inside running text are underlined (colour alone is not a cue: WCAG 1.4.1). */
+p a:not(.ds-btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Code: one monospace family, block code 14 px, inline code relative to its text. */
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--ds-font-mono);
+}
+pre {
+  font-size: var(--ds-text-sm);
+}
+code,
+kbd,
+samp {
+  font-size: 0.9em;
+}
+pre code,
+pre kbd,
+pre samp {
+  font-size: inherit;
+}

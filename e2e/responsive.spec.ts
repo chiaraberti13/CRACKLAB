@@ -31,23 +31,28 @@ test('a guided lesson fits a phone', async ({ page }) => {
   await expectNoHorizontalScroll(page);
 });
 
-test('the hamburger menu reveals navigation on a phone', async ({ page }) => {
+test('the hamburger menu reveals navigation in a drawer on a phone', async ({ page }) => {
   await page.goto('/');
-  const menuButton = page.getByRole('button', { name: /apri menu|open menu|chiudi menu|close menu/i });
+  const menuButton = page.locator('[data-ds="menu-button"]');
   await expect(menuButton).toBeVisible();
-  const menu = page.locator('#mobile-menu');
-  await expect(menu).toBeHidden();
+  const box = await menuButton.boundingBox();
+  // Shared header standard: every header control is 36 px (WCAG 2.2 AA minimum is 24 px).
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(36);
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(36);
+  const drawer = page.getByRole('dialog');
+  await expect(drawer).toBeHidden();
   await menuButton.press('Enter');
   await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
-  await menuButton.press('Tab');
-  await expect(menu.getByRole('link').first()).toBeFocused();
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole('button', { name: /chiudi|close/i })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(drawer.getByRole('link').first()).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(menu).toBeHidden();
+  await expect(drawer).toBeHidden();
   await expect(menuButton).toBeFocused();
   await menuButton.press('Enter');
-  await expect(menu.getByRole('link', { name: /capisci|learn/i })).toBeVisible();
-  await menu.getByRole('link', { name: /capisci|learn/i }).click();
-  await expect(page).toHaveURL(/\/capisci\//);
+  await drawer.getByRole('link', { name: /laboratori|labs/i }).click();
+  await expect(page).toHaveURL(/\/laboratori\//);
 });
 
 test('no WCAG A/AA violations at phone width', async ({ page }) => {

@@ -6,3 +6,11 @@ test-results/
 .lighthouseci/
 package-lock.json
 LICENSE
+
+# Shared design-system kit: byte-identical copy of the canonical source (see docs/DESIGN_SYSTEM.md)
+src/ds/
+public/ds-theme-init.js
+scripts/ds-sync.mjs
+scripts/ds-contrast.mjs
+# Canonical design-system document: byte-identical across the ecosystem
+docs/DESIGN_SYSTEM.md

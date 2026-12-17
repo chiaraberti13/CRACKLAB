@@ -96,7 +96,7 @@ function Checklist({ module: m, ui }: { module: StudyModule; ui: StudyUi }) {
   return (
     <section className="panel" aria-label={ui.checklistTitle}>
       <h3 className="mt-0!">{ui.checklistTitle}</h3>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {groups.map(([title, items, warn]) => (
           <div key={title}>
             <h4 className={`text-xs font-semibold uppercase tracking-wide ${warn ? 'text-attack' : 'text-ink-muted'}`}>
@@ -157,7 +157,7 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
   return (
     <>
       <nav className="panel" aria-label={ui.title}>
-        <a href="/studia/">{ui.backToIndex}</a>
+        <a href="/guida/">{ui.backToIndex}</a>
       </nav>
       <article className="panel">
         <div role="note" className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense">
@@ -166,9 +166,15 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
         <h2 className="mt-4">{m.title}</h2>
         <p>{m.summary}</p>
 
-        <div className="seg mt-2" role="group" aria-label={ui.trackLabel}>
+        <div className="ds-seg mt-2" role="group" aria-label={ui.trackLabel}>
           {tracks.map((t) => (
-            <button key={t} type="button" aria-pressed={track === t} onClick={() => setTrack(t)}>
+            <button
+              className="ds-btn ds-btn--sm"
+              key={t}
+              type="button"
+              aria-pressed={track === t}
+              onClick={() => setTrack(t)}
+            >
               {ui.track[t]}
             </button>
           ))}
@@ -194,14 +200,14 @@ function Index({ language }: { language: Language }) {
         <p>{ui.intro}</p>
         <p className="mt-2 text-sm text-ink-muted">{ui.moduleCount(studyModuleIds.length)}</p>
       </section>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {studyModuleIds.map((id) => {
           const m = studyModules[language][id];
           const meta = scenarioMeta[moduleScenario[id]];
           return (
             <li key={id}>
               <a
-                href={'/studia/' + id + '/'}
+                href={'/guida/' + id + '/'}
                 className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
               >
                 <span className="font-semibold text-ink-primary">{m.title}</span>
@@ -236,7 +242,7 @@ export function Study({ language }: { language: Language }) {
       <section className="panel">
         <h2>{ui.title}</h2>
         <p>{ui.missing}</p>
-        <a href="/studia/">{ui.backToIndex}</a>
+        <a href="/guida/">{ui.backToIndex}</a>
       </section>
     );
   }

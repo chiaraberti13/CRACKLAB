@@ -62,6 +62,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
         <label className="block">
           {it ? 'Algoritmo' : 'Algorithm'}{' '}
           <select
+            className="ds-select"
             value={selection}
             onChange={(e) => {
               select(e.target.value as typeof selection);
@@ -94,6 +95,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
             <label className="block">
               Argon2id · {it ? 'iterazioni' : 'iterations'}{' '}
               <select
+                className="ds-select"
                 value={iterations}
                 onChange={(e) => {
                   setIterations(Number(e.target.value));
@@ -118,6 +120,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
           <label>
             bcrypt · {it ? 'costo' : 'cost'}{' '}
             <select
+              className="ds-select"
               value={cost}
               onChange={(e) => {
                 setCost(Number(e.target.value));
@@ -137,12 +140,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
           <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP</a>
         </p>
       </fieldset>
-      <button
-        type="button"
-        onClick={() => void run()}
-        disabled={running}
-        className="mt-3 rounded-lg border border-accent bg-accent-soft px-3 py-1.5 text-sm text-ink-primary disabled:opacity-60"
-      >
+      <button className="ds-btn ds-btn-primary mt-3" type="button" onClick={() => void run()} disabled={running}>
         {running ? t.kdfLab.running : t.kdfLab.run}
       </button>
       <div aria-live="polite" className="mt-3">
@@ -169,7 +167,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
       </div>
       {!running && !failed && done.length > 0 && (
         <a
-          className="path-link"
+          className="ds-btn"
           download="cracklab-kdf.json"
           href={
             'data:application/json;charset=utf-8,' +

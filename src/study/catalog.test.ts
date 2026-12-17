@@ -37,7 +37,7 @@ function allProse(): string {
 
 describe('study catalog integrity', () => {
   it('keeps the module ids and both languages in sync', () => {
-    expect(studyModuleIds.length).toBe(6);
+    expect(studyModuleIds.length).toBe(7);
     const ids = [...studyModuleIds].sort();
     for (const language of languages) {
       expect(Object.keys(studyModules[language]).sort()).toEqual(ids);

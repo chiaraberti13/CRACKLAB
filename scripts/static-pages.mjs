@@ -10,15 +10,75 @@ import { studyModules, studyModuleIds } from '../src/study/catalog.ts';
 const root = new URL('../dist/', import.meta.url);
 const shell = await readFile(new URL('index.html', root), 'utf8');
 const routes = [
-  ['capisci', 'Esperimenti guidati', 'Prevedi il risultato e confronta le difese.'],
-  ['progetta', 'Laboratorio sviluppatori', 'Misura il costo delle verifiche sul tuo dispositivo.'],
+  ['guida', 'Guida', 'Teoria a due livelli collegata alle simulazioni, con checklist.'],
+  ['strumenti', 'Strumenti', 'Misura il costo delle verifiche sul tuo dispositivo e progetta una policy.'],
+  ['laboratori', 'Laboratori', 'Esperimenti guidati e visualizzatore di eventi di autenticazione sintetici.'],
   ['simula', 'Simulazioni pratiche', 'Prova casi realistici su dati sintetici e impara cosa non puoi concludere.'],
-  ['studia', 'Guida allo studio', 'Teoria a due livelli collegata alle simulazioni, con glossario e checklist.'],
+  ['glossario', 'Glossario', 'Termini di identità e autenticazione con definizioni esatte.'],
+  ['verifica', 'Verifica', 'Esercizi basati su scenari con spiegazione di ogni opzione e ripasso.'],
   ['hibp', 'Pwned Passwords', 'Verifica facoltativa di un esempio con k-anonymity.'],
-  ...lessonIds.map((id) => ['capisci/' + id, lessons.it[id].title, lessons.it[id].explanation]),
+  [
+    'laboratori/eventi-autenticazione',
+    'Visualizzatore di eventi di autenticazione',
+    'Eventi 4625/4624 sintetici: prevedi lo schema e confronta con il motore.'
+  ],
+  ['laboratori/privilegi-iam', 'IAM: privilegio minimo', 'Valuta ruoli e permessi su una missione sintetica.'],
+  [
+    'laboratori/richieste-mfa',
+    'Richieste di approvazione MFA',
+    'Richieste push sintetiche su un telefono: decidi l’azione più sicura e confronta con il motore.'
+  ],
+  [
+    'laboratori/correlazione-siem',
+    'Correlazione eventi SIEM',
+    'Flusso sintetico di accessi in una console SIEM: correla per sorgente e individua il password spraying.'
+  ],
+  [
+    'laboratori/accesso-federato',
+    'Ispezione accesso federato (SSO)',
+    'Token di identità sintetico in un ispettore browser: valuta emittente, audience, scadenza, firma e replay.'
+  ],
+  [
+    'laboratori/portale-accessi',
+    'Portale di accesso: fattori e resistenza al phishing',
+    'Portale di accesso sintetico: configura fattori e recupero, scegli chi accede e osserva perché una passkey resiste al phishing.'
+  ],
+  [
+    'laboratori/vault-password',
+    'Vault: salute delle credenziali',
+    'Password manager sintetico: individua password riutilizzate, deboli, esposte o vecchie e correggile osservando il punteggio di salute.'
+  ],
+  [
+    'laboratori/console-iam',
+    'Console IAM: ruoli e separazione dei compiti',
+    'Console di governance sintetica: esamina utenti e ruoli, individua le combinazioni tossiche e correggile con assegnazioni e revoche tracciate.'
+  ],
+  [
+    'laboratori/taccuino-caso',
+    'Taccuino del caso e replay della decisione',
+    'Raccogli le evidenze di un incidente sintetico, riproduci il caso passo per passo e genera un report Markdown/JSON con redazione.'
+  ],
+  [
+    'laboratori/accesso-condizionale',
+    'Accesso condizionale: zero trust e strumento «What If»',
+    'Console sintetica di accesso condizionale: attiva le policy, simula un accesso con lo strumento «What If» e osserva perché la password non basta.'
+  ],
+  [
+    'laboratori/blocco-account',
+    'Policy di blocco account: soglia, durata e spraying',
+    'Editor sintetico della policy di blocco: imposta soglia e durata, scegli un attacco e osserva quando il blocco scatta, quando è aggirato e quando danneggia un utente.'
+  ],
+  ...lessonIds.map((id) => ['laboratori/' + id, lessons.it[id].title, lessons.it[id].explanation]),
   ...scenarioIds.map((id) => ['simula/' + id, scenarios.it[id].title, scenarios.it[id].summary]),
-  ...studyModuleIds.map((id) => ['studia/' + id, studyModules.it[id].title, studyModules.it[id].summary])
+  ...studyModuleIds.map((id) => ['guida/' + id, studyModules.it[id].title, studyModules.it[id].summary])
 ];
+// Previous paths stay directly addressable (aliases): each legacy segment gets the same documents.
+const legacy = { capisci: 'laboratori', progetta: 'strumenti', studia: 'guida', prova: 'strumenti' };
+for (const [from, to] of Object.entries(legacy)) {
+  for (const [route, title, summary] of [...routes]) {
+    if (route === to || route.startsWith(to + '/')) routes.push([from + route.slice(to.length), title, summary]);
+  }
+}
 for (const [route, title, summary] of routes) {
   const dir = new URL(route + '/', root);
   await mkdir(dir, { recursive: true });

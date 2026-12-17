@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { InfoNote } from './InfoNote';
+import { TriageProbe } from './TriageProbe';
 import {
   caseTypes,
   difficulties,
@@ -56,6 +57,50 @@ function Rows({ rows }: { rows: [string, string | number][] }) {
   );
 }
 
+/**
+ * A simulated application window on the always-dark code surface: a title bar
+ * (decorative dots, a monospace title, a «Simulation» tag) over an inert body.
+ * Used to frame the simulated shell command and the synthetic log console so a
+ * learner reads them as a real tool, never a live system.
+ */
+function SimWindow({
+  title,
+  simTag,
+  path,
+  bodyLabel,
+  children
+}: {
+  title: string;
+  simTag: string;
+  path?: string;
+  bodyLabel: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mt-2 overflow-hidden rounded-card border border-stroke-strong" role="group" aria-label={title}>
+      <div className="flex flex-wrap items-center gap-2 bg-code-bg px-3 py-2 text-code-ink">
+        <span aria-hidden="true" className="flex gap-1">
+          <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
+          <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
+          <span className="block h-2.5 w-2.5 rounded-full bg-code-muted/60" />
+        </span>
+        <span className="min-w-0 break-words font-mono text-sm">{title}</span>
+        <span className="ml-auto rounded-pill bg-code-ink px-2 py-0.5 text-xs font-semibold text-code-bg">
+          {simTag}
+        </span>
+      </div>
+      {path && (
+        <div className="border-b border-stroke bg-surface-subtle px-3 py-1.5 text-xs text-ink-muted" aria-hidden="true">
+          <span className="font-mono">{path}</span>
+        </div>
+      )}
+      <div className="bg-code-bg p-3 text-code-ink" aria-label={bodyLabel}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function OfflineProbe({ ui }: { ui: SimulateUi }) {
   const [strategy, setStrategy] = useState<Strategy>('dictionary');
   const [unique, setUnique] = useState(true);
@@ -65,17 +110,19 @@ function OfflineProbe({ ui }: { ui: SimulateUi }) {
     <>
       <label className="block">
         {ui.probe.offlineStrategy}{' '}
-        <select value={strategy} onChange={(e) => setStrategy(e.target.value as Strategy)}>
+        <select className="ds-select" value={strategy} onChange={(e) => setStrategy(e.target.value as Strategy)}>
           <option value="dictionary">{ui.probe.offlineSpaces.dictionary}</option>
           <option value="mask">{ui.probe.offlineSpaces.mask}</option>
           <option value="exhaustive">{ui.probe.offlineSpaces.exhaustive}</option>
         </select>
       </label>
       <label className="block">
-        <input type="checkbox" checked={unique} onChange={(e) => setUnique(e.target.checked)} /> {ui.probe.offlineSalts}
+        <input className="ds-check" type="checkbox" checked={unique} onChange={(e) => setUnique(e.target.checked)} />{' '}
+        {ui.probe.offlineSalts}
       </label>
       <label className="block">
-        <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} /> {ui.probe.offlineSlow}
+        <input className="ds-check" type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />{' '}
+        {ui.probe.offlineSlow}
       </label>
       <Rows
         rows={[
@@ -93,13 +140,13 @@ function LogInspector({ ui }: { ui: SimulateUi }) {
   const [source, setSource] = useState<string>('all');
   const rows = filterAccessLog(accessLog, { outcome, source });
   const summary = summariseLog(rows);
-  const outcomeClass = (value: Outcome) => (value === 'success' ? 'text-defense' : 'text-attack');
+  const outcomeClass = (_value: Outcome) => 'text-code-ink';
   return (
     <section className="mt-5 border-t border-stroke pt-4" aria-label={ui.probe.inspectorTitle}>
       <h4 className="font-semibold text-ink-primary">{ui.probe.inspectorTitle}</h4>
       <label className="mt-2 block">
         {ui.probe.inspectorOutcome}{' '}
-        <select value={outcome} onChange={(e) => setOutcome(e.target.value as Outcome | 'all')}>
+        <select className="ds-select" value={outcome} onChange={(e) => setOutcome(e.target.value as Outcome | 'all')}>
           <option value="all">{ui.probe.inspectorOutcomes.all}</option>
           <option value="failed">{ui.probe.inspectorOutcomes.failed}</option>
           <option value="success">{ui.probe.inspectorOutcomes.success}</option>
@@ -107,7 +154,7 @@ function LogInspector({ ui }: { ui: SimulateUi }) {
       </label>
       <label className="block">
         {ui.probe.inspectorSource}{' '}
-        <select value={source} onChange={(e) => setSource(e.target.value)}>
+        <select className="ds-select" value={source} onChange={(e) => setSource(e.target.value)}>
           <option value="all">{ui.probe.inspectorAllSources}</option>
           {accessSources(accessLog).map((ip) => (
             <option key={ip} value={ip}>
@@ -116,45 +163,52 @@ function LogInspector({ ui }: { ui: SimulateUi }) {
           ))}
         </select>
       </label>
-      <p className="mt-2 font-mono text-sm text-defense" aria-live="polite">
-        {ui.probe.inspectorSummary(String(summary.attempts), String(summary.users), String(summary.sources))}
-      </p>
-      {rows.length === 0 ? (
-        <p className="mt-2 text-ink-muted">{ui.probe.inspectorEmpty}</p>
-      ) : (
-        <div className="mt-2 overflow-x-auto" tabIndex={0}>
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-stroke text-xs uppercase tracking-wide text-ink-muted">
-                <th scope="col" className="py-1.5 pr-3 font-semibold">
-                  {ui.probe.inspectorCols.time}
-                </th>
-                <th scope="col" className="py-1.5 pr-3 font-semibold">
-                  {ui.probe.inspectorCols.source}
-                </th>
-                <th scope="col" className="py-1.5 pr-3 font-semibold">
-                  {ui.probe.inspectorCols.user}
-                </th>
-                <th scope="col" className="py-1.5 font-semibold">
-                  {ui.probe.inspectorCols.outcome}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="font-mono text-ink-secondary">
-              {rows.map((entry, index) => (
-                <tr key={index} className="border-b border-stroke">
-                  <td className="py-1.5 pr-3 whitespace-nowrap">{entry.time}</td>
-                  <td className="py-1.5 pr-3 whitespace-nowrap">{entry.source}</td>
-                  <td className="py-1.5 pr-3">{entry.user}</td>
-                  <td className={`py-1.5 font-semibold ${outcomeClass(entry.outcome)}`}>
-                    {ui.probe.inspectorOutcomes[entry.outcome]}
-                  </td>
+      <SimWindow
+        title={ui.probe.consoleTitle}
+        simTag={ui.probe.simTag}
+        path={ui.probe.consolePath}
+        bodyLabel={ui.probe.inspectorTitle}
+      >
+        <p className="font-mono text-sm text-code-ink" aria-live="polite">
+          {ui.probe.inspectorSummary(String(summary.attempts), String(summary.users), String(summary.sources))}
+        </p>
+        {rows.length === 0 ? (
+          <p className="mt-2 text-code-muted">{ui.probe.inspectorEmpty}</p>
+        ) : (
+          <div className="mt-2 overflow-x-auto" tabIndex={0}>
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-code-muted/30 text-xs uppercase tracking-wide text-code-muted">
+                  <th scope="col" className="py-1.5 pr-3 font-semibold">
+                    {ui.probe.inspectorCols.time}
+                  </th>
+                  <th scope="col" className="py-1.5 pr-3 font-semibold">
+                    {ui.probe.inspectorCols.source}
+                  </th>
+                  <th scope="col" className="py-1.5 pr-3 font-semibold">
+                    {ui.probe.inspectorCols.user}
+                  </th>
+                  <th scope="col" className="py-1.5 font-semibold">
+                    {ui.probe.inspectorCols.outcome}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              </thead>
+              <tbody className="font-mono text-code-ink">
+                {rows.map((entry, index) => (
+                  <tr key={index} className="border-b border-code-muted/20">
+                    <td className="py-1.5 pr-3 whitespace-nowrap">{entry.time}</td>
+                    <td className="py-1.5 pr-3 whitespace-nowrap">{entry.source}</td>
+                    <td className="py-1.5 pr-3">{entry.user}</td>
+                    <td className={`py-1.5 font-semibold ${outcomeClass(entry.outcome)}`}>
+                      {ui.probe.inspectorOutcomes[entry.outcome]}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </SimWindow>
       <p className="mt-2 text-sm text-ink-muted">{ui.probe.inspectorHint}</p>
     </section>
   );
@@ -168,7 +222,7 @@ function LogProbe({ ui }: { ui: SimulateUi }) {
     <>
       <label className="block">
         {ui.probe.logLog}{' '}
-        <select value={log} onChange={(e) => setLog(e.target.value as LogCase)}>
+        <select className="ds-select" value={log} onChange={(e) => setLog(e.target.value as LogCase)}>
           <option value="dictionary">{ui.probe.logLogs.dictionary}</option>
           <option value="stuffing">{ui.probe.logLogs.stuffing}</option>
           <option value="spraying">{ui.probe.logLogs.spraying}</option>
@@ -176,7 +230,7 @@ function LogProbe({ ui }: { ui: SimulateUi }) {
       </label>
       <label className="block">
         {ui.probe.logControl}{' '}
-        <select value={control} onChange={(e) => setControl(e.target.value as Defense)}>
+        <select className="ds-select" value={control} onChange={(e) => setControl(e.target.value as Defense)}>
           {(['observe', 'lockout', 'rate', 'delay', 'correlate', 'mfa'] as const).map((key) => (
             <option key={key} value={key}>
               {ui.probe.logControls[key]}
@@ -241,7 +295,7 @@ function EstimateProbe({
     <>
       <label className="block">
         {ui.probe.estimateScenario}{' '}
-        <select value={scenario} onChange={(e) => setScenario(e.target.value as AttackScenario)}>
+        <select className="ds-select" value={scenario} onChange={(e) => setScenario(e.target.value as AttackScenario)}>
           {SCENARIOS.map((id) => (
             <option key={id} value={id}>
               {t.scenarios[id].name}
@@ -265,7 +319,7 @@ function ExposureProbe({ ui }: { ui: SimulateUi }) {
     <>
       <label className="block">
         {ui.probe.exposureSample}{' '}
-        <select value={sample} onChange={(e) => setSample(e.target.value as ExposureSample)}>
+        <select className="ds-select" value={sample} onChange={(e) => setSample(e.target.value as ExposureSample)}>
           {exposureSamples.map((id) => (
             <option key={id} value={id}>
               {ui.probe.exposureSampleNames[id]}
@@ -292,18 +346,24 @@ function PolicyProbe({ ui }: { ui: SimulateUi }) {
     <>
       <label className="block">
         {ui.probe.policyLength}{' '}
-        <select value={minimum} onChange={(e) => setMinimum(Number(e.target.value))}>
+        <select className="ds-select" value={minimum} onChange={(e) => setMinimum(Number(e.target.value))}>
           {[8, 12, 15, 20].map((n) => (
             <option key={n}>{n}</option>
           ))}
         </select>
       </label>
       <label className="block">
-        <input type="checkbox" checked={blocklist} onChange={(e) => setBlocklist(e.target.checked)} />{' '}
+        <input
+          className="ds-check"
+          type="checkbox"
+          checked={blocklist}
+          onChange={(e) => setBlocklist(e.target.checked)}
+        />{' '}
         {ui.probe.policyBlocklist}
       </label>
       <label className="block">
-        <input type="checkbox" checked={symbol} onChange={(e) => setSymbol(e.target.checked)} /> {ui.probe.policySymbol}
+        <input className="ds-check" type="checkbox" checked={symbol} onChange={(e) => setSymbol(e.target.checked)} />{' '}
+        {ui.probe.policySymbol}
       </label>
       <ul aria-live="polite" className="mt-2 list-disc pl-5">
         {findings.map((f) => (
@@ -330,7 +390,7 @@ function CommandBuilderProbe({ ui }: { ui: SimulateUi }) {
     <>
       <label className="block">
         {ui.probe.cmdHashMode}{' '}
-        <select value={hashMode} onChange={(e) => setHashMode(e.target.value as HashMode)}>
+        <select className="ds-select" value={hashMode} onChange={(e) => setHashMode(e.target.value as HashMode)}>
           {hashModes.map((m) => (
             <option key={m} value={m}>
               {ui.probe.cmdHashModes[m]}
@@ -340,7 +400,7 @@ function CommandBuilderProbe({ ui }: { ui: SimulateUi }) {
       </label>
       <label className="block">
         {ui.probe.cmdAttackMode}{' '}
-        <select value={attackMode} onChange={(e) => setAttackMode(e.target.value as AttackMode)}>
+        <select className="ds-select" value={attackMode} onChange={(e) => setAttackMode(e.target.value as AttackMode)}>
           {attackModes.map((a) => (
             <option key={a} value={a}>
               {ui.probe.cmdAttackModes[a]}
@@ -350,7 +410,7 @@ function CommandBuilderProbe({ ui }: { ui: SimulateUi }) {
       </label>
       <label className="block">
         {ui.probe.cmdWorkload}{' '}
-        <select value={workload} onChange={(e) => setWorkload(e.target.value as Workload)}>
+        <select className="ds-select" value={workload} onChange={(e) => setWorkload(e.target.value as Workload)}>
           {workloads.map((w) => (
             <option key={w} value={w}>
               {w}
@@ -359,23 +419,35 @@ function CommandBuilderProbe({ ui }: { ui: SimulateUi }) {
         </select>
       </label>
       <label className="block">
-        <input type="checkbox" checked={optimized} onChange={(e) => setOptimized(e.target.checked)} />{' '}
+        <input
+          className="ds-check"
+          type="checkbox"
+          checked={optimized}
+          onChange={(e) => setOptimized(e.target.checked)}
+        />{' '}
         {ui.probe.cmdOptimized}
       </label>
       <label className="block">
-        <input type="checkbox" checked={showOnly} onChange={(e) => setShowOnly(e.target.checked)} /> {ui.probe.cmdShow}
+        <input
+          className="ds-check"
+          type="checkbox"
+          checked={showOnly}
+          onChange={(e) => setShowOnly(e.target.checked)}
+        />{' '}
+        {ui.probe.cmdShow}
       </label>
 
       <p className="mt-3 font-medium text-ink-secondary">{ui.probe.cmdBuilt}</p>
-      <pre
-        className="mt-1 overflow-x-auto rounded-lg bg-code-bg p-3 font-mono text-sm text-code-ink"
-        aria-live="polite"
-        tabIndex={0}
-      >
-        <code>{command}</code>
-      </pre>
+      <SimWindow title={ui.probe.shellTitle} simTag={ui.probe.simTag} bodyLabel={ui.probe.cmdBuilt}>
+        <pre className="overflow-x-auto font-mono text-sm text-code-ink" aria-live="polite" tabIndex={0}>
+          <span className="font-bold text-accent" aria-hidden="true">
+            ${' '}
+          </span>
+          <code>{command}</code>
+        </pre>
+      </SimWindow>
 
-      <button type="button" className="mt-1" aria-pressed={ran} onClick={() => setRan(true)}>
+      <button className="ds-btn mt-1" type="button" aria-pressed={ran} onClick={() => setRan(true)}>
         {ui.probe.cmdRun}
       </button>
       {ran && (
@@ -426,6 +498,8 @@ function Probe({ id, ui, t, language }: { id: ScenarioId; ui: SimulateUi; t: Cat
       return <PolicyProbe ui={ui} />;
     case 'inert':
       return <CommandBuilderProbe ui={ui} />;
+    case 'triage':
+      return <TriageProbe language={language} />;
   }
 }
 
@@ -449,6 +523,7 @@ function CaseCard({ item, ui }: { item: SimCase; ui: SimulateUi }) {
         <div className="mt-1 flex flex-wrap">
           {verdicts.map((v) => (
             <button
+              className="ds-btn"
               key={v}
               type="button"
               aria-pressed={pick === v}
@@ -491,7 +566,7 @@ function ScenarioView({ id, language }: { id: ScenarioId; language: Language }) 
     <>
       <nav className="panel flex flex-wrap gap-x-6 gap-y-2" aria-label={ui.title}>
         <a href="/simula/">{ui.backToIndex}</a>
-        <a href={'/studia/' + studyModuleFor[id] + '/'}>{ui.openStudy}</a>
+        <a href={'/guida/' + studyModuleFor[id] + '/'}>{ui.openStudy}</a>
       </nav>
       <article className="panel">
         <div role="note" className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense">
@@ -549,11 +624,22 @@ function Index({ language }: { language: Language }) {
         <fieldset>
           <legend className="text-sm text-ink-secondary">{ui.filterDifficulty}</legend>
           <div className="mt-1 flex flex-wrap">
-            <button type="button" aria-pressed={difficulty === 'all'} onClick={() => setDifficulty('all')}>
+            <button
+              className="ds-btn ds-btn--sm"
+              type="button"
+              aria-pressed={difficulty === 'all'}
+              onClick={() => setDifficulty('all')}
+            >
               {ui.all}
             </button>
             {difficulties.map((d) => (
-              <button key={d} type="button" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)}>
+              <button
+                className="ds-btn ds-btn--sm"
+                key={d}
+                type="button"
+                aria-pressed={difficulty === d}
+                onClick={() => setDifficulty(d)}
+              >
                 {ui.difficulty[d]}
               </button>
             ))}
@@ -562,11 +648,22 @@ function Index({ language }: { language: Language }) {
         <fieldset>
           <legend className="text-sm text-ink-secondary">{ui.filterType}</legend>
           <div className="mt-1 flex flex-wrap">
-            <button type="button" aria-pressed={type === 'all'} onClick={() => setType('all')}>
+            <button
+              className="ds-btn ds-btn--sm"
+              type="button"
+              aria-pressed={type === 'all'}
+              onClick={() => setType('all')}
+            >
               {ui.all}
             </button>
             {caseTypes.map((ty) => (
-              <button key={ty} type="button" aria-pressed={type === ty} onClick={() => setType(ty)}>
+              <button
+                className="ds-btn ds-btn--sm"
+                key={ty}
+                type="button"
+                aria-pressed={type === ty}
+                onClick={() => setType(ty)}
+              >
                 {ui.type[ty]}
               </button>
             ))}
@@ -580,7 +677,7 @@ function Index({ language }: { language: Language }) {
       {list.length === 0 ? (
         <p className="panel text-ink-muted">{ui.noMatch}</p>
       ) : (
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {list.map((id) => {
             const meta = scenarioMeta[id];
             const scenario = scenarios[language][id];

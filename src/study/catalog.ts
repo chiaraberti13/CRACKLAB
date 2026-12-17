@@ -28,7 +28,8 @@ export const studyModuleIds = [
   'time-and-cost',
   'breach-exposure',
   'password-policy',
-  'incident-artifacts'
+  'incident-artifacts',
+  'iam-detection'
 ] as const;
 export type StudyModuleId = (typeof studyModuleIds)[number];
 
@@ -42,7 +43,8 @@ export const moduleScenario: Record<StudyModuleId, ScenarioId> = {
   'time-and-cost': 'time-and-cost',
   'breach-exposure': 'pwned-example',
   'password-policy': 'app-password-policy',
-  'incident-artifacts': 'incident-artifacts'
+  'incident-artifacts': 'incident-artifacts',
+  'iam-detection': 'identity-triage'
 };
 
 /** A real, verified external reference. Never invented. */
@@ -199,10 +201,12 @@ const it: Record<StudyModuleId, StudyModule> = {
       edgeCases: [
         'IP condivisi (NAT, proxy aziendali) che gonfiano i conteggi senza un attacco',
         'Un disservizio o un client mal configurato che imita la forma di un attacco',
-        'Lo stuffing che riesce al primo tentativo quando la password è riusata: nessuna raffica da bloccare'
+        'Lo stuffing che riesce al primo tentativo quando la password è riusata: nessuna raffica da bloccare',
+        'Gli eventi Windows 4625 con stato 0xC0000064 indicano nomi inesistenti, non account reali; 0xC000006A è una password errata su un account esistente',
+        'Un fattore resistente al phishing (passkey/WebAuthn) non è soggetto a spraying né stuffing: non c’è una password da provare, quindi la raffica non si forma'
       ],
       correlation:
-        'I log vanno correlati con orari, user-agent e stato dei servizi; l’esito si lega alla policy (modulo Policy) e all’unicità delle password (modulo Esposizione).',
+        'I log vanno correlati con orari, user-agent e stato dei servizi; l’esito si lega alla policy (modulo Policy) e all’unicità delle password (modulo Esposizione). Dopo un sospetto, la revoca delle sessioni attive limita l’uso di credenziali già sottratte.',
       limits:
         'Il registro mostra la distribuzione degli errori, non la causa né l’identità: da soli numeri non si conclude un attacco in corso.'
     },
@@ -215,13 +219,31 @@ const it: Record<StudyModuleId, StudyModule> = {
         'Correla gli errori tra account e servizi prima di classificare',
         'Verifica orari, user-agent e stato dei servizi'
       ],
-      after: ['Richiedi o rafforza l’MFA dove possibile', 'Registra falsi positivi per tarare le soglie'],
+      after: [
+        'Richiedi o rafforza l’MFA dove possibile, preferendo fattori resistenti al phishing (passkey/WebAuthn)',
+        'Riduci la durata delle sessioni e revoca quelle attive dopo un cambio password o un sospetto',
+        'Registra falsi positivi per tarare le soglie'
+      ],
       doNot: [
         'Non concludere l’identità dell’attaccante dal solo segnale trasversale',
         'Non considerarti protetto dallo spraying con il solo blocco per account'
       ]
     },
-    glossary: ['password-spraying', 'credential-stuffing', 'lockout', 'rate-limiting', 'mfa']
+    glossary: [
+      'password-spraying',
+      'credential-stuffing',
+      'lockout',
+      'rate-limiting',
+      'mfa',
+      'event-4625',
+      'event-4624',
+      'logon-type',
+      'false-positive',
+      'passkey',
+      'webauthn',
+      'phishing-resistant',
+      'session-revocation'
+    ]
   },
   'time-and-cost': {
     title: 'Tempo e costo di un attacco',
@@ -451,6 +473,87 @@ const it: Record<StudyModuleId, StudyModule> = {
       ]
     },
     glossary: ['lookalike', 'documentation-range', 'kdf']
+  },
+  'iam-detection': {
+    title: 'Identità, privilegi e rilevamento',
+    summary: 'Distinguere autenticazione e autorizzazione e leggere gli eventi di accesso senza concludere troppo.',
+    base: {
+      objectives: [
+        'Distinguere autenticazione (chi sei) da autorizzazione (cosa puoi fare)',
+        'Leggere eventi 4625/4624, tipo di accesso e ruolo di un account',
+        'Scegliere un passo proporzionato: chiudere, verificare e escalare, oppure dichiarare solo con prove'
+      ],
+      intuition:
+        'Un accesso riuscito dice che le credenziali erano accettate, non che a usarle fosse la persona giusta. Il ruolo dell’account decide quanto un abuso potrebbe pesare: per questo si consulta la matrice dei ruoli invece di dedurlo dal nome. Un sistema di raccolta eventi (SIEM) mostra evidenze e le correla, ma eventi vicini nel tempo non sono automaticamente collegati. Prima di dichiarare una compromissione si verificano utente, secondo fattore e appartenenza ai gruppi.',
+      guidedParams: [
+        {
+          label: 'Filtri su account, sorgente, host, tipo di accesso',
+          body: 'Restringono il registro per isolare una sequenza. Servono a separare gli eventi correlati da quelli solo vicini nel tempo.'
+        },
+        {
+          label: 'Matrice dei ruoli',
+          body: 'Elenca ruolo e privilegi elevati degli account. Il ruolo si legge qui, non nel nome utente.'
+        },
+        {
+          label: 'Decisione',
+          body: 'Chiudere, verificare ed escalare, o dichiarare compromissione. La regola raccomanda il passo proporzionato alle evidenze, non una verità sull’intento.'
+        }
+      ],
+      commonMistakes: [
+        'Concludere una compromissione da un solo accesso riuscito dopo errori',
+        'Dedurre i privilegi dal nome dell’account',
+        'Correlare eventi solo perché sono vicini nel tempo',
+        'Chiudere il caso senza controllare il ruolo né sentire l’utente'
+      ]
+    },
+    advanced: {
+      internals:
+        'La regola usata nella simulazione cerca almeno cinque errori su un account dalla stessa sorgente, non interattivi, in cinque minuti, seguiti da un accesso riuscito da quella sorgente. Con ruolo elevato la confidenza sale a «media», mai oltre: la raccomandazione è verificare ed escalare. Una sequenza breve, interattiva e dalla stessa postazione ha la forma di un errore di digitazione e può essere chiusa. Gli eventi di altri account, indirizzi o host nella stessa finestra restano non correlati.',
+      standards: [],
+      edgeCases: [
+        'Account di servizio con credenziali scadute: molti errori ripetuti senza alcun attore ostile',
+        'Più utenti dietro lo stesso indirizzo condiviso: la sorgente non identifica una persona',
+        'Dati incompleti (timestamp o tipo di accesso mancanti): la confidenza resta bassa',
+        'Riproduzione dello stesso registro: lo stesso input deve dare la stessa valutazione'
+      ],
+      correlation:
+        'Si collega al modulo Attacchi online (spraying, stuffing, MFA), al laboratorio di correlazione SIEM e al laboratorio RBAC per ruoli e privilegio minimo.',
+      limits:
+        'Il registro non mostra lo stato dell’MFA, la reputazione della sorgente, la conferma dell’utente né l’appartenenza reale ai gruppi: senza questi elementi non si dichiara una compromissione, si verifica.'
+    },
+    checklist: {
+      before: [
+        'Definisci la baseline: orari, host e sorgenti normali dell’account',
+        'Tieni a portata la matrice dei ruoli e un canale per contattare l’utente'
+      ],
+      during: [
+        'Filtra per account, sorgente, host e tipo di accesso e annota cosa è correlato e cosa no',
+        'Controlla ruolo e privilegi dell’account e cerca ipotesi alternative'
+      ],
+      after: [
+        'Escala con evidenze, ipotesi e lacune; non con una conclusione',
+        'Registra falsi positivi per affinare soglie e regole'
+      ],
+      doNot: [
+        'Non dichiarare compromissione da soli numeri di eventi',
+        'Non dedurre privilegi dal nome dell’account',
+        'Non trattare l’assenza di prova come prova di assenza'
+      ]
+    },
+    glossary: [
+      'iam',
+      'authorization',
+      'siem',
+      'correlation',
+      'baseline',
+      'least-privilege',
+      'separation-of-duties',
+      'escalation',
+      'event-4625',
+      'event-4624',
+      'logon-type',
+      'false-positive'
+    ]
   }
 };
 
@@ -551,10 +654,12 @@ const en: Record<StudyModuleId, StudyModule> = {
       edgeCases: [
         'Shared IPs (NAT, corporate proxies) that inflate counts without an attack',
         'An outage or a misconfigured client that mimics an attack’s shape',
-        'Stuffing that succeeds on the first try when the password is reused: no burst to block'
+        'Stuffing that succeeds on the first try when the password is reused: no burst to block',
+        'Windows events 4625 with status 0xC0000064 point to names that do not exist, not to real accounts; 0xC000006A is a wrong password on an existing account',
+        'A phishing-resistant factor (passkey/WebAuthn) is not subject to spraying or stuffing: there is no password to try, so no burst forms'
       ],
       correlation:
-        'Logs should be correlated with timestamps, user agents and service status; the outcome ties to policy (Policy module) and password uniqueness (Exposure module).',
+        'Logs should be correlated with timestamps, user agents and service status; the outcome ties to policy (Policy module) and password uniqueness (Exposure module). After a suspicion, revoking active sessions limits the use of already-stolen credentials.',
       limits:
         'The log shows the distribution of failures, not their cause or identity: numbers alone do not prove an attack in progress.'
     },
@@ -567,13 +672,31 @@ const en: Record<StudyModuleId, StudyModule> = {
         'Correlate failures across accounts and services before classifying',
         'Check timestamps, user agents and service status'
       ],
-      after: ['Require or strengthen MFA where possible', 'Record false positives to tune the thresholds'],
+      after: [
+        'Require or strengthen MFA where possible, preferring phishing-resistant factors (passkey/WebAuthn)',
+        'Shorten session lifetimes and revoke active sessions after a password change or a suspicion',
+        'Record false positives to tune the thresholds'
+      ],
       doNot: [
         'Do not conclude the attacker’s identity from the cross-account signal alone',
         'Do not consider yourself protected from spraying with per-account lockout alone'
       ]
     },
-    glossary: ['password-spraying', 'credential-stuffing', 'lockout', 'rate-limiting', 'mfa']
+    glossary: [
+      'password-spraying',
+      'credential-stuffing',
+      'lockout',
+      'rate-limiting',
+      'mfa',
+      'event-4625',
+      'event-4624',
+      'logon-type',
+      'false-positive',
+      'passkey',
+      'webauthn',
+      'phishing-resistant',
+      'session-revocation'
+    ]
   },
   'time-and-cost': {
     title: 'Attack time and cost',
@@ -800,6 +923,87 @@ const en: Record<StudyModuleId, StudyModule> = {
       ]
     },
     glossary: ['lookalike', 'documentation-range', 'kdf']
+  },
+  'iam-detection': {
+    title: 'Identity, privileges and detection',
+    summary: 'Tell authentication from authorization and read sign-in events without over-concluding.',
+    base: {
+      objectives: [
+        'Tell authentication (who you are) from authorization (what you may do)',
+        'Read 4625/4624 events, logon type and an account’s role',
+        'Choose a proportionate step: close, verify and escalate, or declare only with proof'
+      ],
+      intuition:
+        'A successful sign-in says the credentials were accepted, not that the right person used them. The account’s role decides how much a misuse could matter: that is why you consult the role matrix instead of inferring it from the name. An event collection system (SIEM) shows evidence and correlates it, but events close in time are not automatically related. Before declaring a compromise you verify the user, the second factor and the group membership.',
+      guidedParams: [
+        {
+          label: 'Filters on account, source, host, logon type',
+          body: 'They narrow the log to isolate a sequence. Use them to separate related events from events that are merely close in time.'
+        },
+        {
+          label: 'Role matrix',
+          body: 'Lists each account’s role and elevated rights. The role is read here, not from the username.'
+        },
+        {
+          label: 'Decision',
+          body: 'Close, verify and escalate, or declare a compromise. The rule recommends the step proportionate to the evidence, not a truth about intent.'
+        }
+      ],
+      commonMistakes: [
+        'Concluding a compromise from one successful sign-in after failures',
+        'Inferring privileges from the account name',
+        'Correlating events only because they are close in time',
+        'Closing the case without checking the role or hearing from the user'
+      ]
+    },
+    advanced: {
+      internals:
+        'The rule used in the simulation looks for at least five failures on one account from the same source, none interactive, within five minutes, followed by a successful sign-in from that source. With an elevated role confidence rises to “medium”, never higher: the recommendation is to verify and escalate. A short, interactive sequence from the same workstation has the shape of a typing mistake and can be closed. Events from other accounts, addresses or hosts in the same window stay unrelated.',
+      standards: [],
+      edgeCases: [
+        'A service account with expired credentials: many repeated failures with no hostile actor',
+        'Several users behind one shared address: the source does not identify a person',
+        'Incomplete data (missing timestamp or logon type): confidence stays low',
+        'Replaying the same log: the same input must give the same assessment'
+      ],
+      correlation:
+        'It links to the Online attacks module (spraying, stuffing, MFA), the SIEM correlation lab and the RBAC lab for roles and least privilege.',
+      limits:
+        'The log does not show MFA state, source reputation, the user’s confirmation or the real group membership: without them you verify rather than declare a compromise.'
+    },
+    checklist: {
+      before: [
+        'Define the baseline: the account’s normal hours, hosts and sources',
+        'Keep the role matrix and a way to contact the user at hand'
+      ],
+      during: [
+        'Filter by account, source, host and logon type and note what is related and what is not',
+        'Check the account’s role and privileges and look for alternative hypotheses'
+      ],
+      after: [
+        'Escalate with evidence, hypotheses and gaps, not with a conclusion',
+        'Record false positives to tune thresholds and rules'
+      ],
+      doNot: [
+        'Do not declare a compromise from event counts alone',
+        'Do not infer privileges from the account name',
+        'Do not treat absence of proof as proof of absence'
+      ]
+    },
+    glossary: [
+      'iam',
+      'authorization',
+      'siem',
+      'correlation',
+      'baseline',
+      'least-privilege',
+      'separation-of-duties',
+      'escalation',
+      'event-4625',
+      'event-4624',
+      'logon-type',
+      'false-positive'
+    ]
   }
 };
 

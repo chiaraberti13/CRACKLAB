@@ -35,7 +35,7 @@ test('home screen has no WCAG A/AA violations', async ({ page }) => {
 test('the completed local lab result has no WCAG A/AA violations in dark mode', async ({ page }) => {
   await page.goto('/progetta/');
   await page.getByRole('combobox', { name: 'Algoritmo', exact: true }).selectOption('sha256');
-  await page.getByRole('button', { name: 'Esegui il confronto reale' }).click();
+  await page.getByRole('button', { name: 'Misura', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Esporta il report locale' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 

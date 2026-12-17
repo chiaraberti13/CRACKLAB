@@ -6,5 +6,12 @@
   "display": "standalone",
   "theme_color": "#0c0f17",
   "background_color": "#0c0f17",
-  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "icons": [
+    {
+      "src": "/favicon-unlock-keyhole.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }

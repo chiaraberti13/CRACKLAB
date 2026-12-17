@@ -4,6 +4,28 @@ import { useEffect, useState } from 'react';
 import { lessonIds, lessonIndex, lessons, type LessonId } from '../lessons/catalog';
 import { scene } from '../lessons/scene';
 import type { Language } from '../store';
+import { IamLab, IAM_LAB_SLUG, iamTitle } from './IamLab';
+import { AuthEventsLab } from './AuthEventsLab';
+import { AUTH_LAB_SLUG } from '../labs/authEvents';
+import { labUi } from '../labs/authEventsCatalog';
+import { MfaPushLab, MFA_LAB_TITLE } from './MfaPushLab';
+import { MFA_LAB_SLUG } from '../labs/mfaPush';
+import { SiemLab, SIEM_LAB_TITLE } from './SiemLab';
+import { SIEM_LAB_SLUG } from '../labs/siem';
+import { FederationLab, FED_LAB_TITLE } from './FederationLab';
+import { FED_LAB_SLUG } from '../labs/federation';
+import { AccessPortalLab, PORTAL_LAB_TITLE } from './AccessPortalLab';
+import { PORTAL_LAB_SLUG } from '../labs/accessPortal';
+import { VaultLab, VAULT_LAB_TITLE } from './VaultLab';
+import { VAULT_LAB_SLUG } from '../labs/vault';
+import { IamConsoleLab, IAM_CONSOLE_TITLE } from './IamConsoleLab';
+import { IAM_CONSOLE_SLUG } from '../labs/iamConsole';
+import { CaseReplayLab, CASE_REPLAY_TITLE } from './CaseReplayLab';
+import { CASE_REPLAY_SLUG } from '../labs/caseReplay';
+import { ConditionalAccessLab, CA_LAB_TITLE } from './ConditionalAccessLab';
+import { CA_LAB_SLUG } from '../labs/conditionalAccess';
+import { LockoutLab, LOCKOUT_LAB_TITLE } from './LockoutLab';
+import { LOCKOUT_LAB_SLUG } from '../labs/lockout';
 const controls = {
   it: ['Salt unici', 'Salt unico', 'Correlazione tra account', 'Secondo fattore richiesto'],
   en: ['Unique salts', 'Unique salt', 'Cross-account correlation', 'Second factor required']
@@ -42,12 +64,13 @@ function Exercise({ id, language }: { id: LessonId; language: Language }) {
       <fieldset disabled={revealed}>
         <legend>{it ? 'La tua previsione' : 'Your prediction'}</legend>
         {lesson.prediction.map((choice, i) => (
-          <button key={i} aria-pressed={prediction === i} onClick={() => predict(i)}>
+          <button className="ds-btn" key={i} aria-pressed={prediction === i} onClick={() => predict(i)}>
             {choice}
           </button>
         ))}
       </fieldset>
       <button
+        className="ds-btn ds-btn-primary"
         disabled={prediction === null}
         onClick={() => {
           if (revealed) {
@@ -74,7 +97,7 @@ function Exercise({ id, language }: { id: LessonId; language: Language }) {
         <div className="scene-step">
           <h3>{lesson.evidence}</h3>
           <label className="block">
-            <input type="checkbox" checked={guard} onChange={(e) => setGuard(e.target.checked)} />{' '}
+            <input className="ds-check" type="checkbox" checked={guard} onChange={(e) => setGuard(e.target.checked)} />{' '}
             {controls[language][lessonIds.indexOf(id)]}
           </label>
           <dl aria-live="polite" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -98,7 +121,7 @@ function Exercise({ id, language }: { id: LessonId; language: Language }) {
             <fieldset>
               <legend>{lesson.quiz}</legend>
               {lesson.choices.map((choice, i) => (
-                <button key={i} aria-pressed={quiz === i} onClick={() => answer(i)}>
+                <button className="ds-btn" key={i} aria-pressed={quiz === i} onClick={() => answer(i)}>
                   {choice}
                 </button>
               ))}
@@ -145,8 +168,44 @@ function Exercise({ id, language }: { id: LessonId; language: Language }) {
 export function Learn({ language }: { language: Language }) {
   const slug = location.pathname.split('/')[2];
   const id = lessonIds.find((x) => x === slug);
+  const isEventLab = slug === AUTH_LAB_SLUG;
+  const isIamLab = slug === IAM_LAB_SLUG;
+  const isMfaLab = slug === MFA_LAB_SLUG;
+  const isSiemLab = slug === SIEM_LAB_SLUG;
+  const isFedLab = slug === FED_LAB_SLUG;
+  const isPortalLab = slug === PORTAL_LAB_SLUG;
+  const isVaultLab = slug === VAULT_LAB_SLUG;
+  const isIamConsole = slug === IAM_CONSOLE_SLUG;
+  const isCaseReplay = slug === CASE_REPLAY_SLUG;
+  const isCaLab = slug === CA_LAB_SLUG;
+  const isLockoutLab = slug === LOCKOUT_LAB_SLUG;
   const copy = lessonIndex[language];
-  const title = id ? lessons[language][id].title : copy.title;
+  const eventLab = labUi[language];
+  const title = id
+    ? lessons[language][id].title
+    : isEventLab
+      ? eventLab.title
+      : isIamLab
+        ? iamTitle[language]
+        : isMfaLab
+          ? MFA_LAB_TITLE[language]
+          : isSiemLab
+            ? SIEM_LAB_TITLE[language]
+            : isFedLab
+              ? FED_LAB_TITLE[language]
+              : isPortalLab
+                ? PORTAL_LAB_TITLE[language]
+                : isVaultLab
+                  ? VAULT_LAB_TITLE[language]
+                  : isIamConsole
+                    ? IAM_CONSOLE_TITLE[language]
+                    : isCaseReplay
+                      ? CASE_REPLAY_TITLE[language]
+                      : isCaLab
+                        ? CA_LAB_TITLE[language]
+                        : isLockoutLab
+                          ? LOCKOUT_LAB_TITLE[language]
+                          : copy.title;
   useEffect(() => {
     document.title = title + ' · CrackLab';
   }, [title]);

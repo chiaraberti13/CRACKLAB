@@ -18,8 +18,8 @@ export function Tools({ language }: { language: Language }) {
             ? 'Schema concettuale di una rainbow table. I simboli rappresentano le estremità di catene già calcolate.'
             : 'Conceptual rainbow table. Symbols stand for the endpoints of precomputed chains.'}
         </p>
-        <label>
-          <input type="checkbox" checked={salt} onChange={(e) => setSalt(e.target.checked)} />{' '}
+        <label className="flex min-h-11 items-center gap-2">
+          <input className="ds-check" type="checkbox" checked={salt} onChange={(e) => setSalt(e.target.checked)} />{' '}
           {it ? 'Usa un salt diverso' : 'Use a different salt'}
         </label>
         <p aria-live="polite">
@@ -43,12 +43,14 @@ export function Tools({ language }: { language: Language }) {
             ? 'sequenze. In media una ricerca esaustiva ne prova circa metà. Usa gli esempi solo nel laboratorio.'
             : 'sequences. Exhaustive search tries about half on average. Use examples only in the lab.'}
         </p>
-        <button onClick={() => setPhrase(generateExample(language))}>
+        <button className="ds-btn" onClick={() => setPhrase(generateExample(language))}>
           {it ? 'Genera esempio' : 'Generate example'}
         </button>
         {phrase && (
           <>
-            <button onClick={() => setPhrase('')}>{it ? 'Cancella' : 'Clear'}</button>
+            <button className="ds-btn" onClick={() => setPhrase('')}>
+              {it ? 'Cancella' : 'Clear'}
+            </button>
             <output className="block break-all">{phrase}</output>
           </>
         )}
@@ -60,18 +62,28 @@ export function Tools({ language }: { language: Language }) {
         </p>
         <label className="block">
           {it ? 'Lunghezza minima' : 'Minimum length'}{' '}
-          <select value={minimum} onChange={(e) => setMinimum(Number(e.target.value))}>
+          <select className="ds-select" value={minimum} onChange={(e) => setMinimum(Number(e.target.value))}>
             {[8, 12, 15, 20].map((n) => (
               <option key={n}>{n}</option>
             ))}
           </select>
         </label>
-        <label className="block">
-          <input type="checkbox" checked={blocklist} onChange={(e) => setBlocklist(e.target.checked)} />{' '}
+        <label className="flex min-h-11 items-center gap-2">
+          <input
+            className="ds-check"
+            type="checkbox"
+            checked={blocklist}
+            onChange={(e) => setBlocklist(e.target.checked)}
+          />
           {it ? 'Blocca password comuni o compromesse' : 'Block common or compromised passwords'}
         </label>
-        <label className="block">
-          <input type="checkbox" checked={composition} onChange={(e) => setComposition(e.target.checked)} />{' '}
+        <label className="flex min-h-11 items-center gap-2">
+          <input
+            className="ds-check"
+            type="checkbox"
+            checked={composition}
+            onChange={(e) => setComposition(e.target.checked)}
+          />
           {it ? 'Simbolo obbligatorio' : 'Require a symbol'}
         </label>
         <ul aria-live="polite" className="list-disc pl-5">

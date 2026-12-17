@@ -6,6 +6,22 @@ All notable changes to CrackLab are documented in this file. The project follows
 
 ## [Unreleased]
 
+- Navigation is now organised in seven sections (Overview, Guide, Tools, Labs, Simulations, Glossary, Assessment) with canonical paths (`/guida/`, `/strumenti/`, `/laboratori/`, `/simula/`, `/glossario/`, `/verifica/`); the previous paths `/prova/`, `/capisci/`, `/progetta/` and `/studia/` keep working as tested aliases and stay pre-rendered offline. Added the Authentication Event Viewer lab (synthetic 4625/4624 events, deterministic engine, six-part feedback), a glossary page and an assessment with review. Synthetic data and local processing only.
+
+- La navigazione è ora organizzata in sette sezioni (Panoramica, Guida, Strumenti, Laboratori, Simulazioni, Glossario, Verifica) con percorsi canonici (`/guida/`, `/strumenti/`, `/laboratori/`, `/simula/`, `/glossario/`, `/verifica/`); i percorsi precedenti `/prova/`, `/capisci/`, `/progetta/` e `/studia/` continuano a funzionare come alias testati e restano pre-renderizzati offline. Aggiunti il laboratorio Visualizzatore di eventi di autenticazione (eventi 4625/4624 sintetici, motore deterministico, feedback in sei parti), una pagina Glossario e una Verifica con ripasso. Solo dati sintetici ed elaborazione locale.
+
+- Header navigation now collapses into the hamburger drawer only when it does not fit (measured before paint instead of fixed breakpoints), inline tabs are a single 36 px row, the header is 57 px high with or without the navigation, and the brand title wraps instead of being truncated.
+
+- La navigazione dell'header passa nel menu hamburger solo quando non entra (misurata prima del paint invece di soglie fisse), i tab inline sono su un'unica riga alta 36 px, l'header è alto 57 px con o senza navigazione e il titolo del brand va a capo invece di essere troncato.
+
+- Added the shared learning-lab documentation: `docs/LEARNING_MODEL.md`, `docs/SCENARIO_STANDARD.md` and `docs/COVERAGE_MATRIX.md` (AS-IS to TO-BE migration matrix with verified baseline), plus a new evolution section in `docs/ROADMAP.md`. Documentation only; no behaviour change.
+
+- Aggiunta la documentazione comune dei laboratori: `docs/LEARNING_MODEL.md`, `docs/SCENARIO_STANDARD.md` e `docs/COVERAGE_MATRIX.md` (matrice di migrazione AS-IS → TO-BE con baseline verificata), più una nuova sezione di evoluzione in `docs/ROADMAP.md`. Solo documentazione; nessun cambio di comportamento.
+
+- Selected controls now keep their solid primary fill on touch screens (hover rules no longer override `aria-pressed`/`aria-selected`/`aria-current` and run only under `@media (hover: hover)`), action buttons carry one summarising word instead of a sentence (full text kept in the accessible name where the word alone is ambiguous) and stacked blocks inside a panel never touch (20 px rhythm in the Hexsmith tool panels).
+
+- I controlli selezionati mantengono il riempimento primario pieno anche su touch (le regole hover non sovrascrivono più `aria-pressed`/`aria-selected`/`aria-current` e agiscono solo con `@media (hover: hover)`), i pulsanti d'azione riportano una sola parola riassuntiva invece di una frase (testo completo nel nome accessibile dove la sola parola è ambigua) e i blocchi impilati in un pannello non si toccano mai (ritmo di 20 px nei pannelli di Hexsmith).
+
 ### Added
 
 - Global footer on every page: a short educational / synthetic-data note, a link to the source code and the GPL-3.0 licence, and the current language. It gives the product a finished, consistent frame; the scenario safety invariant (no live links inside the simulation content) is unchanged — the footer links are app chrome.
@@ -31,6 +47,14 @@ All notable changes to CrackLab are documented in this file. The project follows
 - Bilingual expandable estimate provenance: algorithm parameters, hardware, dataset rate, sources/dates, hourly pricing and formulas, with scenario-aware regression tests.
 
 - Developer lab: MD5, SHA-256, bcrypt (cost 12) and Argon2id (m=19MiB, t=2, p=1) really run in a Web Worker on a fixed synthetic string (never the typed sample), with parameter clamping and an 8 s timeout; results are labelled measured (single run on this device) and derived (slowdown factor).
+
+### Changed
+
+- Unified every button across the ecosystem on the shared `ds-btn` family (default, primary, ghost, danger, success, link; `--sm`, `--icon`, `--block`): same 44 px height, 8 px radius, type and states in all five apps, toggles and filters use `ds-btn--sm` with `aria-pressed`, per-app button styles removed. Exceptions (tabs, radio/checkbox controls, selection cards, training mock-ups) are documented in `docs/DESIGN_SYSTEM.md`.
+
+- Unificati tutti i pulsanti dell'ecosistema sulla famiglia condivisa `ds-btn` (predefinito, primary, ghost, danger, success, link; `--sm`, `--icon`, `--block`): stessa altezza di 44 px, raggio di 8 px, tipografia e stati nelle cinque app; interruttori e filtri usano `ds-btn--sm` con `aria-pressed`; rimossi gli stili di pulsante propri di ogni app. Le eccezioni (tab, controlli radio/checkbox, card di selezione, mock didattici) sono documentate in `docs/DESIGN_SYSTEM.md`.
+
+- Re-aligned the interface to the ecosystem design system v2.0.0 (single header with right-hand hamburger drawer, shared IT|EN and sun|moon selectors, `ds-theme` storage key with migration of the previous preference); content, logic and security mechanisms unchanged.
 
 ### Fixed
 

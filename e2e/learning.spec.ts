@@ -11,7 +11,7 @@ test('the experiment index and lesson titles follow the selected language', asyn
   await expect(page.getByRole('heading', { name: 'Guided experiments' })).toBeVisible();
   await expect(page).toHaveTitle('Guided experiments · CrackLab');
   await page.getByRole('link', { name: lessons.en.salt.title }).click();
-  await expect(page).toHaveURL(/\/capisci\/salt\/$/);
+  await expect(page).toHaveURL(/\/laboratori\/salt\/$/);
   await expect(page).toHaveTitle(lessons.en.salt.title + ' · CrackLab');
   await expect(page.getByRole('link', { name: lessons.en.salt.title })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('button', { name: 'Italiano' }).click();
@@ -84,7 +84,7 @@ test('offline reload includes unvisited lesson and strength dictionaries', async
   }
   await page.goto('/capisci/mfa/');
   await expect(page.getByRole('heading', { name: lessons.it.mfa.title })).toBeVisible();
-  await page.getByRole('link', { name: 'Prova', exact: true }).click();
+  await page.getByRole('link', { name: 'Panoramica', exact: true }).click();
   await page.getByRole('button', { name: 'Debole' }).click();
   await expect(page.getByRole('rowheader', { name: 'Argon2id' })).toBeVisible();
 });
@@ -98,7 +98,7 @@ test('developer controls invalidate the report and preserve the memory bound', a
   await page.getByRole('slider').focus();
   await page.keyboard.press('End');
   await expect(page.getByText(/⌊256 \/ 64⌋ = 4/)).toBeVisible();
-  await page.getByRole('button', { name: 'Esegui il confronto reale' }).click();
+  await page.getByRole('button', { name: 'Misura', exact: true }).click();
   const report = page.getByRole('link', { name: 'Esporta il report locale' });
   await expect(report).toBeVisible();
   const data = JSON.parse(decodeURIComponent((await report.getAttribute('href'))!.split(',').slice(1).join(',')));

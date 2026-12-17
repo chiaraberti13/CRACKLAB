@@ -1,11 +1,11 @@
-import type { Language, Theme } from './store';
+import type { Language } from './store';
 
 /**
  * First-visit preference detection.
  *
  * CrackLab already honours `prefers-reduced-motion`; this module extends the same
- * respect for the user agent to the two preferences a first-time visitor has not
- * yet chosen: the interface language and the colour theme. Detection only seeds the
+ * respect for the user agent to the interface language a first-time visitor has not
+ * yet chosen. The colour theme is handled by the shared design system (src/ds/theme.ts). Detection only seeds the
  * **initial** store state — an explicit choice, once persisted, always wins (see
  * `src/store.ts`). Everything is read defensively so the logic also works in Node
  * (build scripts, unit tests) and when a browser blocks these APIs.
@@ -13,22 +13,17 @@ import type { Language, Theme } from './store';
 
 export interface DetectedPreferences {
   language: Language;
-  theme: Theme;
 }
 
-/** Product defaults when nothing can be detected: Italian-first, dark bench. */
-export const DEFAULT_PREFERENCES: DetectedPreferences = { language: 'it', theme: 'dark' };
+/** Product defaults when nothing can be detected: Italian-first. */
+export const DEFAULT_PREFERENCES: DetectedPreferences = { language: 'it' };
 
 /**
  * Pure resolver, independent of the DOM so it can be unit-tested directly.
  *
  * @param languages Ordered BCP-47 tags, most preferred first (e.g. `navigator.languages`).
- * @param prefersLightScheme Whether the OS reports a light colour scheme, or `undefined` when unknown.
  */
-export function resolveInitialPreferences(
-  languages: readonly string[],
-  prefersLightScheme: boolean | undefined
-): DetectedPreferences {
+export function resolveInitialPreferences(languages: readonly string[]): DetectedPreferences {
   let language: Language = DEFAULT_PREFERENCES.language;
   // The product ships Italian and English only. Pick the first supported match in
   // the user's priority order; anything else keeps the Italian-first default.
@@ -44,14 +39,12 @@ export function resolveInitialPreferences(
     }
   }
 
-  const theme: Theme = prefersLightScheme === true ? 'light' : DEFAULT_PREFERENCES.theme;
-  return { language, theme };
+  return { language };
 }
 
 /** Read the real user-agent preferences, guarding every access. */
 export function detectInitialPreferences(): DetectedPreferences {
   let languages: readonly string[] = [];
-  let prefersLight: boolean | undefined;
   try {
     if (typeof navigator !== 'undefined') {
       languages =
@@ -64,35 +57,11 @@ export function detectInitialPreferences(): DetectedPreferences {
   } catch {
     languages = [];
   }
-  try {
-    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-      prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    }
-  } catch {
-    prefersLight = undefined;
-  }
-  return resolveInitialPreferences(languages, prefersLight);
+  return resolveInitialPreferences(languages);
 }
 
-/**
- * Apply the active preferences to the document. Single source of truth for the
- * `<html>` `lang`/`data-theme` attributes and the address-bar `theme-color`, reused
- * by the initial paint (`main.tsx`) and every later change (`App.tsx`). The
- * `theme-color` value is read back from the computed canvas colour so it always
- * tracks the CSS design tokens instead of hard-coding a hex.
- */
-export function applyPreferences(language: Language, theme: Theme): void {
+/** Apply the active language to the document (`<html lang>`). */
+export function applyPreferences(language: Language): void {
   if (typeof document === 'undefined') return;
-  const root = document.documentElement;
-  root.lang = language;
-  root.dataset.theme = theme;
-  try {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta && typeof getComputedStyle === 'function') {
-      const canvas = getComputedStyle(document.body).backgroundColor;
-      if (canvas) meta.setAttribute('content', canvas);
-    }
-  } catch {
-    // The address-bar tint is cosmetic; a failure here must never break rendering.
-  }
+  document.documentElement.lang = language;
 }
