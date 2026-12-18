@@ -2,18 +2,30 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { exerciseIds } from '../src/assessment/ids';
 
-test.describe('seven-section navigation', () => {
-  test('the header exposes the seven sections in Italian and English', async ({ page }) => {
+test.describe('five-section navigation', () => {
+  test('the header exposes the five canonical sections in Italian and English', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: /Percorsi|Learning paths/ }).first();
-    for (const name of ['Panoramica', 'Guida', 'Strumenti', 'Laboratori', 'Simulazioni', 'Glossario', 'Verifica']) {
+    for (const name of ['Panoramica', 'Manuale', 'Laboratori', 'Verifica', 'Glossario']) {
       await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
     }
     await page.getByRole('button', { name: 'English' }).click();
-    for (const name of ['Overview', 'Guide', 'Tools', 'Labs', 'Simulations', 'Glossary', 'Assessment']) {
+    for (const name of ['Overview', 'Manual', 'Labs', 'Assessment', 'Glossary']) {
       await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
     }
+  });
+
+  test('Laboratori is a hub that gathers the three hands-on areas as cards', async ({ page }) => {
+    await page.goto('/pratica/');
+    for (const name of ['Strumenti', 'Esperimenti', 'Simulazioni']) {
+      await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
+    }
+    // Opening an area and returning via the breadcrumb lands back on the hub.
+    await page.getByRole('link', { name: 'Esperimenti', exact: true }).click();
+    await expect(page).toHaveURL(/\/laboratori\/$/);
+    await page.getByRole('link', { name: 'Torna ai Laboratori' }).click();
+    await expect(page).toHaveURL(/\/pratica\/$/);
   });
 
   test('legacy paths keep working as aliases of the new sections', async ({ page }) => {
@@ -37,6 +49,7 @@ test.describe('seven-section navigation', () => {
     await page.goto('/glossario/');
     const nav = page.getByRole('navigation', { name: /Percorsi|Learning paths/ }).first();
     await expect(nav.getByRole('link', { name: 'Glossario', exact: true })).toHaveAttribute('aria-current', 'page');
+    // A hands-on area (labs here, reached via a legacy alias) keeps the Laboratori hub current.
     await page.goto('/capisci/salt/');
     await expect(nav.getByRole('link', { name: 'Laboratori', exact: true })).toHaveAttribute('aria-current', 'page');
   });

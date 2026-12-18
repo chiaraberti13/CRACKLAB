@@ -1,24 +1,26 @@
 import { lazy, Suspense, useEffect, useId } from 'react';
 import {
+  BookOpen,
+  ChevronLeft,
   ClipboardCheck,
   FlaskConical,
-  GraduationCap,
-  LayoutDashboard,
+  LayoutGrid,
   Library,
+  MonitorPlay,
   PencilRuler,
   TestTube,
   type LucideIcon
 } from 'lucide-react';
 import { AppHeader } from './ds';
 import { SampleResult } from './components/SampleResult';
-import { SectionIcon } from './components/icons';
+import { PracticeHub } from './components/PracticeHub';
 import { useCatalog } from './i18n';
 import { SCENARIOS } from './model/types';
 import type { Scenario } from './model/types';
 import { MAX_SAMPLE_LENGTH } from './strength/limits';
 import { applyPreferences } from './preferences';
 import { useStore } from './store';
-import { hrefFor, parsePath, SECTION_PATH, type Section } from './navigation';
+import { hrefFor, parsePath, type Section } from './navigation';
 
 // Brand mark: the cracking hourglass (time and cost — the app's core metaphor),
 // white on the shared primary tile (.ds-brand-mark), with one grain of defender sand.
@@ -56,12 +58,17 @@ const BreachCheck = lazy(() =>
   import('./components/BreachCheck').then(({ BreachCheck }) => ({ default: BreachCheck }))
 );
 
+// The five canonical menu items share their icons across the ecosystem apps:
+// Panoramica → LayoutGrid, Guida → BookOpen, Pratica → FlaskConical,
+// Glossario → Library, Verifica → ClipboardCheck. The three practice areas keep
+// their own marks for the catalogue cards and breadcrumb.
 const SECTION_ICONS: Record<Section, LucideIcon> = {
-  overview: LayoutDashboard,
-  guide: GraduationCap,
+  overview: LayoutGrid,
+  guide: BookOpen,
+  practice: FlaskConical,
   tools: PencilRuler,
   labs: TestTube,
-  simulate: FlaskConical,
+  simulate: MonitorPlay,
   glossary: Library,
   assessment: ClipboardCheck
 };
@@ -85,14 +92,24 @@ export default function App() {
     // These pages set their own document title from the active lesson, scenario or module.
     if (page === 'labs' || page === 'simulate' || page === 'guide' || page === 'glossary' || page === 'assessment')
       return;
-    document.title = page === 'hibp' ? 'Pwned Passwords · CrackLab' : pageTitle;
-  }, [page, pageTitle]);
+    document.title =
+      page === 'hibp'
+        ? 'Pwned Passwords · CrackLab'
+        : page === 'practice'
+          ? `${t.navigation.practice} · CrackLab`
+          : pageTitle;
+  }, [page, pageTitle, t.navigation.practice]);
   const inputId = useId();
   const isHome = page === 'overview' || page === 'unknown';
+  // The hands-on areas gathered under Pratica: each keeps its own path and page,
+  // and each carries a breadcrumb back to the hub.
+  const PRACTICE_AREAS: Section[] = ['tools', 'labs', 'simulate'];
+  const isPracticeArea = PRACTICE_AREAS.includes(page as Section);
 
   const sectionLabels: Record<Section, string> = {
     overview: t.navigation.overview,
     guide: t.navigation.guide,
+    practice: t.navigation.practice,
     tools: t.navigation.tools,
     labs: t.navigation.labs,
     simulate: t.navigation.simulations,
@@ -100,25 +117,20 @@ export default function App() {
     assessment: t.navigation.assessment
   };
 
-  // The seven sections are clustered into four macro-areas in the header, so the navigation reads
-  // as a short set of themes (Learn · Practice · Tools · Verify) while every destination stays
-  // individually clickable. The order here is the order shown; each group lists its own sections.
-  const navGroups: { group: string; sections: Section[] }[] = [
-    { group: t.navigation.groupLearn, sections: ['overview', 'guide', 'glossary'] },
-    { group: t.navigation.groupPractice, sections: ['labs', 'simulate'] },
-    { group: t.navigation.groupTools, sections: ['tools'] },
-    { group: t.navigation.groupVerify, sections: ['assessment'] }
-  ];
+  // The header shows the five canonical sections shared across the ecosystem,
+  // in the same order and with the same icons everywhere: Panoramica · Manuale ·
+  // Laboratori · Verifica · Glossario. Laboratori is a hub for the hands-on areas,
+  // so it reads as current while the visitor is inside tools, labs or simulations.
+  const navSections: Section[] = ['overview', 'guide', 'practice', 'assessment', 'glossary'];
 
   // Plain-language guide to the paths, shown on the home screen so a first-time
-  // visitor grasps what the app does — and where to go — at a glance.
+  // visitor grasps what the app does — and where to go — at a glance. Same order
+  // as the menu (minus the home itself).
   const guide: [Section, string][] = [
     ['guide', t.howItWorks.study],
-    ['tools', t.howItWorks.design],
-    ['labs', t.howItWorks.learn],
-    ['simulate', t.howItWorks.simulate],
-    ['glossary', t.howItWorks.glossary],
-    ['assessment', t.howItWorks.assessment]
+    ['practice', t.howItWorks.practice],
+    ['assessment', t.howItWorks.assessment],
+    ['glossary', t.howItWorks.glossary]
   ];
 
   // The full product hero (big title + tagline) belongs on the home screen only.
@@ -142,18 +154,14 @@ export default function App() {
         lang={language}
         onLangChange={setLanguage}
         brand={{ mark: <BrandMark />, title: t.appName, href: '/', ariaLabel: t.appName }}
-        items={navGroups.flatMap(({ group, sections }) =>
-          sections.map((id, index) => ({
-            id,
-            icon: SECTION_ICONS[id],
-            label: sectionLabels[id],
-            href: hrefFor(id),
-            current: page === id,
-            // The cluster heading rides on the first destination of each macro-area, so the
-            // seven sections stay individually visible while reading as four grouped areas.
-            groupLabel: index === 0 ? group : undefined
-          }))
-        )}
+        items={navSections.map((id) => ({
+          id,
+          icon: SECTION_ICONS[id],
+          label: sectionLabels[id],
+          href: hrefFor(id),
+          // Pratica stays highlighted while the visitor is inside one of its areas.
+          current: page === id || (id === 'practice' && isPracticeArea)
+        }))}
         navLabel={t.navigation.label}
         collapse="md"
       />
@@ -169,29 +177,51 @@ export default function App() {
         )}
 
         {isSubPage ? (
-          <Suspense
-            fallback={
-              <p role="status" className="mt-6 text-ink-secondary">
-                {t.loadingPath}
-              </p>
-            }
-          >
-            {page === 'hibp' ? (
-              <BreachCheck language={language} />
-            ) : page === 'labs' ? (
-              <Learn language={language} />
-            ) : page === 'simulate' ? (
-              <Simulate language={language} />
-            ) : page === 'guide' ? (
-              <Study language={language} />
-            ) : page === 'glossary' ? (
-              <GlossaryPage language={language} />
-            ) : page === 'assessment' ? (
-              <Assessment language={language} />
-            ) : (
-              <Design language={language} />
+          <>
+            {isPracticeArea && (
+              <nav
+                aria-label={t.practice.crumb}
+                className="mt-4 flex flex-wrap items-center gap-1 text-sm"
+              >
+                <a
+                  href={hrefFor('practice')}
+                  className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-ink-secondary no-underline hover:text-accent"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  {t.practice.back}
+                </a>
+                <span aria-hidden="true" className="text-ink-muted">
+                  /
+                </span>
+                <span className="px-1 text-ink-primary">{sectionLabels[page as Section]}</span>
+              </nav>
             )}
-          </Suspense>
+            <Suspense
+              fallback={
+                <p role="status" className="mt-6 text-ink-secondary">
+                  {t.loadingPath}
+                </p>
+              }
+            >
+              {page === 'hibp' ? (
+                <BreachCheck language={language} />
+              ) : page === 'practice' ? (
+                <PracticeHub language={language} />
+              ) : page === 'labs' ? (
+                <Learn language={language} />
+              ) : page === 'simulate' ? (
+                <Simulate language={language} />
+              ) : page === 'guide' ? (
+                <Study language={language} />
+              ) : page === 'glossary' ? (
+                <GlossaryPage language={language} />
+              ) : page === 'assessment' ? (
+                <Assessment language={language} />
+              ) : (
+                <Design language={language} />
+              )}
+            </Suspense>
+          </>
         ) : (
           <>
             <section aria-labelledby="how-it-works" className="mt-6">
@@ -199,21 +229,24 @@ export default function App() {
                 {t.howItWorks.title}
               </h2>
               <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {guide.map(([id, body]) => (
-                  <li key={id}>
-                    <a
-                      href={hrefFor(id)}
-                      aria-current={page === id ? 'page' : undefined}
-                      className="flex h-full flex-col rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent aria-[current=page]:border-accent"
-                    >
-                      <span className="flex items-center gap-2.5 font-semibold text-ink-primary">
-                        <SectionIcon section={SECTION_PATH[id]} className="h-5 w-5 shrink-0 text-accent" />
-                        {sectionLabels[id]}
-                      </span>
-                      <span className="mt-1 text-sm text-ink-secondary">{body}</span>
-                    </a>
-                  </li>
-                ))}
+                {guide.map(([id, body]) => {
+                  const Icon = SECTION_ICONS[id];
+                  return (
+                    <li key={id}>
+                      <a
+                        href={hrefFor(id)}
+                        aria-current={page === id ? 'page' : undefined}
+                        className="flex h-full flex-col rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent aria-[current=page]:border-accent"
+                      >
+                        <span className="flex items-center gap-2.5 font-semibold text-ink-primary">
+                          <Icon className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                          {sectionLabels[id]}
+                        </span>
+                        <span className="mt-1 text-sm text-ink-secondary">{body}</span>
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
 

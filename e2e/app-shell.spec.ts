@@ -66,7 +66,8 @@ test('the home guides a first-time visitor to a path and an example', async ({ p
   // The plain-language "How it works" guide frames the three paths up front.
   const guide = page.getByRole('region', { name: /come funziona|how it works/i });
   await expect(guide).toBeVisible();
-  await expect(guide.getByRole('link')).toHaveCount(6);
+  // The home guide now points to the canonical destinations (Pratica gathers the hands-on areas).
+  await expect(guide.getByRole('link')).toHaveCount(4);
   // Before any sample, an empty-state hint tells the visitor what to do.
   const hint = page.getByText(/scegli un esempio qui sopra|pick an example above/i);
   await expect(hint).toBeVisible();
@@ -81,6 +82,10 @@ test('the language toggle switches the interface', async ({ page }) => {
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.getByText(/it does(n.t| not) predict/i)).toBeVisible();
   await expect(page).toHaveTitle('CrackLab — credential attack simulator');
+  // Tools now lives inside the Labs hub: reach it via the menu, then its card.
+  const nav = page.getByRole('navigation', { name: /Percorsi|Learning paths/ }).first();
+  await nav.getByRole('link', { name: 'Labs', exact: true }).click();
+  await expect(page).toHaveURL(/\/pratica\/$/);
   await page.getByRole('link', { name: 'Tools', exact: true }).click();
   await expect(page).toHaveTitle('Developer lab · CrackLab');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tools');
@@ -117,7 +122,7 @@ test('benchmark details follow the scenario and work on a narrow viewport', asyn
 });
 
 test('the developer lab really runs the KDFs locally on a synthetic input', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/pratica/');
   await page.getByRole('link', { name: 'Strumenti', exact: true }).click();
   await page.getByRole('button', { name: /^(misura|measure)$/i }).click();
   await expect(page.getByText(/il kdf più lento costa|slowest kdf costs/i)).toBeVisible({ timeout: 30_000 });

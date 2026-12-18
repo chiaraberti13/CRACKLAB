@@ -1,16 +1,20 @@
 /**
- * Seven-section navigation (see docs/LEARNING_MODEL.md). CrackLab is a multi-page
+ * Section navigation (see docs/LEARNING_MODEL.md). CrackLab is a multi-page
  * static site: every section is a real path with its own pre-rendered document, so
  * deep links, reload and Back/Forward work without a router or any network request.
- * The previous paths keep working as aliases (`ROUTE_ALIASES`) and are covered by tests.
+ * The header shows the five canonical sections shared across the ecosystem
+ * (Panoramica · Guida · Pratica · Glossario · Verifica); `practice` is a hub that
+ * gathers the hands-on areas (tools, labs, simulate), each still a real path of its
+ * own. The previous paths keep working as aliases (`ROUTE_ALIASES`) and are tested.
  */
-export const SECTIONS = ['overview', 'guide', 'tools', 'labs', 'simulate', 'glossary', 'assessment'] as const;
+export const SECTIONS = ['overview', 'guide', 'practice', 'tools', 'labs', 'simulate', 'glossary', 'assessment'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 /** Canonical path segment of each section ('' = home). */
 export const SECTION_PATH: Record<Section, string> = {
   overview: '',
   guide: 'guida',
+  practice: 'pratica',
   tools: 'strumenti',
   labs: 'laboratori',
   simulate: 'simula',

@@ -11,6 +11,7 @@ const root = new URL('../dist/', import.meta.url);
 const shell = await readFile(new URL('index.html', root), 'utf8');
 const routes = [
   ['guida', 'Guida', 'Teoria a due livelli collegata alle simulazioni, con checklist.'],
+  ['pratica', 'Laboratori', 'Il punto di partenza per esercitarsi: strumenti, esperimenti e simulazioni in un unico catalogo.'],
   ['strumenti', 'Strumenti', 'Misura il costo delle verifiche sul tuo dispositivo e progetta una policy.'],
   ['laboratori', 'Laboratori', 'Esperimenti guidati e visualizzatore di eventi di autenticazione sintetici.'],
   ['simula', 'Simulazioni pratiche', 'Prova casi realistici su dati sintetici e impara cosa non puoi concludere.'],

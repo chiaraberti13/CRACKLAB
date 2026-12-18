@@ -23,6 +23,7 @@ export interface Catalog {
     study: string;
     glossary: string;
     assessment: string;
+    practice: string;
   };
   emptyHint: string;
   provenanceLegend: string;
@@ -30,6 +31,7 @@ export interface Catalog {
     label: string;
     overview: string;
     guide: string;
+    practice: string;
     tools: string;
     labs: string;
     simulations: string;
@@ -45,6 +47,15 @@ export interface Catalog {
     groupPractice: string;
     groupTools: string;
     groupVerify: string;
+  };
+  practice: {
+    lead: string;
+    back: string;
+    crumb: string;
+    open: string;
+    toolsDesc: string;
+    labsDesc: string;
+    simulateDesc: string;
   };
   footer: {
     summary: string;
@@ -109,7 +120,9 @@ const it: Catalog = {
     study: 'Guida allo studio a due livelli, Base e Avanzato, con checklist, collegata alle simulazioni.',
     glossary: 'Termini di identità e autenticazione, con definizioni esatte e il modulo della guida in cui compaiono.',
     assessment:
-      'Esercizi basati su scenari: ogni opzione ha una spiegazione e gli errori finiscono in una lista di ripasso.'
+      'Esercizi basati su scenari: ogni opzione ha una spiegazione e gli errori finiscono in una lista di ripasso.',
+    practice:
+      'Un unico punto di partenza per esercitarsi: strumenti, laboratori e simulazioni raccolti in un catalogo.'
   },
   emptyHint: 'Scegli un esempio qui sopra per vedere il confronto tra i quattro algoritmi.',
   provenanceLegend:
@@ -117,9 +130,10 @@ const it: Catalog = {
   navigation: {
     label: 'Percorsi',
     overview: 'Panoramica',
-    guide: 'Guida',
+    guide: 'Manuale',
+    practice: 'Laboratori',
     tools: 'Strumenti',
-    labs: 'Laboratori',
+    labs: 'Esperimenti',
     simulations: 'Simulazioni',
     glossary: 'Glossario',
     assessment: 'Verifica',
@@ -133,6 +147,15 @@ const it: Catalog = {
     groupPractice: 'Pratica',
     groupTools: 'Strumenti',
     groupVerify: 'Verifica'
+  },
+  practice: {
+    lead: 'Scegli come esercitarti: misura il costo degli algoritmi con gli strumenti, osserva i meccanismi negli esperimenti o affronta un caso realistico nelle simulazioni. Ogni area si apre a tutta pagina e da lì torni qui con un clic.',
+    back: 'Torna ai Laboratori',
+    crumb: 'Laboratori',
+    open: 'Apri',
+    toolsDesc: 'Misura sul tuo dispositivo quanto gli algoritmi moderni rallentano ogni tentativo e progetta una policy.',
+    labsDesc: 'Esperimenti guidati e visualizzatori di eventi sintetici: previsione, quiz e confronto con il motore.',
+    simulateDesc: 'Casi realistici su dati sintetici: provi i controlli, prendi una decisione e impari cosa non puoi concludere.'
   },
   footer: {
     summary: 'Strumento didattico a scopo educativo. Tutti i dati sono sintetici: nessun attacco reale, nessuna rete.',
@@ -236,7 +259,8 @@ const en: Catalog = {
     simulate: 'Realistic cases on synthetic data: you try the controls and learn what you cannot conclude.',
     study: 'A two-level study guide, Basic and Advanced, with checklists, linked to the simulations.',
     glossary: 'Identity and authentication terms with exact definitions and the guide module where each appears.',
-    assessment: 'Scenario-based exercises: every option is explained and mistakes feed a review list.'
+    assessment: 'Scenario-based exercises: every option is explained and mistakes feed a review list.',
+    practice: 'A single starting point to practise: tools, labs and simulations gathered in one catalogue.'
   },
   emptyHint: 'Pick an example above to see the four-algorithm comparison.',
   provenanceLegend:
@@ -244,9 +268,10 @@ const en: Catalog = {
   navigation: {
     label: 'Learning paths',
     overview: 'Overview',
-    guide: 'Guide',
+    guide: 'Manual',
+    practice: 'Labs',
     tools: 'Tools',
-    labs: 'Labs',
+    labs: 'Experiments',
     simulations: 'Simulations',
     glossary: 'Glossary',
     assessment: 'Assessment',
@@ -260,6 +285,15 @@ const en: Catalog = {
     groupPractice: 'Practice',
     groupTools: 'Tools',
     groupVerify: 'Verify'
+  },
+  practice: {
+    lead: 'Choose how to practise: measure the cost of algorithms with the tools, watch the mechanisms in the experiments, or work a realistic case in the simulations. Each area opens full-screen, and one click brings you back here.',
+    back: 'Back to Labs',
+    crumb: 'Labs',
+    open: 'Open',
+    toolsDesc: 'Measure on your own device how much modern algorithms slow down every attempt, and design a policy.',
+    labsDesc: 'Guided experiments and synthetic event viewers: predict, take a quiz and compare with the engine.',
+    simulateDesc: 'Realistic cases on synthetic data: try the controls, make a decision and learn what you cannot conclude.'
   },
   footer: {
     summary: 'An educational tool. All data is synthetic: no real attacks, no network.',

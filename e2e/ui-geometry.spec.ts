@@ -38,7 +38,7 @@ for (const width of [320, 768, 1280]) {
 test('every page exposes exactly one h1 that names the section', async ({ page }) => {
   for (const [route, name] of [
     ['/', 'CrackLab'],
-    ['/laboratori/', /laboratori|labs/i],
+    ['/laboratori/', /esperimenti|experiments/i],
     ['/simula/', /simulazioni|simulations/i],
     ['/glossario/', /glossario|glossary/i]
   ] as const) {

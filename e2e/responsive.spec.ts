@@ -51,8 +51,9 @@ test('the hamburger menu reveals navigation in a drawer on a phone', async ({ pa
   await expect(drawer).toBeHidden();
   await expect(menuButton).toBeFocused();
   await menuButton.press('Enter');
+  // "Laboratori" is the hub that gathers the hands-on areas; it opens the hub page.
   await drawer.getByRole('link', { name: /laboratori|labs/i }).click();
-  await expect(page).toHaveURL(/\/laboratori\//);
+  await expect(page).toHaveURL(/\/pratica\//);
 });
 
 test('no WCAG A/AA violations at phone width', async ({ page }) => {
