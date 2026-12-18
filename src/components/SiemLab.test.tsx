@@ -24,6 +24,22 @@ describe('SiemLab', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 
+  it('filters evidence and inspects events without revealing the decision', () => {
+    const ui = siemLabUi.en;
+    render(createElement(SiemLab, { language: 'en' }));
+    fireEvent.change(screen.getByLabelText('Filter source'), { target: { value: '192.0.2.10' } });
+    expect(screen.getByText('2 / 17 visible events')).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Next event' }));
+    expect(screen.getByRole('region', { name: 'Event detail' })).toBeDefined();
+    expect(screen.getByText('2 / 17 visible events · event 1')).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Next event' }));
+    expect(screen.getByText('2 / 17 visible events · event 2')).toBeDefined();
+    expect((screen.getByRole('button', { name: ui.reveal }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+    expect(screen.getByText('17 / 17 visible events')).toBeDefined();
+    expect(screen.queryByRole('region', { name: 'Event detail' })).toBeNull();
+  });
+
   it('reveals the spraying signal only after comparing, and keeps the six-part feedback', () => {
     const ui = siemLabUi.en;
     render(createElement(SiemLab, { language: 'en' }));

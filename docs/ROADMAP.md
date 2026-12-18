@@ -273,8 +273,8 @@ Stime relative: S = intervento circoscritto, M = più componenti, L = più fluss
 | OSI-CL-02 | PARTIAL | P0 | DS-01 | S/M | Confrontare kit vendorizzato con canonico COMPTIA, riconciliare il diff e sincronizzare preservando i comportamenti concordati. Verificare `ds:check`, `ds:contrast`, header responsive, drawer, tastiera, hover/touch e stati selezionati; niente riscrittura locale del manifesto. Evidenza: manifesto identico all'OSI ma blob Shell/components divergenti. Coordinare DS-12 senza bloccare il resto. |
 | OSI-CL-03 | PARTIAL | P1 | OSI-CL-01, OSI-CL-02 | M | Layout per tipo di vista: prosa 62–72ch, workspace desktop 1200–1440 px, stack mobile. Titolo H1 visibile e unico, breadcrumb coerente, una CTA, ritorno immediato, spaziatura dei gruppi interattivi e target 44 px (salve eccezioni kit), nessun contenuto nascosto. DS-13 converge qui. Estendere `ui-geometry.spec.ts`, test orientamento, zoom, focus, tastiera, IT/EN e due temi. Evidenza: `App.tsx` usa solo max-w-3xl, h1 sr-only; markup filtri/radio da verificare. |
 | OSI-CL-04 | PARTIAL | P1 | OSI-CL-03 | L | Pilota MFA e successiva applicazione a portale/SSO/accesso condizionale/vault: flusso causale originale, stati dal modello esistente, confronto prima/dopo controllo, dettaglio e feedback senza anticipare risposta. Nessun marchio, rete o dato reale. Avvio/step/pausa/ripresa/reset ove pertinente, reduced motion equivalente. Test deterministici per sequenze, varianti, reset, keyboard e axe; confronto con EV-17 senza perdere funzionalità. |
-| OSI-CL-05 | TODO | P1 | OSI-CL-03 | M/L | Timeline e inspector sincronizzati con SIEM/AuthEvents/Case Replay; revisione evidenze, ipotesi e report difensivo. Nessuna inferenza automatica di compromissione; distinguere fatto, ipotesi ed evidenza mancante. Test di replay step-by-step, cambio filtro/sorgente/reveal/reset, report sintetico, mobile/dark/light e reduced motion. |
-| OSI-CL-06 | TODO | P1 | OSI-CL-01, OSI-CL-03 | M | Manuale progressivo con diagrammi descritti, collegamenti bidirezionali a strumenti/esperimenti, percorso base/avanzato; verifica una decisione alla volta con indice e feedback argomentato, recupero mirato sugli errori. Mantenere cataloghi/ID e progressi; nessun contenuto o termine IT/EN orfano. Test di parità, correttezza dei distrattori, navigazione e ritorno. Validazione formativa distinta dal run automatico. |
+| OSI-CL-05 | PARTIAL | P1 | OSI-CL-03 | M/L | Timeline e inspector sincronizzati con SIEM/AuthEvents/Case Replay; revisione evidenze, ipotesi e report difensivo. Nessuna inferenza automatica di compromissione; distinguere fatto, ipotesi ed evidenza mancante. Test di replay step-by-step, cambio filtro/sorgente/reveal/reset, report sintetico, mobile/dark/light e reduced motion. |
+| OSI-CL-06 | PARTIAL | P1 | OSI-CL-01, OSI-CL-03 | M | Manuale progressivo con diagrammi descritti, collegamenti bidirezionali a strumenti/esperimenti, percorso base/avanzato; verifica una decisione alla volta con indice e feedback argomentato, recupero mirato sugli errori. Mantenere cataloghi/ID e progressi; nessun contenuto o termine IT/EN orfano. Test di parità, correttezza dei distrattori, navigazione e ritorno. Validazione formativa distinta dal run automatico. |
 | OSI-CL-07 | TODO | P1 | OSI-CL-03 | M | Rendere distinguibili modello stimato, ipotesi del dataset e misurazione locale: confronti visivi accessibili (scala/unità/legenda), clessidra simbolica, esito testuale/errore/ritenta; niente false precisioni. Non richiedere password/token reali e non aumentare budget. Test di modello, worker, race/timeout, assunzioni, reduced motion e rete/privacy; misure CPU throttled confrontate alla baseline. |
 | OSI-CL-08 | TODO | P1 | OSI-CL-01…07 | L | Consolidamento dei flussi: loading/errore/empty/ritenta, offline e assenza credenziali/telemetria/nuova rete; DS-03/04/05 e DS-02 verificati o blocco reale documentato. Matrice 320/360/390/768/1024/1440/1920, landscape, zoom 200/400%, testo 200%, IT/EN, Light/Dark, reduced motion; Chromium/Firefox/WebKit, iOS/Android, screen reader, axe, screenshot comparabili e budget performance. `npm run ds:check`, contrast, typecheck, lint, test:coverage, build, e2e, verify:performance e smoke pubblico da accesso consentito. Pubblicare evidenze reali con SHA e distinguere release candidate da production-ready. |
 
@@ -306,3 +306,20 @@ Chromium locale (Sparticuz): 9/9 test mirati superati sul codice finale (catalog
 axe SIEM Light/Dark × 320/1280). Una precedente prova concorrente con un'altra build ha riportato un timeout sulla rotta
 SIEM Light 1280; non riprodotto nella prova isolata, esito positivo. La suite completa e i test su Firefox/WebKit, reali
 dispositivi e screen reader non sono stati completati in questa tranche. Non dichiarare finale la roadmap.
+
+### Tranche 2 — evidenze SIEM e continuità manuale/pratica (18 dicembre 2026)
+
+- OSI-CL-05: timeline SIEM navigabile con selezione riga, precedente/successivo, filtri per sorgente/esito,
+  dettaglio evento con timestamp UTC e codice risultato, ripristino filtri indipendente dalla decisione. La
+  correlazione rimane calcolata dall'intero dataset sintetico; nessun verdetto è anticipato e il dettaglio
+  spiega che un singolo fatto non prova compromissione. Resta integrazione degli inspector AuthEvents/Case Replay.
+- OSI-CL-06: collegamenti contestuali «Metti in pratica il concetto» per tutti i sette capitoli del manuale a
+  esperimenti, strumenti e laboratori specialistici. Conservati contenuti base/avanzato, glossario e simulazioni
+  correlate. Rimangono diagrammi concettuali, verifica focalizzata e validazione formativa.
+- OSI-CL-07/08: da affrontare. Nessuna dichiarazione di completamento globale.
+
+**Verifica reale:** typecheck, 252/252 unit test (38 file), build/prerender e performance PASS (90.585 byte
+gzip iniziali, Learn 69.229/90.000, Study 41.078/90.000). Lint 0 errori, 10 warning Fast Refresh preesistenti.
+Chromium: 18/19 test mirati al primo run (journey manuale-SIEM IT/EN con reduced motion, filtro/step/reset,
+axe SIEM a 320/1280 Light/Dark, suite Study); un selettore del test precedente era ambiguo fra Azzera e Azzera filtri.
+Corretto il test con nome esatto, rerun 1/1 PASS, quindi tutti i 19 casi verificati. Non eseguita la matrice finale.

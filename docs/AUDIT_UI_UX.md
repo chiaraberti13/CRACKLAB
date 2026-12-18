@@ -164,3 +164,8 @@ ripristinando i due file divergenti senza rigenerare il manifesto. Il workspace 
 un percorso di ritorno agli indici e gruppi di controllo separati. La simulazione MFA ha replay temporale controllabile,
 selezione evento e confronto nel layout a due colonne. Vedi [ROADMAP.md](ROADMAP.md) per test effettivi e residui:
 la ripresa delle altre famiglie didattiche e la matrice di validazione completa restano aperte.
+
+Il follow-up ha aggiunto una timeline SIEM ispezionabile con filtri, dettagli del fatto osservato e navigazione
+manuale senza anticipare il verdetto. I capitoli del manuale hanno collegamenti diretti agli esercizi pertinenti;
+i percorsi sono verificati in Chromium IT/EN. La prosecuzione su altri workspace, diagrammi e valutazione
+formativa è registrata come PARTIAL nella roadmap.

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { InfoNote } from './InfoNote';
+import { labs } from '../labs/catalog';
+import { lessons, type LessonId } from '../lessons/catalog';
 import {
   moduleScenario,
   studyModuleIds,
@@ -150,6 +152,86 @@ function RelatedSimulation({ id, language, ui }: { id: StudyModuleId; language: 
   );
 }
 
+const practiceLinks: Record<
+  StudyModuleId,
+  { labs?: readonly (typeof labs)[number]['slug'][]; lessons?: readonly LessonId[]; tools?: true }
+> = {
+  'storage-and-salt': { lessons: ['same-password', 'salt'] },
+  'online-attacks': {
+    labs: ['portale-accessi', 'richieste-mfa', 'blocco-account', 'eventi-autenticazione'],
+    lessons: ['lockout', 'mfa']
+  },
+  'time-and-cost': { tools: true, lessons: ['salt'] },
+  'breach-exposure': { labs: ['vault-password'] },
+  'password-policy': { tools: true, labs: ['blocco-account', 'vault-password'] },
+  'incident-artifacts': { labs: ['eventi-autenticazione', 'correlazione-siem', 'taccuino-caso'] },
+  'iam-detection': {
+    labs: ['privilegi-iam', 'console-iam', 'accesso-condizionale', 'accesso-federato', 'taccuino-caso']
+  }
+};
+
+function RelatedPractice({ id, language }: { id: StudyModuleId; language: Language }) {
+  const it = language === 'it';
+  const picks = practiceLinks[id];
+  const related = labs.filter((lab) => picks.labs?.includes(lab.slug));
+  return (
+    <section className="panel" aria-labelledby="related-practice">
+      <h3 id="related-practice" className="mt-0!">
+        {it ? 'Metti in pratica il concetto' : 'Put the concept into practice'}
+      </h3>
+      <p className="text-sm text-ink-secondary">
+        {it
+          ? 'Scegli un’attività collegata agli obiettivi di questo capitolo.'
+          : 'Choose an activity connected to the goals of this chapter.'}
+      </p>
+      <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {related.map((lab) => (
+          <li key={lab.slug}>
+            <a
+              className="flex h-full flex-col gap-2 rounded-card border border-stroke p-3 no-underline hover:border-accent"
+              href={'/laboratori/' + lab.slug + '/'}
+            >
+              <span className="font-semibold text-ink-primary">{lab[language].title}</span>
+              <span className="text-sm text-ink-secondary">{lab[language].objective}</span>
+              <span className="mt-auto text-sm font-medium text-accent">{it ? 'Apri →' : 'Open →'}</span>
+            </a>
+          </li>
+        ))}
+        {(picks.lessons ?? []).map((lesson) => (
+          <li key={lesson}>
+            <a
+              className="flex h-full flex-col gap-2 rounded-card border border-stroke p-3 no-underline hover:border-accent"
+              href={'/laboratori/' + lesson + '/'}
+            >
+              <span className="font-semibold text-ink-primary">{lessons[language][lesson].title}</span>
+              <span className="mt-auto text-sm font-medium text-accent">
+                {it ? 'Apri esperimento →' : 'Open experiment →'}
+              </span>
+            </a>
+          </li>
+        ))}
+        {picks.tools && (
+          <li>
+            <a
+              className="flex h-full flex-col gap-2 rounded-card border border-stroke p-3 no-underline hover:border-accent"
+              href="/strumenti/"
+            >
+              <span className="font-semibold text-ink-primary">
+                {it ? 'Strumenti e misure locali' : 'Tools and local measurements'}
+              </span>
+              <span className="text-sm text-ink-secondary">
+                {it
+                  ? 'Confronta ipotesi e misurazioni effettuate sul dispositivo.'
+                  : 'Compare assumptions and measurements made on the device.'}
+              </span>
+            </a>
+          </li>
+        )}
+      </ul>
+    </section>
+  );
+}
+
 function ModuleView({ id, language }: { id: StudyModuleId; language: Language }) {
   const ui = studyUi[language];
   const m = studyModules[language][id];
@@ -185,6 +267,7 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
 
       <Checklist module={m} ui={ui} />
       <Glossary ids={m.glossary} language={language} ui={ui} />
+      <RelatedPractice id={id} language={language} />
       <RelatedSimulation id={id} language={language} ui={ui} />
     </>
   );

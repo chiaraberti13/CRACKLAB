@@ -19,6 +19,18 @@ export function SiemLab({ language }: { language: Language }) {
   const c = ui.console;
   const [picked, setPicked] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const [sourceFilter, setSourceFilter] = useState('all');
+  const [outcomeFilter, setOutcomeFilter] = useState<'all' | 'success' | 'failed'>('all');
+  const [eventIndex, setEventIndex] = useState<number | null>(null);
+  const it = language === 'it';
+  const visibleEvents = SIEM_EVENTS.map((event, index) => ({ event, index })).filter(
+    ({ event }) =>
+      (sourceFilter === 'all' || event.source === sourceFilter) &&
+      (outcomeFilter === 'all' || event.outcome === outcomeFilter)
+  );
+  const selectedEvent = eventIndex === null ? null : SIEM_EVENTS[eventIndex]!;
+  const visiblePosition = visibleEvents.findIndex(({ index }) => index === eventIndex);
+
   const analysis = useMemo(() => analyzeSiem(SIEM_EVENTS), []);
   const parts = useMemo(() => siemFeedback(language, analysis), [language, analysis]);
   const correct = analysis.sprayingSource;
@@ -26,6 +38,9 @@ export function SiemLab({ language }: { language: Language }) {
   function reset() {
     setPicked(null);
     setRevealed(false);
+    setSourceFilter('all');
+    setOutcomeFilter('all');
+    setEventIndex(null);
   }
 
   const tiles: [string, string][] = [
@@ -42,6 +57,119 @@ export function SiemLab({ language }: { language: Language }) {
       </div>
       <h2 className="mt-4">{ui.title}</h2>
       <p>{ui.briefing}</p>
+
+      <section
+        className="mt-4 rounded-card border border-stroke p-4"
+        aria-label={it ? 'Esplora la timeline' : 'Explore timeline'}
+      >
+        <h3 className="mt-0!">{it ? 'Esplora la timeline' : 'Explore timeline'}</h3>
+        <p className="mt-1 text-sm text-ink-secondary">
+          {it
+            ? 'Filtra il registro per osservare i dati, non per anticipare la classificazione. La correlazione finale usa l’intero dataset.'
+            : 'Filter the log to inspect the data, not to predict the classification. Final correlation uses the full dataset.'}
+        </p>
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label className="flex flex-col gap-1">
+            <span>{it ? 'Filtra sorgente' : 'Filter source'}</span>
+            <select
+              className="ds-select w-full"
+              value={sourceFilter}
+              onChange={(event) => {
+                setSourceFilter(event.target.value);
+                setEventIndex(null);
+              }}
+            >
+              <option value="all">{it ? 'Tutte' : 'All'}</option>
+              {analysis.perSource.map((item) => (
+                <option key={item.source} value={item.source}>
+                  {item.source}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1">
+            <span>{it ? 'Filtra esito' : 'Filter outcome'}</span>
+            <select
+              className="ds-select w-full"
+              value={outcomeFilter}
+              onChange={(event) => {
+                setOutcomeFilter(event.target.value as typeof outcomeFilter);
+                setEventIndex(null);
+              }}
+            >
+              <option value="all">{it ? 'Tutti' : 'All'}</option>
+              <option value="failed">{c.outcome.failed}</option>
+              <option value="success">{c.outcome.success}</option>
+            </select>
+          </label>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="ds-btn"
+            disabled={visiblePosition <= 0}
+            onClick={() => setEventIndex(visibleEvents[visiblePosition - 1]!.index)}
+          >
+            {it ? 'Evento precedente' : 'Previous event'}
+          </button>
+          <button
+            type="button"
+            className="ds-btn"
+            disabled={visiblePosition >= visibleEvents.length - 1}
+            onClick={() => setEventIndex(visibleEvents[visiblePosition + 1]!.index)}
+          >
+            {it ? 'Evento successivo' : 'Next event'}
+          </button>
+          <button
+            type="button"
+            className="ds-btn ds-btn-ghost"
+            onClick={() => {
+              setSourceFilter('all');
+              setOutcomeFilter('all');
+              setEventIndex(null);
+            }}
+          >
+            {it ? 'Azzera filtri' : 'Reset filters'}
+          </button>
+        </div>
+        <p className="mt-2 text-sm text-ink-secondary" aria-live="polite">
+          {visibleEvents.length} / {SIEM_EVENTS.length} {it ? 'eventi visibili' : 'visible events'}
+          {eventIndex !== null && ` · ${it ? 'evento' : 'event'} ${visiblePosition + 1}`}
+        </p>
+        {selectedEvent && (
+          <section
+            className="cl-evidence-active mt-3 rounded-card border border-stroke bg-surface-subtle p-3"
+            aria-label={it ? 'Dettaglio evento' : 'Event detail'}
+          >
+            <h4 className="font-semibold">{it ? 'Dettaglio evento' : 'Event detail'}</h4>
+            <dl className="mt-2 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+              <div>
+                <dt>{c.columns.time} (UTC)</dt>
+                <dd className="font-mono">{clock(selectedEvent.t)}</dd>
+              </div>
+              <div>
+                <dt>{c.columns.source}</dt>
+                <dd className="font-mono">{selectedEvent.source}</dd>
+              </div>
+              <div className="min-w-0">
+                <dt>{c.columns.user}</dt>
+                <dd className="break-all font-mono">{selectedEvent.user}</dd>
+              </div>
+              <div>
+                <dt>{c.columns.outcome}</dt>
+                <dd>
+                  {c.outcome[selectedEvent.outcome]} · {selectedEvent.outcome === 'failed' ? '50126' : '0'}
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-2 text-sm text-ink-secondary">
+              {it
+                ? 'È un singolo fatto osservato: da solo non prova una compromissione.'
+                : 'This is one observed fact: it does not prove a compromise on its own.'}
+            </p>
+          </section>
+        )}
+      </section>
 
       {/* SIEM console — always-dark code surface, window chrome in both themes. */}
       <div className="mt-4 overflow-hidden rounded-card border border-stroke-strong bg-code-bg text-code-ink shadow-lg">
@@ -107,9 +235,22 @@ export function SiemLab({ language }: { language: Language }) {
                 </tr>
               </thead>
               <tbody>
-                {SIEM_EVENTS.map((e, index) => (
-                  <tr key={index} className="border-b border-code-muted/15">
-                    <td className="py-1 pr-3 text-code-muted">{clock(e.t)}</td>
+                {visibleEvents.map(({ event: e, index }) => (
+                  <tr
+                    key={index}
+                    className={`border-b border-code-muted/15 ${eventIndex === index ? 'bg-code-muted/20' : ''}`}
+                  >
+                    <td className="py-1 pr-3 text-code-muted">
+                      <button
+                        type="button"
+                        className="ds-btn ds-btn--sm font-mono"
+                        aria-pressed={eventIndex === index}
+                        aria-label={`${it ? 'Ispeziona evento' : 'Inspect event'} ${clock(e.t)}`}
+                        onClick={() => setEventIndex(index)}
+                      >
+                        {clock(e.t)}
+                      </button>
+                    </td>
                     <td className="py-1 pr-3">{e.source}</td>
                     <td className="py-1 pr-3">{e.user}</td>
                     <td className="py-1 pr-3 text-code-muted">{e.outcome === 'failed' ? '50126' : '0'}</td>
@@ -123,6 +264,9 @@ export function SiemLab({ language }: { language: Language }) {
               </tbody>
             </table>
           </div>
+          {visibleEvents.length === 0 && (
+            <p className="mt-2 text-sm text-code-ink">{it ? 'Nessun evento corrispondente.' : 'No matching events.'}</p>
+          )}
           <p className="mt-2 text-[0.7rem] text-code-muted">{c.resultCodeNote}</p>
         </div>
       </div>

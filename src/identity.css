@@ -144,3 +144,9 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cl-evidence-active {
+    animation: cl-notification 200ms ease-out both;
+  }
+}

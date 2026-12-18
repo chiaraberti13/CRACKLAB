@@ -42,7 +42,7 @@ test.describe('SIEM correlation lab', () => {
     await page.getByRole('button', { name: SPRAYING_SOURCE }).click();
     await compare.click();
     await expect(page.getByRole('status')).toContainText('coincide con la sorgente');
-    await page.getByRole('button', { name: 'Azzera' }).click();
+    await page.getByRole('button', { name: 'Azzera', exact: true }).click();
     await expect(page.getByRole('status')).toHaveCount(0);
     expect(external).toEqual([]);
   });
