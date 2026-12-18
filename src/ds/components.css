@@ -468,41 +468,6 @@ pre {
   stroke-width: var(--ds-icon-stroke);
 }
 
-/* Cluster heading inside the links nav: a muted micro-label that separates the macro-areas
-   (Impara · Pratica · Strumenti · Verifica) without hiding any destination. It is presentational
-   only (role="presentation"), so it never reaches the accessibility tree as an interactive item. */
-.ds-nav-group {
-  display: inline-flex;
-  align-items: center;
-  align-self: stretch;
-  padding-inline: 8px 2px;
-  color: var(--ds-ink-3, var(--ds-ink-2));
-  font-size: var(--ds-text-xs, 11px);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  user-select: none;
-}
-/* Every group but the first carries a thin leading divider, so the clusters read as distinct. */
-.ds-nav-group:not(:first-child) {
-  margin-inline-start: 4px;
-  border-inline-start: 1px solid var(--ds-stroke);
-  padding-inline-start: 10px;
-}
-/* In the single-row header, visible captions for all four areas would push the seven chips out of
-   the row and force an early collapse to the drawer. Keep the grouping with thin dividers only; the
-   full captions (Impara · Pratica · Strumenti · Verifica) stay in the drawer, where there is room. */
-.ds-header-nav .ds-nav-group {
-  padding: 0;
-  margin-inline: 2px 0;
-  border-inline-start: 1px solid var(--ds-stroke);
-  font-size: 0;
-}
-.ds-header-nav .ds-nav-group:first-child {
-  display: none;
-}
-
 /* Underline sub-tabs (a second level inside a page, e.g. domain switcher). */
 .ds-subtabs {
   display: flex;
@@ -1260,20 +1225,6 @@ a.ds-chip {
   display: flex;
   flex-direction: column;
   gap: 4px;
-}
-/* Cluster heading inside the drawer: a muted section label above the first destination of each
-   macro-area. Presentational only, so it adds structure without becoming a focusable item. */
-.ds-drawer-group {
-  padding: 12px 12px 2px;
-  color: var(--ds-ink-3, var(--ds-ink-2));
-  font-size: var(--ds-text-xs, 11px);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  user-select: none;
-}
-.ds-drawer-group:first-child {
-  padding-top: 2px;
 }
 .ds-drawer-extra {
   display: flex;

@@ -3,6 +3,7 @@ import { SectionIcon } from './icons';
 import { useEffect, useState } from 'react';
 import { lessonIds, lessonIndex, lessons, type LessonId } from '../lessons/catalog';
 import { scene } from '../lessons/scene';
+import { labCategories, labs, type LabCategory } from '../labs/catalog';
 import type { Language } from '../store';
 import { IamLab, IAM_LAB_SLUG, iamTitle } from './IamLab';
 import { AuthEventsLab } from './AuthEventsLab';
@@ -257,34 +258,148 @@ export function Learn({ language }: { language: Language }) {
     <LockoutLab language={language} />
   ) : null;
   if (lab) return lab;
-  // The index: a card grid consistent with the Simulate and Study sections.
+  return <Catalog language={language} missing={!!slug} />;
+}
+
+const categoryNames = {
+  it: {
+    credentials: 'Credenziali',
+    authentication: 'Autenticazione',
+    authorization: 'Autorizzazione',
+    investigation: 'Analisi delle evidenze'
+  },
+  en: {
+    credentials: 'Credentials',
+    authentication: 'Authentication',
+    authorization: 'Authorization',
+    investigation: 'Evidence analysis'
+  }
+};
+const levelNames = {
+  it: { base: 'Base', intermediate: 'Intermedio', advanced: 'Avanzato' },
+  en: { base: 'Foundation', intermediate: 'Intermediate', advanced: 'Advanced' }
+};
+
+function Catalog({ language, missing }: { language: Language; missing: boolean }) {
+  const copy = lessonIndex[language];
+  const it = language === 'it';
+  const [category, setCategory] = useState<LabCategory | 'all'>('all');
+  const [query, setQuery] = useState('');
+  const term = query.trim().toLocaleLowerCase(language);
+  const matching = labs.filter(
+    (lab) =>
+      (category === 'all' || lab.category === category) &&
+      (!term ||
+        [lab[language].title, lab[language].objective, lab[language].prerequisite].some((text) =>
+          text.toLocaleLowerCase(language).includes(term)
+        ))
+  );
   return (
-    <nav aria-label={copy.title} className="mt-2">
-      <h2 className="flex items-center gap-2.5 text-lg font-semibold text-ink-primary">
-        <SectionIcon section="capisci" className="h-6 w-6 shrink-0 text-accent" />
-        {copy.title}
-      </h2>
-      <p className="mt-1 text-ink-secondary">{slug ? copy.missingLesson : copy.introduction}</p>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-        {lessonIds.map((k) => (
-          <li key={k}>
-            <a
-              href={'/laboratori/' + k + '/'}
-              className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
-            >
-              <span className="flex items-start gap-2.5">
-                <SectionIcon section="capisci" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                <span className="font-semibold text-ink-primary">{lessons[language][k].title}</span>
-              </span>
-              <span className="mt-auto flex flex-wrap gap-2 pt-1">
-                <span className="inline-block rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
-                  {controls[language][lessonIds.indexOf(k)]}
+    <div className="space-y-6">
+      <section aria-labelledby="experiment-index">
+        <h2 id="experiment-index" className="flex items-center gap-2.5 text-lg font-semibold text-ink-primary">
+          <SectionIcon section="capisci" className="h-6 w-6 shrink-0 text-accent" />
+          {copy.title}
+        </h2>
+        <p className="mt-1 text-ink-secondary">{missing ? copy.missingLesson : copy.introduction}</p>
+        <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {lessonIds.map((id) => (
+            <li key={id}>
+              <a
+                href={'/laboratori/' + id + '/'}
+                className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
+              >
+                <span className="font-semibold text-ink-primary">{lessons[language][id].title}</span>
+                <span className="text-sm text-ink-secondary">{controls[language][lessonIds.indexOf(id)]}</span>
+                <span className="mt-auto text-sm font-medium text-accent">
+                  {it ? 'Apri esperimento →' : 'Open experiment →'}
                 </span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="specialist-index">
+        <div className="rounded-xl border border-stroke bg-surface p-4 sm:p-5">
+          <h2 id="specialist-index" className="text-lg font-semibold text-ink-primary">
+            {it ? 'Laboratori specialistici' : 'Specialist labs'}
+          </h2>
+          <p className="mt-2 text-sm text-ink-secondary">
+            {it
+              ? 'Configura controlli, osserva risultati e interpreta evidenze in ambienti sintetici.'
+              : 'Configure controls, observe outcomes and interpret evidence in synthetic environments.'}
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="flex flex-col gap-1">
+              <span>{it ? 'Cerca laboratorio' : 'Search labs'}</span>
+              <input
+                className="ds-input w-full"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span>{it ? 'Area' : 'Area'}</span>
+              <select
+                className="ds-select w-full"
+                value={category}
+                onChange={(event) => setCategory(event.target.value as LabCategory | 'all')}
+              >
+                <option value="all">{it ? 'Tutte' : 'All'}</option>
+                {labCategories.map((key) => (
+                  <option key={key} value={key}>
+                    {categoryNames[language][key]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <p className="mt-3 text-sm text-ink-muted" role="status">
+            {matching.length} / {labs.length} {it ? 'laboratori' : 'labs'}
+          </p>
+        </div>
+        {matching.length === 0 ? (
+          <div className="ds-state mt-4">
+            <p>{it ? 'Nessun laboratorio corrispondente.' : 'No matching labs.'}</p>
+            <button
+              type="button"
+              className="ds-btn mt-2"
+              onClick={() => {
+                setQuery('');
+                setCategory('all');
+              }}
+            >
+              {it ? 'Azzera filtri' : 'Reset filters'}
+            </button>
+          </div>
+        ) : (
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {matching.map((lab) => (
+              <li key={lab.slug}>
+                <a
+                  href={'/laboratori/' + lab.slug + '/'}
+                  className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
+                >
+                  <span className="flex flex-wrap gap-2 text-xs">
+                    <span className="ds-badge">{categoryNames[language][lab.category]}</span>
+                    <span className="ds-badge">{levelNames[language][lab.level]}</span>
+                  </span>
+                  <span className="font-semibold text-ink-primary">{lab[language].title}</span>
+                  <span className="text-sm text-ink-secondary">{lab[language].objective}</span>
+                  <span className="mt-auto text-xs text-ink-muted">
+                    {it ? 'Prerequisito: ' : 'Prerequisite: '}
+                    {lab[language].prerequisite}
+                  </span>
+                  <span className="mt-1 text-sm font-medium text-accent">
+                    {it ? 'Apri laboratorio →' : 'Open lab →'}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
   );
 }

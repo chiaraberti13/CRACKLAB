@@ -7,7 +7,6 @@
  * always the right-most control. Language and theme stay one tap away at every width.
  */
 import {
-  Fragment,
   useCallback,
   useEffect,
   useId,
@@ -250,8 +249,6 @@ export function Dialog({ open, onClose, title, closeLabel, variant = 'modal', id
 export interface NavItem {
   id: string;
   label: string;
-  /** Optional cluster heading shown before this item in the links/drawer nav. */
-  groupLabel?: string;
   icon?: LucideIcon;
   /** Link target; without it the item is a button calling onSelect. */
   href?: string;
@@ -318,24 +315,14 @@ function NavTabs({ items, variant, label }: { items: NavItem[]; variant: 'tabs' 
               </button>
             );
           }
-          const groupHeading = item.groupLabel ? (
-            <span className="ds-nav-group" role="presentation">
-              {item.groupLabel}
-            </span>
-          ) : null;
-          return (
-            <Fragment key={item.id}>
-              {groupHeading}
-              {item.href ? (
-                <a className="ds-tab" href={item.href} aria-current={item.current ? 'page' : undefined} onClick={item.onSelect}>
-                  {content}
-                </a>
-              ) : (
-                <button type="button" className="ds-tab" aria-current={item.current ? 'page' : undefined} onClick={item.onSelect}>
-                  {content}
-                </button>
-              )}
-            </Fragment>
+          return item.href ? (
+            <a key={item.id} className="ds-tab" href={item.href} aria-current={item.current ? 'page' : undefined} onClick={item.onSelect}>
+              {content}
+            </a>
+          ) : (
+            <button key={item.id} type="button" className="ds-tab" aria-current={item.current ? 'page' : undefined} onClick={item.onSelect}>
+              {content}
+            </button>
           );
         })}
       </div>
@@ -357,32 +344,23 @@ function DrawerNav({ items, label, onNavigate }: { items: NavItem[]; label: stri
           item.onSelect?.();
           onNavigate();
         };
-        const groupHeading = item.groupLabel ? (
-          <span className="ds-drawer-group" role="presentation">
-            {item.groupLabel}
-          </span>
-        ) : null;
-        return (
-          <Fragment key={item.id}>
-            {groupHeading}
-            {item.href ? (
-              <a
-                className="ds-drawer-link"
-                href={item.href}
-                aria-current={item.current ? 'page' : undefined}
-                onClick={(event) => {
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                  select();
-                }}
-              >
-                {content}
-              </a>
-            ) : (
-              <button type="button" className="ds-drawer-link" aria-current={item.current ? 'page' : undefined} onClick={select}>
-                {content}
-              </button>
-            )}
-          </Fragment>
+        return item.href ? (
+          <a
+            key={item.id}
+            className="ds-drawer-link"
+            href={item.href}
+            aria-current={item.current ? 'page' : undefined}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              select();
+            }}
+          >
+            {content}
+          </a>
+        ) : (
+          <button key={item.id} type="button" className="ds-drawer-link" aria-current={item.current ? 'page' : undefined} onClick={select}>
+            {content}
+          </button>
         );
       })}
     </nav>

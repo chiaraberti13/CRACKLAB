@@ -269,10 +269,10 @@ Stime relative: S = intervento circoscritto, M = più componenti, L = più fluss
 
 | ID | Stato | Priorità | Dipendenze | Stima | Criteri di chiusura / test / evidenze iniziali |
 | --- | --- | --- | --- | --- | --- | --- |
-| OSI-CL-01 | TODO | P0 | — | M | Rendere scopribili da Laboratori → Esperimenti tutti i 4 esperimenti e gli 11 lab specialistici già risolti da `Learn.tsx` e prerenderizzati. Fonte catalogo unica IT/EN per route, obiettivo, livello, prerequisiti; filtri e stato vuoto; ritorno e deep link/alias preservati. Test unit catalogo (insieme completo, nessun link morto) e E2E partendo da home su mobile/desktop in entrambe le lingue, non direttamente da URL dei lab. Evidenza: indice `lessonIds.map` ne include soltanto 4. |
-| OSI-CL-02 | TODO | P0 | DS-01 | S/M | Confrontare kit vendorizzato con canonico COMPTIA, riconciliare il diff e sincronizzare preservando i comportamenti concordati. Verificare `ds:check`, `ds:contrast`, header responsive, drawer, tastiera, hover/touch e stati selezionati; niente riscrittura locale del manifesto. Evidenza: manifesto identico all'OSI ma blob Shell/components divergenti. Coordinare DS-12 senza bloccare il resto. |
-| OSI-CL-03 | TODO | P1 | OSI-CL-01, OSI-CL-02 | M | Layout per tipo di vista: prosa 62–72ch, workspace desktop 1200–1440 px, stack mobile. Titolo H1 visibile e unico, breadcrumb coerente, una CTA, ritorno immediato, spaziatura dei gruppi interattivi e target 44 px (salve eccezioni kit), nessun contenuto nascosto. DS-13 converge qui. Estendere `ui-geometry.spec.ts`, test orientamento, zoom, focus, tastiera, IT/EN e due temi. Evidenza: `App.tsx` usa solo max-w-3xl, h1 sr-only; markup filtri/radio da verificare. |
-| OSI-CL-04 | TODO | P1 | OSI-CL-03 | L | Pilota MFA e successiva applicazione a portale/SSO/accesso condizionale/vault: flusso causale originale, stati dal modello esistente, confronto prima/dopo controllo, dettaglio e feedback senza anticipare risposta. Nessun marchio, rete o dato reale. Avvio/step/pausa/ripresa/reset ove pertinente, reduced motion equivalente. Test deterministici per sequenze, varianti, reset, keyboard e axe; confronto con EV-17 senza perdere funzionalità. |
+| OSI-CL-01 | FEATURE_DONE | P0 | — | M | Rendere scopribili da Laboratori → Esperimenti tutti i 4 esperimenti e gli 11 lab specialistici già risolti da `Learn.tsx` e prerenderizzati. Fonte catalogo unica IT/EN per route, obiettivo, livello, prerequisiti; filtri e stato vuoto; ritorno e deep link/alias preservati. Test unit catalogo (insieme completo, nessun link morto) e E2E partendo da home su mobile/desktop in entrambe le lingue, non direttamente da URL dei lab. Evidenza: indice `lessonIds.map` ne include soltanto 4. |
+| OSI-CL-02 | PARTIAL | P0 | DS-01 | S/M | Confrontare kit vendorizzato con canonico COMPTIA, riconciliare il diff e sincronizzare preservando i comportamenti concordati. Verificare `ds:check`, `ds:contrast`, header responsive, drawer, tastiera, hover/touch e stati selezionati; niente riscrittura locale del manifesto. Evidenza: manifesto identico all'OSI ma blob Shell/components divergenti. Coordinare DS-12 senza bloccare il resto. |
+| OSI-CL-03 | PARTIAL | P1 | OSI-CL-01, OSI-CL-02 | M | Layout per tipo di vista: prosa 62–72ch, workspace desktop 1200–1440 px, stack mobile. Titolo H1 visibile e unico, breadcrumb coerente, una CTA, ritorno immediato, spaziatura dei gruppi interattivi e target 44 px (salve eccezioni kit), nessun contenuto nascosto. DS-13 converge qui. Estendere `ui-geometry.spec.ts`, test orientamento, zoom, focus, tastiera, IT/EN e due temi. Evidenza: `App.tsx` usa solo max-w-3xl, h1 sr-only; markup filtri/radio da verificare. |
+| OSI-CL-04 | PARTIAL | P1 | OSI-CL-03 | L | Pilota MFA e successiva applicazione a portale/SSO/accesso condizionale/vault: flusso causale originale, stati dal modello esistente, confronto prima/dopo controllo, dettaglio e feedback senza anticipare risposta. Nessun marchio, rete o dato reale. Avvio/step/pausa/ripresa/reset ove pertinente, reduced motion equivalente. Test deterministici per sequenze, varianti, reset, keyboard e axe; confronto con EV-17 senza perdere funzionalità. |
 | OSI-CL-05 | TODO | P1 | OSI-CL-03 | M/L | Timeline e inspector sincronizzati con SIEM/AuthEvents/Case Replay; revisione evidenze, ipotesi e report difensivo. Nessuna inferenza automatica di compromissione; distinguere fatto, ipotesi ed evidenza mancante. Test di replay step-by-step, cambio filtro/sorgente/reveal/reset, report sintetico, mobile/dark/light e reduced motion. |
 | OSI-CL-06 | TODO | P1 | OSI-CL-01, OSI-CL-03 | M | Manuale progressivo con diagrammi descritti, collegamenti bidirezionali a strumenti/esperimenti, percorso base/avanzato; verifica una decisione alla volta con indice e feedback argomentato, recupero mirato sugli errori. Mantenere cataloghi/ID e progressi; nessun contenuto o termine IT/EN orfano. Test di parità, correttezza dei distrattori, navigazione e ritorno. Validazione formativa distinta dal run automatico. |
 | OSI-CL-07 | TODO | P1 | OSI-CL-03 | M | Rendere distinguibili modello stimato, ipotesi del dataset e misurazione locale: confronti visivi accessibili (scala/unità/legenda), clessidra simbolica, esito testuale/errore/ritenta; niente false precisioni. Non richiedere password/token reali e non aumentare budget. Test di modello, worker, race/timeout, assunzioni, reduced motion e rete/privacy; misure CPU throttled confrontate alla baseline. |
@@ -283,3 +283,26 @@ Stime relative: S = intervento circoscritto, M = più componenti, L = più fluss
 dei modelli. 08 è gate finale, non dichiarare completato in assenza dei riscontri. Riferimento per la matrice
 di accettazione: addendum dell'audit UI/UX. Eventuali modifiche comuni al kit vanno coordinate nel repository
 canonico e non replicate con varianti ad hoc.
+
+### Tranche 1 — catalogo, kit, workspace e replay MFA (18 dicembre 2026)
+
+- OSI-CL-01: 11 lab specialistici consultabili dall'hub, oltre ai 4 esperimenti guidati. Catalogo bilingue condiviso
+  con prerender, ricerca e filtro per area, livello e prerequisito, stato vuoto e collegamenti diretti; test unitario
+  di completezza e journey Chromium dalla home IT a 390 px/EN a 1440 px, selezione MFA e ritorno.
+- OSI-CL-02: sincronizzato kit Studio DS v2 dal canonico COMPTIA al commit `f5aa078`; i due file in drift
+  contenevano grouping non usato da CRACKLAB. Manifesto non rigenerato; 9 file integri e 110/110 coppie contrasto.
+  Header e ordine delle cinque voci verificati, rimangono prove tattili/dispositivi e DS-12.
+- OSI-CL-03: workspace Laboratori/Esperimenti/Simulazioni a max-w-6xl, prosa/strumenti invariati; H1 visibile nel hub,
+  breadcrumb di ritorno all'indice su rotte di dettaglio, gruppi opzioni distanziati e radio più comode. Rimangono audit
+  geometrico integrale, titoli di ogni dettaglio, zoom e dispositivi reali.
+- OSI-CL-04: pilot MFA con player locale di richieste sintetiche, passo avanti/indietro, selezione cronologica, play/pausa
+  e reset; pannello decisione parallelo al telefono su desktop e impilato su mobile. Il player non sceglie la risposta,
+  non altera il modello e si arresta su scelta/decisione. Animazione breve esclusa sotto reduced motion. Rimane estensione
+  ai flussi portale/SSO/accesso condizionale/vault e prova assistiva.
+
+**Verifica reale:** Node 24, typecheck PASS, 251/251 unit test (38 file), build/prerender PASS, `ds:check` e
+`ds:contrast` PASS, budget performance PASS (JS iniziale 90.566 byte gzip, chunk Learn 67.843 su 90.000).
+Chromium locale (Sparticuz): 9/9 test mirati superati sul codice finale (catalogo IT/EN, header, hub, number matching MFA,
+axe SIEM Light/Dark × 320/1280). Una precedente prova concorrente con un'altra build ha riportato un timeout sulla rotta
+SIEM Light 1280; non riprodotto nella prova isolata, esito positivo. La suite completa e i test su Firefox/WebKit, reali
+dispositivi e screen reader non sono stati completati in questa tranche. Non dichiarare finale la roadmap.

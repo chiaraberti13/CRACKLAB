@@ -155,3 +155,12 @@ già versionati) e le route lazy, frame e main-thread/INP durante le animazioni 
 budget per tollerare decorazioni. Eseguire i test di rete/privacy, copertura modelli e parità dei cataloghi IT/EN
 sulle attività toccate. Le prove e i criteri di chiusura sono tracciati esclusivamente in [ROADMAP.md](ROADMAP.md)
 (OSI-CL-01…08); nessuna di queste attività applicative è contrassegnata come completata.
+
+### Follow-up implementativo (18 dicembre 2026)
+
+Il rischio del catalogo specialistico segnalato sopra è risolto a livello funzionale: l'indice mostra i 4 esperimenti
+guidati e 11 schede specialistiche IT/EN ricercabili e filtrabili. Il kit DS è stato risincronizzato dal canonico,
+ripristinando i due file divergenti senza rigenerare il manifesto. Il workspace hands-on ora usa una larghezza dedicata,
+un percorso di ritorno agli indici e gruppi di controllo separati. La simulazione MFA ha replay temporale controllabile,
+selezione evento e confronto nel layout a due colonne. Vedi [ROADMAP.md](ROADMAP.md) per test effettivi e residui:
+la ripresa delle altre famiglie didattiche e la matrice di validazione completa restano aperte.

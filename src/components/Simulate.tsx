@@ -520,7 +520,7 @@ function CaseCard({ item, ui }: { item: SimCase; ui: SimulateUi }) {
       <p className="font-medium text-ink-primary">{item.claim}</p>
       <fieldset>
         <legend className="text-sm text-ink-secondary">{ui.verdictPrompt}</legend>
-        <div className="mt-1 flex flex-wrap">
+        <div className="mt-1 flex flex-wrap gap-2">
           {verdicts.map((v) => (
             <button
               className="ds-btn"
@@ -623,7 +623,7 @@ function Index({ language }: { language: Language }) {
         <p>{ui.intro}</p>
         <fieldset>
           <legend className="text-sm text-ink-secondary">{ui.filterDifficulty}</legend>
-          <div className="mt-1 flex flex-wrap">
+          <div className="mt-1 flex flex-wrap gap-2">
             <button
               className="ds-btn ds-btn--sm"
               type="button"
@@ -647,7 +647,7 @@ function Index({ language }: { language: Language }) {
         </fieldset>
         <fieldset>
           <legend className="text-sm text-ink-secondary">{ui.filterType}</legend>
-          <div className="mt-1 flex flex-wrap">
+          <div className="mt-1 flex flex-wrap gap-2">
             <button
               className="ds-btn ds-btn--sm"
               type="button"

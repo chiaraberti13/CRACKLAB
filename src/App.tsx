@@ -85,7 +85,7 @@ export default function App() {
   useEffect(() => {
     applyPreferences(language);
   }, [language]);
-  const { page } = parsePath(location.pathname);
+  const { page, item } = parsePath(location.pathname);
   const t = useCatalog(language);
   const pageTitle = page === 'tools' ? t.navigation.designTitle : t.pageTitle;
   useEffect(() => {
@@ -166,9 +166,12 @@ export default function App() {
         collapse="md"
       />
 
-      <main id="main" className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+      <main
+        id="main"
+        className={`mx-auto px-4 py-6 sm:py-10 ${page === 'labs' || page === 'simulate' || page === 'practice' ? 'max-w-6xl' : 'max-w-3xl'}`}
+      >
         {isSubPage ? (
-          <h1 className="sr-only">{sectionName}</h1>
+          <h1 className={page === 'practice' ? 'text-2xl font-bold text-ink-primary' : 'sr-only'}>{sectionName}</h1>
         ) : (
           <>
             <section className="cl-hero rounded-xl border border-stroke p-5 sm:p-6">
@@ -181,10 +184,7 @@ export default function App() {
         {isSubPage ? (
           <>
             {isPracticeArea && (
-              <nav
-                aria-label={t.practice.crumb}
-                className="mt-4 flex flex-wrap items-center gap-1 text-sm"
-              >
+              <nav aria-label={t.practice.crumb} className="mt-4 flex flex-wrap items-center gap-1 text-sm">
                 <a
                   href={hrefFor('practice')}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-ink-secondary no-underline hover:text-accent"
@@ -195,7 +195,18 @@ export default function App() {
                 <span aria-hidden="true" className="text-ink-muted">
                   /
                 </span>
-                <span className="px-1 text-ink-primary">{sectionLabels[page as Section]}</span>
+                {item ? (
+                  <a
+                    href={hrefFor(page as Section)}
+                    className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-ink-secondary no-underline hover:text-accent"
+                  >
+                    {sectionLabels[page as Section]}
+                  </a>
+                ) : (
+                  <span className="px-1 text-ink-primary" aria-current="page">
+                    {sectionLabels[page as Section]}
+                  </span>
+                )}
               </nav>
             )}
             <Suspense

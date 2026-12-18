@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MfaPushLab } from './MfaPushLab';
 import { mfaLabUi } from '../labs/mfaPushCatalog';
 
@@ -35,6 +35,29 @@ describe('MfaPushLab', () => {
     // The expected request is one the user started, so the context states it explicitly.
     expect(screen.getByText(ui.phone.initiatedYes)).toBeDefined();
     expect(screen.queryByText(ui.phone.tapHint)).toBeNull();
+  });
+
+  it('replays requests without answering, pauses and resets', () => {
+    vi.useFakeTimers();
+    try {
+      const ui = mfaLabUi.en;
+      render(createElement(MfaPushLab, { language: 'en' }));
+      fireEvent.click(screen.getByRole('button', { name: ui.variants.fatigue.name }));
+      fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+      expect(screen.getByText(/^Request 1 \//)).toBeDefined();
+      act(() => vi.advanceTimersByTime(1800));
+      expect(screen.getByText(/^Request 2 \//)).toBeDefined();
+      fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+      act(() => vi.advanceTimersByTime(3000));
+      expect(screen.getByText(/^Request 2 \//)).toBeDefined();
+      expect((screen.getByRole('button', { name: ui.reveal }) as HTMLButtonElement).disabled).toBe(true);
+      fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
+      expect(screen.getByText(/^Request 1 \//)).toBeDefined();
+      fireEvent.click(screen.getByRole('button', { name: ui.reset }));
+      expect(screen.getByText('No request selected')).toBeDefined();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('classifies the burst as MFA fatigue and keeps external links safe', () => {

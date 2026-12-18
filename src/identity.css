@@ -94,14 +94,16 @@
     transition:
       transform 0.14s ease,
       border-color 0.14s ease,
-      box-shadow 0.14s ease,
-      background-color 0.14s ease,
-      color 0.14s ease;
+      box-shadow 0.14s ease;
   }
-  .ds-btn:not(.ds-btn-primary):not(.ds-btn--icon):hover:not(:disabled) {
-    transform: translateY(-1px);
-    border-color: var(--ds-stroke-strong);
-    box-shadow: 0 8px 20px -14px var(--ds-accent);
+  @media (hover: hover) {
+    .ds-btn:not(.ds-btn-primary):not(.ds-btn--icon):hover:not(:disabled):not([aria-pressed='true']):not(
+        [aria-selected='true']
+      ):not([aria-current='page']) {
+      transform: translateY(-1px);
+      border-color: var(--ds-stroke-strong);
+      box-shadow: 0 8px 20px -14px var(--ds-accent);
+    }
   }
 
   .ds-btn {
@@ -111,10 +113,12 @@
     transform: translateY(0) scale(0.97);
   }
 
-  .ds-btn-primary:hover:not(:disabled) {
-    box-shadow:
-      0 0 0 3px var(--ds-accent-soft),
-      0 10px 24px -16px var(--ds-accent);
+  @media (hover: hover) {
+    .ds-btn-primary:hover:not(:disabled):not([aria-pressed='true']) {
+      box-shadow:
+        0 0 0 3px var(--ds-accent-soft),
+        0 10px 24px -16px var(--ds-accent);
+    }
   }
 
   .ds-callout {
@@ -122,5 +126,21 @@
   }
   .ds-callout:hover {
     box-shadow: inset 3px 0 18px -6px var(--_ink);
+  }
+}
+
+/* Notification replay feedback: one short pulse on a newly inspected request.
+   Text selection and aria-expanded communicate the same state without motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .cl-request-active {
+    animation: cl-notification 200ms ease-out both;
+  }
+  @keyframes cl-notification {
+    from {
+      transform: translateY(3px);
+    }
+    to {
+      transform: none;
+    }
   }
 }

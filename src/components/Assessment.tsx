@@ -28,7 +28,7 @@ function ExerciseCard({ id, language }: { id: ExerciseId; language: Language }) 
       <fieldset disabled={done}>
         <legend id={name + '-q'}>{exercise.question}</legend>
         {exercise.options.map((option, index) => (
-          <label key={index} className="mt-1 flex items-start gap-2">
+          <label key={index} className="mt-1 flex min-h-11 cursor-pointer items-start gap-2 py-2">
             <input
               type="radio"
               name={name}
