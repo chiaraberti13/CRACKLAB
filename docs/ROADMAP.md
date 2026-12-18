@@ -254,3 +254,32 @@ Su richiesta dell'utente (riferimento: dashboard BITERADAR): hero/banner con bar
 - Home: il titolo+tagline ora è avvolto in un banner `.cl-hero` nello stile condiviso dell'ecosistema — wash accent + rail sinistro 4 px accent→primary con glow + griglia puntinata mascherata (prima: solo titolo e sottotitolo senza pannello). Markup in `src/App.tsx`, stile in `src/index.css` (solo token DS canonici).
 - Card «How it works»: già piatte (`border border-stroke`, hover `border-accent`), coerenti con le card BITERADAR; nessun rail da rimuovere.
 Solo `src/App.tsx` e `src/index.css`; `ds/*` non toccati. Verifiche: typecheck PASS, `vitest` 249/249, `ds:contrast` 110/110, `build` PASS, e2e Chromium (navigazione, app-shell, geometria: un solo h1, nessun overflow a zoom 200/400%) PASS; Chromium: hero con rail sinistro 4 px + wash. Nota: `ds:check` segnala un drift pre-esistente di `src/ds/Shell.tsx`/`components.css` (di una sessione precedente, non toccato da questa tranche). Residuo: Firefox/WebKit, lettore di schermo.
+
+
+## Evoluzione interattiva secondo OSI-CYBER-EXPLORER — 2026-12-18
+
+Analisi trasversale e rilievi puntuali in [AUDIT_UI_UX.md](AUDIT_UI_UX.md#addendum-2026-12-18--cracklab-nellecosistema-osi-interazione-animazione-e-apprendimento)
+([COMPETENZE.md](COMPETENZE.md)). Riferimento d'esperienza OSI (`b73fa72`), kit tecnico Studio DS canonico
+COMPTIA invariato. Assessment statico CRACKLAB `d1d66be`, nessun nuovo run browser/build/test nella sessione,
+nessuna modifica applicativa; evidenze precedenti non declassate. Gli ID seguenti completano DS-03/04/05/12/13
+e gli EV esistenti, non li sostituiscono. EV-17 resta FEATURE_DONE: le azioni proposte migliorano la fruizione dei
+lab esistenti, non negano la relativa implementazione.
+
+Stime relative: S = intervento circoscritto, M = più componenti, L = più flussi e test, non impegno temporale.
+
+| ID | Stato | Priorità | Dipendenze | Stima | Criteri di chiusura / test / evidenze iniziali |
+| --- | --- | --- | --- | --- | --- | --- |
+| OSI-CL-01 | TODO | P0 | — | M | Rendere scopribili da Laboratori → Esperimenti tutti i 4 esperimenti e gli 11 lab specialistici già risolti da `Learn.tsx` e prerenderizzati. Fonte catalogo unica IT/EN per route, obiettivo, livello, prerequisiti; filtri e stato vuoto; ritorno e deep link/alias preservati. Test unit catalogo (insieme completo, nessun link morto) e E2E partendo da home su mobile/desktop in entrambe le lingue, non direttamente da URL dei lab. Evidenza: indice `lessonIds.map` ne include soltanto 4. |
+| OSI-CL-02 | TODO | P0 | DS-01 | S/M | Confrontare kit vendorizzato con canonico COMPTIA, riconciliare il diff e sincronizzare preservando i comportamenti concordati. Verificare `ds:check`, `ds:contrast`, header responsive, drawer, tastiera, hover/touch e stati selezionati; niente riscrittura locale del manifesto. Evidenza: manifesto identico all'OSI ma blob Shell/components divergenti. Coordinare DS-12 senza bloccare il resto. |
+| OSI-CL-03 | TODO | P1 | OSI-CL-01, OSI-CL-02 | M | Layout per tipo di vista: prosa 62–72ch, workspace desktop 1200–1440 px, stack mobile. Titolo H1 visibile e unico, breadcrumb coerente, una CTA, ritorno immediato, spaziatura dei gruppi interattivi e target 44 px (salve eccezioni kit), nessun contenuto nascosto. DS-13 converge qui. Estendere `ui-geometry.spec.ts`, test orientamento, zoom, focus, tastiera, IT/EN e due temi. Evidenza: `App.tsx` usa solo max-w-3xl, h1 sr-only; markup filtri/radio da verificare. |
+| OSI-CL-04 | TODO | P1 | OSI-CL-03 | L | Pilota MFA e successiva applicazione a portale/SSO/accesso condizionale/vault: flusso causale originale, stati dal modello esistente, confronto prima/dopo controllo, dettaglio e feedback senza anticipare risposta. Nessun marchio, rete o dato reale. Avvio/step/pausa/ripresa/reset ove pertinente, reduced motion equivalente. Test deterministici per sequenze, varianti, reset, keyboard e axe; confronto con EV-17 senza perdere funzionalità. |
+| OSI-CL-05 | TODO | P1 | OSI-CL-03 | M/L | Timeline e inspector sincronizzati con SIEM/AuthEvents/Case Replay; revisione evidenze, ipotesi e report difensivo. Nessuna inferenza automatica di compromissione; distinguere fatto, ipotesi ed evidenza mancante. Test di replay step-by-step, cambio filtro/sorgente/reveal/reset, report sintetico, mobile/dark/light e reduced motion. |
+| OSI-CL-06 | TODO | P1 | OSI-CL-01, OSI-CL-03 | M | Manuale progressivo con diagrammi descritti, collegamenti bidirezionali a strumenti/esperimenti, percorso base/avanzato; verifica una decisione alla volta con indice e feedback argomentato, recupero mirato sugli errori. Mantenere cataloghi/ID e progressi; nessun contenuto o termine IT/EN orfano. Test di parità, correttezza dei distrattori, navigazione e ritorno. Validazione formativa distinta dal run automatico. |
+| OSI-CL-07 | TODO | P1 | OSI-CL-03 | M | Rendere distinguibili modello stimato, ipotesi del dataset e misurazione locale: confronti visivi accessibili (scala/unità/legenda), clessidra simbolica, esito testuale/errore/ritenta; niente false precisioni. Non richiedere password/token reali e non aumentare budget. Test di modello, worker, race/timeout, assunzioni, reduced motion e rete/privacy; misure CPU throttled confrontate alla baseline. |
+| OSI-CL-08 | TODO | P1 | OSI-CL-01…07 | L | Consolidamento dei flussi: loading/errore/empty/ritenta, offline e assenza credenziali/telemetria/nuova rete; DS-03/04/05 e DS-02 verificati o blocco reale documentato. Matrice 320/360/390/768/1024/1440/1920, landscape, zoom 200/400%, testo 200%, IT/EN, Light/Dark, reduced motion; Chromium/Firefox/WebKit, iOS/Android, screen reader, axe, screenshot comparabili e budget performance. `npm run ds:check`, contrast, typecheck, lint, test:coverage, build, e2e, verify:performance e smoke pubblico da accesso consentito. Pubblicare evidenze reali con SHA e distinguere release candidate da production-ready. |
+
+**Sequenza di ripresa:** 01 e 02 in parallelo se possibile; 03 consolida shell e navigazione, poi pilota 04.
+05 e 06/07 sono indipendenti una volta stabilito il layout; evitare seconda app di analisi identità o duplicazione
+dei modelli. 08 è gate finale, non dichiarare completato in assenza dei riscontri. Riferimento per la matrice
+di accettazione: addendum dell'audit UI/UX. Eventuali modifiche comuni al kit vanno coordinate nel repository
+canonico e non replicate con varianti ad hoc.

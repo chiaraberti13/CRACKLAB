@@ -49,3 +49,109 @@ segnalazione residua (UX-08, accettata). Altezze ridotte: nessun problema. Suite
 - DS-12 (proposta upstream sul header, UX-09), DS-13 (larghezze per tipo di pagina, UX-10), DS-03 residui (zoom 200 %, text
   scaling, orientamento su tutte le viste), DS-04 (baseline visiva), DS-05 (Firefox/WebKit, tecnologie assistive).
 - Migrare le altre superfici dei laboratori (MFA, SIEM, SSO) allo standard «strumento reale» (EV-17).
+
+
+## Addendum 2026-12-18 — CRACKLAB nell'ecosistema OSI: interazione, animazione e apprendimento
+
+**Perimetro e metodo.** Revisione multidisciplinare statica di `main` al commit
+[`d1d66be`](https://github.com/chiaraberti13/CRACKLAB/commit/d1d66beb5181102dea7c3568556743902bc816f6)
+e confronto con [OSI-CYBER-EXPLORER](https://github.com/chiaraberti13/OSI-CYBER-EXPLORER/tree/b73fa72380ee30122b0d702ea6222066f2da524b).
+Prospettive applicate: Product/Technical Lead, UX/UI/Visual e Interaction Design, Design System, Instructional Design,
+security identity/IAM, frontend, accessibilità, localizzazione, QA e performance ([COMPETENZE.md](COMPETENZE.md)).
+Le evidenze sotto riguardano il sorgente e i documenti versionati, non una nuova sessione browser o un nuovo run di test.
+I risultati 249 unit/142 E2E della tranche menu del 18 dicembre sono **storici dichiarati in [ROADMAP.md](ROADMAP.md)**,
+non ripetuti in questo assessment. Non assegnare un punteggio estetico o dichiarare WCAG/production readiness senza verifica
+renderizzata, prove su dispositivi e validazione delle persone. Questo addendum non modifica il prodotto.
+
+### Identità: una famiglia, non sei copie
+
+CRACKLAB deve restare il laboratorio della sicurezza delle identità digitali: capire e sperimentare credenziali,
+MFA, passkey, SSO, federazione, IAM, privilegi, sessioni e lettura delle evidenze. Non un simulatore generalista di
+attacchi né un cracker. La metafora della **clessidra/costo delle credenziali** e il banco di prova del ciclo
+dell'identità sono distintivi. Dall'OSI importare soprattutto il modo di rendere visibili cause, passaggi,
+controlli ed esiti: non riciclare pacchetti, layer, scenari o animazioni di rete in contesti in cui non spiegano niente.
+
+| Pattern osservato nell'OSI | Applicazione proposta in CRACKLAB |
+| --- | --- |
+| `src/components/OsiStack.tsx`: livelli selezionabili e indicatore laterale di stato; `OsiLabView.tsx`: griglia adattiva su 12 colonne | Catena identità → richiesta → controllo → decisione → sessione, con dettaglio del passaggio attivo e confronto con/senza controllo; griglia a colonna singola su mobile |
+| `PacketSimulator.tsx`: avvio, pausa, ripresa, reset, velocità e aggiornamento della minaccia | Player volontario delle evidenze e degli eventi sintetici, con passo singolo avanti/indietro e log dalla stessa sorgente del risultato |
+| `ManualConceptDiagram.tsx`: diagrammi con didascalia e descrizione | Figure di autenticazione vs autorizzazione, hash/salt/KDF, MFA/passkey, federazione e sessione; equivalente testuale e deep link all'esperimento pertinente |
+| `SecurityDashboard.tsx`, `src/identity.css`: gerarchia di card, hero con rail 4 px e griglia puntinata mascherata | Conservare il banner `cl-hero` del 18/12, icona clessidra e card piatte; un solo hero per home, niente decorazioni che competano con l'esperimento |
+| `src/index.css`: transizioni circoscritte e rispetto reduced motion | Microfeedback solo su azione o cambio di stato causale; mai re-animare l'intero banco su ogni carattere digitato; mantenere controlli e output stabili |
+
+Il riferimento d'esperienza è OSI, mentre la sorgente tecnica del kit resta COMPTIA-SECURITY-SY0-701 come
+prescritto in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Studio DS v2, navy/cyan e tinte semantiche, temi Dark e Light
+progettati, Inter per interfaccia/testo, JetBrains Mono per dati tecnici; card 12 px, controlli 8 px, spazi su multipli
+di 4, target ordinari 44 px, focus evidente, icone Lucide, una sola azione primaria per vista. Header nominale 56 px e
+drawer mobile del DS (eccezioni compatte del kit già tracciate in DS-12). Non copiare arbitrariamente CSS dell'OSI o
+creare un secondo sistema di token. Il confronto dei Git blob evidenzia manifesto identico fra OSI e CrackLab ma
+`src/ds/Shell.tsx` (`ee231e6` vs `915fed1`) e `src/ds/components.css` (`bcf01f0` vs `b326f25`) divergenti,
+coerentemente con l'ultimo report di drift in roadmap. Gli altri otto file del kit incluso il manifesto coincidono.
+Non è stato ri-eseguito `ds:check`; occorre riconciliare il diff col canonico senza rigenerare il manifesto per
+legittimare una deriva locale (OSI-CL-02).
+
+### Rilievi puntuali sullo stato corrente
+
+| Area / priorità | Evidenza nel sorgente e rischio per il percorso | Intervento richiesto |
+| --- | --- | --- |
+| Catalogo — P0 | `src/components/Learn.tsx` risolve 11 lab specialistici per slug, ma l'indice mappa **solo** `lessonIds` (4 esperimenti, `src/lessons/catalog.ts`); le 11 rotte esistono anche in `scripts/static-pages.mjs`. La recente uniformazione dell'hub non garantisce quindi che tutti i lab siano raggiungibili dal catalogo. Non equivale a sostenere che non esistano link altrove. | Ripristinare una lista unica di tutti i lab attivi, con categoria, prerequisiti, livello, durata stimata solo se calibrata, obiettivo e link. Testare i link dall'hub, non tramite URL diretto. OSI-CL-01 |
+| Coerenza — P0 | Drift del kit sopra documentato; `src/identity.css` aggiunge glow, hover/press e transizioni ai controlli. Alcune regole locali non escludono gli stati selezionati o verificano la disponibilità dell'hover. Rischio di stati incoerenti touch/desktop. | Prima confrontare il canonico e risincronizzare; poi limitare l'identity layer a effetti consentiti, senza toccare focus, contrasto o stato selezionato. OSI-CL-02 |
+| Gerarchia — P1 | `src/App.tsx`: una larghezza `max-w-3xl` per tutta la UI; sottopagine con h1 invisibile e titoli interni h2; hub `PracticeHub.tsx` non ha titolo visibile proprio. Il layout di lettura stretto non è adeguato alla simultaneità di log, inspector, timeline e decisione. | Distinguere shell/prosa e workspace; testare H1 visibile e allineato alla vista (uno solo), breadcrumb compatto, focus e azione successiva. Niente pannello di navigazione esteso prima della missione su mobile. OSI-CL-03 / DS-13 |
+| Navigazione — P1 | `PracticeHub.tsx`, `App.tsx`, `navigation.ts` hanno path statici, alias e ritorno al hub: buone basi. `Learn.tsx` sulle lezioni aperte rende una lista di link sopra l'esercizio; `Simulate.tsx` sovrappone ritorno al catalogo e al hub. | Percorso coerente Panoramica → Laboratori → sottosezione → attività, breadcrumb «catalogo»/«laboratori» sempre disponibile; ritorno dal manuale alla stessa attività; preservare deep link e Back/Forward, senza implementare un router non necessario. OSI-CL-01/03 |
+| Controlli — P1 | Filtri e opzioni in `Simulate.tsx` usano `flex flex-wrap` anche senza gap; radio di `Assessment.tsx` hanno label senza altezza minima. Il rischio di contatto fra target e tap errato va misurato (non prova geometrica). | Spacing coerente, righe radio interamente cliccabili, target interni ≥44 px, aria-pressed/radio semantiche; test di viewport e text zoom. OSI-CL-03 |
+| Interazione — P1 | `MfaPushLab.tsx` ha già selezione richiesta, numero e decisione; `AccessPortalLab.tsx` ha step sign-in/fattore/sessione; `FederationLab.tsx` token e claim; `ConditionalAccessLab.tsx` policy e what-if. Le evidenze sono dinamiche: non eliminare motori validi, ma manca una visualizzazione causale condivisa per gli stati. | Traccia attore/dispositivo → IdP → verifica → servizio → sessione; evidenziare passaggio ed esito del motore; rendere confrontabile una modifica difensiva e non anticipare la soluzione. OSI-CL-04 |
+| Analisi — P1 | `SiemLab.tsx` contiene query/intervallo e stream, `CaseReplayLab.tsx` contiene replay, notebook/rationale/report, `AuthEventsLab` fornisce evidenze. Non serve introdurre un nuovo SIEM/SOC generalista. | Timeline sincronizzata con selezione riga, sorgente e dettaglio, confronto di ipotesi e passaggi mancanti; lasciare all'analista la decisione, niente badge «compromesso» senza evidenza. OSI-CL-05 |
+| Manuale e verifica — P1 | `Study.tsx` separa base/avanzato, glossario e simulazione correlata; `Assessment.tsx` renderizza tutte le schede di tutti i gruppi, conserva esito e data, non le risposte; recap già linka il modulo. | Strutturare percorso con concetti visivi e attività corrispondenti; verifica guidata una decisione per volta, riepilogo degli errori e link a recupero mirato; mantenere una vista indice. OSI-CL-06 |
+| Visualizzazione quantitativa — P1 | `StrengthMeter.tsx` indica stima/assunzioni e mostra clessidra animata; `LocalKdfLab.tsx` misura tempi reali locali con parametri sintetici; `SampleResult.tsx` avvia stime debounced. La differenza fra stima, confronto e misura è essenziale. | Grafico a barre logaritmico accessibile con unità e legenda; clessidra simbolica, mai pretesa cronometro; stati misurazione/errore, eventuale annullamento senza alterare significato. Ridurre invalidazioni visive e annunci ripetuti. OSI-CL-07 |
+| Stabilità e privacy — P1 | `store.ts` conserva solo preferenze/progresso minimizzato; worker e SW documentati. `App.tsx` ha Suspense con testo di attesa, ma nessun confine esplicito nella propria zona lazy. | Verificare loading/errore/ritenta, offline e assenza di password/token reali in storage, rete, report e telemetria; piano di regressione prima del rilascio. OSI-CL-08 |
+
+### Blueprint del banco di prova (non mockup pixel-perfect)
+
+Su desktop/tablet largo: intestazione con titolo, livello, stato «Simulazione», obiettivo in una frase e ritorno;
+sotto, colonne 3/6/3 o 4/8 secondo il compito: parametri/contesto, esperienza (browser/telefono/console originale
+o diagramma), dettaglio esito/evidenze. Larghezza max 1200–1440 px per workspace e circa 62–72ch per manuale e
+spiegazioni; non usare tutta la larghezza di un ultrawide per testo corrente. Su mobile: obiettivo → controllo
+primario → esperienza → evidenza selezionata → decisione → spiegazione; niente tabella essenziale nascosta né
+scroll orizzontale globale; eventuale regione di log scorrevole, etichettata e raggiungibile da tastiera.
+Un pannello sticky compatto è ammissibile solo se non oscura contenuti, tastiera o focus; nessun overlay obbligatorio per
+leggere una spiegazione. Usare emulazioni senza marchi, dati sintetici e flussi realistici, non copie indistinguibili
+di interfacce proprietarie.
+
+**Progetto pilota.** MFA: il visitatore seleziona un accesso sintetico, vede il passaggio IdP e la notifica nel
+telefono, controlla i dettagli e confronta numero e richiesta; dopo la decisione vede l'esito con motivo e cosa
+avrebbe cambiato una condizione. In reduced motion, ogni evento appare nella stessa sequenza con indicatore statico;
+l'utente deve poter completare il compito anche senza animazione o audio. Riutilizzare il modello esistente, non
+creare due fonti dei risultati. In una seconda tranche estendere a federazione SSO, policy di accesso, sessione e
+vault. Il Case Replay resta un'esercitazione difensiva di analisi ragionata.
+
+**Motion contract.** Microinterazioni 100–180 ms, cambio pannello 180–250 ms, durata di uno step didattico controllata
+dall'utente; preferire transform/opacity, non animazioni del layout; niente loop, lampeggiamenti, scroll forzato,
+suoni automatici o attese di effetto prima di utilizzare i controlli. Un player ha avvio volontario, pausa, step
+manuale, ripresa/reset e velocità solamente se utile; cambio impostazione interrompe/riconcilia il replay in modo
+deterministico. `prefers-reduced-motion` deve eliminare movimento CSS e JavaScript senza eliminare eventi o
+progresso. Nessun movimento anticipa la soluzione. Effetti limitati al chunk interessato.
+
+### Qualità e criteri di verifica
+
+Non aggiungere quesiti per raggiungere un conteggio. Valutare se il partecipante sa distinguere autenticazione da
+autorizzazione, stima da misurazione, segnale di rischio da compromissione e configurazione efficace da protezione
+assoluta. Ogni diagramma deve essere tecnicamente corretto, con dati sintetici e descrizione; ogni controllo deve
+produrre un cambiamento verificabile sul modello; feedback per tutti i distrattori secondo
+[AUDIT_FORMATIVO.md](AUDIT_FORMATIVO.md), senza dare la soluzione prima del tentativo. Per progressione: personale
+→ fondamenti di credenziali → autenticazione/sessioni → IAM e privilegi → triage con evidenze incomplete.
+Memorizzare solo identificativi di attività, esiti e preferenze, se necessari, mai credenziali o token. HIBP resta
+un'eccezione opzionale, separata, con l'attuale contratto di privacy e consenso: animazioni e font non devono
+introdurre nuove richieste di rete.
+
+Matrice di accettazione: 320/360/390/768/1024/1440/1920 px, 844×390 landscape, zoom browser 200/400% e testo
+200%, IT/EN, Light/Dark, reduced motion normale/ridotta; Chromium, Firefox, WebKit e smoke su iOS/Android reali.
+Zero overflow della pagina, nessuna perdita di azioni o testo, target ordinari ≥44 px, gap 8 px salvo controllo
+segmentato/kit autorizzato; contrasto testo ordinario ≥4,5:1 e indicatori UI ≥3:1. Verifiche tastiera, focus
+dopo cambio vista, label, stato e regioni live non ridondanti, test axe e screen reader reale per i flussi
+critici. Snapshot del workspace nei due temi + lingue, non solo home. Confrontare percorso da home fino al lab
+e ritorno, deep link/reload, retry offline, avvio/pausa/step/reset, ripresa, modifica parametri, esito/feedback,
+accesso ai dettagli e navigazione senza mouse. Misurare il bundle iniziale (160 kB gzip max e gli altri budget
+già versionati) e le route lazy, frame e main-thread/INP durante le animazioni con CPU throttling; non allargare
+budget per tollerare decorazioni. Eseguire i test di rete/privacy, copertura modelli e parità dei cataloghi IT/EN
+sulle attività toccate. Le prove e i criteri di chiusura sono tracciati esclusivamente in [ROADMAP.md](ROADMAP.md)
+(OSI-CL-01…08); nessuna di queste attività applicative è contrassegnata come completata.
