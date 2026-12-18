@@ -323,3 +323,40 @@ h2 {
     transparent 7px
   );
 }
+
+/* Command-center hero, aligned with the shared ecosystem banner (BITERADAR
+   reference): accent wash + a 4px accent->primary left rail with a soft glow +
+   a faint dotted grid masked to the empty side. Built only on canonical DS
+   tokens; the .cl-hero element supplies border/radius/padding via Tailwind. */
+.cl-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(135% 135% at 0% 0%, var(--ds-accent-soft), transparent 56%),
+    linear-gradient(115deg, var(--ds-surface-subtle), var(--ds-surface) 78%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+.cl-hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--ds-accent), var(--ds-primary));
+  box-shadow: 0 0 18px -2px var(--ds-accent);
+}
+.cl-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--ds-stroke-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 45%, #000 100%);
+}
+.cl-hero > * {
+  position: relative;
+}

@@ -171,8 +171,10 @@ export default function App() {
           <h1 className="sr-only">{sectionName}</h1>
         ) : (
           <>
-            <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
-            <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
+            <section className="cl-hero rounded-xl border border-stroke p-5 sm:p-6">
+              <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
+              <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
+            </section>
           </>
         )}
 

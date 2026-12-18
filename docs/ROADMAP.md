@@ -248,3 +248,9 @@ Allineamento dell'architettura informativa all'ecosistema (richiesta utente, rif
 - Verifiche reali (Chromium): `typecheck` PASS, `vitest` 249/249, `e2e` 142/142, `ds:contrast` 110/110, `build` + prerender, screenshot IT/desktop ed EN/mobile-scuro. `lint` 0 errori (10 warning pre-esistenti).
 - Vincolo DS rispettato: `src/ds/*` non toccati. Nota: su `main` esiste un drift pre-esistente dei file DS vendorizzati (`src/ds/Shell.tsx`, `src/ds/components.css`) lasciato da una sessione precedente; non affrontato qui, `ds:check` resta in drift finché non lo si risincronizza dal canonico.
 - Residuo: stesso schema su HEXSMITH e BITERADAR; OSI solo icone + ordine; Firefox/WebKit, lettore di schermo, deploy Vercel.
+
+## Banner e card allineati all'ecosistema — 2026-12-18
+Su richiesta dell'utente (riferimento: dashboard BITERADAR): hero/banner con barra di colore laterale; card singole piatte con animazione (già così).
+- Home: il titolo+tagline ora è avvolto in un banner `.cl-hero` nello stile condiviso dell'ecosistema — wash accent + rail sinistro 4 px accent→primary con glow + griglia puntinata mascherata (prima: solo titolo e sottotitolo senza pannello). Markup in `src/App.tsx`, stile in `src/index.css` (solo token DS canonici).
+- Card «How it works»: già piatte (`border border-stroke`, hover `border-accent`), coerenti con le card BITERADAR; nessun rail da rimuovere.
+Solo `src/App.tsx` e `src/index.css`; `ds/*` non toccati. Verifiche: typecheck PASS, `vitest` 249/249, `ds:contrast` 110/110, `build` PASS, e2e Chromium (navigazione, app-shell, geometria: un solo h1, nessun overflow a zoom 200/400%) PASS; Chromium: hero con rail sinistro 4 px + wash. Nota: `ds:check` segnala un drift pre-esistente di `src/ds/Shell.tsx`/`components.css` (di una sessione precedente, non toccato da questa tranche). Residuo: Firefox/WebKit, lettore di schermo.
