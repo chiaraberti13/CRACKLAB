@@ -22,6 +22,10 @@ describe('LocalKdfLab', () => {
       expect(screen.getByText(new RegExp(`^${name}: `))).toBeTruthy();
     expect(screen.getAllByText('measured').length).toBe(4);
     expect(screen.getByText('derived')).toBeTruthy();
+    expect(screen.getByText('Local measurement')).toBeTruthy();
+    const chart = screen.getByRole('figure', { name: 'Measured verification times (ms)' });
+    expect(chart.querySelectorAll('.bar-fill')).toHaveLength(4);
+    expect(chart.textContent).toContain('100 ms');
   });
 
   it('reports a failure without crashing', async () => {

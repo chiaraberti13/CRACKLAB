@@ -6,6 +6,8 @@ import { DEFAULT_PARAMS, slowdownFactor } from '../sim/kdfBench';
 import type { KdfTiming } from '../sim/kdfBench';
 import { runInWorker } from '../workers/kdfClient';
 import type { Language } from '../store';
+import { barFractions, barWidth } from '../model/chart';
+import { ResultProvenance } from './ResultProvenance';
 
 /**
  * Developer lab: executes the four algorithms for real, in a Web Worker, on a fixed
@@ -49,6 +51,9 @@ export function LocalKdfLab({ language }: { language: Language }) {
   }
 
   const done = Object.values(timings);
+  const visibleAlgorithms = ALGORITHMS.filter((algorithm) => timings[algorithm]);
+  const fractions = barFractions(visibleAlgorithms.map((algorithm) => timings[algorithm]!.ms));
+  const total = selection === 'all' ? ALGORITHMS.length : 1;
   const factor = done.length === ALGORITHMS.length ? slowdownFactor(done) : null;
 
   return (
@@ -57,6 +62,7 @@ export function LocalKdfLab({ language }: { language: Language }) {
         {t.kdfLab.title}
       </h2>
       <p className="mt-2 text-sm text-ink-secondary">{t.kdfLab.intro}</p>
+      <ResultProvenance language={language} mode="local" />
       <fieldset disabled={running} className="panel">
         <legend>{it ? 'Parametri della misura locale' : 'Local measurement parameters'}</legend>
         <label className="block">
@@ -144,19 +150,37 @@ export function LocalKdfLab({ language }: { language: Language }) {
         {running ? t.kdfLab.running : t.kdfLab.run}
       </button>
       <div aria-live="polite" className="mt-3">
+        {running && (
+          <p className="text-sm text-ink-secondary">
+            {it ? 'Misure completate' : 'Completed measurements'}: {done.length} / {total}
+          </p>
+        )}
         {failed && <p className="text-sm text-attack">{t.kdfLab.failed}</p>}
         {done.length > 0 && (
-          <ul className="space-y-1 font-mono text-sm text-ink-primary">
-            {ALGORITHMS.map((algorithm) => {
-              const timing = timings[algorithm];
-              return timing ? (
-                <li key={algorithm}>
-                  {t.algorithm[algorithm]}: {nf.format(timing.ms)} ms · {nf.format(timing.perSecond)}/s{' '}
-                  <span className="rounded bg-defense-soft px-1.5 text-xs text-defense">{t.kind.measured}</span>
-                </li>
-              ) : null;
-            })}
-          </ul>
+          <figure aria-label={it ? 'Tempi di verifica misurati (ms)' : 'Measured verification times (ms)'}>
+            <figcaption className="text-sm font-semibold text-ink-primary">
+              {it ? 'Latenza per verifica (ms)' : 'Latency per verification (ms)'}
+            </figcaption>
+            <ul className="mt-2 space-y-3 font-mono text-sm text-ink-primary">
+              {visibleAlgorithms.map((algorithm, index) => {
+                const timing = timings[algorithm]!;
+                return (
+                  <li key={algorithm} className="rounded-card border border-stroke p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span>
+                        {t.algorithm[algorithm]}: {nf.format(timing.ms)} ms · {nf.format(timing.perSecond)}/s
+                      </span>
+                      <span className="rounded bg-defense-soft px-1.5 text-xs text-defense">{t.kind.measured}</span>
+                    </div>
+                    <div className="bar-track mt-2" aria-hidden="true">
+                      <div className="bar-fill" style={{ width: barWidth(fractions[index]) }} />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-2 text-xs text-ink-muted">{t.chart.scaleNote}</p>
+          </figure>
         )}
         {factor !== null && (
           <p className="mt-2 text-sm text-ink-secondary">

@@ -121,12 +121,11 @@ const it: Catalog = {
     glossary: 'Termini di identità e autenticazione, con definizioni esatte e il modulo della guida in cui compaiono.',
     assessment:
       'Esercizi basati su scenari: ogni opzione ha una spiegazione e gli errori finiscono in una lista di ripasso.',
-    practice:
-      'Un unico punto di partenza per esercitarsi: strumenti, laboratori e simulazioni raccolti in un catalogo.'
+    practice: 'Un unico punto di partenza per esercitarsi: strumenti, laboratori e simulazioni raccolti in un catalogo.'
   },
   emptyHint: 'Scegli un esempio qui sopra per vedere il confronto tra i quattro algoritmi.',
   provenanceLegend:
-    'Ogni cifra dichiara la sua origine: misurato (dato reale), derivato (calcolato da misure), ipotesi (valore illustrativo).',
+    'Ogni cifra dichiara la sua origine: misurato (dato reale), derivato (calcolato da dati e ipotesi dichiarati), ipotesi (valore illustrativo).',
   navigation: {
     label: 'Percorsi',
     overview: 'Panoramica',
@@ -153,9 +152,11 @@ const it: Catalog = {
     back: 'Torna ai Laboratori',
     crumb: 'Laboratori',
     open: 'Apri',
-    toolsDesc: 'Misura sul tuo dispositivo quanto gli algoritmi moderni rallentano ogni tentativo e progetta una policy.',
+    toolsDesc:
+      'Misura sul tuo dispositivo quanto gli algoritmi moderni rallentano ogni tentativo e progetta una policy.',
     labsDesc: 'Esperimenti guidati e visualizzatori di eventi sintetici: previsione, quiz e confronto con il motore.',
-    simulateDesc: 'Casi realistici su dati sintetici: provi i controlli, prendi una decisione e impari cosa non puoi concludere.'
+    simulateDesc:
+      'Casi realistici su dati sintetici: provi i controlli, prendi una decisione e impari cosa non puoi concludere.'
   },
   footer: {
     summary: 'Strumento didattico a scopo educativo. Tutti i dati sono sintetici: nessun attacco reale, nessuna rete.',
@@ -264,7 +265,7 @@ const en: Catalog = {
   },
   emptyHint: 'Pick an example above to see the four-algorithm comparison.',
   provenanceLegend:
-    'Every figure declares its origin: measured (real data), derived (computed from measurements), assumption (an illustrative value).',
+    'Every figure declares its origin: measured (real data), derived (computed from declared data and assumptions), assumption (an illustrative value).',
   navigation: {
     label: 'Learning paths',
     overview: 'Overview',
@@ -293,7 +294,8 @@ const en: Catalog = {
     open: 'Open',
     toolsDesc: 'Measure on your own device how much modern algorithms slow down every attempt, and design a policy.',
     labsDesc: 'Guided experiments and synthetic event viewers: predict, take a quiz and compare with the engine.',
-    simulateDesc: 'Realistic cases on synthetic data: try the controls, make a decision and learn what you cannot conclude.'
+    simulateDesc:
+      'Realistic cases on synthetic data: try the controls, make a decision and learn what you cannot conclude.'
   },
   footer: {
     summary: 'An educational tool. All data is synthetic: no real attacks, no network.',

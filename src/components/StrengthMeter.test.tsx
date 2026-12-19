@@ -8,6 +8,17 @@ import { benchmarks, pricing } from '../model/data';
 afterEach(cleanup);
 
 describe('estimate provenance', () => {
+  it.each(['it', 'en'] as const)('labels calculated results independently of dataset provenance in %s', (language) => {
+    render(createElement(StrengthMeter, { guesses: 1000, scenario: 'central', language }));
+    const it = language === 'it';
+    expect(screen.getByText(it ? 'Stima di scenario' : 'Scenario estimate')).toBeTruthy();
+    for (const name of [it ? 'Tempo relativo' : 'Relative time', it ? 'Costo relativo' : 'Relative cost']) {
+      const chart = screen.getByRole('group', { name });
+      expect(within(chart).getAllByText(it ? 'derivato' : 'derived')).toHaveLength(4);
+      expect(within(chart).queryByText(it ? 'misurato' : 'measured')).toBeNull();
+    }
+  });
+
   it.each(['it', 'en'] as const)('exposes the selected scenario data in %s', (language) => {
     for (const scenario of ['central', 'aggressive'] as const) {
       const view = render(createElement(StrengthMeter, { guesses: 1000, scenario, language }));

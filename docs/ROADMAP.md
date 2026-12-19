@@ -275,7 +275,7 @@ Stime relative: S = intervento circoscritto, M = più componenti, L = più fluss
 | OSI-CL-04 | PARTIAL | P1 | OSI-CL-03 | L | Pilota MFA e successiva applicazione a portale/SSO/accesso condizionale/vault: flusso causale originale, stati dal modello esistente, confronto prima/dopo controllo, dettaglio e feedback senza anticipare risposta. Nessun marchio, rete o dato reale. Avvio/step/pausa/ripresa/reset ove pertinente, reduced motion equivalente. Test deterministici per sequenze, varianti, reset, keyboard e axe; confronto con EV-17 senza perdere funzionalità. |
 | OSI-CL-05 | PARTIAL | P1 | OSI-CL-03 | M/L | Timeline e inspector sincronizzati con SIEM/AuthEvents/Case Replay; revisione evidenze, ipotesi e report difensivo. Nessuna inferenza automatica di compromissione; distinguere fatto, ipotesi ed evidenza mancante. Test di replay step-by-step, cambio filtro/sorgente/reveal/reset, report sintetico, mobile/dark/light e reduced motion. |
 | OSI-CL-06 | PARTIAL | P1 | OSI-CL-01, OSI-CL-03 | M | Manuale progressivo con diagrammi descritti, collegamenti bidirezionali a strumenti/esperimenti, percorso base/avanzato; verifica una decisione alla volta con indice e feedback argomentato, recupero mirato sugli errori. Mantenere cataloghi/ID e progressi; nessun contenuto o termine IT/EN orfano. Test di parità, correttezza dei distrattori, navigazione e ritorno. Validazione formativa distinta dal run automatico. |
-| OSI-CL-07 | TODO | P1 | OSI-CL-03 | M | Rendere distinguibili modello stimato, ipotesi del dataset e misurazione locale: confronti visivi accessibili (scala/unità/legenda), clessidra simbolica, esito testuale/errore/ritenta; niente false precisioni. Non richiedere password/token reali e non aumentare budget. Test di modello, worker, race/timeout, assunzioni, reduced motion e rete/privacy; misure CPU throttled confrontate alla baseline. |
+| OSI-CL-07 | PARTIAL | P1 | OSI-CL-03 | M | Rendere distinguibili modello stimato, ipotesi del dataset e misurazione locale: confronti visivi accessibili (scala/unità/legenda), clessidra simbolica, esito testuale/errore/ritenta; niente false precisioni. Non richiedere password/token reali e non aumentare budget. Test di modello, worker, race/timeout, assunzioni, reduced motion e rete/privacy; misure CPU throttled confrontate alla baseline. |
 | OSI-CL-08 | TODO | P1 | OSI-CL-01…07 | L | Consolidamento dei flussi: loading/errore/empty/ritenta, offline e assenza credenziali/telemetria/nuova rete; DS-03/04/05 e DS-02 verificati o blocco reale documentato. Matrice 320/360/390/768/1024/1440/1920, landscape, zoom 200/400%, testo 200%, IT/EN, Light/Dark, reduced motion; Chromium/Firefox/WebKit, iOS/Android, screen reader, axe, screenshot comparabili e budget performance. `npm run ds:check`, contrast, typecheck, lint, test:coverage, build, e2e, verify:performance e smoke pubblico da accesso consentito. Pubblicare evidenze reali con SHA e distinguere release candidate da production-ready. |
 
 **Sequenza di ripresa:** 01 e 02 in parallelo se possibile; 03 consolida shell e navigazione, poi pilota 04.
@@ -323,3 +323,17 @@ gzip iniziali, Learn 69.229/90.000, Study 41.078/90.000). Lint 0 errori, 10 warn
 Chromium: 18/19 test mirati al primo run (journey manuale-SIEM IT/EN con reduced motion, filtro/step/reset,
 axe SIEM a 320/1280 Light/Dark, suite Study); un selettore del test precedente era ambiguo fra Azzera e Azzera filtri.
 Corretto il test con nome esatto, rerun 1/1 PASS, quindi tutti i 19 casi verificati. Non eseguita la matrice finale.
+
+### Tranche 3 — provenienza e confronto stime/misure
+
+- OSI-CL-07: risultati di scenario esplicitamente marcati come derivati, indipendentemente dalla provenienza
+  misurata/derivata/ipotetica dei dati in ingresso. Provenienza originale mantenuta nei dettagli della home e
+  nel riepilogo della simulazione. Nuova nota bilingue «Stima di scenario» distinta da «Misura locale»; niente
+  equivalenza tra clessidra simbolica, tempo di compromissione e misura effettiva.
+- Misura KDF: grafico di latenza per verifica con scala relativa logaritmica, valori testuali in ms e verifiche/s,
+  avanzamento per algoritmo e stato di errore/ritenta già presente. Il modello, i dataset, il Web Worker, l'input
+  sintetico e il report esistente non sono modificati.
+- Verifiche: typecheck PASS, 254/254 test unitari, build/prerender e performance PASS (JS iniziale 90.930 byte gzip
+  su 160.000). Chromium 13/13 (app shell, confronto su telefono 390 px con reduced motion, misura KDF reale locale,
+  recupero da inizializzazione worker fallita e privacy rete). Residuo: misure prestazionali CPU throttled comparate,
+  prove su dispositivi effettivi/assistive e audit finale OSI-CL-08; stato PARTIAL.

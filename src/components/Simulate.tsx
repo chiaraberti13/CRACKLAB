@@ -39,6 +39,7 @@ import { benchmarks, pricing } from '../model/data';
 import { estimateAll, magnitudeKey } from '../model/estimate';
 import { kindClasses } from '../model/chart';
 import { MagnitudeBars, type BarDatum } from './MagnitudeBars';
+import { ResultProvenance } from './ResultProvenance';
 import { SCENARIOS, type Scenario as AttackScenario } from '../model/types';
 import { localeFor, useCatalog } from '../i18n';
 import type { Catalog } from '../i18n';
@@ -281,7 +282,7 @@ function EstimateProbe({
     value: e.seconds,
     valueText: t.magnitude[magnitudeKey(e.seconds)],
     tone: isFast(e.algorithm) ? 'attack' : 'defense',
-    badge: { text: t.kind[e.hashrateKind], className: kindClasses(e.hashrateKind) }
+    badge: { text: t.kind.derived, className: kindClasses('derived') }
   }));
   const costBars: BarDatum[] = estimates.map((e) => ({
     id: e.algorithm,
@@ -289,7 +290,7 @@ function EstimateProbe({
     value: e.usd,
     valueText: cost(e.usd),
     tone: isFast(e.algorithm) ? 'attack' : 'defense',
-    badge: { text: t.kind[e.priceKind], className: kindClasses(e.priceKind) }
+    badge: { text: t.kind.derived, className: kindClasses('derived') }
   }));
   return (
     <>
@@ -303,10 +304,25 @@ function EstimateProbe({
           ))}
         </select>
       </label>
+      <ResultProvenance language={language} mode="estimate" />
       <div aria-live="polite">
         <MagnitudeBars title={t.chart.relativeTime} scaleNote={t.chart.scaleNote} data={timeBars} />
         <MagnitudeBars title={t.chart.relativeCost} scaleNote={t.chart.scaleNote} data={costBars} />
       </div>
+      <details className="mt-3 rounded-card border border-stroke p-3">
+        <summary>{language === 'it' ? 'Origine dei dati in ingresso' : 'Input data provenance'}</summary>
+        <dl className="mt-2 space-y-2 text-sm text-ink-secondary">
+          {estimates.map((estimate) => (
+            <div key={estimate.algorithm}>
+              <dt className="font-semibold">{t.algorithm[estimate.algorithm]}</dt>
+              <dd>
+                {language === 'it' ? 'Velocità del dataset' : 'Dataset throughput'}: {t.kind[estimate.hashrateKind]} ·{' '}
+                {language === 'it' ? 'Prezzo orario' : 'Hourly price'}: {t.kind[estimate.priceKind]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </details>
       <p className="mt-3 text-xs text-ink-muted">{t.notAPrediction}</p>
     </>
   );

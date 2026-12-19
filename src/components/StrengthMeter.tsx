@@ -5,6 +5,7 @@ import type { Scenario } from '../model/types';
 import { localeFor, useCatalog } from '../i18n';
 import type { Language } from '../store';
 import { MagnitudeBars, type BarDatum } from './MagnitudeBars';
+import { ResultProvenance } from './ResultProvenance';
 
 interface StrengthMeterProps {
   guesses: number;
@@ -38,7 +39,7 @@ export function StrengthMeter({ guesses, scenario, language }: StrengthMeterProp
     value: e.seconds,
     valueText: t.magnitude[magnitudeKey(e.seconds)],
     tone: isFast(e.algorithm) ? 'attack' : 'defense',
-    badge: { text: t.kind[e.hashrateKind], className: kindClasses(e.hashrateKind) }
+    badge: { text: t.kind.derived, className: kindClasses('derived') }
   }));
   const costBars: BarDatum[] = estimates.map((e) => ({
     id: e.algorithm,
@@ -46,7 +47,7 @@ export function StrengthMeter({ guesses, scenario, language }: StrengthMeterProp
     value: e.usd,
     valueText: formatCost(e.usd, language),
     tone: isFast(e.algorithm) ? 'attack' : 'defense',
-    badge: { text: t.kind[e.priceKind], className: kindClasses(e.priceKind) }
+    badge: { text: t.kind.derived, className: kindClasses('derived') }
   }));
 
   return (
@@ -56,6 +57,7 @@ export function StrengthMeter({ guesses, scenario, language }: StrengthMeterProp
       </h2>
       <p className="mt-1 text-sm text-ink-secondary">{t.comparisonIntro}</p>
 
+      <ResultProvenance language={language} mode="estimate" />
       <MagnitudeBars title={t.chart.relativeTime} scaleNote={t.chart.scaleNote} data={timeBars} />
       <MagnitudeBars title={t.chart.relativeCost} scaleNote={t.chart.scaleNote} data={costBars} />
 
@@ -106,6 +108,7 @@ export function StrengthMeter({ guesses, scenario, language }: StrengthMeterProp
                     <span
                       className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${kindClasses(e.hashrateKind)}`}
                     >
+                      {language === 'it' ? 'Dato del dataset: ' : 'Dataset input: '}
                       {t.kind[e.hashrateKind]}
                     </span>
                     <details className="mt-2 max-w-sm text-xs text-ink-secondary">

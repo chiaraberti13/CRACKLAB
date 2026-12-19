@@ -169,3 +169,8 @@ Il follow-up ha aggiunto una timeline SIEM ispezionabile con filtri, dettagli de
 manuale senza anticipare il verdetto. I capitoli del manuale hanno collegamenti diretti agli esercizi pertinenti;
 i percorsi sono verificati in Chromium IT/EN. La prosecuzione su altri workspace, diagrammi e valutazione
 formativa è registrata come PARTIAL nella roadmap.
+
+Il terzo follow-up distingue semanticamente i risultati di scenario derivati dai dati originali di input, e le
+misure locali effettive per singola verifica. Il confronto visivo della latenza KDF ha sempre valori testuali e
+unità, nessuna dipendenza dal colore o dal movimento. I test su worker effettivo, rete e geometria mobile sono
+descritti in roadmap; le misure comparate su dispositivi fisici e l'audit finale restano da eseguire.
