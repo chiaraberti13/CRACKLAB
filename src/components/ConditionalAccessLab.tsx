@@ -14,6 +14,8 @@ import {
 } from '../labs/conditionalAccess';
 import { caFeedback, caLabUi, caReferences } from '../labs/conditionalAccessCatalog';
 import type { Language } from '../store';
+import { CausalTrace } from './CausalTrace';
+import { conditionalTrace } from '../labs/causalTraceCatalog';
 
 export const CA_LAB_TITLE = { it: caLabUi.it.title, en: caLabUi.en.title };
 
@@ -93,6 +95,13 @@ export function ConditionalAccessLab({ language }: { language: Language }) {
       <h2 className="mt-4">{ui.title}</h2>
       <p>{ui.briefing}</p>
 
+      <CausalTrace
+        key={String(evaluated)}
+        language={language}
+        active={evaluated ? 2 : 0}
+        steps={conditionalTrace(language, evaluated)}
+      />
+
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Policy editor: a faithful conditional-access policy list. */}
         <section aria-label={ui.policiesTitle} className="rounded-card border border-stroke p-4">
@@ -163,7 +172,7 @@ export function ConditionalAccessLab({ language }: { language: Language }) {
 
       {evaluated && (
         <div aria-live="polite">
-          <section className="mt-4" aria-label={ui.resultTitle}>
+          <section className="cl-evidence-active mt-4" aria-label={ui.resultTitle}>
             <p role="status" className={`sev ${outcomeTone} font-semibold`}>
               {ui.outcomes[analysis.outcome]} — {ui.reasonNames[analysis.reason]}
             </p>

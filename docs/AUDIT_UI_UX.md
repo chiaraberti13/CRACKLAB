@@ -174,3 +174,8 @@ Il terzo follow-up distingue semanticamente i risultati di scenario derivati dai
 misure locali effettive per singola verifica. Il confronto visivo della latenza KDF ha sempre valori testuali e
 unità, nessuna dipendenza dal colore o dal movimento. I test su worker effettivo, rete e geometria mobile sono
 descritti in roadmap; le misure comparate su dispositivi fisici e l'audit finale restano da eseguire.
+
+Il quinto follow-up visualizza i flussi causali IAM (identità, token, policy, contromisura e risultato);
+lo stato del motore è distinto dalla fase esplorata, il feedback non è anticipato e le interazioni
+rimangono accessibili con reduced motion e tastiera. Il catalogo è centralizzato IT/EN. Le evidenze
+dei test, incluso il comportamento del preview HTTPS su WebKit, sono registrate nella roadmap.

@@ -7,14 +7,22 @@ import { existsSync } from 'node:fs';
  * The suite runs against the production build served by `vite preview`, so it
  * exercises the same lazy chunks, path-based routing and CSP-safe assets that ship to
  * users, not a dev-server approximation. The network-privacy spec asserts the
- * core promise: nothing leaves the browser while typing and computing. Only
- * Chromium runs for now; Firefox and WebKit are added once the suite is stable.
+ * core promise: nothing leaves the browser while typing and computing. Chromium is the
+ * default; set CRACKLAB_BROWSER to firefox or webkit for optional cross-engine validation.
  */
 
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.CRACKLAB_TEST_PORT ?? 4173);
-const BASE_URL = `http://${HOST}:${PORT}`;
+const localHttps = !!process.env.CRACKLAB_TEST_TLS_CERT && !!process.env.CRACKLAB_TEST_TLS_KEY;
+const BASE_URL = `${localHttps ? 'https' : 'http'}://${HOST}:${PORT}`;
 const isCI = !!process.env.CI;
+const requestedBrowser = process.env.CRACKLAB_BROWSER ?? 'chromium';
+if (requestedBrowser !== 'chromium' && requestedBrowser !== 'firefox' && requestedBrowser !== 'webkit') {
+  throw new Error('CRACKLAB_BROWSER must be chromium, firefox, or webkit');
+}
+const browserName = requestedBrowser;
+const desktopDevice =
+  browserName === 'firefox' ? 'Desktop Firefox' : browserName === 'webkit' ? 'Desktop Safari' : 'Desktop Chrome';
 
 /**
  * The managed cloud/dev environment ships a pinned Chromium at a fixed revision and
@@ -40,22 +48,25 @@ export default defineConfig({
   reporter: isCI ? [['github'], ['html', { open: 'never' }], ['list']] : [['html', { open: 'never' }], ['list']],
   use: {
     baseURL: BASE_URL,
+    ignoreHTTPSErrors: localHttps,
     trace: 'on-first-retry',
-    ...devices['Desktop Chrome'],
+    ...devices[desktopDevice],
+    browserName,
     // Pin the user-agent preferences the app now reads on first visit, so the suite
     // has a deterministic baseline (the Italian-first, dark bench) regardless of the
     // CI runner's own locale/theme. The dedicated preferences spec overrides these
     // per test to cover the auto-detection paths.
     locale: 'it-IT',
     colorScheme: 'dark',
-    launchOptions: executablePath ? { executablePath } : {}
+    launchOptions: browserName === 'chromium' && executablePath ? { executablePath } : {}
   },
-  projects: [{ name: 'chromium' }],
+  projects: [{ name: browserName }],
   webServer: {
     // Build once, then serve the real bundle. `reuseExistingServer` keeps local
     // reruns fast when a preview is already up.
     command: `npm run build && npm run preview -- --port=${PORT} --host=${HOST} --strictPort`,
     url: BASE_URL,
+    ignoreHTTPSErrors: localHttps,
     reuseExistingServer: !isCI,
     timeout: 120_000
   }

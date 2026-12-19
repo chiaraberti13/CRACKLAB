@@ -347,3 +347,27 @@ non svolto; reset torna al primo. Nessun nuovo quiz o variazione a domande, dist
 Typecheck, 254/254 unit, build, performance PASS (90.933 byte gzip iniziali), DS kit e contrasto PASS.
 Chromium 7/7 test mirati (journey mobile, conservazione feedback, progressi, axe delle aree su 320/1280
 px Light/Dark). Rimangono diagrammi concettuali del manuale e prove formative con persone: PARTIAL.
+
+### Tranche 5 — flussi causali dei quattro laboratori IAM
+
+OSI-CL-04: il diagramma interattivo riusabile mostra le fasi di portale accessi, SSO, What If e vault;
+la fase effettiva (testo e `aria-current="step"`) segue lo stato del modello, separatamente dalla fase
+ispezionata (pulsante `aria-pressed`). Il dettaglio bilingue è disponibile anche da tastiera; non esegue azioni
+né anticipa il verdetto. Il layout è a una colonna su mobile, due colonne su tablet e tre/quattro su desktop;
+le transizioni brevi rispettano reduced motion. A MFA resta il player temporale già testato: per i quattro
+laboratori a decisione esplicita, non viene introdotto un autoplay artificiale. Nessun algoritmo, dato di
+esempio o motore è stato cambiato. Rimane il confronto assistivo e formativo delle varianti; PARTIAL.
+
+Verifiche: 254/254 test unitari della suite esistente + 2/2 del nuovo catalogo causale testato separatamente,
+typecheck, build e performance PASS (90.940 byte JS iniziale gzip, Learn 71.236/90.000). DS integrità e
+110/110 contrasto PASS. Chromium 26/26 (4 flussi, 6 regressioni funzionali con controllo privacy nei casi
+previsti, 16 axe Light/Dark a 320/1280 px); Firefox 4/4 flussi. Per la riproducibilità cross-engine è stata
+aggiunta la selezione opzionale `CRACKLAB_BROWSER=firefox|webkit`, lasciando Chromium predefinito.
+WebKit su HTTP locale non carica gli asset perché la CSP di produzione promuove le URL a HTTPS; non è un difetto
+del nuovo diagramma. La preview può ora essere servita via HTTPS con un certificato locale effimero mediante
+`CRACKLAB_TEST_TLS_CERT` e `CRACKLAB_TEST_TLS_KEY`; nessuna modifica alle policy di produzione.
+
+WebKit: 4/4 flussi PASS sulla preview HTTPS locale (WPE headless). Per ripetere, generare con OpenSSL un certificato
+self-signed effimero con SAN IP 127.0.0.1 e passare i due percorsi al test; usare `CRACKLAB_BROWSER=webkit`.
+Il runner WPE ha richiesto `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1` per librerie GTK non presenti;
+non equivale a una verifica Safari/iOS reale.

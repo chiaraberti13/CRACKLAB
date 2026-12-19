@@ -10,6 +10,8 @@ import {
 } from '../labs/vault';
 import { vaultLabUi, vaultReferences } from '../labs/vaultCatalog';
 import type { Language } from '../store';
+import { CausalTrace } from './CausalTrace';
+import { vaultTrace } from '../labs/causalTraceCatalog';
 
 export const VAULT_LAB_TITLE = { it: vaultLabUi.it.title, en: vaultLabUi.en.title };
 
@@ -25,6 +27,7 @@ export function VaultLab({ language }: { language: Language }) {
   const [entries, setEntries] = useState<readonly VaultEntry[]>(vaultSeed);
   const [selectedId, setSelectedId] = useState<string>(vaultSeed[0]!.id);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
+  const [changed, setChanged] = useState(false);
 
   const audit = useMemo(() => analyzeVault(entries), [entries]);
   const selected = entries.find((e) => e.id === selectedId) ?? entries[0]!;
@@ -44,6 +47,7 @@ export function VaultLab({ language }: { language: Language }) {
     setEntries(vaultSeed);
     setSelectedId(vaultSeed[0]!.id);
     setRevealed(new Set());
+    setChanged(false);
   }
 
   const scoreTone = audit.score >= 80 ? 'sev-low' : audit.score >= 50 ? 'sev-medium' : 'sev-high';
@@ -55,6 +59,13 @@ export function VaultLab({ language }: { language: Language }) {
       </div>
       <h2 className="mt-4">{ui.title}</h2>
       <p>{ui.briefing}</p>
+
+      <CausalTrace
+        key={selectedId + changed}
+        language={language}
+        active={changed ? 2 : 0}
+        steps={vaultTrace(language, changed)}
+      />
 
       {/* Password-manager window. */}
       <div className="mt-4 overflow-hidden rounded-card border border-stroke-strong bg-code-bg text-code-ink shadow-lg">
@@ -79,7 +90,10 @@ export function VaultLab({ language }: { language: Language }) {
                     <button
                       type="button"
                       aria-pressed={selectedId === e.id}
-                      onClick={() => setSelectedId(e.id)}
+                      onClick={() => {
+                        setSelectedId(e.id);
+                        setChanged(false);
+                      }}
                       className="flex w-full items-center justify-between gap-2 border-b border-code-muted/20 px-3 py-2 text-left aria-[pressed=true]:bg-code-ink/10"
                     >
                       <span className="min-w-0">
@@ -141,14 +155,20 @@ export function VaultLab({ language }: { language: Language }) {
               <button
                 type="button"
                 className="ds-btn ds-btn--sm ds-btn-primary"
-                onClick={() => setEntries((cur) => rotateEntry(cur, selected.id))}
+                onClick={() => {
+                  setEntries((cur) => rotateEntry(cur, selected.id));
+                  setChanged(true);
+                }}
               >
                 {ui.actions.rotate}
               </button>
               <button
                 type="button"
                 className="ds-btn ds-btn--sm"
-                onClick={() => setEntries((cur) => setTwoFactor(cur, selected.id, !selected.twoFactor))}
+                onClick={() => {
+                  setEntries((cur) => setTwoFactor(cur, selected.id, !selected.twoFactor));
+                  setChanged(true);
+                }}
               >
                 {selected.twoFactor ? ui.actions.disable2fa : ui.actions.enable2fa}
               </button>

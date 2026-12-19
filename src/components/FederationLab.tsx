@@ -15,6 +15,8 @@ import {
 } from '../labs/federation';
 import { fedFeedback, fedLabUi, fedReferences } from '../labs/federationCatalog';
 import type { Language } from '../store';
+import { CausalTrace } from './CausalTrace';
+import { federationTrace } from '../labs/causalTraceCatalog';
 
 export const FED_LAB_TITLE = { it: fedLabUi.it.title, en: fedLabUi.en.title };
 
@@ -76,6 +78,13 @@ export function FederationLab({ language }: { language: Language }) {
         </div>
         <p className="mt-2 text-sm text-ink-muted">{ui.variants[variant].brief}</p>
       </fieldset>
+
+      <CausalTrace
+        key={variant + String(decision) + revealed}
+        language={language}
+        active={revealed ? 3 : decision ? 2 : 1}
+        steps={federationTrace(language, revealed)}
+      />
 
       {/* Browser mockup — always-dark code surface, window chrome in both themes. */}
       <div className="mt-4 overflow-hidden rounded-card border border-stroke-strong bg-code-bg text-code-ink shadow-lg">

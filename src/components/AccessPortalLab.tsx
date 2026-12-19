@@ -14,6 +14,8 @@ import {
 } from '../labs/accessPortal';
 import { portalFeedback, portalLabUi, portalReferences } from '../labs/accessPortalCatalog';
 import type { Language } from '../store';
+import { CausalTrace } from './CausalTrace';
+import { portalTrace } from '../labs/causalTraceCatalog';
 
 export const PORTAL_LAB_TITLE = { it: portalLabUi.it.title, en: portalLabUi.en.title };
 
@@ -124,6 +126,13 @@ export function AccessPortalLab({ language }: { language: Language }) {
         <p className="mt-2 text-sm text-ink-muted">{ui.config.actors[actor].brief}</p>
       </fieldset>
 
+      <CausalTrace
+        key={step + loggedOut}
+        language={language}
+        active={step === 'signin' ? 0 : step === 'challenge' ? 1 : 2}
+        steps={portalTrace(language, step, loggedOut)}
+      />
+
       {/* Browser mockup of the portal. */}
       <div className="mt-4 overflow-hidden rounded-card border border-stroke-strong bg-code-bg text-code-ink shadow-lg">
         <div className="flex flex-wrap items-center gap-2 border-b border-code-muted/30 px-3 py-2">
@@ -143,7 +152,7 @@ export function AccessPortalLab({ language }: { language: Language }) {
 
         <div className="p-4">
           {step === 'signin' && (
-            <div className="mx-auto max-w-sm">
+            <div className="cl-evidence-active mx-auto max-w-sm">
               <h3 className="text-sm font-semibold text-code-ink">{p.signInTitle}</h3>
               <label className="mt-3 block text-xs text-code-muted" htmlFor="portal-email">
                 {p.emailLabel}
@@ -176,7 +185,7 @@ export function AccessPortalLab({ language }: { language: Language }) {
           )}
 
           {step === 'challenge' && (
-            <div className="mx-auto max-w-sm">
+            <div className="cl-evidence-active mx-auto max-w-sm">
               <p className="text-xs text-code-muted">{PORTAL_USER}</p>
               <h3 className="mt-1 text-sm font-semibold text-code-ink">{p.challengeTitle[secondFactor]}</h3>
               <p className="mt-2 text-xs text-code-muted">{p.challengeBody[secondFactor]}</p>
@@ -194,7 +203,7 @@ export function AccessPortalLab({ language }: { language: Language }) {
           )}
 
           {step === 'result' && (
-            <div className="mx-auto max-w-sm text-center">
+            <div className="cl-evidence-active mx-auto max-w-sm text-center">
               {analysis.outcome === 'granted' && !loggedOut && (
                 <div className="text-left" aria-label={ui.session.title}>
                   <p className={`sev ${outcomeTone} font-semibold`}>{ui.outcomes[analysis.outcome]}</p>
