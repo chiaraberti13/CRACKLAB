@@ -90,6 +90,13 @@ export function Assessment({ language }: { language: Language }) {
   const resetAssessment = useStore((s) => s.resetAssessment);
   // Changing the key remounts the cards, clearing their local choices after a reset.
   const [round, setRound] = useState(0);
+  const [focused, setFocused] = useState(true);
+  const [current, setCurrent] = useState(() => {
+    const next = exerciseIds.findIndex((id) => !progress[id]);
+    return next < 0 ? 0 : next;
+  });
+  const it = language === 'it';
+  const active = exerciseIds[current]!;
   useEffect(() => {
     document.title = ui.title + ' · CrackLab';
   }, [ui.title]);
@@ -120,6 +127,7 @@ export function Assessment({ language }: { language: Language }) {
           onClick={() => {
             resetAssessment();
             setRound((value) => value + 1);
+            setCurrent(0);
           }}
         >
           {ui.resetButton}
@@ -152,13 +160,80 @@ export function Assessment({ language }: { language: Language }) {
         )}
       </section>
 
+      <section className="panel" aria-label={it ? 'Percorso di verifica' : 'Assessment journey'}>
+        <h3 className="mt-0!">{it ? 'Percorso di verifica' : 'Assessment journey'}</h3>
+        <p className="text-sm text-ink-secondary">
+          {it
+            ? 'Ragiona su una decisione alla volta o consulta tutto l’indice. Le risposte di questa visita restano disponibili quando cambi esercizio.'
+            : 'Work on one decision at a time or browse the full index. Answers from this visit remain available when you move between exercises.'}
+        </p>
+        <div
+          className="mt-3 flex flex-wrap gap-2"
+          role="group"
+          aria-label={it ? 'Modalità di visualizzazione' : 'View mode'}
+        >
+          <button type="button" className="ds-btn" aria-pressed={focused} onClick={() => setFocused(true)}>
+            {it ? 'Un esercizio' : 'One exercise'}
+          </button>
+          <button type="button" className="ds-btn" aria-pressed={!focused} onClick={() => setFocused(false)}>
+            {it ? 'Indice completo' : 'Full index'}
+          </button>
+        </div>
+        {focused && (
+          <>
+            <label className="mt-3 flex flex-col gap-1">
+              <span>{it ? 'Scegli esercizio' : 'Choose exercise'}</span>
+              <select
+                className="ds-select w-full"
+                value={current}
+                onChange={(event) => setCurrent(Number(event.target.value))}
+              >
+                {exerciseIds.map((id, index) => (
+                  <option value={index} key={id}>
+                    {index + 1}. {ui.groupNames[exerciseGroup[id]]} — {exercises[language][id].question}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p className="mt-3 text-sm text-ink-secondary" aria-live="polite">
+              {it ? 'Esercizio' : 'Exercise'} {current + 1} / {exerciseIds.length} ·{' '}
+              {ui.groupNames[exerciseGroup[active]]}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="ds-btn"
+                disabled={current === 0}
+                onClick={() => setCurrent((index) => index - 1)}
+              >
+                {it ? 'Precedente' : 'Previous'}
+              </button>
+              <button
+                type="button"
+                className="ds-btn"
+                disabled={current === exerciseIds.length - 1}
+                onClick={() => setCurrent((index) => index + 1)}
+              >
+                {it ? 'Successivo' : 'Next'}
+              </button>
+            </div>
+          </>
+        )}
+      </section>
+
       {exerciseGroups.map((group) => (
-        <section key={group + round} aria-label={ui.groupNames[group]}>
+        <section
+          key={group + round}
+          hidden={focused && exerciseGroup[active] !== group}
+          aria-label={ui.groupNames[group]}
+        >
           <h3 className="mt-6">{ui.groupNames[group]}</h3>
           {exerciseIds
             .filter((id) => exerciseGroup[id] === group)
             .map((id) => (
-              <ExerciseCard key={id + round} id={id} language={language} />
+              <div key={id + round} hidden={focused && id !== active}>
+                <ExerciseCard id={id} language={language} />
+              </div>
             ))}
         </section>
       ))}

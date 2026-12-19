@@ -337,3 +337,13 @@ Corretto il test con nome esatto, rerun 1/1 PASS, quindi tutti i 19 casi verific
   su 160.000). Chromium 13/13 (app shell, confronto su telefono 390 px con reduced motion, misura KDF reale locale,
   recupero da inizializzazione worker fallita e privacy rete). Residuo: misure prestazionali CPU throttled comparate,
   prove su dispositivi effettivi/assistive e audit finale OSI-CL-08; stato PARTIAL.
+
+### Tranche 4 — verifica focalizzata
+
+OSI-CL-06: percorso di verifica predefinito con un esercizio visibile, navigazione precedente/successivo,
+indice tramite select e vista completa opzionale. Al ritorno su un esercizio durante la stessa visita il
+feedback rimane disponibile; non si aggiungono dati persistenti ai soli esito/data. Ripresa dal primo item
+non svolto; reset torna al primo. Nessun nuovo quiz o variazione a domande, distrattori, risposte e correzioni.
+Typecheck, 254/254 unit, build, performance PASS (90.933 byte gzip iniziali), DS kit e contrasto PASS.
+Chromium 7/7 test mirati (journey mobile, conservazione feedback, progressi, axe delle aree su 320/1280
+px Light/Dark). Rimangono diagrammi concettuali del manuale e prove formative con persone: PARTIAL.
