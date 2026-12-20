@@ -1,5 +1,18 @@
 # Roadmap di CrackLab
 
+## 🎯 Direttiva trasversale — pratica interattiva, hands-on e animazioni (2026-12-20)
+
+**Riferimenti.** Grafica e design system: **OSI-CYBER-EXPLORER** (fonte canonica, invariata). Pratica, interattività e animazioni: ispirazione da **TryHackMe** e **duckintel.io** (riferimenti esterni; alla data non raggiungibili dall'ambiente di sviluppo di sessione — verificarne i pattern su fonte primaria prima di adottarli). Esemplare interno già allineato: **SOC-VIRTUAL-ACADEMY** (missioni evidence-first, identità «Command Center» con movimento sobrio guidato dallo stato).
+
+**Obiettivo (permanente).** Elevare la pratica a esperienza *hands-on* in stile TryHackMe, mantenendo la grafica OSI:
+- compiti con **risposta ricavata dall'evidenza** (formato atteso, varianti equivalenti, verifica immediata, «usa questo valore» dallo strumento), oltre alle scelte con distrattori motivati per interpretazione e decisione;
+- **strumenti reali nel contesto** su **dati sintetici**, superfici etichettate «Simulazione», elaborazione locale e nessuna richiesta esterna (terminale, console IAM, Event Viewer, notifiche MFA, portali di login simulati);
+- **progressione guidata → autonoma**, suggerimenti graduati, avanzamento visibile e salvato;
+- **animazioni sobrie guidate dallo stato** (reveal scaglionato, transizioni, feedback corretto/errato, playback di flusso), nel rispetto di `prefers-reduced-motion` e senza regressioni di accessibilità o di performance.
+
+**Vincolo di governance (permanente).** Chiunque acceda a questo repository **continua o migliora** il lavoro e **registra SEMPRE l'avanzamento in questo stesso file** (`docs/ROADMAP.md`), applicando il **team multidisciplinare** di [COMPETENZE.md](COMPETENZE.md) con attivazione selettiva (interviene solo il ruolo pertinente). Non creare roadmap parallele o file di stato duplicati. Pubblicare ogni tranche verificata su `main` (`git push origin HEAD:main`, mai force push) e verificare lo SHA remoto. Distinguere completamento funzionale da validazione finale; non dichiarare concluso ciò che non è stato verificato.
+
+
 Aggiornata il 16 dicembre 2026 a partire da `a111ea5`. Competenze di riferimento in [COMPETENZE.md](COMPETENZE.md).
 
 ## Evoluzione a laboratorio specialistico (mandato CYBERSECURITY_SUITE_EVOLUTION)
