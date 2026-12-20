@@ -195,3 +195,6 @@ Richiesta dell'utente: qualità visiva di fascia alta nelle cinque app dell'ecos
 | Griglie a due colonne su schermi larghi | «Come funziona» a 4 colonne, moduli del Manuale a 3 da 1024 px |
 
 Verifiche: `typecheck`, `lint` (0 errori, 10 avvisi preesistenti), `ds:check` v2.1.0, vitest 256/256, Playwright Chromium 151/152: aggiornati due test che descrivevano la vecchia struttura (primo controllo di `main` ora è l'azione del banner; titolo «Manuale» per l'alias `/studia/`). Il fallimento residuo `offline-rollout` è preesistente: la copia temporanea del repo non include `src/labs/catalog.ts` richiesto da `scripts/static-pages.mjs`. `src/navigation.ts` non è formattato secondo Prettier da prima di questa tranche. Limiti: solo Chromium locale; baseline visiva di CRACKLAB ancora da creare.
+
+## Baseline visiva — 2026-12-20
+Aggiunta la baseline visiva Chromium (32 schermate, chiaro/scuro × IT/EN, 1280 e 390 px) in `e2e/visual.spec.ts-snapshots/`; dettagli e limiti in [ROADMAP.md](ROADMAP.md). Va rieseguita (`npm run test:visual`) dopo ogni modifica di layout o componenti, accanto a `ui-geometry.spec.ts`.
