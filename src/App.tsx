@@ -377,8 +377,9 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-8 border-t border-stroke">
-        <div className="cl-frame flex flex-col gap-3 py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+      <footer className="cl-frame mt-8">
+        {/* The hairline sits on the content column, not the full viewport. */}
+        <div className="flex flex-col gap-3 border-t border-stroke py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-pretty">{t.footer.summary}</p>
           <nav aria-label={t.appName} className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a

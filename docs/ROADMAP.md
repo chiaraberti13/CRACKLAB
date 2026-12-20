@@ -374,3 +374,5 @@ non equivale a una verifica Safari/iOS reale.
 
 ### UI — standard di pagina del kit v2.1.0 — 2026-12-20
 Su richiesta dell'utente, kit canonico v2.1.0 sincronizzato (COMPTIA `65145f6`): colonna unica allineata all'header per tutte le pagine e il piè di pagina, banner con azioni, intestazioni di sezione fuori dai riquadri, titolo «Manuale», ricerca del glossario con icona, piè di pagina in fondo alla finestra. Dettaglio in [AUDIT_UI_UX.md](AUDIT_UI_UX.md#standard-di-pagina-del-kit-v210--2026-12-20). typecheck, lint, ds:check, vitest 256/256, e2e Chromium 151/152 (residuo preesistente `offline-rollout`). Residui: baseline visiva da creare, correzione della copia temporanea in `offline-rollout`, Firefox/WebKit, lettore di schermo.
+
+Integrazione 2026-12-20 (audit finale fra le cinque app): la linea superiore del piè di pagina copriva l'intera finestra mentre testo e contenuto stavano sulla colonna (104–1336 a 1440 px); ora la linea sta sulla stessa colonna, come in SOC, HEXSMITH, BITERADAR e OSI. Verifiche: vitest 256/256, lint 0 errori, e2e `app-shell` + `accessibility` 18/18.
