@@ -77,6 +77,33 @@
 }
 
 /* ==========================================================================
+   Scroll dock — floating "jump to top / bottom" control, shared verbatim with
+   the other apps. Layout only; the smooth scroll is JS and honours reduced
+   motion. 44px targets, safe-area offset for phones, hidden in print.
+   ========================================================================== */
+.scroll-dock {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.scroll-dock-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+}
+@media print {
+  .scroll-dock {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    Motion & focus — full-motion users only.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {

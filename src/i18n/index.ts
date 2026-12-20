@@ -47,6 +47,8 @@ export interface Catalog {
     groupPractice: string;
     groupTools: string;
     groupVerify: string;
+    scrollTop: string;
+    scrollBottom: string;
   };
   practice: {
     lead: string;
@@ -147,7 +149,9 @@ const it: Catalog = {
     groupLearn: 'Impara',
     groupPractice: 'Pratica',
     groupTools: 'Strumenti',
-    groupVerify: 'Verifica'
+    groupVerify: 'Verifica',
+    scrollTop: 'Torna su',
+    scrollBottom: 'Vai in fondo'
   },
   practice: {
     lead: 'Scegli come esercitarti: misura il costo degli algoritmi con gli strumenti, osserva i meccanismi negli esperimenti o affronta un caso realistico nelle simulazioni. Ogni area si apre a tutta pagina e da lì torni qui con un clic.',
@@ -289,7 +293,9 @@ const en: Catalog = {
     groupLearn: 'Learn',
     groupPractice: 'Practice',
     groupTools: 'Tools',
-    groupVerify: 'Verify'
+    groupVerify: 'Verify',
+    scrollTop: 'Back to top',
+    scrollBottom: 'Jump to bottom'
   },
   practice: {
     lead: 'Choose how to practise: measure the cost of algorithms with the tools, watch the mechanisms in the experiments, or work a realistic case in the simulations. Each area opens full-screen, and one click brings you back here.',

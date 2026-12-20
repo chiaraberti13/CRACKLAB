@@ -12,6 +12,7 @@ import {
   type LucideIcon
 } from 'lucide-react';
 import { AppHeader } from './ds';
+import { ScrollDock } from './components/ScrollDock';
 import { SampleResult } from './components/SampleResult';
 import { PracticeHub } from './components/PracticeHub';
 import { useCatalog } from './i18n';
@@ -399,6 +400,7 @@ export default function App() {
           </nav>
         </div>
       </footer>
+      <ScrollDock lang={language} />
     </div>
   );
 }
