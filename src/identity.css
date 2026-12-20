@@ -150,3 +150,36 @@
     animation: cl-notification 200ms ease-out both;
   }
 }
+
+/* ==========================================================================
+   Immediate correct/incorrect verdict after the learner reveals the engine's
+   analysis (same colour language as the Simulate verdict). The result colour is
+   carried by the DS semantic text classes on the element; here we align the mark
+   and add one short settle pulse — interaction feedback on the learner's action,
+   reduced-motion users get the colour and symbol without any movement.
+   ========================================================================== */
+.cl-verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.cl-verdict-mark {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-weight: 700;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cl-verdict-mark {
+    animation: cl-verdict-pop 220ms ease-out both;
+  }
+  @keyframes cl-verdict-pop {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
