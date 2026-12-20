@@ -13,10 +13,12 @@ async function createDeployment(parent: string, version: string) {
   const dist = join(root, 'dist');
   await cp(resolve('dist'), dist, { recursive: true });
   await mkdir(join(root, 'scripts'));
+  await mkdir(join(root, 'src', 'labs'), { recursive: true });
   await mkdir(join(root, 'src', 'lessons'), { recursive: true });
   await mkdir(join(root, 'src', 'sim'), { recursive: true });
   await mkdir(join(root, 'src', 'study'), { recursive: true });
   await cp('scripts/static-pages.mjs', join(root, 'scripts', 'static-pages.mjs'));
+  await cp('src/labs/catalog.ts', join(root, 'src', 'labs', 'catalog.ts'));
   await cp('src/lessons/catalog.ts', join(root, 'src', 'lessons', 'catalog.ts'));
   // static-pages also pre-renders the simulation and study routes; their type-only
   // imports (store, probes, ScenarioId, GlossaryId) are erased by
