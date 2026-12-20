@@ -18,7 +18,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const KIT_DIR = 'src/ds';
 const EXTRA = ['public/ds-theme-init.js'];
 const MANIFEST = join(root, KIT_DIR, 'MANIFEST.json');
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 
 const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const kitFiles = (base) =>

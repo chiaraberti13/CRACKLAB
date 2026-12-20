@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
 import { glossary, glossaryIds, type GlossaryId } from '../study/glossary';
 import { studyModuleIds, studyModules } from '../study/catalog';
 import type { Language } from '../store';
@@ -8,6 +9,7 @@ const ui = {
     title: 'Glossario',
     intro: 'Termini di identità e autenticazione in ordine alfabetico, con la guida in cui compaiono.',
     search: 'Cerca un termine',
+    placeholder: 'Es. Argon2id, salt, MFA',
     count: (n: number) => `${n} ${n === 1 ? 'termine' : 'termini'}`,
     empty: 'Nessun termine corrisponde alla ricerca.',
     inGuide: 'Nella guida'
@@ -16,6 +18,7 @@ const ui = {
     title: 'Glossary',
     intro: 'Identity and authentication terms in alphabetical order, with the guide module where each appears.',
     search: 'Search a term',
+    placeholder: 'E.g. Argon2id, salt, MFA',
     count: (n: number) => `${n} ${n === 1 ? 'term' : 'terms'}`,
     empty: 'No term matches the search.',
     inGuide: 'In the guide'
@@ -44,21 +47,26 @@ export function GlossaryPage({ language }: { language: Language }) {
   }, [language, query]);
 
   return (
-    <section className="panel" aria-label={text.title}>
+    <section className="panel cl-intro" aria-label={text.title}>
+      <p className="ds-eyebrow">CrackLab</p>
       <h2>{text.title}</h2>
       <p>{text.intro}</p>
       <label htmlFor={inputId} className="mt-3 block text-sm font-medium text-ink-secondary">
         {text.search}
       </label>
-      <input
-        id={inputId}
-        type="search"
-        className="ds-input mt-1 w-full"
-        value={query}
-        maxLength={80}
-        autoComplete="off"
-        onChange={(event) => setQuery(event.target.value)}
-      />
+      <div className="ds-search mt-1">
+        <Search aria-hidden="true" />
+        <input
+          id={inputId}
+          type="search"
+          className="ds-input w-full"
+          value={query}
+          placeholder={text.placeholder}
+          maxLength={80}
+          autoComplete="off"
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </div>
       <p className="mt-2 text-sm text-ink-muted" aria-live="polite">
         {text.count(entries.length)}
       </p>
@@ -67,7 +75,7 @@ export function GlossaryPage({ language }: { language: Language }) {
           {text.empty}
         </p>
       ) : (
-        <dl className="mt-3 space-y-4">
+        <dl className="cl-glossary-list">
           {entries.map((entry) => (
             <div key={entry.id} id={entry.id}>
               <dt className="font-semibold text-ink-primary">{entry.term}</dt>

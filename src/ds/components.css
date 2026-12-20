@@ -195,6 +195,191 @@ pre {
     padding: var(--ds-space-8) var(--ds-space-6);
   }
 }
+/* `.ds-page` shares max width and horizontal padding with `.ds-header-inner`, so the content's
+   left edge lines up with the brand mark and its right edge with the last header control. */
+
+/* ---- Page head: eyebrow · title · lead (+ meta, + actions) ---------------------------
+   One per view, never inside a card and never with a side rail (the rail belongs to the hero).
+   <header class="ds-page-head">
+     <p class="ds-eyebrow">Section</p> <h1 class="ds-h1">Title</h1> <p class="ds-lead">Lead</p>
+   </header>
+   `.ds-page-head--split` puts `.ds-page-head-actions` (page-level tools) on the right. */
+.ds-page-head {
+  display: grid;
+  gap: var(--ds-space-3);
+  margin: 0 0 var(--ds-space-12);
+}
+/* Inside a page head or the hero the eyebrow drops the mono caps of a group label and becomes a
+   quiet sentence-case kicker in the accent colour: typography carries the hierarchy, not frames. */
+.ds-page-head .ds-eyebrow,
+.ds-hero .ds-eyebrow {
+  color: var(--ds-accent);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ds-page-head h1,
+.ds-page-head .ds-h1 {
+  margin: 0;
+  font-size: var(--ds-text-3xl);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.ds-page-head .ds-lead {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ds-ink-2);
+  text-wrap: pretty;
+}
+@media (min-width: 640px) {
+  .ds-page-head .ds-lead {
+    font-size: var(--ds-text-lg);
+  }
+}
+.ds-page-head-meta {
+  margin: 0;
+  color: var(--ds-ink-muted);
+  font-size: var(--ds-text-sm);
+}
+.ds-page-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+@media (min-width: 768px) {
+  .ds-page-head--split {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--ds-space-6);
+  }
+  .ds-page-head--split > * {
+    grid-column: 1;
+  }
+  .ds-page-head--split > .ds-page-head-actions {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: start;
+  }
+}
+
+/* ---- Section head: title (+ one-line description) (+ trailing count or action) ------ */
+.ds-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ds-space-2) var(--ds-space-4);
+  margin: var(--ds-space-12) 0 var(--ds-space-5);
+}
+.ds-page-head + .ds-section-head,
+.ds-hero + .ds-section-head {
+  margin-top: 0;
+}
+.ds-section-head h2,
+.ds-section-head .ds-h2 {
+  margin: 0;
+}
+.ds-section-head p {
+  margin: var(--ds-space-1) 0 0;
+  color: var(--ds-ink-muted);
+  font-size: var(--ds-text-sm);
+}
+
+/* ---- Hero: the single welcome panel of a landing view (left accent bar) ----------------
+   Used once, on the landing view only, where it replaces the page head. Optional
+   `.ds-hero--split` adds an aside (an example, a preview) on wide screens. */
+.ds-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 var(--ds-space-12);
+  padding: var(--ds-space-6) var(--ds-space-6) var(--ds-space-6) 28px;
+  border: 1px solid var(--ds-stroke);
+  border-radius: var(--ds-radius-card);
+  background:
+    radial-gradient(135% 135% at 0% 0%, var(--ds-accent-soft), transparent 56%),
+    linear-gradient(115deg, var(--ds-surface-subtle), var(--ds-surface) 78%);
+}
+.ds-hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--ds-accent), var(--ds-primary));
+}
+.ds-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--ds-stroke-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 45%, #000 100%);
+}
+.ds-hero > * {
+  position: relative;
+}
+.ds-hero-title {
+  margin: var(--ds-space-3) 0 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.ds-hero-lead {
+  margin: var(--ds-space-3) 0 0;
+  max-width: 60ch;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-base);
+  line-height: var(--ds-leading-relaxed);
+}
+.ds-hero-note {
+  margin: var(--ds-space-3) 0 0;
+  max-width: 60ch;
+  color: var(--ds-ink-muted);
+  font-size: var(--ds-text-sm);
+}
+.ds-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+  margin-top: var(--ds-space-6);
+}
+@media (max-width: 639.98px) {
+  .ds-hero-actions > .ds-btn {
+    flex: 1 1 100%;
+  }
+}
+@media (min-width: 640px) {
+  .ds-hero {
+    padding: 40px 40px 40px 44px;
+  }
+  .ds-hero-lead {
+    font-size: var(--ds-text-lg);
+  }
+}
+/* Display exception: the hero title and the page title are the only text above the 30 px step
+   of the type scale, and only on wide screens. */
+@media (min-width: 1024px) {
+  .ds-hero-title,
+  .ds-page-head h1,
+  .ds-page-head .ds-h1 {
+    font-size: 40px;
+  }
+  .ds-hero--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    align-items: center;
+    gap: var(--ds-space-8);
+  }
+}
 
 /* ==========================================================================
    Header: brand · navigation · tool actions · language · theme · menu
@@ -307,6 +492,11 @@ pre {
   flex-wrap: nowrap;
   gap: 2px;
   padding: 3px;
+  /* The navigation slot is flexible (it pushes the tools to the right), but the pill group
+     hugs its tabs: an empty stretched capsule reads as unfinished. `fit-content` keeps the
+     block-level flex box, so the 36 px header geometry is unchanged. */
+  width: fit-content;
+  max-width: 100%;
 }
 .ds-header-nav .ds-tab {
   height: calc(var(--ds-header-control) - 8px);

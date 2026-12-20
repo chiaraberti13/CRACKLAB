@@ -19,9 +19,8 @@ export function PracticeHub({ language }: { language: Language }) {
   ];
 
   return (
-    <section aria-label={t.navigation.practice} className="mt-4">
-      <p className="max-w-2xl text-pretty text-ink-secondary">{t.practice.lead}</p>
-      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <section aria-label={t.navigation.practice}>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {areas.map(({ section, icon: Icon, title, desc }) => (
           <li key={section}>
             <a

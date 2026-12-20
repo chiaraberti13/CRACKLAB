@@ -63,6 +63,8 @@ export interface Catalog {
     license: string;
   };
   warning: string;
+  hero: { primary: string; secondary: string };
+  tryTitle: string;
   environmentBanner: {
     environment: string;
     storage: string;
@@ -165,6 +167,8 @@ const it: Catalog = {
   },
   tagline: 'Non predice quando cadrà la tua password. Ti mostra cosa cambia davvero il costo di un attacco.',
   warning: 'Usa un esempio o una variazione inventata, non una password che usi davvero.',
+  hero: { primary: 'Inizia dal Manuale', secondary: 'Vai ai laboratori' },
+  tryTitle: 'Prova un esempio',
   environmentBanner: {
     environment: 'Ambiente didattico · Dati sintetici · Solo difesa',
     storage: 'Progressi e preferenze salvati solo nel browser'
@@ -304,6 +308,8 @@ const en: Catalog = {
   },
   tagline: "It doesn't predict when your password will fall. It shows what really changes the cost of an attack.",
   warning: 'Use an example or an invented variation, not a password you actually use.',
+  hero: { primary: 'Start with the Manual', secondary: 'Go to the labs' },
+  tryTitle: 'Try an example',
   environmentBanner: {
     environment: 'Educational environment · Synthetic data · Defense only',
     storage: 'Progress and preferences stored in the browser only'

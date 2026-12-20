@@ -179,3 +179,19 @@ Il quinto follow-up visualizza i flussi causali IAM (identità, token, policy, c
 lo stato del motore è distinto dalla fase esplorata, il feedback non è anticipato e le interazioni
 rimangono accessibili con reduced motion e tastiera. Il catalogo è centralizzato IT/EN. Le evidenze
 dei test, incluso il comportamento del preview HTTPS su WebKit, sono registrate nella roadmap.
+
+## Standard di pagina del kit v2.1.0 — 2026-12-20
+
+Richiesta dell'utente: qualità visiva di fascia alta nelle cinque app dell'ecosistema. Prospettive applicate dallo stesso assistente (Visual/UI Designer, Design System Specialist, Accessibility, QA); nessuna revisione umana.
+
+| Rilievo (Chromium 1440 chiaro/scuro e 390 scuro) | Intervento |
+|---|---|
+| Larghezze diverse per pagina (736 px su Manuale/Verifica/Glossario, 1152 px su Laboratori) e piè di pagina sfalsato | `main` su `.ds-page` e piè di pagina su `.cl-frame`: una sola colonna allineata all'header (`--ds-content-max`, 16/24 px) |
+| Banner senza occhiello né azioni; panoramica e strumento password mescolati | `.ds-hero` con occhiello «Panoramica», titolo, lead e due azioni (Manuale, Laboratori); sezioni «Come funziona» e «Prova un esempio» con `.ds-section-head` |
+| Titoli delle sezioni piccoli dentro card (Manuale, Verifica, Simulazioni, Glossario) | Intro come intestazione di pagina sul fondo (`.panel.cl-intro`): occhiello, titolo 30/40 px, lead 18 px |
+| Titolo «Guida allo studio» diverso dalla navigazione | «Manuale» / «Manual» |
+| Glossario: ricerca vuota senza icona; voci lunghe a tutta riga | `.ds-search` con icona e segnaposto IT/EN; voci in una card con separatori e misura di 72ch |
+| Piè di pagina a metà schermo nelle pagine corte | Colonna flessibile su `#root`, `main` che riempie lo spazio |
+| Griglie a due colonne su schermi larghi | «Come funziona» a 4 colonne, moduli del Manuale a 3 da 1024 px |
+
+Verifiche: `typecheck`, `lint` (0 errori, 10 avvisi preesistenti), `ds:check` v2.1.0, vitest 256/256, Playwright Chromium 151/152: aggiornati due test che descrivevano la vecchia struttura (primo controllo di `main` ora è l'azione del banner; titolo «Manuale» per l'alias `/studia/`). Il fallimento residuo `offline-rollout` è preesistente: la copia temporanea del repo non include `src/labs/catalog.ts` richiesto da `scripts/static-pages.mjs`. `src/navigation.ts` non è formattato secondo Prettier da prima di questa tranche. Limiti: solo Chromium locale; baseline visiva di CRACKLAB ancora da creare.

@@ -634,7 +634,8 @@ function Index({ language }: { language: Language }) {
   });
   return (
     <>
-      <section className="panel" aria-label={ui.title}>
+      <section className="panel cl-intro" aria-label={ui.title}>
+        <p className="ds-eyebrow">CrackLab</p>
         <h2>{ui.title}</h2>
         <p>{ui.intro}</p>
         <fieldset>

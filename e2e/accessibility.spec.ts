@@ -14,11 +14,8 @@ test('the skip link moves keyboard navigation into the main content at narrow wi
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main$/);
   await page.keyboard.press('Tab');
-  // The first focusable control inside main is the opening "How it works" guide link.
-  const firstMainControl = page
-    .getByRole('region', { name: /come funziona|how it works/i })
-    .getByRole('link')
-    .first();
+  // The first focusable control inside main is the welcome hero's primary call to action.
+  const firstMainControl = page.getByRole('link', { name: /inizia dal manuale|start with the manual/i });
   await expect(firstMainControl).toBeFocused();
 });
 

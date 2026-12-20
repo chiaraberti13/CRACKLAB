@@ -278,12 +278,13 @@ function Index({ language }: { language: Language }) {
   const sim = simulateUi[language];
   return (
     <>
-      <section className="panel" aria-label={ui.title}>
+      <section className="panel cl-intro" aria-label={ui.title}>
+        <p className="ds-eyebrow">CrackLab</p>
         <h2>{ui.title}</h2>
         <p>{ui.intro}</p>
         <p className="mt-2 text-sm text-ink-muted">{ui.moduleCount(studyModuleIds.length)}</p>
       </section>
-      <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {studyModuleIds.map((id) => {
           const m = studyModules[language][id];
           const meta = scenarioMeta[moduleScenario[id]];

@@ -32,7 +32,7 @@ test.describe('five-section navigation', () => {
     for (const [legacy, heading] of [
       ['/progetta/', /laboratorio sviluppatori|developer lab/i],
       ['/capisci/', /esperimenti|experiments|laboratori|labs/i],
-      ['/studia/', /guida|guide|studio/i]
+      ['/studia/', /manuale|manual|guida|guide/i]
     ] as const) {
       await page.goto(legacy);
       await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();

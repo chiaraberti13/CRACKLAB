@@ -166,19 +166,33 @@ export default function App() {
         collapse="md"
       />
 
-      <main
-        id="main"
-        className={`mx-auto px-4 py-6 sm:py-10 ${page === 'labs' || page === 'simulate' || page === 'practice' ? 'max-w-6xl' : 'max-w-3xl'}`}
-      >
+      <main id="main" className="ds-page">
         {isSubPage ? (
-          <h1 className={page === 'practice' ? 'text-2xl font-bold text-ink-primary' : 'sr-only'}>{sectionName}</h1>
+          page === 'practice' ? (
+            <header className="ds-page-head">
+              <p className="ds-eyebrow">{t.appName}</p>
+              <h1 className="ds-h1">{sectionName}</h1>
+              <p className="ds-lead">{t.practice.lead}</p>
+            </header>
+          ) : (
+            <h1 className="sr-only">{sectionName}</h1>
+          )
         ) : (
-          <>
-            <section className="cl-hero rounded-xl border border-stroke p-5 sm:p-6">
-              <h1 className="text-balance text-2xl font-bold text-ink-primary sm:text-3xl">{t.appName}</h1>
-              <p className="mt-2 max-w-2xl text-pretty text-ink-secondary">{t.tagline}</p>
-            </section>
-          </>
+          <section className="ds-hero" aria-labelledby="cl-hero-title">
+            <p className="ds-eyebrow">{sectionLabels.overview}</p>
+            <h1 id="cl-hero-title" className="ds-hero-title">
+              {t.appName}
+            </h1>
+            <p className="ds-hero-lead">{t.tagline}</p>
+            <div className="ds-hero-actions">
+              <a className="ds-btn ds-btn-primary no-underline" href={hrefFor('guide')}>
+                {t.hero.primary}
+              </a>
+              <a className="ds-btn no-underline" href={hrefFor('practice')}>
+                {t.hero.secondary}
+              </a>
+            </div>
+          </section>
         )}
 
         {isSubPage ? (
@@ -237,11 +251,13 @@ export default function App() {
           </>
         ) : (
           <>
-            <section aria-labelledby="how-it-works" className="mt-6">
-              <h2 id="how-it-works" className="text-sm font-semibold uppercase tracking-wide text-ink-muted">
-                {t.howItWorks.title}
-              </h2>
-              <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <section aria-labelledby="how-it-works">
+              <div className="ds-section-head">
+                <h2 id="how-it-works" className="ds-h2">
+                  {t.howItWorks.title}
+                </h2>
+              </div>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {guide.map(([id, body]) => {
                   const Icon = SECTION_ICONS[id];
                   return (
@@ -263,9 +279,12 @@ export default function App() {
               </ul>
             </section>
 
+            <div className="ds-section-head">
+              <h2 className="ds-h2">{t.tryTitle}</h2>
+            </div>
             <div
               role="note"
-              className="mt-6 rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense"
+              className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense"
             >
               {t.warning}
             </div>
@@ -359,7 +378,7 @@ export default function App() {
       </main>
 
       <footer className="mt-8 border-t border-stroke">
-        <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="cl-frame flex flex-col gap-3 py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-pretty">{t.footer.summary}</p>
           <nav aria-label={t.appName} className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a

@@ -1042,7 +1042,7 @@ export interface StudyUi {
 
 export const studyUi: Record<Language, StudyUi> = {
   it: {
-    title: 'Guida allo studio',
+    title: 'Manuale',
     intro:
       'Teoria collegata alla pratica: ogni modulo spiega uno strumento del progetto su due livelli — Base e Avanzato — con una checklist operativa, un glossario e un collegamento diretto alla simulazione corrispondente.',
     missing: 'Modulo non trovato. Scegline uno qui sotto.',
@@ -1073,7 +1073,7 @@ export const studyUi: Record<Language, StudyUi> = {
       'Gli esempi usano solo dati sintetici e intervalli riservati alla documentazione. Nulla qui esegue comandi, apre link o invia richieste di rete.'
   },
   en: {
-    title: 'Study guide',
+    title: 'Manual',
     intro:
       'Theory linked to practice: each module explains one of the app’s tools at two levels — Basic and Advanced — with an operational checklist, a glossary and a direct link to the matching simulation.',
     missing: 'Module not found. Choose one below.',
