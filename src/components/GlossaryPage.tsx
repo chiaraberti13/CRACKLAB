@@ -126,7 +126,7 @@ export function GlossaryPage({ language }: { language: Language }) {
         <input
           id={inputId}
           ref={inputRef}
-          type="search"
+          type="text"
           className="ds-input w-full"
           value={query}
           placeholder={text.placeholder}
