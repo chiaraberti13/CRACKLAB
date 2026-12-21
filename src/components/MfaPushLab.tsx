@@ -345,9 +345,14 @@ export function MfaPushLab({ language }: { language: Language }) {
           <div aria-live="polite">
             {revealed && decision && (
               <section className="mt-4" aria-label={ui.computedTitle}>
-                <p role="status" className="font-semibold">
-                  {ui.verdict(decision, correct)}
-                </p>
+                <div className={`cl-verdict font-semibold ${decision === correct ? 'text-defense' : 'text-attack'}`}>
+                  <span aria-hidden="true" className="cl-verdict-mark">
+                    {decision === correct ? '✓' : '✗'}
+                  </span>
+                  <p role="status" className="m-0">
+                    {ui.verdict(decision, correct)}
+                  </p>
+                </div>
                 <h3>{ui.computedTitle}</h3>
                 <p className="text-sm text-ink-muted">{ui.computedNote}</p>
                 <dl className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">

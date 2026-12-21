@@ -343,9 +343,14 @@ export function SiemLab({ language }: { language: Language }) {
       <div aria-live="polite">
         {revealed && picked && (
           <section className="mt-4" aria-label={ui.classification}>
-            <p role="status" className="font-semibold">
-              {ui.verdict(picked, correct)}
-            </p>
+            <div className={`cl-verdict font-semibold ${picked === correct ? 'text-defense' : 'text-attack'}`}>
+              <span aria-hidden="true" className="cl-verdict-mark">
+                {picked === correct ? '✓' : '✗'}
+              </span>
+              <p role="status" className="m-0">
+                {ui.verdict(picked, correct)}
+              </p>
+            </div>
             <p className="mt-2">
               <strong>{ui.classification}:</strong>{' '}
               {correct ? `${ui.signalNames.spraying} — ${correct}` : ui.signalNames.normal}
