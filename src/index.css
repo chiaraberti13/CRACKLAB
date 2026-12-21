@@ -445,3 +445,64 @@ h2 {
 .cl-glossary-list dd {
   max-width: 72ch;
 }
+
+/* Glossary search clear button (sits inside the vendored .ds-search wrapper). */
+.cl-search--clearable .ds-input {
+  padding-right: 40px;
+}
+.cl-search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+.cl-search-clear:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.cl-search-clear svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* A–Z jump index and letter headings (OSI-style grouping). */
+.cl-gl-alpha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: var(--ds-space-4);
+}
+.cl-gl-alpha-off {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding: 0 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  opacity: 0.4;
+}
+.cl-gl-letter {
+  margin: var(--ds-space-5) 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+.cl-glossary-list mark {
+  background: var(--color-accent-soft);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}

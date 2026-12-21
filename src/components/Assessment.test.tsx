@@ -44,9 +44,11 @@ describe('Assessment', () => {
 describe('GlossaryPage', () => {
   it('lists every term alphabetically and filters by search', () => {
     render(createElement(GlossaryPage, { language: 'en' }));
-    expect(screen.getByText(`${glossaryIds.length} terms`)).toBeDefined();
+    expect(
+      screen.getByText(`${glossaryIds.length} of ${glossaryIds.length} terms`)
+    ).toBeDefined();
     fireEvent.change(screen.getByLabelText('Search a term'), { target: { value: 'event 4625' } });
-    expect(screen.getByText('1 term')).toBeDefined();
+    expect(screen.getByText(`1 of ${glossaryIds.length} terms`)).toBeDefined();
     fireEvent.change(screen.getByLabelText('Search a term'), { target: { value: 'zzzz-no-match' } });
     expect(screen.getByText('No term matches the search.')).toBeDefined();
   });
