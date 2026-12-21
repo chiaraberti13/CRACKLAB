@@ -132,7 +132,7 @@ const it: Catalog = {
     'Ogni cifra dichiara la sua origine: misurato (dato reale), derivato (calcolato da dati e ipotesi dichiarati), ipotesi (valore illustrativo).',
   navigation: {
     label: 'Percorsi',
-    overview: 'Panoramica',
+    overview: 'Dashboard',
     guide: 'Manuale',
     practice: 'Laboratori',
     tools: 'Strumenti',
@@ -276,7 +276,7 @@ const en: Catalog = {
     'Every figure declares its origin: measured (real data), derived (computed from declared data and assumptions), assumption (an illustrative value).',
   navigation: {
     label: 'Learning paths',
-    overview: 'Overview',
+    overview: 'Dashboard',
     guide: 'Manual',
     practice: 'Labs',
     tools: 'Tools',
