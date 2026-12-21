@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useId } from 'react';
 import {
+  ArrowRight,
   BookOpen,
   ChevronLeft,
   ClipboardCheck,
+  Compass,
   FlaskConical,
   LayoutGrid,
   Library,
@@ -22,6 +24,7 @@ import { MAX_SAMPLE_LENGTH } from './strength/limits';
 import { applyPreferences } from './preferences';
 import { useStore } from './store';
 import { hrefFor, parsePath, type Section } from './navigation';
+import { exerciseIds } from './assessment/ids';
 
 // Brand mark: the cracking hourglass (time and cost — the app's core metaphor),
 // white on the shared primary tile (.ds-brand-mark), with one grain of defender sand.
@@ -82,6 +85,11 @@ export default function App() {
   const setScenario = useStore((s) => s.setScenario);
   const setSample = useStore((s) => s.setSample);
   const clearAll = useStore((s) => s.clearAll);
+  const assessment = useStore((s) => s.assessment);
+  // Progress snapshot, read from the saved (browser-only) assessment entries.
+  const totalExercises = exerciseIds.length;
+  const attemptedExercises = exerciseIds.filter((id) => assessment[id] !== undefined).length;
+  const correctExercises = exerciseIds.filter((id) => assessment[id]?.correct).length;
 
   useEffect(() => {
     applyPreferences(language);
@@ -252,9 +260,89 @@ export default function App() {
           </>
         ) : (
           <>
+            {/* Where to start: the recommended three-step path, aligned with the
+                sibling apps' home. A strong "continue" CTA plus three numbered
+                step cards that each open the relevant section. */}
+            <section
+              aria-labelledby="cl-start-title"
+              className="rounded-xl border border-accent/40 bg-accent-soft p-5 sm:p-6"
+            >
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <div className="max-w-2xl space-y-2">
+                  <p className="ds-eyebrow">{t.start.eyebrow}</p>
+                  <h2 id="cl-start-title" className="ds-h2">
+                    {t.start.title}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-ink-secondary">{t.start.lead}</p>
+                </div>
+                <a className="ds-btn ds-btn-primary no-underline shrink-0" href={hrefFor('guide')}>
+                  {t.start.cta}
+                </a>
+              </div>
+              <ol className="mt-5 grid gap-3 sm:grid-cols-3">
+                {(
+                  [
+                    { n: 1, name: t.start.step1Name, body: t.start.step1Body, cta: t.start.step1Cta, to: 'guide' as Section },
+                    { n: 2, name: t.start.step2Name, body: t.start.step2Body, cta: t.start.step2Cta, to: 'practice' as Section },
+                    { n: 3, name: t.start.step3Name, body: t.start.step3Body, cta: t.start.step3Cta, to: 'assessment' as Section }
+                  ]
+                ).map((step) => (
+                  <li key={step.n} className="rounded-lg border border-stroke bg-surface p-4">
+                    <p className="text-sm font-semibold text-accent">
+                      {t.start.stepWord} {step.n} · {step.name}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{step.body}</p>
+                    <a
+                      href={hrefFor(step.to)}
+                      className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent no-underline hover:underline"
+                    >
+                      {step.cta}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-4 text-sm leading-relaxed text-ink-muted">{t.start.note}</p>
+            </section>
+
+            {/* Progress snapshot: appears once at least one exercise was tried, so
+                a first visit is not greeted by zeroes. Mirrors the sibling apps. */}
+            {attemptedExercises > 0 && (
+              <section aria-labelledby="cl-progress-title" className="mt-6">
+                <div className="ds-section-head">
+                  <h2 id="cl-progress-title" className="ds-h2 flex items-center gap-2">
+                    <ClipboardCheck className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                    {t.progress.title}
+                  </h2>
+                </div>
+                <p className="text-sm text-ink-secondary">{t.progress.lead}</p>
+                <div className="mt-3 flex flex-wrap items-stretch gap-3">
+                  <div className="min-w-[8rem] flex-1 rounded-xl border border-stroke bg-surface p-4">
+                    <strong className="block text-2xl font-bold tabular-nums text-ink-primary">
+                      {attemptedExercises}/{totalExercises}
+                    </strong>
+                    <span className="text-sm text-ink-secondary">{t.progress.attemptedLabel}</span>
+                  </div>
+                  <div className="min-w-[8rem] flex-1 rounded-xl border border-stroke bg-surface p-4">
+                    <strong className="block text-2xl font-bold tabular-nums text-ink-primary">
+                      {correctExercises}/{totalExercises}
+                    </strong>
+                    <span className="text-sm text-ink-secondary">{t.progress.correctLabel}</span>
+                  </div>
+                  <a
+                    href={hrefFor('assessment')}
+                    className="ds-btn ds-btn-primary no-underline flex-1 min-w-[10rem] justify-center self-center"
+                  >
+                    {t.progress.cta}
+                  </a>
+                </div>
+              </section>
+            )}
+
             <section aria-labelledby="how-it-works">
               <div className="ds-section-head">
-                <h2 id="how-it-works" className="ds-h2">
+                <h2 id="how-it-works" className="ds-h2 flex items-center gap-2">
+                  <Compass className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                   {t.howItWorks.title}
                 </h2>
               </div>

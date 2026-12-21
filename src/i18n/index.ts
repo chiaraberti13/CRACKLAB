@@ -66,6 +66,30 @@ export interface Catalog {
   };
   warning: string;
   hero: { primary: string; secondary: string };
+  start: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    cta: string;
+    stepWord: string;
+    step1Name: string;
+    step1Body: string;
+    step1Cta: string;
+    step2Name: string;
+    step2Body: string;
+    step2Cta: string;
+    step3Name: string;
+    step3Body: string;
+    step3Cta: string;
+    note: string;
+  };
+  progress: {
+    title: string;
+    lead: string;
+    attemptedLabel: string;
+    correctLabel: string;
+    cta: string;
+  };
   tryTitle: string;
   environmentBanner: {
     environment: string;
@@ -172,6 +196,30 @@ const it: Catalog = {
   tagline: 'Non predice quando cadrà la tua password. Ti mostra cosa cambia davvero il costo di un attacco.',
   warning: 'Usa un esempio o una variazione inventata, non una password che usi davvero.',
   hero: { primary: 'Inizia dal Manuale', secondary: 'Vai ai laboratori' },
+  start: {
+    eyebrow: 'Percorso consigliato',
+    title: 'Da dove iniziare',
+    lead: 'Se inizi ora, segui questi tre passi: prima le basi, poi la pratica, infine la verifica.',
+    cta: 'Continua dal Manuale',
+    stepWord: 'Passo',
+    step1Name: 'Basi',
+    step1Body: 'Leggi il Manuale e segui gli esempi.',
+    step1Cta: 'Apri il Manuale',
+    step2Name: 'Pratica',
+    step2Body: 'Misura il costo di un attacco nei Laboratori.',
+    step2Cta: 'Vai ai Laboratori',
+    step3Name: 'Verifica',
+    step3Body: 'Metti alla prova le tue decisioni con gli esercizi.',
+    step3Cta: 'Apri la Verifica',
+    note: 'I progressi sono salvati solo in questo browser.'
+  },
+  progress: {
+    title: 'Il tuo progresso',
+    lead: 'Dagli esercizi che hai già affrontato, salvati in questo browser.',
+    attemptedLabel: 'esercizi provati',
+    correctLabel: 'corretti',
+    cta: 'Continua la Verifica'
+  },
   tryTitle: 'Prova un esempio',
   environmentBanner: {
     environment: 'Ambiente didattico · Dati sintetici · Solo difesa',
@@ -315,6 +363,30 @@ const en: Catalog = {
   tagline: "It doesn't predict when your password will fall. It shows what really changes the cost of an attack.",
   warning: 'Use an example or an invented variation, not a password you actually use.',
   hero: { primary: 'Start with the Manual', secondary: 'Go to the labs' },
+  start: {
+    eyebrow: 'Recommended path',
+    title: 'Where to start',
+    lead: 'New here? Follow these three steps: build the basics, then practise, then check yourself.',
+    cta: 'Continue with the Manual',
+    stepWord: 'Step',
+    step1Name: 'Foundations',
+    step1Body: 'Read the Manual and follow its examples.',
+    step1Cta: 'Open the Manual',
+    step2Name: 'Practice',
+    step2Body: 'Measure the cost of an attack in the Labs.',
+    step2Cta: 'Go to the Labs',
+    step3Name: 'Check',
+    step3Body: 'Test your decisions with the exercises.',
+    step3Cta: 'Open the Assessment',
+    note: 'Progress is stored only in this browser.'
+  },
+  progress: {
+    title: 'Your progress',
+    lead: 'From the exercises you have already worked on, stored in this browser.',
+    attemptedLabel: 'exercises tried',
+    correctLabel: 'correct',
+    cta: 'Continue the Assessment'
+  },
   tryTitle: 'Try an example',
   environmentBanner: {
     environment: 'Educational environment · Synthetic data · Defense only',
