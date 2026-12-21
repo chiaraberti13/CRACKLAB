@@ -25,12 +25,14 @@ export function ScrollDock({ lang }: { lang: Language }) {
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
-    const ro = new ResizeObserver(update);
-    ro.observe(document.documentElement);
+    // ResizeObserver catches content growth after a route change with no scroll;
+    // guard it for environments (e.g. jsdom) that do not provide it.
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    ro?.observe(document.documentElement);
     return () => {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
-      ro.disconnect();
+      ro?.disconnect();
     };
   }, []);
   if (!canUp && !canDown) return null;
