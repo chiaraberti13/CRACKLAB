@@ -1038,6 +1038,9 @@ export interface StudyUi {
   relatedTitle: string;
   openSimulation: string;
   syntheticNote: string;
+  pagerLabel: string;
+  prevModule: string;
+  nextModule: string;
 }
 
 export const studyUi: Record<Language, StudyUi> = {
@@ -1070,7 +1073,10 @@ export const studyUi: Record<Language, StudyUi> = {
     relatedTitle: 'Metti in pratica',
     openSimulation: 'Apri la simulazione collegata',
     syntheticNote:
-      'Gli esempi usano solo dati sintetici e intervalli riservati alla documentazione. Nulla qui esegue comandi, apre link o invia richieste di rete.'
+      'Gli esempi usano solo dati sintetici e intervalli riservati alla documentazione. Nulla qui esegue comandi, apre link o invia richieste di rete.',
+    pagerLabel: 'Moduli precedente e successivo',
+    prevModule: 'Modulo precedente',
+    nextModule: 'Modulo successivo'
   },
   en: {
     title: 'Manual',
@@ -1101,6 +1107,9 @@ export const studyUi: Record<Language, StudyUi> = {
     relatedTitle: 'Put it into practice',
     openSimulation: 'Open the linked simulation',
     syntheticNote:
-      'The examples use only synthetic data and ranges reserved for documentation. Nothing here runs commands, opens links or sends network requests.'
+      'The examples use only synthetic data and ranges reserved for documentation. Nothing here runs commands, opens links or sends network requests.',
+    pagerLabel: 'Previous and next modules',
+    prevModule: 'Previous module',
+    nextModule: 'Next module'
   }
 };

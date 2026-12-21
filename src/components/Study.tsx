@@ -232,6 +232,40 @@ function RelatedPractice({ id, language }: { id: StudyModuleId; language: Langua
   );
 }
 
+function ModulePager({ id, language }: { id: StudyModuleId; language: Language }) {
+  const ui = studyUi[language];
+  const pos = studyModuleIds.indexOf(id);
+  const prev = pos > 0 ? studyModuleIds[pos - 1] : null;
+  const next = pos < studyModuleIds.length - 1 ? studyModuleIds[pos + 1] : null;
+  if (!prev && !next) return null;
+  return (
+    <nav className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label={ui.pagerLabel}>
+      {prev ? (
+        <a
+          href={'/guida/' + prev + '/'}
+          className="flex flex-col gap-1 rounded-card border border-stroke p-3 no-underline hover:border-accent"
+        >
+          <span className="text-xs font-medium text-ink-muted">← {ui.prevModule}</span>
+          <span className="font-semibold text-ink-primary">{studyModules[language][prev].title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <a
+          href={'/guida/' + next + '/'}
+          className="flex flex-col gap-1 rounded-card border border-stroke p-3 text-right no-underline hover:border-accent"
+        >
+          <span className="text-xs font-medium text-ink-muted">{ui.nextModule} →</span>
+          <span className="font-semibold text-ink-primary">{studyModules[language][next].title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
+  );
+}
+
 function ModuleView({ id, language }: { id: StudyModuleId; language: Language }) {
   const ui = studyUi[language];
   const m = studyModules[language][id];
@@ -269,6 +303,7 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
       <Glossary ids={m.glossary} language={language} ui={ui} />
       <RelatedPractice id={id} language={language} />
       <RelatedSimulation id={id} language={language} ui={ui} />
+      <ModulePager id={id} language={language} />
     </>
   );
 }
