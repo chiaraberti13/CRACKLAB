@@ -2,6 +2,7 @@
 @import './ds/tokens.css';
 @import './ds/components.css' layer(components);
 @import './ds/content.css';
+@import './studio.css';
 
 @theme {
   /* CrackLab identity inside the shared Studio design system: the cracking-lab

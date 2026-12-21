@@ -1,0 +1,510 @@
+/*
+ * Cybersecurity Studio — shared "impostazione" (layout/composition) distilled
+ * from the ecosystem design document, built ONLY on the shared Studio design
+ * tokens (var(--ds-*)); the vendored src/ds kit is untouched. Everything is
+ * scoped under .studio so it cannot affect the rest of the app, and it reuses
+ * the same palette the whole ecosystem already ships, so the four products read
+ * as one. Dark/light come for free from the ds tokens.
+ */
+.studio {
+  --st-radius: var(--ds-radius-card, 13px);
+}
+.studio :where(button, a.card, input) {
+  min-height: 44px;
+}
+.studio .eyebrow {
+  font-size: 12px;
+  color: var(--ds-accent);
+  font-weight: 800;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* Hero: title block beside the interactive learning-flow panel. */
+.studio .hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 98% 0%, var(--ds-accent-soft), transparent 65%),
+    var(--ds-surface);
+  border: 1px solid var(--ds-stroke);
+  border-radius: var(--st-radius);
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 34px;
+  align-items: center;
+}
+.studio .hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--ds-accent);
+}
+.studio .hero h1 {
+  font-size: clamp(1.85rem, 3vw, 2.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ds-ink);
+  margin: 0;
+}
+.studio .hero p {
+  margin: 16px 0 20px;
+  max-width: 590px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ds-ink-2);
+}
+.studio .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.studio .hint {
+  font-size: 12px;
+  margin-top: 12px;
+  color: var(--ds-ink-muted);
+}
+
+/* Interactive learning-flow panel. */
+.studio .flow {
+  border: 1px solid var(--ds-stroke);
+  background: var(--ds-surface-subtle);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.studio .flow-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ds-ink);
+}
+.studio .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ds-success);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.studio .dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  background: var(--ds-success);
+  border-radius: 50%;
+}
+.studio .flow-lane {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  position: relative;
+}
+.studio .flow-lane::before {
+  content: "";
+  height: 1px;
+  left: 12%;
+  right: 12%;
+  position: absolute;
+  top: 26px;
+  background: var(--ds-stroke);
+}
+.studio .flow-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.studio .flow-icon {
+  display: grid;
+  place-items: center;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-stroke);
+  border-radius: 12px;
+  width: 54px;
+  height: 54px;
+  color: var(--ds-accent);
+  transition: all 0.3s;
+}
+.studio .flow-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.studio .flow-node.active .flow-icon {
+  border-color: var(--ds-accent);
+  background: var(--ds-accent-soft);
+  box-shadow: 0 0 0 4px var(--ds-accent-soft);
+  transform: translateY(-3px);
+}
+.studio .flow-node.active {
+  color: var(--ds-ink);
+  font-weight: 700;
+}
+.studio .flow-caption {
+  margin-top: 17px;
+  border-top: 1px solid var(--ds-stroke);
+  padding-top: 13px;
+  min-height: 65px;
+  font-size: 13px;
+  color: var(--ds-ink-2);
+}
+.studio .line {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--ds-surface-raised);
+  overflow: hidden;
+  margin: 12px 0;
+}
+.studio .line > span {
+  display: block;
+  height: 100%;
+  background: var(--ds-accent);
+  border-radius: 99px;
+  transition: width 0.6s cubic-bezier(0.22, 0.68, 0.24, 1);
+}
+.studio .flow-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Shared control look inside the studio surfaces. */
+.studio .st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--ds-stroke);
+  border-radius: 8px;
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  padding: 9px 14px;
+  font-weight: 600;
+  transition: background 0.18s, border-color 0.18s, transform 0.18s;
+}
+.studio .st-btn:hover {
+  border-color: var(--ds-accent);
+  background: var(--ds-accent-soft);
+}
+.studio .st-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.studio .st-btn.primary {
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+  border-color: var(--ds-primary);
+  font-weight: 750;
+}
+.studio .st-btn.primary:hover {
+  background: var(--ds-primary-hover);
+  color: var(--ds-on-primary);
+}
+.studio .flow-bottom .st-btn {
+  min-height: 40px;
+  font-size: 12px;
+}
+
+/* Stat row. */
+.studio .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin: 18px 0 30px;
+}
+.studio .stat {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-stroke);
+  border-radius: var(--st-radius);
+  padding: 17px 19px;
+}
+.studio .stat strong {
+  font-size: 1.95rem;
+  font-weight: 760;
+  color: var(--ds-accent);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  display: block;
+  margin-bottom: 5px;
+}
+.studio .stat span {
+  color: var(--ds-ink-muted);
+  font-size: 13px;
+}
+
+/* Section head. */
+.studio .sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0 13px;
+}
+.studio .sectionhead h2 {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  letter-spacing: -0.025em;
+  color: var(--ds-ink);
+  margin: 0;
+}
+.studio .sectionhead span {
+  font-size: 13px;
+  color: var(--ds-ink-muted);
+}
+
+/* Tile grid + cards. */
+.studio .cardgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+.studio .card {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  border: 1px solid var(--ds-stroke);
+  background: var(--ds-surface);
+  border-radius: var(--st-radius);
+  padding: 20px;
+  min-width: 0;
+  color: var(--ds-ink);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+.studio button.card:hover,
+.studio a.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ds-accent);
+  box-shadow: 0 9px 24px -19px var(--ds-accent);
+}
+.studio .card h3 {
+  font-size: 1.04rem;
+  color: var(--ds-ink);
+  margin: 0;
+}
+.studio .card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ds-ink-2);
+  margin: 0;
+}
+.studio .card .arrow {
+  color: var(--ds-accent);
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.studio .card .arrow svg {
+  width: 16px;
+  height: 16px;
+}
+.studio .tile-icon {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
+  border-radius: 9px;
+}
+.studio .tile-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Split: recommended missions + learning path. */
+.studio .split {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 17px;
+  margin-top: 20px;
+}
+.studio .panel {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-stroke);
+  border-radius: var(--st-radius);
+  padding: 21px;
+  min-width: 0;
+}
+.studio .panelhead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 13px;
+}
+.studio .panelhead h2 {
+  font-size: 1.1rem;
+  color: var(--ds-ink);
+  margin: 0;
+}
+.studio .tag {
+  border: 1px solid var(--ds-stroke);
+  background: var(--ds-surface-subtle);
+  border-radius: 99px;
+  padding: 4px 9px;
+  color: var(--ds-ink-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.studio .mission-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ds-stroke);
+}
+.studio .mission-row .tile-icon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.studio .mission-row div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.studio .mission-row h3 {
+  font-size: 0.97rem;
+  color: var(--ds-ink);
+  margin: 0;
+}
+.studio .mission-row p {
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+  margin: 2px 0 0;
+}
+.studio .mission-row .st-btn {
+  font-size: 12px;
+  min-width: 65px;
+}
+.studio .module-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+}
+.studio .module-row > span:first-child {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ds-stroke);
+  border-radius: 50%;
+  color: var(--ds-accent);
+  font: 13px var(--ds-font-mono);
+  flex: none;
+}
+.studio .module-row div {
+  flex: 1;
+}
+.studio .module-row strong {
+  color: var(--ds-ink);
+  font-size: 0.95rem;
+}
+.studio .module-row .line {
+  margin: 4px 0 6px;
+}
+.studio .module-row small {
+  color: var(--ds-ink-muted);
+  font-size: 12px;
+}
+
+/* Entrance animation, disabled under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .studio .fade {
+    animation: st-appear 0.38s ease both;
+  }
+  .studio .cardgrid .card {
+    animation: st-appear 0.38s ease both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+}
+@keyframes st-appear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive: collapse the hero and grids like the reference. */
+@media (max-width: 1140px) {
+  .studio .cardgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 930px) {
+  .studio .hero {
+    grid-template-columns: 1fr;
+    padding: 26px;
+  }
+  .studio .split {
+    grid-template-columns: 1fr;
+  }
+  .studio .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .studio .hero {
+    padding: 21px;
+    gap: 20px;
+  }
+  .studio .hero p {
+    font-size: 14px;
+  }
+  .studio .stats {
+    gap: 8px;
+  }
+  .studio .stat {
+    padding: 12px;
+  }
+  .studio .stat strong {
+    font-size: 1.65rem;
+  }
+  .studio .cardgrid {
+    gap: 10px;
+  }
+  .studio .card {
+    padding: 14px;
+  }
+  .studio .hero .actions .st-btn {
+    flex: 1;
+  }
+}
+@media (max-width: 355px) {
+  .studio .cardgrid {
+    grid-template-columns: 1fr;
+  }
+}
