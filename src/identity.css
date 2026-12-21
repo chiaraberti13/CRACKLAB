@@ -210,3 +210,26 @@
     }
   }
 }
+
+/* ==========================================================================
+   State-driven reveal — a one-shot entrance for a verdict/result that appears
+   on submit (e.g. the severity chip of a lab run). The base class carries no
+   opacity, so under reduced motion the result is shown in its final state at
+   once. Applied only where the element mounts on reveal, never on a live-
+   updating surface (which would re-fire the entrance).
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .cl-reveal {
+    animation: cl-reveal 200ms ease-out both;
+  }
+  @keyframes cl-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

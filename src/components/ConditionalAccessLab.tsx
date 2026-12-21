@@ -173,7 +173,7 @@ export function ConditionalAccessLab({ language }: { language: Language }) {
       {evaluated && (
         <div aria-live="polite">
           <section className="cl-evidence-active mt-4" aria-label={ui.resultTitle}>
-            <p role="status" className={`sev ${outcomeTone} font-semibold`}>
+            <p role="status" className={`sev ${outcomeTone} font-semibold cl-reveal`}>
               {ui.outcomes[analysis.outcome]} — {ui.reasonNames[analysis.reason]}
             </p>
 

@@ -200,7 +200,7 @@ export function LockoutLab({ language }: { language: Language }) {
       {ran && (
         <div aria-live="polite">
           <section className="mt-4" aria-label={ui.resultTitle}>
-            <p role="status" className={`sev ${outcomeTone} font-semibold`}>
+            <p role="status" className={`sev ${outcomeTone} font-semibold cl-reveal`}>
               {ui.outcomes[analysis.outcome]} — {ui.reasonNames[analysis.reason]}
             </p>
             <div className="mt-2 flex flex-wrap gap-2 text-sm">
