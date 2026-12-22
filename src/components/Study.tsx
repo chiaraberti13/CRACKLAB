@@ -310,7 +310,6 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
 
 function Index({ language }: { language: Language }) {
   const ui = studyUi[language];
-  const sim = simulateUi[language];
   return (
     <>
       <section className="panel cl-intro" aria-label={ui.title}>
@@ -320,24 +319,21 @@ function Index({ language }: { language: Language }) {
         <p className="mt-2 text-sm text-ink-muted">{ui.moduleCount(studyModuleIds.length)}</p>
       </section>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {studyModuleIds.map((id) => {
+        {studyModuleIds.map((id, i) => {
           const m = studyModules[language][id];
-          const meta = scenarioMeta[moduleScenario[id]];
           return (
             <li key={id}>
               <a
                 href={'/guida/' + id + '/'}
                 className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
               >
+                <span className="text-xs font-bold tracking-wider text-accent">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <span className="font-semibold text-ink-primary">{m.title}</span>
                 <span className="text-sm text-ink-secondary">{m.summary}</span>
-                <span className="mt-auto flex flex-wrap gap-2 pt-1">
-                  <span className="inline-block rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
-                    {sim.difficulty[meta.difficulty]}
-                  </span>
-                  <span className="inline-block rounded bg-assumption-soft px-2 py-0.5 text-xs font-medium text-assumption">
-                    {sim.type[meta.type]}
-                  </span>
+                <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent">
+                  {language === 'it' ? 'Apri' : 'Open'} →
                 </span>
               </a>
             </li>
