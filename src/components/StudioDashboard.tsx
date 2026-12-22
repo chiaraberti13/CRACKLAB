@@ -13,6 +13,10 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { Language } from '../store';
+import { scenarioIds } from '../sim/catalog';
+import { studyModuleIds } from '../study/catalog';
+import { labs } from '../labs/catalog';
+import { glossaryIds } from '../study/glossary';
 import { hrefFor, type Section } from '../navigation';
 
 /**
@@ -49,7 +53,7 @@ const T = {
   flowTitle: bi('Flusso di apprendimento', 'Learning flow'),
   localDemo: bi('Demo locale', 'Local demo'),
   play: bi('Riproduci', 'Play'),
-  pause: bi('Pausa', 'Pausa'),
+  pause: bi('Pausa', 'Pause'),
   next: bi('Passo successivo', 'Next step'),
   choose: bi('Scegli cosa fare', 'Choose an activity'),
   chooseSub: bi('Teoria → esperienza → verifica', 'Theory → experience → assessment'),
@@ -58,10 +62,10 @@ const T = {
   example: bi('Esempio', 'Sample'),
   pathTitle: bi('Il tuo percorso', 'Your learning path'),
   progressNote: bi('esercizi corretti', 'exercises correct'),
-  statAlg: bi('Algoritmi a confronto', 'Algorithms compared'),
+  statAlg: bi('Laboratori', 'Labs'),
   statSim: bi('Simulazioni guidate', 'Guided simulations'),
-  statGuide: bi('Manuale bilingue', 'Bilingual guide'),
-  statLocal: bi('Demo locale', 'Local demo'),
+  statGuide: bi('Moduli del manuale', 'Manual modules'),
+  statLocal: bi('Termini del glossario', 'Glossary terms'),
   tStudia: bi('Studia e consulta', 'Study and review'),
   tStudiaD: bi('Concetti, esempi e riferimenti nel Manuale.', 'Concepts, examples and references in the Manual.'),
   tStrumenti: bi('Usa gli strumenti', 'Use the tools'),
@@ -239,19 +243,19 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
 
         <div className="stats">
           <div className="stat">
-            <strong>4</strong>
+            <strong>{labs.length}</strong>
             <span>{tx(T.statAlg)}</span>
           </div>
           <div className="stat">
-            <strong>7</strong>
+            <strong>{scenarioIds.length}</strong>
             <span>{tx(T.statSim)}</span>
           </div>
           <div className="stat">
-            <strong>IT/EN</strong>
+            <strong>{studyModuleIds.length}</strong>
             <span>{tx(T.statGuide)}</span>
           </div>
           <div className="stat">
-            <strong>100%</strong>
+            <strong>{glossaryIds.length}</strong>
             <span>{tx(T.statLocal)}</span>
           </div>
         </div>

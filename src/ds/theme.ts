@@ -3,8 +3,8 @@
  *
  * Behaviour, identical in every application:
  *  - the explicit choice is stored under `ds-theme` ("light" | "dark");
- *  - with no stored choice the operating-system preference is followed live;
- *  - Light only when the system asks for it; otherwise (including no preference) Dark;
+ *  - with no stored choice Light is the default;
+ *  - existing explicit and legacy preferences are preserved;
  *  - the first paint is already correct: public/ds-theme-init.js applies the
  *    theme synchronously from <head> (CSP: script-src 'self', so no inline script).
  */
@@ -12,7 +12,6 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 export type Theme = 'light' | 'dark';
 export const THEME_STORAGE_KEY = 'ds-theme';
-const QUERY = '(prefers-color-scheme: light)';
 
 /** Browser UI colour per theme; equals the header surface of each theme. */
 export const THEME_COLORS: Record<Theme, string> = { dark: '#020617', light: '#ffffff' };
@@ -23,9 +22,8 @@ let initialised = false;
 
 const isTheme = (value: unknown): value is Theme => value === 'light' || value === 'dark';
 
-function systemTheme(): Theme {
-  if (typeof matchMedia !== 'function') return 'dark';
-  return matchMedia(QUERY).matches ? 'light' : 'dark';
+function defaultTheme(): Theme {
+  return 'light';
 }
 
 function readStored(): Theme | null {
@@ -46,9 +44,9 @@ export function applyTheme(theme: Theme): void {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
 }
 
-/** The theme in force: the explicit choice, or the system preference. */
+/** The theme in force: the explicit choice, or the light default. */
 export function getTheme(): Theme {
-  return stored ?? systemTheme();
+  return stored ?? defaultTheme();
 }
 
 function emit(): void {
@@ -77,11 +75,6 @@ export function initTheme(legacy?: () => Theme | null): void {
     }
   }
   applyTheme(getTheme());
-  if (typeof matchMedia === 'function') {
-    matchMedia(QUERY).addEventListener('change', () => {
-      if (!stored) emit();
-    });
-  }
   if (typeof window !== 'undefined') {
     // Another tab changed the preference.
     window.addEventListener('storage', (event) => {
@@ -110,7 +103,7 @@ function subscribe(fn: () => void): () => void {
 
 /** React binding: [effective theme, setter]. */
 export function useTheme(): [Theme, (theme: Theme) => void] {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => 'dark' as Theme);
+  const theme = useSyncExternalStore(subscribe, getTheme, () => 'light' as Theme);
   const set = useCallback((next: Theme) => setTheme(next), []);
   return [theme, set];
 }

@@ -424,3 +424,10 @@ Verifiche reali: `typecheck` pulito, `vitest` 256/256, `ds:check` kit v2.1.0 int
 
 ### Header: soglia uniforme dell'ecosistema a 1024px — 2026-12-21
 Su richiesta dell'utente (menu inline uguale in tutte le app: inline da ≥1024px, hamburger sotto 1024). L'AppHeader del kit decide con una misura di ingombro: CrackLab (`collapse="md"`) restava inline anche sotto 1024, a differenza di altre app. Correzione in `src/identity.css` (nessun file del kit): soglia dura `@media (max-width:1023.98px)` (nav nascosta, hamburger) e compattazione `@media (min-width:1024px) and (max-width:1279.98px)`, così è inline da 1024 e hamburger sotto. Verifiche Chromium: 1023 hamburger, 1024/1152/1280 inline senza overflow; typecheck pulito, ds:check kit v2.1.0 intatto, test 256/256, build OK. Residuo: Firefox/WebKit, lettore di schermo.
+
+
+### DS-ALIGN-2026-12-22 — Allineamento al layout comune
+
+**READY_TO_CLOSE** · Priorità alta · dipendenze: Studio DS 2.1.1. Contatori da cataloghi reali; favicon e marchio lucchetto coordinati; icona flusso opaca; default Light.
+
+Criteri: nessun dataset o motore modificato, mantenere deep link e preferenze, kit integro e test. Typecheck PASS, 256/256 Vitest, build PASS. Verifica visuale completa e deployment live da confermare; nessuna migrazione distruttiva.

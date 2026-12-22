@@ -152,7 +152,7 @@
 }
 .studio .flow-node.active .flow-icon {
   border-color: var(--ds-accent);
-  background: var(--ds-accent-soft);
+  background: linear-gradient(var(--ds-accent-soft), var(--ds-accent-soft)), var(--ds-surface);
   box-shadow: 0 0 0 4px var(--ds-accent-soft);
   transform: translateY(-3px);
 }
@@ -508,3 +508,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* The connector must never show through the active translucent icon. */
+.studio .flow-icon { position: relative; isolation: isolate; }
+@media (prefers-reduced-motion: reduce) { .studio .flow-icon { transition: none; transform: none; } }

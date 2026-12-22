@@ -30,21 +30,10 @@ import { exerciseIds } from './assessment/ids';
 // Font Awesome Free, CC BY 4.0 — https://fontawesome.com/
 function BrandMark() {
   return (
-    <svg className="brand-mark" viewBox="0 0 32 32" role="img" aria-hidden="true" focusable="false">
-      <rect
-        x="1.25"
-        y="1.25"
-        width="29.5"
-        height="29.5"
-        rx="8"
-        fill="var(--color-surface-subtle)"
-        stroke="var(--color-stroke-strong)"
-        strokeWidth="1.5"
-      />
-      <rect x="9.5" y="7.7" width="13" height="2.1" rx="1.05" fill="var(--color-accent)" />
-      <rect x="9.5" y="22.2" width="13" height="2.1" rx="1.05" fill="var(--color-accent)" />
-      <path d="M11.4 10 L20.6 10 L16 16 Z" fill="var(--color-accent)" fillOpacity="0.35" />
-      <path d="M16 16 L20.6 22 L11.4 22 Z" fill="var(--color-accent)" />
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M10 14V9a6 6 0 0 1 12 0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <rect x="5" y="13" width="22" height="16" rx="4" fill="currentColor" />
+      <path d="m18 16-5 5h4l-3 5" fill="none" stroke="var(--ds-primary)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
