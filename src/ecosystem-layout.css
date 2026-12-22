@@ -16,11 +16,20 @@
   align-items: center;
 }
 .eco-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
   padding: 5px;
   border: 1px solid var(--ds-stroke);
   border-radius: 14px;
-  background: var(--ds-surface);
-  width: fit-content;
+  background: var(--ds-surface-subtle);
+  width: 100%;
+}
+.eco-tabs button {
+  justify-content: center;
+  border-color: transparent;
+  background: transparent;
 }
 .eco-glossary button,
 .eco-glossary select,
