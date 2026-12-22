@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import { useEffect, useState } from 'react';
 import { InfoNote } from './InfoNote';
 import { labs } from '../labs/catalog';
@@ -318,7 +319,7 @@ function Index({ language }: { language: Language }) {
         <p>{ui.intro}</p>
         <p className="mt-2 text-sm text-ink-muted">{ui.moduleCount(studyModuleIds.length)}</p>
       </section>
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="eco-grid">
         {studyModuleIds.map((id, i) => {
           const m = studyModules[language][id];
           return (
