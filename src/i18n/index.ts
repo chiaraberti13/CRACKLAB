@@ -158,7 +158,7 @@ const it: Catalog = {
     label: 'Percorsi',
     overview: 'Dashboard',
     guide: 'Manuale',
-    practice: 'Laboratori',
+    practice: 'Pratica',
     tools: 'Strumenti',
     labs: 'Esperimenti',
     simulations: 'Simulazioni',
@@ -180,7 +180,7 @@ const it: Catalog = {
   practice: {
     lead: 'Scegli come esercitarti: misura il costo degli algoritmi con gli strumenti, osserva i meccanismi negli esperimenti o affronta un caso realistico nelle simulazioni. Ogni area si apre a tutta pagina e da lì torni qui con un clic.',
     back: 'Torna ai Laboratori',
-    crumb: 'Laboratori',
+    crumb: 'Pratica',
     open: 'Apri',
     toolsDesc:
       'Misura sul tuo dispositivo quanto gli algoritmi moderni rallentano ogni tentativo e progetta una policy.',
@@ -326,7 +326,7 @@ const en: Catalog = {
     label: 'Learning paths',
     overview: 'Dashboard',
     guide: 'Manual',
-    practice: 'Labs',
+    practice: 'Practice',
     tools: 'Tools',
     labs: 'Experiments',
     simulations: 'Simulations',
@@ -348,7 +348,7 @@ const en: Catalog = {
   practice: {
     lead: 'Choose how to practise: measure the cost of algorithms with the tools, watch the mechanisms in the experiments, or work a realistic case in the simulations. Each area opens full-screen, and one click brings you back here.',
     back: 'Back to Labs',
-    crumb: 'Labs',
+    crumb: 'Practice',
     open: 'Open',
     toolsDesc: 'Measure on your own device how much modern algorithms slow down every attempt, and design a policy.',
     labsDesc: 'Guided experiments and synthetic event viewers: predict, take a quiz and compare with the engine.',
