@@ -12,3 +12,5 @@ inputs and card grids at desktop and mobile widths; no loss of existing study
 material, simulations, assessments, deep links, or progress. Domain-specific
 interactive workspaces retain their specialised controls. The prototype is a
 layout reference, not a replacement content dataset.
+
+Assessment uses a single readable working column. Scenario catalogs offer a focused question and a complete index; specialised evidence workflows retain their phases, sources and report. Existing scoring, content and storage remain unchanged.

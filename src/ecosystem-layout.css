@@ -363,3 +363,25 @@
 .eco-assessment-options {
   gap: 12px !important;
 }
+
+/* Assessment: a single readable working column, with persistent exercise navigation. */
+.eco-assessment-shell{display:grid;gap:16px;min-width:0;width:100%;max-width:1000px;margin-inline:auto}
+.eco-assessment-shell > *, .eco-question-nav > *{min-width:0}
+.eco-question-nav{display:grid;gap:12px;padding:18px;border:1px solid var(--ds-stroke);border-radius:14px;background:var(--ds-surface);color:var(--ds-ink)}
+.eco-question-nav label{display:grid;gap:6px;min-width:0;font-weight:600}
+.eco-question-nav select{width:100%;max-width:100%;min-height:44px;background:var(--ds-surface);color:var(--ds-ink);border:1px solid var(--ds-stroke);border-radius:9px;padding:8px 12px;font:inherit}
+.eco-question-nav .eco-actions{gap:8px;justify-content:space-between}
+.eco-question-nav button{min-height:44px;white-space:normal}
+.eco-question-nav button[aria-pressed=true]{background:var(--ds-primary);color:white;border-color:var(--ds-primary)}
+.eco-question-nav p{margin:0;color:var(--ds-ink-2)}
+.eco-assessment-shell [hidden]{display:none!important}
+.eco-question-card{min-width:0;overflow-wrap:anywhere;border-radius:14px}
+.eco-question-card fieldset{min-width:0;max-width:100%}
+.eco-question-card legend{max-width:100%;overflow-wrap:anywhere}
+.eco-question-card input[type=radio]{flex:none;accent-color:var(--ds-primary)}
+.eco-question-card label{overflow-wrap:anywhere}
+.eco-assessment-review{padding:16px;border:1px solid var(--ds-stroke);border-radius:14px;background:var(--ds-surface)}
+.eco-assessment-review summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;font-weight:650;color:var(--ds-ink)}
+.eco-assessment-review summary:focus-visible,.eco-question-nav :focus-visible{outline:2px solid var(--ds-primary);outline-offset:3px}
+.eco-assessment-shell pre,.eco-question-card pre{max-width:100%;overflow-x:auto}
+@media(max-width:600px){.eco-assessment-head,.eco-question-nav{padding:14px}.eco-question-nav .eco-actions>button{flex:1 1 120px}.eco-assessment-shell{gap:12px}}

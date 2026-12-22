@@ -431,3 +431,10 @@ Su richiesta dell'utente (menu inline uguale in tutte le app: inline da ≥1024p
 **READY_TO_CLOSE** · Priorità alta · dipendenze: Studio DS 2.1.1. Contatori da cataloghi reali; favicon e marchio lucchetto coordinati; icona flusso opaca; default Light.
 
 Criteri: nessun dataset o motore modificato, mantenere deep link e preferenze, kit integro e test. Typecheck PASS, 256/256 Vitest, build PASS. Verifica visuale completa e deployment live da confermare; nessuna migrazione distruttiva.
+
+
+### DS-ALIGN-2026-12-22-FINAL — Consolidamento della Verifica
+
+**READY_TO_CLOSE — priorità alta.** Verifica con navigatore condiviso, indice completo, correzioni in sequenza e ripasso dopo gli esercizi. Test mirati PASS (4).
+- Build Vite e typecheck PASS. Nessuna modifica agli archivi didattici, identificativi o schema dei progressi.
+- Criterio di chiusura: pubblicazione su main, deploy confermato e audit responsive visuale; quest’ultimo resta da verificare su tutte le larghezze.
