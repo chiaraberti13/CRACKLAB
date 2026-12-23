@@ -237,8 +237,11 @@
 /* Ecosystem-uniform header breakpoint (2026-12-21): inline navigation from 1024px,
    hamburger below it — identical across all apps. Below 1024 the nav lives in the drawer. */
 @media (max-width: 1023.98px){
-  .ds-header .ds-header-nav{ display: none !important; }
-  .ds-header .ds-menu-btn{ display: inline-flex !important; }
+  /* Exclude the DS header's transient "measure" pass, which briefly reveals the nav to
+     detect overflow. Forcing it hidden there made measure see no overflow and wrongly
+     collapse to "inline", closing the mobile drawer the instant it opened. */
+  .ds-header:not([data-fit="measure"]) .ds-header-nav{ display: none !important; }
+  .ds-header:not([data-fit="measure"]) .ds-menu-btn{ display: inline-flex !important; }
 }
 /* Compact the inline header in the 1024–1279 band so the full navigation fits at 1024. */
 @media (min-width: 1024px) and (max-width: 1279.98px){
