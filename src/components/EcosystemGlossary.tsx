@@ -303,9 +303,9 @@ export function EcosystemGlossary({
               >
                 <div className="eco-cardhead">
                   <div className="eco-pills">
-                    {e.category && <span className="eco-tag">{e.category}</span>}
-                    {e.area && <span className="eco-tag">{e.area}</span>}
-                    {e.expansion && <span className="eco-tag">{tr('Acronimo', 'Acronym')}</span>}
+                    {e.category && <span className="eco-tag eco-tag--cat">{e.category}</span>}
+                    {e.area && <span className="eco-tag eco-tag--area">{e.area}</span>}
+                    {e.expansion && <span className="eco-tag eco-tag--acr">{tr('Acronimo', 'Acronym')}</span>}
                   </div>
                   <button
                     className="ds-btn ds-btn--sm"
@@ -334,13 +334,27 @@ export function EcosystemGlossary({
                     <strong>{e.expansion}</strong>
                   </p>
                 )}
-                <p>
+                <p className="eco-def">
                   <Highlight text={e.definition} query={query} />
                 </p>
                 {e.tip && (
                   <p className="eco-tip">
-                    <strong>{tr('Esempio / nota', 'Example / note')}: </strong>
-                    {e.tip}
+                    <svg
+                      className="eco-tipicon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c.6.6 1 1.3 1 2h6c0-.7.4-1.4 1-2a6 6 0 0 0-4-10z" />
+                    </svg>
+                    <span>
+                      <strong>{tr('Esempio / nota', 'Example / note')}: </strong>
+                      {e.tip}
+                    </span>
                   </p>
                 )}
                 {e.details && (
