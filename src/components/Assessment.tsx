@@ -108,10 +108,10 @@ export function Assessment({ language }: { language: Language }) {
 
   return (
     <div className="eco-assessment-shell">
-      <section className="eco-assessment-head panel cl-intro" aria-label={ui.title}>
+      <section className="eco-assessment-head intro" aria-label={ui.title}>
         <p className="ds-eyebrow">CrackLab</p>
-        <h2>{ui.title}</h2>
-        <p>{ui.intro}</p>
+        <h1>{ui.title}</h1>
+        <p className="lead">{ui.intro}</p>
         <div
           role="note"
           className="mt-2 rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense"
