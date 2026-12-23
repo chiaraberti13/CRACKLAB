@@ -240,6 +240,14 @@
   color: var(--ds-ink-muted);
   margin: 0;
 }
+.eco-searchmeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
 @media (max-width: 1000px) {
   .eco-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
