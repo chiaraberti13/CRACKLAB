@@ -20,6 +20,10 @@ export function PracticeHub({ language }: { language: Language }) {
   ];
   const visible=cards.filter(c=>(category==='all'||category===c.type)&&(!query.trim()||(c.title+' '+c.desc).toLowerCase().includes(query.trim().toLowerCase())));
   return <section className="eco-glossary">
+    <div className="eco-stats">
+      <div className="eco-stat"><strong>{cards.length}</strong><span>{it?'Attività':'Activities'}</span></div>
+      <div className="eco-stat"><strong>{types.length}</strong><span>{it?'Categorie':'Categories'}</span></div>
+    </div>
     <div className="eco-controls"><div className="eco-pills" role="group" aria-label={it?'Categoria':'Category'}>{[{id:'all',title:it?'Tutti':'All'},...types].map(c=><button key={c.id} className="ds-btn" aria-pressed={category===c.id} onClick={()=>setCategory(c.id)}>{c.title}</button>)}</div><div className="eco-searchrow"><label>{it?'Cerca attività':'Search activities'}<input value={query} onChange={e=>setQuery(e.target.value)}/></label><button className="ds-btn" onClick={()=>{setCategory('all');setQuery('')}}>{it?'Azzera filtri':'Reset filters'}</button></div></div>
     <p className="eco-count" role="status">{visible.length} / {cards.length}</p>
     <div className="eco-grid">{visible.map(c=>{const type=types.find(x=>x.id===c.type)!;const Icon=type.icon;return <a key={c.type+c.id} href={c.href} className="eco-card no-underline"><span className="eco-tile"><Icon aria-hidden="true"/></span><span className="eco-tag">{type.title}</span><h2>{c.title}</h2><p>{c.desc}</p><span className="eco-actions">{t.practice.open}<ArrowRight size={16} aria-hidden="true"/></span></a>})}</div>
