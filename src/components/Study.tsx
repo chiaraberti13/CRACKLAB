@@ -311,37 +311,71 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
 
 function Index({ language }: { language: Language }) {
   const ui = studyUi[language];
+  const it = language === 'it';
+  const [query, setQuery] = useState('');
+  const fold = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  const simCount = new Set(Object.values(moduleScenario)).size;
+  const stats: [number, string][] = [
+    [studyModuleIds.length, it ? 'Moduli' : 'Modules'],
+    [tracks.length, it ? 'Livelli per modulo' : 'Levels per module'],
+    [simCount, it ? 'Simulazioni collegate' : 'Linked simulations']
+  ];
+  const visible = studyModuleIds
+    .map((id, i) => ({ id, i, m: studyModules[language][id] }))
+    .filter(({ m }) => !query.trim() || fold(m.title + ' ' + m.summary).includes(fold(query.trim())));
   return (
-    <>
-      <section className="panel cl-intro" aria-label={ui.title}>
+    <section className="eco-glossary" aria-label={ui.title}>
+      <header className="eco-manual-head">
         <p className="ds-eyebrow">CrackLab</p>
-        <h2>{ui.title}</h2>
+        <h1>{ui.title}</h1>
         <p>{ui.intro}</p>
-        <p className="mt-2 text-sm text-ink-muted">{ui.moduleCount(studyModuleIds.length)}</p>
+      </header>
+      <div className="eco-stats">
+        {stats.map(([n, label]) => (
+          <div className="eco-stat" key={label}>
+            <strong>{n}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+      <section className="eco-controls">
+        <div className="eco-searchrow">
+          <label>
+            {it ? 'Cerca nel manuale' : 'Search the manual'}
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={it ? 'Titolo o descrizione…' : 'Title or description…'}
+            />
+          </label>
+        </div>
       </section>
+      <p className="eco-count" role="status">
+        {visible.length + ' ' + (it ? 'di' : 'of') + ' ' + studyModuleIds.length + ' ' + (it ? 'moduli' : 'modules')}
+      </p>
       <ul className="eco-grid">
-        {studyModuleIds.map((id, i) => {
-          const m = studyModules[language][id];
-          return (
-            <li key={id}>
-              <a
-                href={'/guida/' + id + '/'}
-                className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
-              >
-                <span className="text-xs font-bold tracking-wider text-accent">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="font-semibold text-ink-primary">{m.title}</span>
-                <span className="text-sm text-ink-secondary">{m.summary}</span>
-                <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent">
-                  {language === 'it' ? 'Apri' : 'Open'} →
-                </span>
-              </a>
-            </li>
-          );
-        })}
+        {visible.map(({ id, i, m }) => (
+          <li key={id}>
+            <a
+              href={'/guida/' + id + '/'}
+              className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
+            >
+              <span className="text-xs font-bold tracking-wider text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-semibold text-ink-primary">{m.title}</span>
+              <span className="text-sm text-ink-secondary">{m.summary}</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent">
+                {it ? 'Apri' : 'Open'} →
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
-    </>
+      {!visible.length && <p>{it ? 'Nessun modulo corrisponde alla ricerca.' : 'No module matches the search.'}</p>}
+    </section>
   );
 }
 

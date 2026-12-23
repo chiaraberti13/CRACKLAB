@@ -405,3 +405,9 @@
   color: var(--ds-ink-muted);
 }
 .eco-chipcount { font-variant-numeric: tabular-nums; opacity: 0.7; font-size: 0.85em; }
+
+/* Manual page head: plain, OSI-style (eyebrow + large title + lead). */
+.eco-manual-head{display:grid;gap:8px;min-width:0}
+.eco-manual-head h1{margin:0;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;line-height:1.1;color:var(--ds-ink)}
+.eco-manual-head p{margin:0;color:var(--ds-ink-2);line-height:1.55;max-width:72ch}
+.eco-manual-head .ds-eyebrow,.eco-manual-head .eyebrow{color:var(--ds-primary);font-weight:700;text-transform:none}
