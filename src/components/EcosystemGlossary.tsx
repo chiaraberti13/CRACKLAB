@@ -201,28 +201,6 @@ export function EcosystemGlossary({
                   ×
                 </button>
               )}
-              {areas.length > 0 && (
-                <label>
-                  {tr('Area', 'Area')}
-                  <select value={area} onChange={(e) => setArea(e.target.value)}>
-                    <option value="">{tr('Tutte', 'All')}</option>
-                    {areas.map((a) => (
-                      <option key={a}>{a}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              {categories.length > 0 && (
-                <label>
-                  {tr('Categoria', 'Category')}
-                  <select value={category} onChange={(e) => setCategory(e.target.value)}>
-                    <option value="">{tr('Tutte', 'All')}</option>
-                    {categories.map((a) => (
-                      <option key={a}>{a}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
               {scopeFilter && (
                 <label>
                   {tr('Cerca in', 'Search in')}
@@ -241,6 +219,46 @@ export function EcosystemGlossary({
                 {tr('Azzera filtri', 'Reset filters')}
               </button>
             </div>
+            {areas.length > 0 && (
+              <div className="eco-filtergroup" role="group" aria-label={tr('Filtra per area', 'Filter by area')}>
+                <span className="eco-filterlabel">{tr('Filtra per area', 'Filter by area')}</span>
+                <div className="eco-pills">
+                  <button className="ds-btn ds-btn--sm" aria-pressed={area === ''} onClick={() => setArea('')}>
+                    {tr('Tutte', 'All')} <span className="eco-chipcount">{entries.length}</span>
+                  </button>
+                  {areas.map((a) => (
+                    <button
+                      key={a}
+                      className="ds-btn ds-btn--sm"
+                      aria-pressed={area === a}
+                      onClick={() => setArea(area === a ? '' : a!)}
+                    >
+                      {a} <span className="eco-chipcount">{entries.filter((e) => e.area === a).length}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {categories.length > 0 && (
+              <div className="eco-filtergroup" role="group" aria-label={tr('Filtra per categoria', 'Filter by category')}>
+                <span className="eco-filterlabel">{tr('Filtra per categoria', 'Filter by category')}</span>
+                <div className="eco-pills">
+                  <button className="ds-btn ds-btn--sm" aria-pressed={category === ''} onClick={() => setCategory('')}>
+                    {tr('Tutte', 'All')} <span className="eco-chipcount">{entries.length}</span>
+                  </button>
+                  {categories.map((c) => (
+                    <button
+                      key={c}
+                      className="ds-btn ds-btn--sm"
+                      aria-pressed={category === c}
+                      onClick={() => setCategory(category === c ? '' : c!)}
+                    >
+                      {c} <span className="eco-chipcount">{entries.filter((e) => e.category === c).length}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="eco-alpha" role="group" aria-label={tr('Indice alfabetico', 'Alphabetical index')}>
               {['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '#'].map((l) => (
                 <button

@@ -394,3 +394,14 @@
 .eco-assessment-review summary:focus-visible,.eco-question-nav :focus-visible{outline:2px solid var(--ds-primary);outline-offset:3px}
 .eco-assessment-shell pre,.eco-question-card pre{max-width:100%;overflow-x:auto}
 @media(max-width:600px){.eco-assessment-head,.eco-question-nav{padding:14px}.eco-question-nav .eco-actions>button{flex:1 1 120px}.eco-assessment-shell{gap:12px}}
+
+/* Glossary filter groups (chips), aligned to the CompTIA reference. */
+.eco-filtergroup { display: grid; gap: 8px; min-width: 0; }
+.eco-filterlabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ds-ink-muted);
+}
+.eco-chipcount { font-variant-numeric: tabular-nums; opacity: 0.7; font-size: 0.85em; }
