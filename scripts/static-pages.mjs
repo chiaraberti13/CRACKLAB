@@ -64,7 +64,7 @@ await writeFile(
   new URL('sw.js', root),
   `
 const key=${JSON.stringify(cache)}, paths=${JSON.stringify(paths)};
-self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(cache=>cache.addAll(paths))));
+self.addEventListener('install',event=>{self.skipWaiting();event.waitUntil(caches.open(key).then(cache=>cache.addAll(paths)));});
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('cracklab-static-')&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);

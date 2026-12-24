@@ -22,6 +22,16 @@ createRoot(document.getElementById('root')!).render(
 );
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  // Auto-update: when a new service worker takes control, reload once so the
+  // latest version shows without a manual prompt. Skip the very first install
+  // (no previous controller) to avoid an extra reload on first visit.
+  const hadController = !!navigator.serviceWorker.controller;
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing || !hadController) return;
+    refreshing = true;
+    window.location.reload();
+  });
   window.addEventListener('load', () => {
     void navigator.serviceWorker.register('/sw.js').catch(() => {
       /* Offline installation is optional. */
