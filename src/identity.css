@@ -249,3 +249,13 @@
   .ds-header-nav .ds-tab{ padding-left: 7px; padding-right: 7px; }
   .ds-header-utilities .ds-btn-label{ display: none; }
 }
+
+/* First-visit welcome intro (shared pattern across the ecosystem). */
+.onb{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:min(92vw,520px);border:none;background:transparent;padding:0;color:var(--ds-ink)}
+.onb::backdrop{background:rgba(2,6,23,.55)}
+.onb-card{background:var(--ds-surface);border:1px solid var(--ds-stroke);border-radius:var(--ds-radius-card);padding:24px;box-shadow:var(--ds-shadow-card,0 10px 30px rgba(0,0,0,.2))}
+.onb-step{margin:0 0 6px;font-size:.8rem;color:var(--ds-ink-muted);font-variant-numeric:tabular-nums}
+.onb-card h2{margin:0 0 8px;font-size:1.3rem;color:var(--ds-ink)}
+.onb-body{margin:0 0 20px;color:var(--ds-ink-muted);line-height:1.6}
+.onb-actions{display:flex;align-items:center;gap:8px}
+.onb-spacer{flex:1}

@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useId } from 'react';
+import { lazy, Suspense, useEffect, useId, useState } from 'react';
+import Onboarding from './components/Onboarding';
 import {
   BookOpen,
   ChevronLeft,
@@ -67,6 +68,13 @@ const SECTION_ICONS: Record<Section, LucideIcon> = {
 
 export default function App() {
   const language = useStore((s) => s.language);
+  const [showOnboarding, setShowOnboarding] = useState(() => {
+    try { return !localStorage.getItem('cracklab-onboarded'); } catch { return false; }
+  });
+  const dismissOnboarding = () => {
+    try { localStorage.setItem('cracklab-onboarded', '1'); } catch { /* ignore */ }
+    setShowOnboarding(false);
+  };
   const scenario = useStore((s) => s.scenario);
   const sample = useStore((s) => s.sample);
   const setLanguage = useStore((s) => s.setLanguage);
@@ -350,6 +358,7 @@ export default function App() {
         </div>
       </footer>
       <ScrollDock lang={language} />
+      {showOnboarding && <Onboarding language={language} onDone={dismissOnboarding} />}
     </div>
   );
 }
