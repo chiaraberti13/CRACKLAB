@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ClipboardCheck,
   FlaskConical,
+  HelpCircle,
   LayoutGrid,
   Library,
   MonitorPlay,
@@ -159,6 +160,18 @@ export default function App() {
         }))}
         navLabel={t.navigation.label}
         collapse="md"
+        actions={
+          <button
+            type="button"
+            className="ds-btn ds-btn-ghost ds-btn--sm"
+            onClick={() => setShowOnboarding(true)}
+            aria-label={language === 'it' ? 'Aiuto' : 'Help'}
+            title={language === 'it' ? 'Aiuto' : 'Help'}
+          >
+            <HelpCircle size={16} aria-hidden="true" />
+            <span className="ds-btn-label">{language === 'it' ? 'Aiuto' : 'Help'}</span>
+          </button>
+        }
       />
 
       <main id="main" className="ds-page">
