@@ -182,6 +182,10 @@ export default function App() {
               <h1 className="ds-h1">{sectionName}</h1>
               <p className="ds-lead">{t.practice.lead}</p>
             </header>
+          ) : (['guide', 'glossary', 'assessment'] as string[]).includes(page) ? (
+            // These sections render their own visible <h1>, so injecting a
+            // screen-reader-only one here would leave two h1s on the page.
+            null
           ) : (
             <h1 className="sr-only">{sectionName}</h1>
           )
