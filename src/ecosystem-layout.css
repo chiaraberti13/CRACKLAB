@@ -487,7 +487,7 @@
 .eco-card .eco-tag { display: inline-flex; align-items: center; gap: 5px; line-height: 1.3; border: 1px solid transparent; }
 .eco-card .eco-tag--cat { background: var(--ds-accent-soft); color: var(--ds-accent); border-color: color-mix(in srgb, var(--ds-accent) 30%, transparent); }
 .eco-card .eco-tag--area { background: color-mix(in srgb, var(--ds-primary) 14%, var(--ds-surface-raised)); color: var(--ds-primary); border-color: color-mix(in srgb, var(--ds-primary) 30%, transparent); }
-.eco-card .eco-tag--acr { background: var(--ds-surface-raised); color: var(--ds-ink-2); text-transform: uppercase; letter-spacing: 0.03em; font-weight: 750; }
+.eco-card .eco-tag--acr { background: var(--ds-violet-soft); color: var(--ds-violet); text-transform: uppercase; letter-spacing: 0.03em; font-weight: 750; }
 .eco-card .eco-def { background: var(--ds-surface-subtle); border: 1px solid color-mix(in srgb, var(--ds-ink-2) 16%, transparent); border-radius: 8px; padding: 10px 12px; color: var(--ds-ink); }
 .eco-card .eco-tip { display: flex; gap: 8px; align-items: flex-start; }
 .eco-card .eco-tipicon { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--ds-accent); }
