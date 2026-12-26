@@ -124,6 +124,10 @@ export function EcosystemGlossary({
   ] as const;
   return (
     <section className="eco-glossary" aria-label={tr('Glossario', 'Glossary')}>
+      {/* Persistent live region so copying a definition is announced. */}
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? tr('Copiato', 'Copied') : ''}
+      </span>
       <div
         className="eco-tabs"
         role="tablist"
