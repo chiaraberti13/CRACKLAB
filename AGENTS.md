@@ -40,6 +40,10 @@ Consulta https://github.com/chiaraberti13/ORBYX.git come riferimento per l'organ
 
 Identità visiva specifica del prodotto, design system coerente, responsive, navigazione intuitiva, stati vuoti/errore/caricamento, accessibilità WCAG 2.2 AA ove applicabile. Usa gli specialisti pertinenti. Per strumenti cyber, privilegia ambienti autorizzati, isolati e dati sintetici; evita esposizioni involontarie di capacità pericolose. Documentazione aggiuntiva solo se utile: architettura, sicurezza, testing, deployment, guide e changelog. Preserva documenti validi già presenti.
 
+## Vincolo di coerenza cross-repository (obbligatorio)
+
+Ogni implementazione o modifica visiva o strutturale (footer, header, card, glossario, dashboard, componenti e token condivisi) deve essere **allineata e identica nello stile su TUTTI i repository dell'ecosistema**: COMPTIA-SECURITY-SY0-701, OSI-CYBER-EXPLORER, CRACKLAB, BITERADAR, HEXSMITH, SOC-VIRTUAL-ACADEMY. Non introdurre una variante diversa su un singolo repo. Definire markup e CSS canonici una sola volta, applicarli byte-identici dove il file è condiviso (`ecosystem-layout.css`, con lo SHA in `scripts/eco-check.mjs`) e con markup equivalente altrove; poi verificare con rendering reale che le superfici risultino coerenti per allineamento, spaziatura e contenuto in IT/EN e nei due temi, prima di pubblicare su `main`. Il mancato allineamento cross-repo è un difetto da correggere, non una scelta per-repo.
+
 ## Consolidamento e release finale
 
 Dopo il completamento funzionale, esegui code review, audit architetturale, test unitari/integrativi/E2E applicabili, regressioni, sicurezza applicativa e supply chain, performance, accessibilità, verifica bilingue e documentale, build e deployment. Risolvi i difetti e ripeti i controlli pertinenti. Attiva CI/CD definitivo e protezioni main autorizzate, ripristinando i controlli temporaneamente sospesi e verificandone l'efficacia. Pubblica gli ultimi commit su main e un tag stabile coerente con il versionamento esistente solo dopo validazione positiva. Non dichiarare production-ready in presenza di verifiche obbligatorie mancanti.
