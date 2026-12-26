@@ -575,3 +575,11 @@
 .eco-footer-meta { display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center; }
 .eco-footer-meta a { color:inherit;text-decoration:underline;text-underline-offset:2px; }
 @media (max-width:640px) { .eco-footer-meta { flex-direction:column;align-items:flex-start; } }
+
+/* Re-audit 2026-12-26: the glossary tab panel keeps the vertical rhythm between
+   search, filters and grid (ECO-06), and the selected filter chip's count stays
+   at full contrast on the primary fill instead of 0.7 opacity (ECO-07). */
+.eco-glossary [role="tabpanel"] { display: grid; gap: 18px; min-width: 0; }
+.eco-glossary button[aria-pressed='true'] .eco-chipcount,
+.eco-tabs button[aria-selected='true'] .eco-chipcount,
+.eco-pills button[aria-pressed='true'] .eco-chipcount { opacity: 1; }
