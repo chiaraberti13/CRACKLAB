@@ -569,3 +569,9 @@
   .eco-manual-card:hover,.eco-dashboard-card:hover { transform:translateY(-2px);box-shadow:var(--ds-shadow-card); }
 }
 @media (prefers-reduced-motion:reduce) { .eco-card,.eco-manual-card,.eco-dashboard-card,.eco-flow-node .eco-tile { transition:none;transform:none; } }
+
+.eco-footer { max-width:80rem;margin:24px auto 0;padding:24px 20px 32px;border-top:1px solid var(--ds-stroke);display:grid;gap:12px;color:var(--ds-ink-muted);font-size:13px;line-height:1.5; }
+.eco-footer-note { margin:0;color:var(--ds-ink-muted); }
+.eco-footer-meta { display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center; }
+.eco-footer-meta a { color:inherit;text-decoration:underline;text-underline-offset:2px; }
+@media (max-width:640px) { .eco-footer-meta { flex-direction:column;align-items:flex-start; } }

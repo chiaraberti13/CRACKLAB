@@ -352,26 +352,13 @@ export default function App() {
         )}
       </main>
 
-      <footer className="cl-frame mt-8">
-        {/* The hairline sits on the content column, not the full viewport. */}
-        <div className="flex flex-col gap-3 border-t border-stroke py-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-pretty">{t.footer.summary}</p>
-          <nav aria-label={t.appName} className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a
-              href="https://github.com/chiaraberti13/CRACKLAB"
-              className="text-ink-secondary underline-offset-2 hover:text-accent hover:underline"
-            >
-              {t.footer.source}
-            </a>
-            <a
-              href="https://github.com/chiaraberti13/CRACKLAB/blob/main/LICENSE"
-              className="text-ink-secondary underline-offset-2 hover:text-accent hover:underline"
-            >
-              {t.footer.license}
-            </a>
-            <span aria-hidden="true">·</span>
-            <span>{language === 'it' ? 'IT' : 'EN'}</span>
-          </nav>
+      <footer className="eco-footer">
+        <p className="eco-footer-note">{language === 'it'
+          ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
+          : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}</p>
+        <div className="eco-footer-meta">
+          <span>{language === 'it' ? 'Costruito da Chiara Berti © 2026 · ' : 'Built by Chiara Berti © 2026 · '}<a href="https://github.com/chiaraberti13/CRACKLAB" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+          <span>{language === 'it' ? 'Licenza GPL-3.0' : 'GPL-3.0 license'} · <a href="https://github.com/chiaraberti13/CRACKLAB/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></span>
         </div>
       </footer>
       <ScrollDock lang={language} />
