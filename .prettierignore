@@ -14,3 +14,9 @@ scripts/ds-sync.mjs
 scripts/ds-contrast.mjs
 # Canonical design-system document: byte-identical across the ecosystem
 docs/DESIGN_SYSTEM.md
+
+# Hand-curated prose (roadmap, audits, docs) — Prettier must not fight the authors
+*.md
+# Shared, byte-identical layout artifacts (formatted canonically, checksummed)
+src/ecosystem-layout.css
+src/studio.css

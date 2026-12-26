@@ -209,9 +209,7 @@ export function AuthEventsLab({ language }: { language: Language }) {
         {revealed && prediction && (
           <section className="mt-4" aria-label={ui.computedTitle}>
             <div
-              className={`cl-verdict font-semibold ${
-                prediction === analysis.pattern ? 'text-defense' : 'text-attack'
-              }`}
+              className={`cl-verdict font-semibold ${prediction === analysis.pattern ? 'text-defense' : 'text-attack'}`}
             >
               <span aria-hidden="true" className="cl-verdict-mark">
                 {prediction === analysis.pattern ? '✓' : '✗'}

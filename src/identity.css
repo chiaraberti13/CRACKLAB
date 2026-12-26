@@ -236,26 +236,77 @@
 
 /* Ecosystem-uniform header breakpoint (2026-12-21): inline navigation from 1024px,
    hamburger below it — identical across all apps. Below 1024 the nav lives in the drawer. */
-@media (max-width: 1023.98px){
+@media (max-width: 1023.98px) {
   /* Exclude the DS header's transient "measure" pass, which briefly reveals the nav to
      detect overflow. Forcing it hidden there made measure see no overflow and wrongly
      collapse to "inline", closing the mobile drawer the instant it opened. */
-  .ds-header:not([data-fit="measure"]) .ds-header-nav{ display: none !important; }
-  .ds-header:not([data-fit="measure"]) .ds-menu-btn{ display: inline-flex !important; }
+  .ds-header:not([data-fit='measure']) .ds-header-nav {
+    display: none !important;
+  }
+  .ds-header:not([data-fit='measure']) .ds-menu-btn {
+    display: inline-flex !important;
+  }
 }
 /* Compact the inline header in the 1024–1279 band so the full navigation fits at 1024. */
-@media (min-width: 1024px) and (max-width: 1279.98px){
-  .ds-header .ds-header-inner{ padding-left: 12px; padding-right: 12px; column-gap: 8px; }
-  .ds-header-nav .ds-tab{ padding-left: 7px; padding-right: 7px; }
-  .ds-header-utilities .ds-btn-label{ display: none; }
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .ds-header .ds-header-inner {
+    padding-left: 12px;
+    padding-right: 12px;
+    column-gap: 8px;
+  }
+  .ds-header-nav .ds-tab {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+  .ds-header-utilities .ds-btn-label {
+    display: none;
+  }
 }
 
 /* First-visit welcome intro (shared pattern across the ecosystem). */
-.onb{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:min(92vw,520px);border:none;background:transparent;padding:0;color:var(--ds-ink)}
-.onb::backdrop{background:rgba(2,6,23,.55)}
-.onb-card{background:var(--ds-surface);border:1px solid var(--ds-stroke);border-radius:var(--ds-radius-card);padding:24px;box-shadow:var(--ds-shadow-card,0 10px 30px rgba(0,0,0,.2))}
-.onb-step{margin:0 0 6px;font-size:.8rem;color:var(--ds-ink-muted);font-variant-numeric:tabular-nums}
-.onb-card h2{margin:0 0 8px;font-size:1.3rem;color:var(--ds-ink)}
-.onb-body{margin:0 0 20px;color:var(--ds-ink-muted);line-height:1.6}
-.onb-actions{display:flex;align-items:center;gap:8px}
-.onb-spacer{flex:1}
+.onb {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  max-width: min(92vw, 520px);
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--ds-ink);
+}
+.onb::backdrop {
+  background: rgba(2, 6, 23, 0.55);
+}
+.onb-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-stroke);
+  border-radius: var(--ds-radius-card);
+  padding: 24px;
+  box-shadow: var(--ds-shadow-card, 0 10px 30px rgba(0, 0, 0, 0.2));
+}
+.onb-step {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: var(--ds-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.onb-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  color: var(--ds-ink);
+}
+.onb-body {
+  margin: 0 0 20px;
+  color: var(--ds-ink-muted);
+  line-height: 1.6;
+}
+.onb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.onb-spacer {
+  flex: 1;
+}

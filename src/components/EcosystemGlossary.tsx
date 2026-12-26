@@ -38,7 +38,7 @@ export function EcosystemGlossary({
   entries,
   focusId,
   description,
-  extra,
+  extra
 }: {
   lang: 'it' | 'en';
   project: string;
@@ -137,7 +137,15 @@ export function EcosystemGlossary({
           requestAnimationFrame(() => document.getElementById(next === 'terms' ? tabTermsId : tabDrillId)?.focus());
         }}
       >
-        <button id={tabTermsId} className="ds-btn" role="tab" aria-selected={view === 'terms'} aria-controls={panelId} tabIndex={view === 'terms' ? 0 : -1} onClick={() => setView('terms')}>
+        <button
+          id={tabTermsId}
+          className="ds-btn"
+          role="tab"
+          aria-selected={view === 'terms'}
+          aria-controls={panelId}
+          tabIndex={view === 'terms' ? 0 : -1}
+          onClick={() => setView('terms')}
+        >
           {tr('Glossario termini', 'Glossary terms')}
         </button>
         <button
@@ -180,238 +188,246 @@ export function EcosystemGlossary({
         ))}
       </div>
       <div role="tabpanel" id={panelId} tabIndex={-1} aria-labelledby={view === 'terms' ? tabTermsId : tabDrillId}>
-      {view === 'terms' ? (
-        <>
-          <section className="eco-controls">
-            <div className="eco-searchrow">
-              <label htmlFor={searchId}>
-                {tr('Cerca un termine', 'Search a term')}
-                <input
-                  id={searchId}
-                  aria-label={tr('Cerca termini o definizioni del glossario', 'Search glossary terms or definitions')}
-                  aria-describedby={statusId}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={tr('Termine, acronimo o definizione…', 'Term, acronym or definition…')}
-                />
-              </label>
-              {query && (
-                <button
-                  className="ds-btn"
-                  aria-label={tr('Cancella la ricerca', 'Clear the search')}
-                  onClick={() => {
-                    setQuery('');
-                    document.getElementById(searchId)?.focus();
-                  }}
-                >
-                  ×
-                </button>
-              )}
-            </div>
-            <div className="eco-searchmeta">
-              <span id={statusId} className="eco-count" role="status">
-                {visible.length
-                  ? visible.length + ' ' + tr('di', 'of') + ' ' + entries.length + ' ' + tr('termini', 'terms')
-                  : tr('Nessun termine trovato.', 'No terms found.')}
-              </span>
-              {(query || area || category || letter || quick) && (
-                <button className="ds-btn ds-btn--sm" onClick={reset}>
-                  {tr('Azzera filtri', 'Reset filters')}
-                </button>
-              )}
-            </div>
-          </section>
-          <section className="eco-controls">
-            {areas.length > 0 && (
-              <div className="eco-filtergroup" role="group" aria-label={tr('Filtra per area', 'Filter by area')}>
-                <span className="eco-filterlabel">{tr('Filtra per area', 'Filter by area')}</span>
-                <div className="eco-pills">
-                  <button className="ds-btn ds-btn--sm" aria-pressed={area === ''} onClick={() => setArea('')}>
-                    {tr('Tutte', 'All')} <span className="eco-chipcount">{entries.length}</span>
-                  </button>
-                  {areas.map((a) => (
-                    <button
-                      key={a}
-                      className="ds-btn ds-btn--sm"
-                      aria-pressed={area === a}
-                      onClick={() => setArea(area === a ? '' : a!)}
-                    >
-                      {a} <span className="eco-chipcount">{entries.filter((e) => e.area === a).length}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-            {categories.length > 0 && (
-              <div className="eco-filtergroup" role="group" aria-label={tr('Filtra per categoria', 'Filter by category')}>
-                <span className="eco-filterlabel">{tr('Filtra per categoria', 'Filter by category')}</span>
-                <div className="eco-pills">
-                  <button className="ds-btn ds-btn--sm" aria-pressed={category === ''} onClick={() => setCategory('')}>
-                    {tr('Tutte', 'All')} <span className="eco-chipcount">{entries.length}</span>
-                  </button>
-                  {categories.map((c) => (
-                    <button
-                      key={c}
-                      className="ds-btn ds-btn--sm"
-                      aria-pressed={category === c}
-                      onClick={() => setCategory(category === c ? '' : c!)}
-                    >
-                      {c} <span className="eco-chipcount">{entries.filter((e) => e.category === c).length}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-            <div className="eco-alpha" role="group" aria-label={tr('Indice alfabetico', 'Alphabetical index')}>
-              {['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '#'].map((l) => (
-                <button
-                  key={l}
-                  className="ds-btn ds-btn--sm"
-                  aria-pressed={letter === l}
-                  disabled={!!l && !entries.some((e) => initial(e.term) === l)}
-                  onClick={() => setLetter(l)}
-                >
-                  {l || tr('Tutti', 'All')}
-                </button>
-              ))}
-            </div>
-            <div className="eco-pills" role="group" aria-label={tr('Filtri rapidi', 'Quick filters')}>
-              {[
-                ['', tr('Tutti', 'All')],
-                ['acronyms', tr('Acronimi', 'Acronyms')],
-                ['tips', tr('Con esempi', 'With examples')],
-                ['saved', tr('Preferiti', 'Bookmarks')]
-              ].map(([k, label]) => (
-                <button key={k} className="ds-btn ds-btn--sm" aria-pressed={quick === k} onClick={() => setQuick(k!)}>
-                  {label}
-                </button>
-              ))}
-            </div>
-          </section>
-          {extra}
-          <div className="eco-grid">
-            {visible.map((e) => (
-              <article
-                className="eco-card"
-                key={e.id}
-                id={e.anchor ?? e.id}
-                tabIndex={-1}
-                data-focused={focusId === e.id ? 'true' : undefined}
-                aria-current={focusId === e.id ? 'true' : undefined}
-              >
-                <div className="eco-cardhead">
-                  <div className="eco-pills">
-                    {e.category && <span className="eco-tag eco-tag--cat">{e.category}</span>}
-                    {e.area && <span className="eco-tag eco-tag--area">{e.area}</span>}
-                    {e.expansion && <span className="eco-tag eco-tag--acr">{tr('Acronimo', 'Acronym')}</span>}
-                  </div>
+        {view === 'terms' ? (
+          <>
+            <section className="eco-controls">
+              <div className="eco-searchrow">
+                <label htmlFor={searchId}>
+                  {tr('Cerca un termine', 'Search a term')}
+                  <input
+                    id={searchId}
+                    aria-label={tr('Cerca termini o definizioni del glossario', 'Search glossary terms or definitions')}
+                    aria-describedby={statusId}
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={tr('Termine, acronimo o definizione…', 'Term, acronym or definition…')}
+                  />
+                </label>
+                {query && (
                   <button
-                    className="ds-btn ds-btn--sm"
-                    aria-pressed={saved.includes(e.id)}
-                    aria-label={tr('Preferito: ', 'Bookmark: ') + e.term}
-                    onClick={() => setSaved((s) => (s.includes(e.id) ? s.filter((id) => id !== e.id) : [...s, e.id]))}
-                  >
-                    <svg
-                      width="16"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill={saved.includes(e.id) ? 'currentColor' : 'none'}
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      aria-hidden="true"
-                    >
-                      <path d="M6 3h12v18l-6-4-6 4z" />
-                    </svg>
-                  </button>
-                </div>
-                <h2>
-                  <Highlight text={e.term} query={query} />
-                </h2>
-                {e.expansion && (
-                  <p>
-                    <strong>{e.expansion}</strong>
-                  </p>
-                )}
-                <p className="eco-def">
-                  <Highlight text={e.definition} query={query} />
-                </p>
-                {e.tip && (
-                  <p className="eco-tip">
-                    <svg
-                      className="eco-tipicon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c.6.6 1 1.3 1 2h6c0-.7.4-1.4 1-2a6 6 0 0 0-4-10z" />
-                    </svg>
-                    <span>
-                      <strong>{tr('Esempio / nota', 'Example / note')}: </strong>
-                      {e.tip}
-                    </span>
-                  </p>
-                )}
-                {e.details && (
-                  <details open={focusId === e.id || !!query.trim() || undefined}>
-                    <summary>{tr('Approfondimenti e collegamenti', 'Details and links')}</summary>
-                    <div>{e.details}</div>
-                  </details>
-                )}
-                <div className="eco-actions">
-                  <button
-                    className="ds-btn ds-btn--sm"
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(e.term + ' — ' + e.definition);
-                        setCopied(e.id);
-                      } catch {
-                        setCopied('');
-                      }
+                    className="ds-btn"
+                    aria-label={tr('Cancella la ricerca', 'Clear the search')}
+                    onClick={() => {
+                      setQuery('');
+                      document.getElementById(searchId)?.focus();
                     }}
                   >
-                    {copied === e.id ? tr('Copiato', 'Copied') : tr('Copia', 'Copy')}
+                    ×
                   </button>
+                )}
+              </div>
+              <div className="eco-searchmeta">
+                <span id={statusId} className="eco-count" role="status">
+                  {visible.length
+                    ? visible.length + ' ' + tr('di', 'of') + ' ' + entries.length + ' ' + tr('termini', 'terms')
+                    : tr('Nessun termine trovato.', 'No terms found.')}
+                </span>
+                {(query || area || category || letter || quick) && (
+                  <button className="ds-btn ds-btn--sm" onClick={reset}>
+                    {tr('Azzera filtri', 'Reset filters')}
+                  </button>
+                )}
+              </div>
+            </section>
+            <section className="eco-controls">
+              {areas.length > 0 && (
+                <div className="eco-filtergroup" role="group" aria-label={tr('Filtra per area', 'Filter by area')}>
+                  <span className="eco-filterlabel">{tr('Filtra per area', 'Filter by area')}</span>
+                  <div className="eco-pills">
+                    <button className="ds-btn ds-btn--sm" aria-pressed={area === ''} onClick={() => setArea('')}>
+                      {tr('Tutte', 'All')} <span className="eco-chipcount">{entries.length}</span>
+                    </button>
+                    {areas.map((a) => (
+                      <button
+                        key={a}
+                        className="ds-btn ds-btn--sm"
+                        aria-pressed={area === a}
+                        onClick={() => setArea(area === a ? '' : a!)}
+                      >
+                        {a} <span className="eco-chipcount">{entries.filter((e) => e.area === a).length}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </article>
-            ))}
-          </div>
-          {!visible.length && <p>{tr('Nessun termine corrisponde alla ricerca.', 'No term matches the search.')}</p>}
-        </>
-      ) : (
-        card && (
-          <div className="eco-drill">
-            <p>
-              {(index % acronyms.length) + 1} / {acronyms.length}
-            </p>
-            <h2>{card.term.split(/[—–(]/)[0]?.trim()}</h2>
-            <p>{tr('Qual è il significato esteso?', 'What does it stand for?')}</p>
-            {reveal && (
-              <>
-                <h3>{card.expansion}</h3>
-                <p>{card.definition}</p>
-              </>
-            )}
-            <div className="eco-actions">
-              <button className="ds-btn" onClick={() => setReveal(!reveal)}>
-                {reveal ? tr('Nascondi risposta', 'Hide answer') : tr('Mostra risposta', 'Reveal answer')}
-              </button>
-              <button
-                className="ds-btn ds-btn-primary"
-                onClick={() => {
-                  setIndex((i) => i + 1);
-                  setReveal(false);
-                }}
-              >
-                {tr('Successivo', 'Next')}
-              </button>
+              )}
+              {categories.length > 0 && (
+                <div
+                  className="eco-filtergroup"
+                  role="group"
+                  aria-label={tr('Filtra per categoria', 'Filter by category')}
+                >
+                  <span className="eco-filterlabel">{tr('Filtra per categoria', 'Filter by category')}</span>
+                  <div className="eco-pills">
+                    <button
+                      className="ds-btn ds-btn--sm"
+                      aria-pressed={category === ''}
+                      onClick={() => setCategory('')}
+                    >
+                      {tr('Tutte', 'All')} <span className="eco-chipcount">{entries.length}</span>
+                    </button>
+                    {categories.map((c) => (
+                      <button
+                        key={c}
+                        className="ds-btn ds-btn--sm"
+                        aria-pressed={category === c}
+                        onClick={() => setCategory(category === c ? '' : c!)}
+                      >
+                        {c} <span className="eco-chipcount">{entries.filter((e) => e.category === c).length}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div className="eco-alpha" role="group" aria-label={tr('Indice alfabetico', 'Alphabetical index')}>
+                {['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '#'].map((l) => (
+                  <button
+                    key={l}
+                    className="ds-btn ds-btn--sm"
+                    aria-pressed={letter === l}
+                    disabled={!!l && !entries.some((e) => initial(e.term) === l)}
+                    onClick={() => setLetter(l)}
+                  >
+                    {l || tr('Tutti', 'All')}
+                  </button>
+                ))}
+              </div>
+              <div className="eco-pills" role="group" aria-label={tr('Filtri rapidi', 'Quick filters')}>
+                {[
+                  ['', tr('Tutti', 'All')],
+                  ['acronyms', tr('Acronimi', 'Acronyms')],
+                  ['tips', tr('Con esempi', 'With examples')],
+                  ['saved', tr('Preferiti', 'Bookmarks')]
+                ].map(([k, label]) => (
+                  <button key={k} className="ds-btn ds-btn--sm" aria-pressed={quick === k} onClick={() => setQuick(k!)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </section>
+            {extra}
+            <div className="eco-grid">
+              {visible.map((e) => (
+                <article
+                  className="eco-card"
+                  key={e.id}
+                  id={e.anchor ?? e.id}
+                  tabIndex={-1}
+                  data-focused={focusId === e.id ? 'true' : undefined}
+                  aria-current={focusId === e.id ? 'true' : undefined}
+                >
+                  <div className="eco-cardhead">
+                    <div className="eco-pills">
+                      {e.category && <span className="eco-tag eco-tag--cat">{e.category}</span>}
+                      {e.area && <span className="eco-tag eco-tag--area">{e.area}</span>}
+                      {e.expansion && <span className="eco-tag eco-tag--acr">{tr('Acronimo', 'Acronym')}</span>}
+                    </div>
+                    <button
+                      className="ds-btn ds-btn--sm"
+                      aria-pressed={saved.includes(e.id)}
+                      aria-label={tr('Preferito: ', 'Bookmark: ') + e.term}
+                      onClick={() => setSaved((s) => (s.includes(e.id) ? s.filter((id) => id !== e.id) : [...s, e.id]))}
+                    >
+                      <svg
+                        width="16"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill={saved.includes(e.id) ? 'currentColor' : 'none'}
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        aria-hidden="true"
+                      >
+                        <path d="M6 3h12v18l-6-4-6 4z" />
+                      </svg>
+                    </button>
+                  </div>
+                  <h2>
+                    <Highlight text={e.term} query={query} />
+                  </h2>
+                  {e.expansion && (
+                    <p>
+                      <strong>{e.expansion}</strong>
+                    </p>
+                  )}
+                  <p className="eco-def">
+                    <Highlight text={e.definition} query={query} />
+                  </p>
+                  {e.tip && (
+                    <p className="eco-tip">
+                      <svg
+                        className="eco-tipicon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c.6.6 1 1.3 1 2h6c0-.7.4-1.4 1-2a6 6 0 0 0-4-10z" />
+                      </svg>
+                      <span>
+                        <strong>{tr('Esempio / nota', 'Example / note')}: </strong>
+                        {e.tip}
+                      </span>
+                    </p>
+                  )}
+                  {e.details && (
+                    <details open={focusId === e.id || !!query.trim() || undefined}>
+                      <summary>{tr('Approfondimenti e collegamenti', 'Details and links')}</summary>
+                      <div>{e.details}</div>
+                    </details>
+                  )}
+                  <div className="eco-actions">
+                    <button
+                      className="ds-btn ds-btn--sm"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(e.term + ' — ' + e.definition);
+                          setCopied(e.id);
+                        } catch {
+                          setCopied('');
+                        }
+                      }}
+                    >
+                      {copied === e.id ? tr('Copiato', 'Copied') : tr('Copia', 'Copy')}
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
-          </div>
-        )
-      )}
+            {!visible.length && <p>{tr('Nessun termine corrisponde alla ricerca.', 'No term matches the search.')}</p>}
+          </>
+        ) : (
+          card && (
+            <div className="eco-drill">
+              <p>
+                {(index % acronyms.length) + 1} / {acronyms.length}
+              </p>
+              <h2>{card.term.split(/[—–(]/)[0]?.trim()}</h2>
+              <p>{tr('Qual è il significato esteso?', 'What does it stand for?')}</p>
+              {reveal && (
+                <>
+                  <h3>{card.expansion}</h3>
+                  <p>{card.definition}</p>
+                </>
+              )}
+              <div className="eco-actions">
+                <button className="ds-btn" onClick={() => setReveal(!reveal)}>
+                  {reveal ? tr('Nascondi risposta', 'Hide answer') : tr('Mostra risposta', 'Reveal answer')}
+                </button>
+                <button
+                  className="ds-btn ds-btn-primary"
+                  onClick={() => {
+                    setIndex((i) => i + 1);
+                    setReveal(false);
+                  }}
+                >
+                  {tr('Successivo', 'Next')}
+                </button>
+              </div>
+            </div>
+          )
+        )}
       </div>
     </section>
   );

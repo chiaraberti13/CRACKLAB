@@ -35,7 +35,14 @@ function BrandMark() {
     <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
       <path d="M10 14V9a6 6 0 0 1 12 0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
       <rect x="5" y="13" width="22" height="16" rx="4" fill="currentColor" />
-      <path d="m18 16-5 5h4l-3 5" fill="none" stroke="var(--ds-primary)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="m18 16-5 5h4l-3 5"
+        fill="none"
+        stroke="var(--ds-primary)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -70,10 +77,18 @@ const SECTION_ICONS: Record<Section, LucideIcon> = {
 export default function App() {
   const language = useStore((s) => s.language);
   const [showOnboarding, setShowOnboarding] = useState(() => {
-    try { return !localStorage.getItem('cracklab-onboarded'); } catch { return false; }
+    try {
+      return !localStorage.getItem('cracklab-onboarded');
+    } catch {
+      return false;
+    }
   });
   const dismissOnboarding = () => {
-    try { localStorage.setItem('cracklab-onboarded', '1'); } catch { /* ignore */ }
+    try {
+      localStorage.setItem('cracklab-onboarded', '1');
+    } catch {
+      /* ignore */
+    }
     setShowOnboarding(false);
   };
   const scenario = useStore((s) => s.scenario);
@@ -175,6 +190,8 @@ export default function App() {
       />
 
       <main id="main" className="ds-page">
+        {/* Guide, glossary and assessment render their own visible <h1>; the other
+            sub-pages get a screen-reader-only one so every view still has an h1. */}
         {isSubPage ? (
           page === 'practice' ? (
             <header className="ds-page-head">
@@ -182,11 +199,7 @@ export default function App() {
               <h1 className="ds-h1">{sectionName}</h1>
               <p className="ds-lead">{t.practice.lead}</p>
             </header>
-          ) : (['guide', 'glossary', 'assessment'] as string[]).includes(page) ? (
-            // These sections render their own visible <h1>, so injecting a
-            // screen-reader-only one here would leave two h1s on the page.
-            null
-          ) : (
+          ) : (['guide', 'glossary', 'assessment'] as string[]).includes(page) ? null : (
             <h1 className="sr-only">{sectionName}</h1>
           )
         ) : null}
@@ -353,12 +366,28 @@ export default function App() {
       </main>
 
       <footer className="eco-footer">
-        <p className="eco-footer-note">{language === 'it'
-          ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
-          : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}</p>
+        <p className="eco-footer-note">
+          {language === 'it'
+            ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
+            : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}
+        </p>
         <div className="eco-footer-meta">
-          <span>{language === 'it' ? 'Costruito da Chiara Berti © 2026' : 'Built by Chiara Berti © 2026'} · <a href="https://github.com/chiaraberti13/CRACKLAB" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-          <span><a href="https://github.com/chiaraberti13/CRACKLAB/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a> · {language === 'it' ? 'Progressi salvati nel browser' : 'Progress stays in this browser'}</span>
+          <span>
+            {language === 'it' ? 'Costruito da Chiara Berti © 2026' : 'Built by Chiara Berti © 2026'} ·{' '}
+            <a href="https://github.com/chiaraberti13/CRACKLAB" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </span>
+          <span>
+            <a
+              href="https://github.com/chiaraberti13/CRACKLAB/blob/main/docs/PRIVACY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacy
+            </a>{' '}
+            · {language === 'it' ? 'Progressi salvati nel browser' : 'Progress stays in this browser'}
+          </span>
         </div>
       </footer>
       <ScrollDock lang={language} />

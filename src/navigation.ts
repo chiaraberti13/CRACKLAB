@@ -7,7 +7,16 @@
  * gathers the hands-on areas (tools, labs, simulate), each still a real path of its
  * own. The previous paths keep working as aliases (`ROUTE_ALIASES`) and are tested.
  */
-export const SECTIONS = ['overview', 'guide', 'practice', 'tools', 'labs', 'simulate', 'glossary', 'assessment'] as const;
+export const SECTIONS = [
+  'overview',
+  'guide',
+  'practice',
+  'tools',
+  'labs',
+  'simulate',
+  'glossary',
+  'assessment'
+] as const;
 export type Section = (typeof SECTIONS)[number];
 
 /** Canonical path segment of each section ('' = home). */

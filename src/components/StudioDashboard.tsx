@@ -10,7 +10,7 @@ import {
   Pause,
   ShieldCheck,
   TestTube,
-  type LucideIcon,
+  type LucideIcon
 } from 'lucide-react';
 import type { Language } from '../store';
 import { scenarioIds } from '../sim/catalog';
@@ -42,13 +42,13 @@ const T = {
   title: bi('Comprendi la sicurezza delle credenziali', 'Understand credential security'),
   desc: bi(
     'Confronta prevedibilità, protezioni e autenticazione. Sperimenta con dati inventati e scopri quali difese aumentano il costo degli attacchi.',
-    'Compare predictability, protections and authentication. Experiment with fictional data and discover which defenses raise attack costs.',
+    'Compare predictability, protections and authentication. Experiment with fictional data and discover which defenses raise attack costs.'
   ),
   start: bi('Inizia dal Manuale', 'Start with the Manual'),
   openPractice: bi('Apri la pratica', 'Open practice'),
   hint: bi(
     'Ambiente didattico · dati sintetici · attività locali',
-    'Educational environment · synthetic data · local activities',
+    'Educational environment · synthetic data · local activities'
   ),
   flowTitle: bi('Flusso di apprendimento', 'Learning flow'),
   localDemo: bi('Demo locale', 'Local demo'),
@@ -69,11 +69,14 @@ const T = {
   tStudia: bi('Studia e consulta', 'Study and review'),
   tStudiaD: bi('Concetti, esempi e riferimenti nel Manuale.', 'Concepts, examples and references in the Manual.'),
   tStrumenti: bi('Usa gli strumenti', 'Use the tools'),
-  tStrumentiD: bi('Misura il costo degli algoritmi e progetta una policy.', 'Measure algorithm cost and design a policy.'),
+  tStrumentiD: bi(
+    'Misura il costo degli algoritmi e progetta una policy.',
+    'Measure algorithm cost and design a policy.'
+  ),
   tLab: bi('Sperimenta', 'Experiment'),
   tLabD: bi('Laboratori guidati e visualizzatori di eventi.', 'Guided labs and event viewers.'),
   tSim: bi('Mettiti alla prova', 'Put yourself to the test'),
-  tSimD: bi('Casi realistici con una decisione da prendere.', 'Realistic cases with a decision to make.'),
+  tSimD: bi('Casi realistici con una decisione da prendere.', 'Realistic cases with a decision to make.')
 } satisfies Record<string, BI>;
 
 const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
@@ -82,32 +85,32 @@ const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
     name: bi('Credenziale', 'Credential'),
     caption: bi(
       'Distingui una password prevedibile da una generata casualmente.',
-      'Distinguish a predictable password from a randomly generated one.',
-    ),
+      'Distinguish a predictable password from a randomly generated one.'
+    )
   },
   {
     icon: ShieldCheck,
     name: bi('Protezione', 'Protection'),
     caption: bi(
       'Confronta memorizzazione, limitazione dei tentativi e secondo fattore.',
-      'Compare storage, rate limiting and a second factor.',
-    ),
+      'Compare storage, rate limiting and a second factor.'
+    )
   },
   {
     icon: Check,
     name: bi('Difesa', 'Defense'),
     caption: bi(
       'Valuta le protezioni nel contesto invece di indovinare tempi esatti.',
-      'Assess defenses in context instead of guessing exact times.',
-    ),
-  },
+      'Assess defenses in context instead of guessing exact times.'
+    )
+  }
 ];
 
 const TILES: { icon: LucideIcon; to: Section; title: keyof typeof T; desc: keyof typeof T }[] = [
   { icon: BookOpen, to: 'guide', title: 'tStudia', desc: 'tStudiaD' },
   { icon: PencilRuler, to: 'tools', title: 'tStrumenti', desc: 'tStrumentiD' },
   { icon: TestTube, to: 'labs', title: 'tLab', desc: 'tLabD' },
-  { icon: MonitorPlay, to: 'simulate', title: 'tSim', desc: 'tSimD' },
+  { icon: MonitorPlay, to: 'simulate', title: 'tSim', desc: 'tSimD' }
 ];
 
 const MISSIONS: { icon: LucideIcon; to: Section; title: BI; desc: BI }[] = [
@@ -115,26 +118,26 @@ const MISSIONS: { icon: LucideIcon; to: Section; title: BI; desc: BI }[] = [
     icon: TestTube,
     to: 'labs',
     title: bi('Confronto algoritmi', 'Algorithm comparison'),
-    desc: bi('Osserva le differenze tra hash e KDF.', 'Observe the differences between hashes and KDFs.'),
+    desc: bi('Osserva le differenze tra hash e KDF.', 'Observe the differences between hashes and KDFs.')
   },
   {
     icon: MonitorPlay,
     to: 'simulate',
     title: bi('Password spraying', 'Password spraying'),
-    desc: bi('Riconosci tentativi distribuiti su più account.', 'Recognize attempts spread across accounts.'),
+    desc: bi('Riconosci tentativi distribuiti su più account.', 'Recognize attempts spread across accounts.')
   },
   {
     icon: PencilRuler,
     to: 'tools',
     title: bi('Password policy builder', 'Password policy builder'),
-    desc: bi('Esplora controlli e regole per le credenziali.', 'Explore credential controls and rules.'),
-  },
+    desc: bi('Esplora controlli e regole per le credenziali.', 'Explore credential controls and rules.')
+  }
 ];
 
 const MODULES: BI[] = [
   bi('Password e prevedibilità', 'Passwords and predictability'),
   bi('Hash e KDF', 'Hashes and KDFs'),
-  bi('MFA e controllo degli accessi', 'MFA and access control'),
+  bi('MFA e controllo degli accessi', 'MFA and access control')
 ];
 
 export function StudioDashboard({ language, attempted, correct, total }: Props) {
@@ -268,12 +271,7 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
           {TILES.map((tile, i) => {
             const Icon = tile.icon;
             return (
-              <a
-                key={tile.to}
-                className="card no-underline"
-                style={{ ['--i' as string]: i }}
-                href={hrefFor(tile.to)}
-              >
+              <a key={tile.to} className="card no-underline" style={{ ['--i' as string]: i }} href={hrefFor(tile.to)}>
                 <span className="tile-icon" aria-hidden="true">
                   <Icon />
                 </span>

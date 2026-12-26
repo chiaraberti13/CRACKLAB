@@ -208,7 +208,9 @@ export function CaseReplayLab({ language }: { language: Language }) {
       <div aria-live="polite">
         {revealed && decision && (
           <section className="mt-4" aria-label={ui.explain.title}>
-            <div className={`cl-verdict font-semibold ${decision === justified.decision ? 'text-defense' : 'text-attack'}`}>
+            <div
+              className={`cl-verdict font-semibold ${decision === justified.decision ? 'text-defense' : 'text-attack'}`}
+            >
               <span aria-hidden="true" className="cl-verdict-mark">
                 {decision === justified.decision ? '✓' : '✗'}
               </span>

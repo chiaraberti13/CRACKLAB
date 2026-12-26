@@ -136,7 +136,16 @@ export function Assessment({ language }: { language: Language }) {
         </button>
       </section>
 
-      <EcosystemQuestionNav lang={language} count={exerciseIds.length} index={current} onChange={setCurrent} all={!focused} onAllChange={(all) => setFocused(!all)} answered={answered.length} labels={exerciseIds.map(id => ui.groupNames[exerciseGroup[id]])}/>
+      <EcosystemQuestionNav
+        lang={language}
+        count={exerciseIds.length}
+        index={current}
+        onChange={setCurrent}
+        all={!focused}
+        onAllChange={(all) => setFocused(!all)}
+        answered={answered.length}
+        labels={exerciseIds.map((id) => ui.groupNames[exerciseGroup[id]])}
+      />
       {exerciseGroups.map((group) => (
         <section
           key={group + round}
@@ -178,7 +187,6 @@ export function Assessment({ language }: { language: Language }) {
           </>
         )}
       </section>
-
     </div>
   );
 }
