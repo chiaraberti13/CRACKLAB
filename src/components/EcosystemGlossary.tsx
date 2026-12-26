@@ -129,10 +129,21 @@ export function EcosystemGlossary({
         role="tablist"
         aria-label={tr('Modalità glossario', 'Glossary mode')}
         onKeyDown={(e) => {
-          if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
+          // Horizontal tablist (APG): Left/Right move relative with wrap and
+          // Home/End jump to the ends; Up/Down stay with the page. The drill tab
+          // is skipped while it is disabled (no acronyms).
+          if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
           e.preventDefault();
-          const next = e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Home' ? 'terms' : 'drill';
-          if (next === 'drill' && !acronyms.length) return;
+          const order: readonly ('terms' | 'drill')[] = acronyms.length ? ['terms', 'drill'] : ['terms'];
+          const i = Math.max(0, order.indexOf(view as 'terms' | 'drill'));
+          const next =
+            (e.key === 'Home'
+              ? order[0]
+              : e.key === 'End'
+                ? order[order.length - 1]
+                : e.key === 'ArrowRight'
+                  ? order[(i + 1) % order.length]
+                  : order[(i - 1 + order.length) % order.length]) ?? 'terms';
           setView(next);
           requestAnimationFrame(() => document.getElementById(next === 'terms' ? tabTermsId : tabDrillId)?.focus());
         }}
@@ -396,7 +407,10 @@ export function EcosystemGlossary({
             </div>
             {!visible.length && (
               <p className="eco-empty" role="status">
-                {tr('Nessun termine trovato. Cambia la ricerca o azzera i filtri.', 'No term found. Change the search or clear the filters.')}
+                {tr(
+                  'Nessun termine trovato. Cambia la ricerca o azzera i filtri.',
+                  'No term found. Change the search or clear the filters.'
+                )}
               </p>
             )}
           </>
