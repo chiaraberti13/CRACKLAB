@@ -16,6 +16,7 @@ export const lessonIndex = {
 
 interface Lesson {
   title: string;
+  summary: string;
   prediction: [string, string];
   correct: 0 | 1;
   evidence: string;
@@ -31,6 +32,7 @@ export const lessons: Record<'it' | 'en', Record<LessonId, Lesson>> = {
   it: {
     'same-password': {
       title: 'Due account con la stessa password hanno lo stesso hash?',
+      summary: 'Stesso input, salt diversi: quando due verificatori coincidono.',
       prediction: ['Sempre', 'Dipende dal salt'],
       correct: 1,
       evidence: 'Due record con lo stesso algoritmo e gli stessi parametri',
@@ -44,6 +46,7 @@ export const lessons: Record<'it' | 'en', Record<LessonId, Lesson>> = {
     },
     salt: {
       title: 'Il salt basta per una password prevedibile?',
+      summary: 'Un salt su una password prevedibile: cosa protegge davvero.',
       prediction: ['Sì', 'No'],
       correct: 1,
       evidence: 'Un account e un esempio già noto',
@@ -57,6 +60,7 @@ export const lessons: Record<'it' | 'en', Record<LessonId, Lesson>> = {
     },
     lockout: {
       title: 'Il blocco del singolo account rileva tutti gli errori?',
+      summary: 'Blocco del singolo account contro errori distribuiti su più account.',
       prediction: ['Sì', 'No'],
       correct: 1,
       evidence: 'Registro sintetico di accessi falliti',
@@ -70,6 +74,7 @@ export const lessons: Record<'it' | 'en', Record<LessonId, Lesson>> = {
     },
     mfa: {
       title: 'Conoscere la password basta per entrare?',
+      summary: 'Password corretta e secondo fattore: cosa serve per entrare.',
       prediction: ['Sì', 'Dipende dai fattori richiesti'],
       correct: 1,
       evidence: 'Accesso sintetico con password corretta',
@@ -85,6 +90,7 @@ export const lessons: Record<'it' | 'en', Record<LessonId, Lesson>> = {
   en: {
     'same-password': {
       title: 'Do two accounts with the same password have the same hash?',
+      summary: 'Same input, different salts: when two verifiers match.',
       prediction: ['Always', 'It depends on the salt'],
       correct: 1,
       evidence: 'Two records with the same algorithm and parameters',
@@ -97,6 +103,7 @@ export const lessons: Record<'it' | 'en', Record<LessonId, Lesson>> = {
     },
     salt: {
       title: 'Is salt enough for a predictable password?',
+      summary: 'A salt on a predictable password: what it really protects.',
       prediction: ['Yes', 'No'],
       correct: 1,
       evidence: 'One account and one known example',
@@ -110,6 +117,7 @@ export const lessons: Record<'it' | 'en', Record<LessonId, Lesson>> = {
     },
     lockout: {
       title: 'Does per-account lockout detect every failed sign-in?',
+      summary: 'Per-account lockout versus failures spread across accounts.',
       prediction: ['Yes', 'No'],
       correct: 1,
       evidence: 'Synthetic log of failed sign-ins',
@@ -123,6 +131,7 @@ export const lessons: Record<'it' | 'en', Record<LessonId, Lesson>> = {
     },
     mfa: {
       title: 'Is knowing the password enough to sign in?',
+      summary: 'Correct password plus a second factor: what entry takes.',
       prediction: ['Yes', 'It depends on the required factors'],
       correct: 1,
       evidence: 'Synthetic sign-in with a correct password',

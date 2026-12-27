@@ -48,7 +48,7 @@ describe('GlossaryPage', () => {
     fireEvent.change(screen.getByLabelText('Search a term'), { target: { value: 'event 4625' } });
     expect(screen.getByText(`1 of ${glossaryIds.length} terms`)).toBeDefined();
     fireEvent.change(screen.getByLabelText('Search a term'), { target: { value: 'zzzz-no-match' } });
-    expect(screen.getByText('No term matches the search.')).toBeDefined();
+    expect(screen.getByText('No term found. Change the search or clear the filters.')).toBeDefined();
   });
 
   it('links a term back to the guide module that uses it', () => {

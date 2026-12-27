@@ -24,7 +24,7 @@ export function PracticeHub({ language }: { language: Language }) {
       id,
       type: 'labs',
       title: lessons[language][id].title,
-      desc: it ? 'Esperimento interattivo' : 'Interactive experiment',
+      desc: lessons[language][id].summary,
       href: hrefFor('labs', id)
     })),
     ...labs.map((l) => ({
@@ -42,10 +42,14 @@ export function PracticeHub({ language }: { language: Language }) {
       href: hrefFor('simulate', id)
     }))
   ];
+  const fold = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  const q = fold(query.trim());
   const visible = cards.filter(
-    (c) =>
-      (category === 'all' || category === c.type) &&
-      (!query.trim() || (c.title + ' ' + c.desc).toLowerCase().includes(query.trim().toLowerCase()))
+    (c) => (category === 'all' || category === c.type) && (!q || fold(c.title + ' ' + c.desc).includes(q))
   );
   return (
     <section className="eco-glossary">
@@ -106,7 +110,14 @@ export function PracticeHub({ language }: { language: Language }) {
           );
         })}
       </div>
-      <nav className="eco-actions">
+      {!visible.length && (
+        <p className="eco-count" role="status">
+          {it
+            ? 'Nessuna attività corrisponde. Prova un altro termine o azzera i filtri.'
+            : 'No activity matches. Try another term or reset the filters.'}
+        </p>
+      )}
+      <nav className="eco-actions" aria-label={it ? 'Vai a una categoria' : 'Jump to a category'}>
         {types.map((x) => (
           <a key={x.id} className="ds-btn" href={hrefFor(x.id as 'tools' | 'labs' | 'simulate')}>
             {x.title}
