@@ -360,14 +360,11 @@ function Index({ language }: { language: Language }) {
       <ul className="eco-grid">
         {visible.map(({ id, i, m }) => (
           <li key={id}>
-            <a
-              href={'/guida/' + id + '/'}
-              className="flex h-full flex-col gap-2 rounded-xl border border-stroke bg-surface p-4 no-underline hover:border-accent"
-            >
+            <a href={'/guida/' + id + '/'} className="eco-manual-card h-full">
               <span className="text-xs font-bold tracking-wider text-accent">{String(i + 1).padStart(2, '0')}</span>
-              <span className="font-semibold text-ink-primary">{m.title}</span>
-              <span className="text-sm text-ink-secondary">{m.summary}</span>
-              <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent">
+              <h2 className="font-semibold text-ink-primary">{m.title}</h2>
+              <p className="text-sm text-ink-secondary">{m.summary}</p>
+              <span className="inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent">
                 {it ? 'Apri' : 'Open'} →
               </span>
             </a>
