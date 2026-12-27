@@ -155,7 +155,7 @@ export function EcosystemGlossary({
   return (
     <section className="eco-glossary" aria-label={tr('Glossario', 'Glossary')}>
       {/* Persistent live region so copying a definition is announced. */}
-      <span className="sr-only" role="status" aria-live="polite">
+      <span className="sr-only" aria-live="polite">
         {copied ? tr('Copiato', 'Copied') : copyFail ? tr('Copia non riuscita', 'Copy failed') : ''}
       </span>
       <div
@@ -446,7 +446,7 @@ export function EcosystemGlossary({
               ))}
             </div>
             {!visible.length && (
-              <p className="eco-empty" role="status">
+              <p className="eco-empty">
                 {tr(
                   'Nessun termine trovato. Cambia la ricerca o azzera i filtri.',
                   'No term found. Change the search or clear the filters.'
