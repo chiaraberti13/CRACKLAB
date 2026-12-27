@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import '../ecosystem-layout.css';
 
 export interface EcoTerm {
@@ -58,6 +58,7 @@ export function EcosystemGlossary({
   const [index, setIndex] = useState(0);
   const [reveal, setReveal] = useState(false);
   const [copied, setCopied] = useState('');
+  const [copyFail, setCopyFail] = useState('');
   const [saved, setSaved] = useState<string[]>(() => {
     try {
       const v: unknown = JSON.parse(localStorage.getItem(project + '.glossary.saved') || '[]');
@@ -79,19 +80,32 @@ export function EcosystemGlossary({
     }
   }, [project, saved]);
   const focusAnchor = entries.find((x) => x.id === focusId)?.anchor ?? focusId;
+  // A deep link clears the filters so the target term is in view, then focuses it.
+  // The focus has to wait for the cleared filters to re-render the list, so it lives
+  // in a second effect gated by a ref — otherwise the node would not exist yet, and
+  // it must not steal focus on later manual filtering.
+  const pendingFocus = useRef(false);
   useEffect(() => {
-    if (focusId) {
-      setQuery('');
-      setArea('');
-      setCategory('');
-      setLetter('');
-      setQuick('');
-      setView('terms');
-      const node = document.getElementById(focusAnchor ?? focusId);
-      node?.scrollIntoView?.({ block: 'center' });
-      node?.focus?.({ preventScroll: true });
+    if (!focusId) return;
+    pendingFocus.current = true;
+    setQuery('');
+    setArea('');
+    setCategory('');
+    setLetter('');
+    setQuick('');
+    setView('terms');
+  }, [focusId]);
+  useEffect(() => {
+    if (!pendingFocus.current) return;
+    const id = focusAnchor ?? focusId;
+    if (!id) return;
+    const node = document.getElementById(id);
+    if (node) {
+      pendingFocus.current = false;
+      node.scrollIntoView?.({ block: 'center' });
+      node.focus?.({ preventScroll: true });
     }
-  }, [focusId, focusAnchor]);
+  }, [focusId, focusAnchor, query, area, category, letter, quick, view]);
   const acronyms = entries.filter((e) => !!e.expansion);
   const areas = [...new Set(entries.map((e) => e.area).filter(Boolean))].sort();
   const categories = [...new Set(entries.map((e) => e.category).filter(Boolean))].sort();
@@ -107,6 +121,22 @@ export function EcosystemGlossary({
       );
     })
     .sort((a, b) => a.term.localeCompare(b.term, lang));
+  // Which initials are reachable under the current filters (letter aside): the A–Z
+  // index reflects the filtered context, not the whole dataset, so a letter with no
+  // matching term is disabled instead of jumping to an empty list.
+  const lettersAvailable = new Set(
+    entries
+      .filter((e) => {
+        const hay = [e.term, e.expansion, e.definition, e.tip, e.keywords].join(' ');
+        return (
+          (!query.trim() || fold(hay).includes(fold(query.trim()))) &&
+          (!area || e.area === area) &&
+          (!category || e.category === category) &&
+          (!quick || (quick === 'saved' ? saved.includes(e.id) : quick === 'acronyms' ? !!e.expansion : !!e.tip))
+        );
+      })
+      .map((e) => initial(e.term))
+  );
   const card = acronyms[index % Math.max(1, acronyms.length)];
   const reset = () => {
     setQuery('');
@@ -126,7 +156,7 @@ export function EcosystemGlossary({
     <section className="eco-glossary" aria-label={tr('Glossario', 'Glossary')}>
       {/* Persistent live region so copying a definition is announced. */}
       <span className="sr-only" role="status" aria-live="polite">
-        {copied ? tr('Copiato', 'Copied') : ''}
+        {copied ? tr('Copiato', 'Copied') : copyFail ? tr('Copia non riuscita', 'Copy failed') : ''}
       </span>
       <div
         className="eco-tabs"
@@ -298,7 +328,7 @@ export function EcosystemGlossary({
                     key={l}
                     className="ds-btn ds-btn--sm"
                     aria-pressed={letter === l}
-                    disabled={!!l && !entries.some((e) => initial(e.term) === l)}
+                    disabled={!!l && !lettersAvailable.has(l)}
                     onClick={() => setLetter(l)}
                   >
                     {l || tr('Tutti', 'All')}
@@ -398,12 +428,18 @@ export function EcosystemGlossary({
                         try {
                           await navigator.clipboard.writeText(e.term + ' — ' + e.definition);
                           setCopied(e.id);
+                          setCopyFail('');
                         } catch {
+                          setCopyFail(e.id);
                           setCopied('');
                         }
                       }}
                     >
-                      {copied === e.id ? tr('Copiato', 'Copied') : tr('Copia', 'Copy')}
+                      {copied === e.id
+                        ? tr('Copiato', 'Copied')
+                        : copyFail === e.id
+                          ? tr('Non copiato', 'Not copied')
+                          : tr('Copia', 'Copy')}
                     </button>
                   </div>
                 </article>
