@@ -132,14 +132,16 @@
   color: var(--ds-ink-2);
 }
 .eco-searchrow input,
-.eco-searchrow select {
-  min-height: 44px;
+.eco-searchrow select,
+.glossary-search input {
+  min-height: var(--ds-control-min);
   width: 100%;
   border: 1px solid var(--ds-stroke-strong);
-  background: var(--ds-canvas);
+  background: var(--ds-surface-subtle);
   color: var(--ds-ink);
-  padding: 9px 12px;
-  border-radius: 9px;
+  padding: 8px 12px;
+  border-radius: var(--ds-radius-control);
+  font-size: var(--ds-text-sm);
 }
 .eco-alpha button {
   min-width: 34px;
