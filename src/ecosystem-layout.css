@@ -532,7 +532,7 @@
 .eco-card .eco-actions > *, .eco-card .eco-cardhead > button { flex-shrink:0; }
 .eco-stats { gap:var(--eco-grid-gap);align-items:stretch; }
 .eco-stat { display:flex;flex-direction:column;justify-content:center;gap:4px; }
-.eco-stat strong { line-height:1.2;font-size:clamp(1.6rem,2.5vw,1.95rem);font-weight:750; }
+.eco-stat strong { line-height:1.2;font-size:clamp(1.6rem,2.5vw,1.95rem);font-weight:750;color:var(--ds-accent); }
 .eco-stat span { line-height:1.4; }
 .eco-tabs { width:100%;grid-auto-columns:minmax(0,1fr); }
 .eco-tabs button { white-space:normal;min-width:0;min-height:44px; }

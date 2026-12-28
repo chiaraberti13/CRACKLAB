@@ -239,14 +239,14 @@
 .studio .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
+  gap: 16px;
   margin: 18px 0 30px;
 }
 .studio .stat {
   background: var(--ds-surface);
   border: 1px solid var(--ds-stroke);
   border-radius: var(--st-radius);
-  padding: 17px 19px;
+  padding: 20px;
 }
 .studio .stat strong {
   font-size: 1.95rem;
@@ -285,7 +285,7 @@
 .studio .cardgrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
+  gap: 16px;
 }
 .studio .card {
   width: 100%;
