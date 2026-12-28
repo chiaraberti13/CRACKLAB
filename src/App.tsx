@@ -368,8 +368,8 @@ export default function App() {
       <footer className="eco-footer">
         <p className="eco-footer-note">
           {language === 'it'
-            ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
-            : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}
+            ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · Non è una certificazione.'
+            : 'Educational tool · Synthetic data · No real or network actions · Not a certification.'}
         </p>
         <div className="eco-footer-meta">
           <span>
