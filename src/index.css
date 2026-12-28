@@ -73,7 +73,7 @@ body {
   background-color: var(--color-canvas);
   color: var(--color-ink-primary);
   font-family: var(--font-sans);
-  line-height: 1.55;
+  line-height: var(--ds-leading-normal);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* Long mono values (hashes, scientific notation) must never force the page wider. */
