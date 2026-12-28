@@ -542,9 +542,9 @@
 .eco-dashboard-hero .eco-actions { margin-top:16px; }
 .eco-flow-node { overflow-wrap:anywhere; }
 .eco-manual-head { display:grid;gap:8px;min-width:0;margin-bottom:24px; }
-.eco-manual-head h1 { margin:0;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;line-height:1.1;color:var(--ds-ink); }
+.eco-manual-head h1 { margin:0;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:750;line-height:1.1;color:var(--ds-ink); }
 .eco-manual-head p { margin:0;color:var(--ds-ink-2);line-height:1.55;max-width:72ch; }
-.eco-manual-head .ds-eyebrow,.eco-manual-head .eyebrow { color:var(--ds-primary);font-weight:700;text-transform:none; }
+.eco-manual-head .ds-eyebrow,.eco-manual-head .eyebrow { color:var(--ds-accent);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.08em; }
 .eco-manual-card > :last-child, .eco-dashboard-card > :last-child { margin-top:auto; }
 .eco-assessment-shell { max-width:none;width:100%;margin-inline:0;gap:16px; }
 .eco-assessment-head { border-radius:var(--eco-card-radius);padding:24px; }
