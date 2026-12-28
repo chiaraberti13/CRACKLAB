@@ -141,7 +141,8 @@
   color: var(--ds-ink);
   padding: 8px 12px;
   border-radius: var(--ds-radius-control);
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-base) !important;
+  line-height: var(--ds-leading-tight) !important;
 }
 .eco-alpha button {
   min-width: 34px;
