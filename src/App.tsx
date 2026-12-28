@@ -268,7 +268,7 @@ export default function App() {
             />
 
             <div className="ds-section-head mt-8">
-              <h2 className="ds-h2">{t.tryTitle}</h2>
+              <h2 className="eco-subhead">{t.tryTitle}</h2>
             </div>
             <div
               role="note"
