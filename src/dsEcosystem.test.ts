@@ -16,8 +16,8 @@ import { describe, expect, it } from 'vitest';
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, '..');
 
-const ECOSYSTEM_LAYOUT_SHA256 = 'd659d156754827c758c3fcc4b6280a531941474d323f33e89f6acf9c2f31187d';
-const STUDIO_SHA256 = 'e0ab6c7bced8c4aa533c22ed9709e48ce45c1cbfe3d2dc7aa8aba2fbe6ed0ada';
+const ECOSYSTEM_LAYOUT_SHA256 = '90ff3e599d6bf19fa0e036a1011b0d928e7acd8ebf75d34b0d18ee743e819170';
+const STUDIO_SHA256 = '48d59efd832edff67995f53442720e60c3abdcf6c41d42c7a939798b4bb83585';
 function sha256(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex');
 }

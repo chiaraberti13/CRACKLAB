@@ -332,6 +332,20 @@
   gap: 13px;
   position: relative;
 }
+/* A four-destination flow must not wrap its last step into a second row. */
+.eco-flow-nodes:has(> .eco-flow-node:nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 13px);
+}
+.eco-flow-nodes:has(> .eco-flow-node:nth-child(4):last-child) .eco-tile {
+  width: min(54px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+}
+.eco-flow-nodes:has(> .eco-flow-node:nth-child(4):last-child) strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
 .eco-flow-nodes::before {
   content: "";
   position: absolute;
@@ -517,6 +531,11 @@
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--eco-grid-gap);align-items:stretch;
 }
 .eco-grid > *, .eco-manual-grid > *, .eco-dashboard-grid > * { min-width:0; }
+/* Four equivalent dashboard destinations in one row on wide screens; retain
+   the three-column default for other groups and the shared 2/1 breakpoints. */
+@media (min-width:1024px) {
+  .eco-dashboard-grid:has(> :nth-child(4):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
 .eco-card, .eco-manual-card, .eco-dashboard-card, .eco-stat, .eco-controls, .eco-question-nav, .eco-question-card, .eco-assessment-review {
   min-width:0;border:1px solid var(--ds-stroke);border-radius:var(--eco-card-radius);background:var(--ds-surface);padding:var(--eco-card-padding);color:var(--ds-ink);overflow-wrap:anywhere;box-sizing:border-box;
 }
