@@ -60,7 +60,7 @@ function ExerciseCard({ id, language }: { id: ExerciseId; language: Language }) 
           <p role="status" className="font-semibold">
             {choice === right ? ui.correct : ui.wrong}
           </p>
-          <h4 className="mt-2 text-sm font-semibold">{ui.explanationsTitle}</h4>
+          <h3 className="mt-2 text-sm font-semibold">{ui.explanationsTitle}</h3>
           <ul className="mt-1 space-y-2">
             {exercise.options.map((option, index) => {
               const misconception = distractorMisconceptions[id][index as 0 | 1 | 2];
@@ -152,7 +152,7 @@ export function Assessment({ language }: { language: Language }) {
           hidden={focused && exerciseGroup[active] !== group}
           aria-label={ui.groupNames[group]}
         >
-          <h3 className="mt-6">{ui.groupNames[group]}</h3>
+          <h2 className="mt-6">{ui.groupNames[group]}</h2>
           {exerciseIds
             .filter((id) => exerciseGroup[id] === group)
             .map((id) => (
@@ -163,7 +163,7 @@ export function Assessment({ language }: { language: Language }) {
         </section>
       ))}
       <section className="panel" aria-label={ui.reviewTitle}>
-        <h3 className="mt-0!">{ui.reviewTitle}</h3>
+        <h2 className="mt-0!">{ui.reviewTitle}</h2>
         {wrong.length === 0 ? (
           <p className="text-sm text-ink-muted">{ui.reviewEmpty}</p>
         ) : (
