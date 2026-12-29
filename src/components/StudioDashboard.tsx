@@ -110,8 +110,8 @@ const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
 const TILES: { icon: LucideIcon; to: Section; title: keyof typeof T; desc: keyof typeof T }[] = [
   { icon: BookOpen, to: 'guide', title: 'tStudia', desc: 'tStudiaD' },
   { icon: TestTube, to: 'practice', title: 'tLab', desc: 'tLabD' },
-  { icon: LibraryBig, to: 'glossary', title: 'tGlossary', desc: 'tGlossaryD' },
-  { icon: ClipboardCheck, to: 'assessment', title: 'tSim', desc: 'tSimD' }
+  { icon: ClipboardCheck, to: 'assessment', title: 'tSim', desc: 'tSimD' },
+  { icon: LibraryBig, to: 'glossary', title: 'tGlossary', desc: 'tGlossaryD' }
 ];
 
 const MISSIONS: { icon: LucideIcon; to: Section; item?: string; title: BI; desc: BI }[] = [
