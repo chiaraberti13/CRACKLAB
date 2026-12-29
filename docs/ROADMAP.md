@@ -438,3 +438,9 @@ Criteri: nessun dataset o motore modificato, mantenere deep link e preferenze, k
 **READY_TO_CLOSE — priorità alta.** Verifica con navigatore condiviso, indice completo, correzioni in sequenza e ripasso dopo gli esercizi. Test mirati PASS (4).
 - Build Vite e typecheck PASS. Nessuna modifica agli archivi didattici, identificativi o schema dei progressi.
 - Criterio di chiusura: pubblicazione su main, deploy confermato e audit responsive visuale; quest’ultimo resta da verificare su tutte le larghezze.
+
+### DS-ALIGN-2026-12-29 — Manuale, Dashboard e Pratica (tranche di fruibilità)
+
+**FEATURE_DONE** · P1 · S · Dipendenza: componenti e token DS condivisi. Criteri: quattro accessi canonici (Manuale, Pratica, Glossario, Verifica) con markup `eco-dashboard-grid`/`eco-dashboard-card`; progressi di verifica basati sui dati locali, collegamenti diretti a esperimenti e moduli; catalogo Pratica con contatori reali, ricerca, categoria, livello, reset e accesso diretto all'esperimento consigliato; Manuale con titolo leggibile, indice in pagina focalizzabile, ricerca nei contenuti bilingui e reset. Nessuna modifica ai motori, scenari, identificativi o persistenza. Le attività di pratica prive di tracciamento non sono indicate come completate; il consiglio è un esperimento introduttivo, non una deduzione sulla preparazione.
+
+Evidenze: `npm run typecheck` PASS; Vitest 259/259; `npm run build` PASS; nuovo E2E `e2e/ecosystem-journey.spec.ts`, eseguito su Chromium reale (390 px/IT/light e 1440 px/EN/dark, 2/2): quattro porte, progressi con fixture locale, manuale/indice e focus, pratica/filtri/livello/reset, apertura esatta e ritorno al catalogo, nessun overflow orizzontale o errore JS. Restano le altre combinazioni e Firefox/WebKit, confronto computed-style inter-repo e deployment remoto; non è una dichiarazione production-ready.

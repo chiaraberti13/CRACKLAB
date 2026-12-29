@@ -97,7 +97,7 @@ function Checklist({ module: m, ui }: { module: StudyModule; ui: StudyUi }) {
     [ui.doNot, m.checklist.doNot, true]
   ];
   return (
-    <section className="panel" aria-label={ui.checklistTitle}>
+    <section className="panel" id="study-checklist" aria-label={ui.checklistTitle}>
       <h3 className="mt-0!">{ui.checklistTitle}</h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {groups.map(([title, items, warn]) => (
@@ -115,7 +115,7 @@ function Checklist({ module: m, ui }: { module: StudyModule; ui: StudyUi }) {
 
 function Glossary({ ids, language, ui }: { ids: GlossaryId[]; language: Language; ui: StudyUi }) {
   return (
-    <section className="panel" aria-label={ui.glossaryTitle}>
+    <section className="panel" id="study-glossary" aria-label={ui.glossaryTitle}>
       <h3 className="mt-0!">{ui.glossaryTitle}</h3>
       <p className="text-sm text-ink-muted">{ui.glossaryHint}</p>
       <div className="mt-1 flex flex-wrap">
@@ -132,7 +132,7 @@ function RelatedSimulation({ id, language, ui }: { id: StudyModuleId; language: 
   const sim = simulateUi[language];
   const meta = scenarioMeta[scenario];
   return (
-    <section className="panel" aria-label={ui.relatedTitle}>
+    <section className="panel" id="study-simulation" aria-label={ui.relatedTitle}>
       <h3 className="mt-0!">{ui.relatedTitle}</h3>
       <a
         href={'/simula/' + scenario + '/'}
@@ -276,13 +276,42 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
       <nav className="panel" aria-label={ui.title}>
         <a href="/guida/">{ui.backToIndex}</a>
       </nav>
-      <article className="panel">
+      <header className="eco-manual-head">
+        <p className="ds-eyebrow">CrackLab</p>
+        <h1>{m.title}</h1>
+        <p>{m.summary}</p>
+      </header>
+      <nav className="eco-controls eco-actions" aria-label={language === 'it' ? 'In questa pagina' : 'On this page'}>
+        {[
+          ['study-theory', language === 'it' ? 'Teoria' : 'Theory'],
+          ['study-checklist', ui.checklistTitle],
+          ['study-glossary', ui.glossaryTitle],
+          ['related-practice', language === 'it' ? 'Pratica' : 'Practice'],
+          ['study-simulation', ui.relatedTitle]
+        ].map(([target, label]) => (
+          <button
+            key={target}
+            type="button"
+            className="ds-btn"
+            onClick={() => {
+              const el = document.getElementById(target);
+              if (!el) return;
+              el.setAttribute('tabindex', '-1');
+              el.focus({ preventScroll: true });
+              el.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                block: 'center'
+              });
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+      <article className="panel" id="study-theory">
         <div role="note" className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense">
           {ui.syntheticNote}
         </div>
-        <h2 className="mt-4">{m.title}</h2>
-        <p>{m.summary}</p>
-
         <div className="ds-seg mt-2" role="group" aria-label={ui.trackLabel}>
           {tracks.map((t) => (
             <button
@@ -326,7 +355,26 @@ function Index({ language }: { language: Language }) {
   ];
   const visible = studyModuleIds
     .map((id, i) => ({ id, i, m: studyModules[language][id] }))
-    .filter(({ m }) => !query.trim() || fold(m.title + ' ' + m.summary).includes(fold(query.trim())));
+    .filter(
+      ({ m }) =>
+        !query.trim() ||
+        fold(
+          [
+            m.title,
+            m.summary,
+            ...m.base.objectives,
+            m.base.intuition,
+            ...m.base.guidedParams.flatMap((p) => [p.label, p.body]),
+            ...m.base.commonMistakes,
+            m.advanced.internals,
+            ...m.advanced.standards.map((r) => r.label),
+            ...m.advanced.edgeCases,
+            m.advanced.correlation,
+            m.advanced.limits,
+            ...Object.values(m.checklist).flat()
+          ].join(' ')
+        ).includes(fold(query.trim()))
+    );
   return (
     <section className="eco-glossary" aria-label={ui.title}>
       <header className="eco-manual-head">
@@ -349,9 +397,12 @@ function Index({ language }: { language: Language }) {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={it ? 'Titolo o descrizione…' : 'Title or description…'}
+              placeholder={it ? 'Titolo, descrizione o contenuto…' : 'Title, description or content…'}
             />
           </label>
+          <button type="button" className="ds-btn" disabled={!query} onClick={() => setQuery('')}>
+            {it ? 'Azzera filtri' : 'Reset filters'}
+          </button>
         </div>
       </section>
       <p className="eco-count" role="status">

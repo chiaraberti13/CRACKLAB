@@ -4,7 +4,7 @@ import { useCatalog } from '../i18n';
 import { hrefFor } from '../navigation';
 import { labs } from '../labs/catalog';
 import { lessonIds, lessons } from '../lessons/catalog';
-import { scenarioIds, scenarios } from '../sim/catalog';
+import { scenarioIds, scenarios, scenarioMeta, difficulties, simulateUi } from '../sim/catalog';
 import type { Language } from '../store';
 import '../ecosystem-layout.css';
 
@@ -12,17 +12,26 @@ export function PracticeHub({ language }: { language: Language }) {
   const t = useCatalog(language),
     it = language === 'it';
   const [category, setCategory] = useState('all'),
-    [query, setQuery] = useState('');
+    [query, setQuery] = useState(''),
+    [level, setLevel] = useState('all');
   const types = [
     { id: 'tools', title: t.navigation.tools, icon: PencilRuler },
     { id: 'labs', title: t.navigation.labs, icon: TestTube },
     { id: 'simulate', title: t.navigation.simulations, icon: MonitorPlay }
   ];
   const cards = [
-    { id: 'tools', type: 'tools', title: t.navigation.tools, desc: t.practice.toolsDesc, href: hrefFor('tools') },
+    {
+      id: 'tools',
+      type: 'tools',
+      level: null,
+      title: t.navigation.tools,
+      desc: t.practice.toolsDesc,
+      href: hrefFor('tools')
+    },
     ...lessonIds.map((id) => ({
       id,
       type: 'labs',
+      level: 'base' as const,
       title: lessons[language][id].title,
       desc: lessons[language][id].summary,
       href: hrefFor('labs', id)
@@ -30,6 +39,7 @@ export function PracticeHub({ language }: { language: Language }) {
     ...labs.map((l) => ({
       id: l.slug,
       type: 'labs',
+      level: l.level,
       title: l[language].title,
       desc: l[language].objective,
       href: hrefFor('labs', l.slug)
@@ -37,6 +47,7 @@ export function PracticeHub({ language }: { language: Language }) {
     ...scenarioIds.map((id) => ({
       id,
       type: 'simulate',
+      level: scenarioMeta[id].difficulty,
       title: scenarios[language][id].title,
       desc: scenarios[language][id].summary,
       href: hrefFor('simulate', id)
@@ -49,7 +60,10 @@ export function PracticeHub({ language }: { language: Language }) {
       .toLowerCase();
   const q = fold(query.trim());
   const visible = cards.filter(
-    (c) => (category === 'all' || category === c.type) && (!q || fold(c.title + ' ' + c.desc).includes(q))
+    (c) =>
+      (category === 'all' || category === c.type) &&
+      (level === 'all' || c.level === level) &&
+      (!q || fold(c.title + ' ' + c.desc).includes(q))
   );
   return (
     <section className="eco-glossary">
@@ -62,7 +76,23 @@ export function PracticeHub({ language }: { language: Language }) {
           <strong>{types.length}</strong>
           <span>{it ? 'Categorie' : 'Categories'}</span>
         </div>
+        <div className="eco-stat">
+          <strong>{difficulties.length}</strong>
+          <span>{it ? 'Livelli' : 'Levels'}</span>
+        </div>
+        <div className="eco-stat">
+          <strong>{labs.length + lessonIds.length}</strong>
+          <span>{it ? 'Laboratori ed esperimenti' : 'Labs and experiments'}</span>
+        </div>
       </div>
+      <section className="eco-card">
+        <h2>{it ? 'Attività consigliata' : 'Recommended activity'}</h2>
+        <h3>{lessons[language]['same-password'].title}</h3>
+        <p>{lessons[language]['same-password'].summary}</p>
+        <a className="ds-btn ds-btn-primary" href={hrefFor('labs', 'same-password')}>
+          {it ? 'Apri attività' : 'Open activity'} <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </section>
       <div className="eco-controls">
         <div className="eco-pills" role="group" aria-label={it ? 'Categoria' : 'Category'}>
           {[{ id: 'all', title: it ? 'Tutti' : 'All' }, ...types].map((c) => (
@@ -76,9 +106,22 @@ export function PracticeHub({ language }: { language: Language }) {
             {it ? 'Cerca attività' : 'Search activities'}
             <input value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
+          <label>
+            {it ? 'Livello' : 'Level'}
+            <select className="ds-select" value={level} onChange={(e) => setLevel(e.target.value)}>
+              <option value="all">{it ? 'Tutti' : 'All'}</option>
+              {difficulties.map((d) => (
+                <option key={d} value={d}>
+                  {simulateUi[language].difficulty[d]}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             className="ds-btn"
+            disabled={category === 'all' && level === 'all' && !query}
             onClick={() => {
+              setLevel('all');
               setCategory('all');
               setQuery('');
             }}
@@ -99,7 +142,10 @@ export function PracticeHub({ language }: { language: Language }) {
               <span className="eco-tile">
                 <Icon aria-hidden="true" />
               </span>
-              <span className="eco-tag">{type.title}</span>
+              <span className="eco-tag">
+                {type.title}
+                {c.level ? ` · ${simulateUi[language].difficulty[c.level]}` : ''}
+              </span>
               <h2>{c.title}</h2>
               <p>{c.desc}</p>
               <span className="eco-actions">

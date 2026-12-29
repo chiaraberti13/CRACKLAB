@@ -3,9 +3,10 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  ClipboardCheck,
+  LibraryBig,
   Lock,
   MonitorPlay,
-  PencilRuler,
   Play,
   Pause,
   ShieldCheck,
@@ -14,7 +15,7 @@ import {
 } from 'lucide-react';
 import type { Language } from '../store';
 import { scenarioIds } from '../sim/catalog';
-import { studyModuleIds } from '../study/catalog';
+import { studyModuleIds, studyModules } from '../study/catalog';
 import { labs } from '../labs/catalog';
 import { glossaryIds } from '../study/glossary';
 import { hrefFor, type Section } from '../navigation';
@@ -66,17 +67,17 @@ const T = {
   statSim: bi('Simulazioni guidate', 'Guided simulations'),
   statGuide: bi('Moduli del manuale', 'Manual modules'),
   statLocal: bi('Termini del glossario', 'Glossary terms'),
-  tStudia: bi('Studia e consulta', 'Study and review'),
+  tStudia: bi('Manuale', 'Manual'),
   tStudiaD: bi('Concetti, esempi e riferimenti nel Manuale.', 'Concepts, examples and references in the Manual.'),
-  tStrumenti: bi('Usa gli strumenti', 'Use the tools'),
-  tStrumentiD: bi(
-    'Misura il costo degli algoritmi e progetta una policy.',
-    'Measure algorithm cost and design a policy.'
-  ),
-  tLab: bi('Sperimenta', 'Experiment'),
+  tGlossary: bi('Glossario', 'Glossary'),
+  tGlossaryD: bi('Consulta i termini di autenticazione e sicurezza.', 'Look up authentication and security terms.'),
+  tLab: bi('Pratica', 'Practice'),
   tLabD: bi('Laboratori guidati e visualizzatori di eventi.', 'Guided labs and event viewers.'),
-  tSim: bi('Mettiti alla prova', 'Put yourself to the test'),
-  tSimD: bi('Casi realistici con una decisione da prendere.', 'Realistic cases with a decision to make.')
+  tSim: bi('Verifica', 'Assessment'),
+  tSimD: bi(
+    'Verifica la comprensione con esercizi e spiegazioni.',
+    'Assess understanding with exercises and explanations.'
+  )
 } satisfies Record<string, BI>;
 
 const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
@@ -108,37 +109,38 @@ const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
 
 const TILES: { icon: LucideIcon; to: Section; title: keyof typeof T; desc: keyof typeof T }[] = [
   { icon: BookOpen, to: 'guide', title: 'tStudia', desc: 'tStudiaD' },
-  { icon: PencilRuler, to: 'tools', title: 'tStrumenti', desc: 'tStrumentiD' },
-  { icon: TestTube, to: 'labs', title: 'tLab', desc: 'tLabD' },
-  { icon: MonitorPlay, to: 'simulate', title: 'tSim', desc: 'tSimD' }
+  { icon: TestTube, to: 'practice', title: 'tLab', desc: 'tLabD' },
+  { icon: LibraryBig, to: 'glossary', title: 'tGlossary', desc: 'tGlossaryD' },
+  { icon: ClipboardCheck, to: 'assessment', title: 'tSim', desc: 'tSimD' }
 ];
 
-const MISSIONS: { icon: LucideIcon; to: Section; title: BI; desc: BI }[] = [
+const MISSIONS: { icon: LucideIcon; to: Section; item?: string; title: BI; desc: BI }[] = [
   {
     icon: TestTube,
     to: 'labs',
-    title: bi('Confronto algoritmi', 'Algorithm comparison'),
-    desc: bi('Osserva le differenze tra hash e KDF.', 'Observe the differences between hashes and KDFs.')
+    item: 'same-password',
+    title: bi('Due account, stesso hash?', 'Two accounts, same hash?'),
+    desc: bi('Osserva l’effetto del salt sui verificatori.', 'Observe how salt affects verifiers.')
   },
   {
     icon: MonitorPlay,
-    to: 'simulate',
+    to: 'labs',
+    item: 'blocco-account',
     title: bi('Password spraying', 'Password spraying'),
-    desc: bi('Riconosci tentativi distribuiti su più account.', 'Recognize attempts spread across accounts.')
+    desc: bi(
+      'Confronta soglie di blocco e tentativi distribuiti.',
+      'Compare lockout thresholds and distributed attempts.'
+    )
   },
   {
-    icon: PencilRuler,
+    icon: ShieldCheck,
     to: 'tools',
     title: bi('Password policy builder', 'Password policy builder'),
     desc: bi('Esplora controlli e regole per le credenziali.', 'Explore credential controls and rules.')
   }
 ];
 
-const MODULES: BI[] = [
-  bi('Password e prevedibilità', 'Passwords and predictability'),
-  bi('Hash e KDF', 'Hashes and KDFs'),
-  bi('MFA e controllo degli accessi', 'MFA and access control')
-];
+const MODULES = ['storage-and-salt', 'online-attacks', 'iam-detection'] as const;
 
 export function StudioDashboard({ language, attempted, correct, total }: Props) {
   const tx = (b: BI) => (language === 'it' ? b.it : b.en);
@@ -212,6 +214,7 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
                     key={i}
                     type="button"
                     className={`flow-node${step === i ? ' active' : ''}`}
+                    aria-pressed={step === i}
                     onClick={() => {
                       stop();
                       setStep(i);
@@ -228,11 +231,18 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
             <div className="flow-caption" aria-live="polite">
               {tx(FLOW[step].caption)}
             </div>
-            <div className="line" aria-hidden="true">
+            <div
+              className="line"
+              role="progressbar"
+              aria-valuemin={1}
+              aria-valuemax={3}
+              aria-valuenow={step + 1}
+              aria-label={language === 'it' ? 'Avanzamento del flusso' : 'Flow progress'}
+            >
               <span style={{ width: `${((step + 1) * 100) / 3}%` }} />
             </div>
             <div className="flow-bottom">
-              <button type="button" className="st-btn" onClick={play}>
+              <button type="button" className="st-btn" aria-pressed={playing} onClick={play}>
                 {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
                 {playing ? tx(T.pause) : tx(T.play)}
               </button>
@@ -263,21 +273,53 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
           </div>
         </div>
 
+        <section className="panel" aria-label={language === 'it' ? 'Il tuo percorso' : 'Your learning path'}>
+          <div className="panelhead">
+            <h2>{language === 'it' ? 'I tuoi progressi' : 'Your progress'}</h2>
+          </div>
+          <div className="eco-stats">
+            <div className="eco-stat">
+              <strong>
+                {attempted}/{total}
+              </strong>
+              <span>{language === 'it' ? 'Verifiche svolte' : 'Assessment attempts'}</span>
+            </div>
+            <div className="eco-stat">
+              <strong>
+                {correct}/{total}
+              </strong>
+              <span>{language === 'it' ? 'Risposte corrette' : 'Correct answers'}</span>
+            </div>
+          </div>
+          <div className="mission-row">
+            <span className="tile-icon">
+              <TestTube aria-hidden="true" />
+            </span>
+            <div>
+              <h3>{tx(MISSIONS[0].title)}</h3>
+              <p>{tx(T.recommended)}</p>
+            </div>
+            <a className="st-btn primary no-underline" href={hrefFor(MISSIONS[0].to, MISSIONS[0].item)}>
+              {tx(T.open)} <ArrowRight aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+
         <div className="sectionhead">
           <h2>{tx(T.choose)}</h2>
           <span>{tx(T.chooseSub)}</span>
         </div>
-        <div className="cardgrid">
-          {TILES.map((tile, i) => {
+        <div className="eco-dashboard-grid">
+          {TILES.map((tile) => {
             const Icon = tile.icon;
             return (
-              <a key={tile.to} className="card no-underline" style={{ ['--i' as string]: i }} href={hrefFor(tile.to)}>
-                <span className="tile-icon" aria-hidden="true">
+              <a key={tile.to} className="eco-card eco-dashboard-card no-underline" href={hrefFor(tile.to)}>
+                <span className="eco-tile" aria-hidden="true">
                   <Icon />
                 </span>
                 <h3>{tx(T[tile.title])}</h3>
                 <p>{tx(T[tile.desc])}</p>
-                <span className="arrow">
+                <span className="eco-actions">
                   {tx(T.open)}
                   <ArrowRight aria-hidden="true" />
                 </span>
@@ -303,7 +345,7 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
                     <h3>{tx(m.title)}</h3>
                     <p>{tx(m.desc)}</p>
                   </div>
-                  <a className="st-btn no-underline" href={hrefFor(m.to)}>
+                  <a className="st-btn no-underline" href={hrefFor(m.to, m.item)}>
                     {tx(T.open)}
                     <ArrowRight aria-hidden="true" />
                   </a>
@@ -321,12 +363,12 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
               )}
             </div>
             {MODULES.map((m, i) => (
-              <div key={m.en} className="module-row">
+              <div key={m} className="module-row">
                 <span>{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <strong>{tx(m)}</strong>
+                  <strong>{studyModules[language][m].title}</strong>
                 </div>
-                <a className="st-btn no-underline" href={hrefFor('guide')}>
+                <a className="st-btn no-underline" href={hrefFor('guide', m)}>
                   {tx(T.open)}
                 </a>
               </div>
