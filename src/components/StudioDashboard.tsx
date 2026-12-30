@@ -18,7 +18,7 @@ import { hrefFor, type Section } from '../navigation';
 
 /**
  * CrackLab home rebuilt to the ecosystem "impostazione" (shared composition from
- * the design document): hero + interactive learning-flow panel, a stat row, a
+ * the design document): hero + practice-preview panel, a stat row, a
  * "choose an activity" tile grid, and a split of recommended activities and the
  * learning path. Built only on the shared Studio tokens (via the scoped
  * .studio stylesheet), so the four products read as one. Content is CrackLab's.
