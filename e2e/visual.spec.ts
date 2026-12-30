@@ -29,7 +29,11 @@ for (const theme of ['dark', 'light'] as const) {
           test(`${name} @${size.width}`, async ({ page }) => {
             await page.setViewportSize(size);
             // The kit starts in Light (approved prototype); Dark is an explicit, saved choice.
-            await page.addInitScript((t) => localStorage.setItem('ds-theme', t), theme);
+            await page.addInitScript((t) => {
+              localStorage.setItem('ds-theme', t);
+              // The baseline is about the page itself, not the first-visit welcome over it.
+              localStorage.setItem('cracklab-onboarded', '1');
+            }, theme);
             await page.goto(route ? `/${route}/` : '/');
             await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
             await page.evaluate(() => document.fonts.ready);

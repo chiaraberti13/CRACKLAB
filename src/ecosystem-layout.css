@@ -550,6 +550,7 @@
 .eco-card .eco-tip { font-size:.75rem;line-height:1.55;border:1px solid color-mix(in srgb,var(--ds-warning, var(--ds-accent)) 30%,var(--ds-stroke));background:color-mix(in srgb,var(--ds-warning, var(--ds-accent)) 8%,var(--ds-surface));border-radius:8px;padding:10px;color:var(--ds-ink-2); }
 .eco-card .eco-actions { margin-top:auto;padding-top:12px;border-top:1px solid var(--ds-stroke);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px; }
 .eco-card .eco-actions > *, .eco-card .eco-cardhead > button { flex-shrink:0; }
+.eco-card .eco-actions svg { width:18px;height:18px;flex:none; } /* prototype action icon */
 .eco-stats { gap:var(--eco-grid-gap);align-items:stretch; }
 .eco-stat { display:flex;flex-direction:column;justify-content:center;gap:4px; }
 .eco-stat strong { line-height:1.2;font-size:clamp(1.5rem,2.5vw,2rem);font-weight:710;letter-spacing:-.045em;color:var(--ds-accent); }

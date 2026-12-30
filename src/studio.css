@@ -519,3 +519,12 @@
 @media (prefers-reduced-motion: reduce) {
   .studio .flow-icon, .studio .card { transition: none; transform: none; }
 }
+
+/* Dashboard rhythm (approved prototype): 24px between the activity cards and the next block,
+   and room between the progress figures and the recommended-activity row below them. */
+.studio .eco-dashboard-grid + * {
+  margin-top: 24px;
+}
+.studio .eco-stats + .mission-row {
+  margin-top: 16px;
+}
