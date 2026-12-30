@@ -1,14 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
-  Check,
   ClipboardCheck,
   LibraryBig,
-  Lock,
   MonitorPlay,
   Play,
-  Pause,
   ShieldCheck,
   TestTube,
   type LucideIcon
@@ -51,11 +47,16 @@ const T = {
     'Ambiente didattico · dati sintetici · attività locali',
     'Educational environment · synthetic data · local activities'
   ),
-  flowTitle: bi('Flusso di apprendimento', 'Learning flow'),
-  localDemo: bi('Demo locale', 'Local demo'),
-  play: bi('Riproduci', 'Play'),
-  pause: bi('Pausa', 'Pause'),
-  next: bi('Passo successivo', 'Next step'),
+  previewTitle: bi('Anteprima pratica', 'Practice preview'),
+  previewTag: bi('Scenario sintetico', 'Synthetic scenario'),
+  previewScenario: bi('Scenario', 'Scenario'),
+  previewCategory: bi('Categoria', 'Category'),
+  previewLevel: bi('Livello', 'Level'),
+  previewCap: bi(
+    'Confronta configurazioni sicure e insicure e verifica il tuo ragionamento.',
+    'Compare secure and insecure configurations and check your reasoning.'
+  ),
+  previewCta: bi('Prova lo scenario', 'Try the scenario'),
   choose: bi('Scegli cosa fare', 'Choose an activity'),
   chooseSub: bi('Teoria → esperienza → verifica', 'Theory → experience → assessment'),
   open: bi('Apri', 'Open'),
@@ -79,33 +80,6 @@ const T = {
     'Assess understanding with exercises and explanations.'
   )
 } satisfies Record<string, BI>;
-
-const FLOW: { icon: LucideIcon; name: BI; caption: BI }[] = [
-  {
-    icon: Lock,
-    name: bi('Credenziale', 'Credential'),
-    caption: bi(
-      'Distingui una password prevedibile da una generata casualmente.',
-      'Distinguish a predictable password from a randomly generated one.'
-    )
-  },
-  {
-    icon: ShieldCheck,
-    name: bi('Protezione', 'Protection'),
-    caption: bi(
-      'Confronta memorizzazione, limitazione dei tentativi e secondo fattore.',
-      'Compare storage, rate limiting and a second factor.'
-    )
-  },
-  {
-    icon: Check,
-    name: bi('Difesa', 'Defense'),
-    caption: bi(
-      'Valuta le protezioni nel contesto invece di indovinare tempi esatti.',
-      'Assess defenses in context instead of guessing exact times.'
-    )
-  }
-];
 
 const TILES: { icon: LucideIcon; to: Section; title: keyof typeof T; desc: keyof typeof T }[] = [
   { icon: BookOpen, to: 'guide', title: 'tStudia', desc: 'tStudiaD' },
@@ -144,39 +118,18 @@ const MODULES = ['storage-and-salt', 'online-attacks', 'iam-detection'] as const
 
 export function StudioDashboard({ language, attempted, correct, total }: Props) {
   const tx = (b: BI) => (language === 'it' ? b.it : b.en);
-  const [step, setStep] = useState(0);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const [playing, setPlaying] = useState(false);
-
-  const stop = () => {
-    if (timer.current) {
-      clearInterval(timer.current);
-      timer.current = null;
-    }
-    setPlaying(false);
+  const rec = labs[0];
+  const recTitle = rec[language].title;
+  const CAT: Record<string, BI> = {
+    credentials: bi('Credenziali', 'Credentials'),
+    authentication: bi('Autenticazione', 'Authentication'),
+    authorization: bi('Autorizzazione', 'Authorization'),
+    investigation: bi('Indagine', 'Investigation')
   };
-  useEffect(() => () => stop(), []);
-
-  const play = () => {
-    if (timer.current) {
-      stop();
-      return;
-    }
-    setStep(0);
-    setPlaying(true);
-    timer.current = setInterval(() => {
-      setStep((s) => {
-        if (s >= 2) {
-          stop();
-          return s;
-        }
-        return s + 1;
-      });
-    }, 1300);
-  };
-  const advance = () => {
-    stop();
-    setStep((s) => (s + 1) % 3);
+  const LVL: Record<string, BI> = {
+    base: bi('Base', 'Base'),
+    intermediate: bi('Intermedio', 'Intermediate'),
+    advanced: bi('Avanzato', 'Advanced')
   };
 
   return (
@@ -198,59 +151,30 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
             </div>
             <div className="hint">{tx(T.hint)}</div>
           </div>
-          <div className="flow">
+          <div className="flow prac-preview">
             <div className="flow-top">
-              <span>{tx(T.flowTitle)}</span>
-              <span className="status">
-                <i className="dot" aria-hidden="true" />
-                {tx(T.localDemo)}
-              </span>
+              <span>{tx(T.previewTitle)}</span>
+              <span className="status">{tx(T.previewTag)}</span>
             </div>
-            <div className="flow-lane">
-              {FLOW.map((f, i) => {
-                const Icon = f.icon;
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className={`flow-node${step === i ? ' active' : ''}`}
-                    aria-pressed={step === i}
-                    onClick={() => {
-                      stop();
-                      setStep(i);
-                    }}
-                  >
-                    <span className="flow-icon" aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <span>{tx(f.name)}</span>
-                  </button>
-                );
-              })}
+            <div className="prac-tiles">
+              <div className="prac-tile active">
+                <span>{tx(T.previewScenario)}</span>
+                <strong>{recTitle}</strong>
+              </div>
+              <div className="prac-tile">
+                <span>{tx(T.previewCategory)}</span>
+                <strong>{tx(CAT[rec.category])}</strong>
+              </div>
+              <div className="prac-tile">
+                <span>{tx(T.previewLevel)}</span>
+                <strong>{tx(LVL[rec.level])}</strong>
+              </div>
             </div>
-            <div className="flow-caption" aria-live="polite">
-              {tx(FLOW[step].caption)}
-            </div>
-            <div
-              className="line"
-              role="progressbar"
-              aria-valuemin={1}
-              aria-valuemax={3}
-              aria-valuenow={step + 1}
-              aria-label={language === 'it' ? 'Avanzamento del flusso' : 'Flow progress'}
-            >
-              <span style={{ width: `${((step + 1) * 100) / 3}%` }} />
-            </div>
-            <div className="flow-bottom">
-              <button type="button" className="st-btn" aria-pressed={playing} onClick={play}>
-                {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-                {playing ? tx(T.pause) : tx(T.play)}
-              </button>
-              <button type="button" className="st-btn" onClick={advance}>
-                {tx(T.next)}
-                <ArrowRight aria-hidden="true" />
-              </button>
-            </div>
+            <p className="prac-cap">{tx(T.previewCap)}</p>
+            <a className="st-btn primary no-underline" href={hrefFor('labs', rec.slug)}>
+              {tx(T.previewCta)}
+              <ArrowRight aria-hidden="true" />
+            </a>
           </div>
         </section>
 
