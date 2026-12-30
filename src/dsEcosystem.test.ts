@@ -16,13 +16,19 @@ import { describe, expect, it } from 'vitest';
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, '..');
 
-const ECOSYSTEM_LAYOUT_SHA256 = '47be7f85b5527a86bd04c557219077ebee34aa9280b7dfca2c62363f5f3d8431';
-const STUDIO_SHA256 = '48d59efd832edff67995f53442720e60c3abdcf6c41d42c7a939798b4bb83585';
+const ECOSYSTEM_LAYOUT_SHA256 = 'e8b5ea83be2eebd0bd88a30d1e6038381c99518ec37010e3a3a1b63be9a3c319';
+const STUDIO_SHA256 = 'fa8227d264b070747afc537fa38d323f3d68cd9517243952cc35e557e1dad946';
 function sha256(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex');
 }
 
 describe('ecosystem design-system conformance', () => {
+  it('approved HTML design reference matches the cross-repository canonical file', () => {
+    expect(sha256(join(repoRoot, 'docs', 'CYBERSECURITY-ECOSYSTEM-PROTOTIPO-COMPLETO.html'))).toBe(
+      '3b8e1fe0a0014fdf64da3c1ff4068d4537737781d9dfb2bb220b833e59e2fc33'
+    );
+  });
+
   it('kit files match src/ds/MANIFEST.json', () => {
     const manifest = JSON.parse(readFileSync(join(repoRoot, 'src', 'ds', 'MANIFEST.json'), 'utf8')) as {
       files: Record<string, string>;

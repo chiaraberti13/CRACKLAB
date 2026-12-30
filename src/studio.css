@@ -302,13 +302,6 @@
   min-width: 0;
   color: var(--ds-ink);
   text-decoration: none;
-  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
-}
-.studio button.card:hover,
-.studio a.card:hover {
-  transform: none;
-  border-color: var(--ds-accent);
-  box-shadow: 0 9px 24px -19px var(--ds-accent);
 }
 .studio .card h3 {
   font-size: 1.04rem;
@@ -504,9 +497,6 @@
   }
   .studio .cardgrid {
     gap: 10px;
-  }
-  .studio .card {
-    padding: 14px;
   }
   .studio .hero .actions .st-btn {
     flex: 1;

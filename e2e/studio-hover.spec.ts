@@ -31,9 +31,11 @@ for (const theme of ['light', 'dark']) {
         });
       const base = await snapshot('#studio');
       await page.locator('#studio').hover();
-      await expect.poll(async () => (await snapshot('#studio')).shadow).toContain('0px 9px 24px -19px');
-      await expect.poll(async () => (await snapshot('#studio')).transform).toBe('none');
-      await expect.poll(async () => (await snapshot('#studio')).top).toBe(base.top);
+      await expect.poll(async () => (await snapshot('#studio')).shadow).not.toBe(base.shadow);
+      await expect
+        .poll(async () => (await snapshot('#studio')).transform)
+        .toBe(motion === 'reduce' ? 'none' : 'matrix(1, 0, 0, 1, 0, -4)');
+      await expect.poll(async () => (await snapshot('#studio')).top).toBe(base.top - (motion === 'reduce' ? 0 : 4));
       const studio = await snapshot('#studio');
       await page.locator('#eco').hover();
       await expect.poll(async () => (await snapshot('#eco')).shadow).toBe(studio.shadow);

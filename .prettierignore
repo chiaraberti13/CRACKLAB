@@ -20,3 +20,6 @@ docs/DESIGN_SYSTEM.md
 # Shared, byte-identical layout artifacts (formatted canonically, checksummed)
 src/ecosystem-layout.css
 src/studio.css
+
+# Approved standalone prototype: preserve the exact cross-repository bytes.
+docs/CYBERSECURITY-ECOSYSTEM-PROTOTIPO-COMPLETO.html
