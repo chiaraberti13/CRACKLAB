@@ -41,10 +41,10 @@ for (const width of [390, 1440]) {
         );
         await fit();
         await tiles.first().click();
-        const manualQuery = page.getByRole('textbox', { name: it ? 'Cerca nel manuale' : 'Search the manual' });
+        const manualQuery = page.getByRole('searchbox', { name: it ? 'Cerca nel manuale' : 'Search the manual' });
         await manualQuery.fill('salt');
-        await expect(page.locator('.eco-grid a').first()).toBeVisible();
-        await page.locator('.eco-grid a').first().click();
+        await expect(page.locator('.eco-manual-grid a').first()).toBeVisible();
+        await page.locator('.eco-manual-grid a').first().click();
         await page
           .getByRole('navigation', { name: it ? 'In questa pagina' : 'On this page' })
           .getByRole('button', { name: it ? 'Teoria' : 'Theory' })

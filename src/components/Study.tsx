@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { InfoNote } from './InfoNote';
 import { labs } from '../labs/catalog';
 import { lessons, type LessonId } from '../lessons/catalog';
@@ -96,7 +97,7 @@ function Checklist({ module: m, ui }: { module: StudyModule; ui: StudyUi }) {
     [ui.doNot, m.checklist.doNot, true]
   ];
   return (
-    <section className="panel" id="study-checklist" aria-label={ui.checklistTitle}>
+    <section className="panel eco-manual-panel" id="study-checklist" aria-label={ui.checklistTitle}>
       <h3 className="mt-0!">{ui.checklistTitle}</h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {groups.map(([title, items, warn]) => (
@@ -114,7 +115,7 @@ function Checklist({ module: m, ui }: { module: StudyModule; ui: StudyUi }) {
 
 function Glossary({ ids, language, ui }: { ids: GlossaryId[]; language: Language; ui: StudyUi }) {
   return (
-    <section className="panel" id="study-glossary" aria-label={ui.glossaryTitle}>
+    <section className="panel eco-manual-panel" id="study-glossary" aria-label={ui.glossaryTitle}>
       <h3 className="mt-0!">{ui.glossaryTitle}</h3>
       <p className="text-sm text-ink-muted">{ui.glossaryHint}</p>
       <div className="mt-1 flex flex-wrap">
@@ -131,7 +132,7 @@ function RelatedSimulation({ id, language, ui }: { id: StudyModuleId; language: 
   const sim = simulateUi[language];
   const meta = scenarioMeta[scenario];
   return (
-    <section className="panel" id="study-simulation" aria-label={ui.relatedTitle}>
+    <section className="panel eco-manual-panel" id="study-simulation" aria-label={ui.relatedTitle}>
       <h3 className="mt-0!">{ui.relatedTitle}</h3>
       <a
         href={'/simula/' + scenario + '/'}
@@ -175,7 +176,7 @@ function RelatedPractice({ id, language }: { id: StudyModuleId; language: Langua
   const picks = practiceLinks[id];
   const related = labs.filter((lab) => picks.labs?.includes(lab.slug));
   return (
-    <section className="panel" aria-labelledby="related-practice">
+    <section className="panel eco-manual-panel" aria-labelledby="related-practice">
       <h3 id="related-practice" className="mt-0!">
         {it ? 'Metti in pratica il concetto' : 'Put the concept into practice'}
       </h3>
@@ -187,10 +188,7 @@ function RelatedPractice({ id, language }: { id: StudyModuleId; language: Langua
       <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {related.map((lab) => (
           <li key={lab.slug}>
-            <a
-              className="flex h-full flex-col gap-2 rounded-card border border-stroke p-3 no-underline hover:border-accent"
-              href={'/laboratori/' + lab.slug + '/'}
-            >
+            <a className="eco-manual-card h-full" href={'/laboratori/' + lab.slug + '/'}>
               <span className="font-semibold text-ink-primary">{lab[language].title}</span>
               <span className="text-sm text-ink-secondary">{lab[language].objective}</span>
               <span className="mt-auto text-sm font-medium text-accent">{it ? 'Apri →' : 'Open →'}</span>
@@ -199,10 +197,7 @@ function RelatedPractice({ id, language }: { id: StudyModuleId; language: Langua
         ))}
         {(picks.lessons ?? []).map((lesson) => (
           <li key={lesson}>
-            <a
-              className="flex h-full flex-col gap-2 rounded-card border border-stroke p-3 no-underline hover:border-accent"
-              href={'/laboratori/' + lesson + '/'}
-            >
+            <a className="eco-manual-card h-full" href={'/laboratori/' + lesson + '/'}>
               <span className="font-semibold text-ink-primary">{lessons[language][lesson].title}</span>
               <span className="mt-auto text-sm font-medium text-accent">
                 {it ? 'Apri esperimento →' : 'Open experiment →'}
@@ -212,10 +207,7 @@ function RelatedPractice({ id, language }: { id: StudyModuleId; language: Langua
         ))}
         {picks.tools && (
           <li>
-            <a
-              className="flex h-full flex-col gap-2 rounded-card border border-stroke p-3 no-underline hover:border-accent"
-              href="/strumenti/"
-            >
+            <a className="eco-manual-card h-full" href="/strumenti/">
               <span className="font-semibold text-ink-primary">
                 {it ? 'Strumenti e misure locali' : 'Tools and local measurements'}
               </span>
@@ -272,67 +264,77 @@ function ModuleView({ id, language }: { id: StudyModuleId; language: Language })
   const [track, setTrack] = useState<Track>('base');
   return (
     <>
-      <nav className="panel" aria-label={ui.title}>
-        <a href="/guida/">{ui.backToIndex}</a>
+      <nav className="eco-actions" aria-label={ui.title}>
+        <a className="ds-btn" href="/guida/">
+          <ArrowLeft size={16} aria-hidden="true" /> {ui.backToIndex}
+        </a>
       </nav>
       <header className="eco-manual-head">
         <p className="ds-eyebrow">CrackLab</p>
         <h1>{m.title}</h1>
         <p>{m.summary}</p>
       </header>
-      <nav className="eco-controls eco-actions" aria-label={language === 'it' ? 'In questa pagina' : 'On this page'}>
-        {[
-          ['study-theory', language === 'it' ? 'Teoria' : 'Theory'],
-          ['study-checklist', ui.checklistTitle],
-          ['study-glossary', ui.glossaryTitle],
-          ['related-practice', language === 'it' ? 'Pratica' : 'Practice'],
-          ['study-simulation', ui.relatedTitle]
-        ].map(([target, label]) => (
-          <button
-            key={target}
-            type="button"
-            className="ds-btn"
-            onClick={() => {
-              const el = document.getElementById(target);
-              if (!el) return;
-              el.setAttribute('tabindex', '-1');
-              el.focus({ preventScroll: true });
-              el.scrollIntoView({
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-                block: 'center'
-              });
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
-      <article className="panel" id="study-theory">
-        <div role="note" className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense">
-          {ui.syntheticNote}
-        </div>
-        <div className="ds-seg mt-2" role="group" aria-label={ui.trackLabel}>
-          {tracks.map((t) => (
+      <div className="eco-manual-reader">
+        <nav className="eco-manual-rail" aria-label={language === 'it' ? 'In questa pagina' : 'On this page'}>
+          <h2 className="eco-subhead">{language === 'it' ? 'In questa pagina' : 'On this page'}</h2>
+          {[
+            ['study-theory', language === 'it' ? 'Teoria' : 'Theory'],
+            ['study-checklist', ui.checklistTitle],
+            ['study-glossary', ui.glossaryTitle],
+            ['related-practice', language === 'it' ? 'Pratica' : 'Practice'],
+            ['study-simulation', ui.relatedTitle]
+          ].map(([target, label]) => (
             <button
-              className="ds-btn ds-btn--sm"
-              key={t}
+              key={target}
               type="button"
-              aria-pressed={track === t}
-              onClick={() => setTrack(t)}
+              className="eco-manual-jump"
+              onClick={() => {
+                const el = document.getElementById(target);
+                if (!el) return;
+                el.setAttribute('tabindex', '-1');
+                el.focus({ preventScroll: true });
+                el.scrollIntoView({
+                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                  block: 'center'
+                });
+              }}
             >
-              {ui.track[t]}
+              {label}
             </button>
           ))}
+        </nav>
+        <div className="eco-manual-body">
+          <article className="panel eco-manual-panel" id="study-theory">
+            <div
+              role="note"
+              className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense"
+            >
+              {ui.syntheticNote}
+            </div>
+            <div className="ds-seg mt-2" role="group" aria-label={ui.trackLabel}>
+              {tracks.map((t) => (
+                <button
+                  className="ds-btn ds-btn--sm"
+                  key={t}
+                  type="button"
+                  aria-pressed={track === t}
+                  onClick={() => setTrack(t)}
+                >
+                  {ui.track[t]}
+                </button>
+              ))}
+            </div>
+
+            {track === 'base' ? <BaseView module={m} ui={ui} /> : <AdvancedView module={m} ui={ui} />}
+          </article>
+
+          <Checklist module={m} ui={ui} />
+          <Glossary ids={m.glossary} language={language} ui={ui} />
+          <RelatedPractice id={id} language={language} />
+          <RelatedSimulation id={id} language={language} ui={ui} />
+          <ModulePager id={id} language={language} />
         </div>
-
-        {track === 'base' ? <BaseView module={m} ui={ui} /> : <AdvancedView module={m} ui={ui} />}
-      </article>
-
-      <Checklist module={m} ui={ui} />
-      <Glossary ids={m.glossary} language={language} ui={ui} />
-      <RelatedPractice id={id} language={language} />
-      <RelatedSimulation id={id} language={language} ui={ui} />
-      <ModulePager id={id} language={language} />
+      </div>
     </>
   );
 }
@@ -394,6 +396,7 @@ function Index({ language }: { language: Language }) {
           <label>
             {it ? 'Cerca nel manuale' : 'Search the manual'}
             <input
+              type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={it ? 'Titolo, descrizione o contenuto…' : 'Title, description or content…'}
@@ -407,11 +410,13 @@ function Index({ language }: { language: Language }) {
       <p className="eco-count" role="status">
         {visible.length + ' ' + (it ? 'di' : 'of') + ' ' + studyModuleIds.length + ' ' + (it ? 'moduli' : 'modules')}
       </p>
-      <ul className="eco-grid">
+      <ul className="eco-manual-grid">
         {visible.map(({ id, i, m }) => (
           <li key={id}>
             <a href={'/guida/' + id + '/'} className="eco-manual-card h-full">
-              <span className="text-xs font-bold tracking-wider text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <span className="eco-tile" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <h2 className="font-semibold text-ink-primary">{m.title}</h2>
               <p className="text-sm text-ink-secondary">{m.summary}</p>
               <span className="inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent">
