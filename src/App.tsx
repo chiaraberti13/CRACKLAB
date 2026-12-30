@@ -139,10 +139,10 @@ export default function App() {
   };
 
   // The header shows the five canonical sections shared across the ecosystem,
-  // in the same order and with the same icons everywhere: Panoramica · Manuale ·
-  // Laboratori · Verifica · Glossario. Laboratori is a hub for the hands-on areas,
+  // in the same order and with the same icons everywhere: Dashboard · Manuale ·
+  // Pratica · Glossario · Verifica. Pratica is a hub for the hands-on areas,
   // so it reads as current while the visitor is inside tools, labs or simulations.
-  const navSections: Section[] = ['overview', 'guide', 'practice', 'assessment', 'glossary'];
+  const navSections: Section[] = ['overview', 'guide', 'practice', 'glossary', 'assessment'];
 
   // The full product hero (big title + tagline) belongs on the home screen only.
   // On every other path the section carries its own visible heading, so repeating

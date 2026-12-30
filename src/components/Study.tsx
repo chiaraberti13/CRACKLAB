@@ -1,4 +1,3 @@
-import '../ecosystem-layout.css';
 import { useEffect, useState } from 'react';
 import { InfoNote } from './InfoNote';
 import { labs } from '../labs/catalog';

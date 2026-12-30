@@ -1,5 +1,4 @@
 import { EcosystemQuestionNav } from './EcosystemQuestionNav';
-import '../ecosystem-layout.css';
 import { useEffect, useState } from 'react';
 import {
   answers,

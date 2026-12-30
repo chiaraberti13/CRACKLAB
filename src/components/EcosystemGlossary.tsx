@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import '../ecosystem-layout.css';
 
 export interface EcoTerm {
   id: string;

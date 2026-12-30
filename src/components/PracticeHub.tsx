@@ -6,7 +6,6 @@ import { labs } from '../labs/catalog';
 import { lessonIds, lessons } from '../lessons/catalog';
 import { scenarioIds, scenarios, scenarioMeta, difficulties, simulateUi } from '../sim/catalog';
 import type { Language } from '../store';
-import '../ecosystem-layout.css';
 
 export function PracticeHub({ language }: { language: Language }) {
   const t = useCatalog(language),

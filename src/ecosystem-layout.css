@@ -602,3 +602,48 @@ main .ds-eyebrow,main .eyebrow { font-size:12px;font-weight:800;letter-spacing:.
 .eco-glossary button[aria-pressed='true'] .eco-chipcount,
 .eco-tabs button[aria-selected='true'] .eco-chipcount,
 .eco-pills button[aria-pressed='true'] .eco-chipcount { opacity: 1; }
+
+/* Dashboard practice preview — one canonical presentation for all six apps.
+   The SOC aliases preserve its delegated controls and content; Studio aliases
+   preserve legacy view semantics. No data or navigation is defined here. */
+.prac-preview,.studio .prac-preview,main .panel.soc-preview {
+  min-width:0;display:flex;flex-direction:column;gap:12px;padding:17px;
+  border:1px solid var(--ds-stroke);border-radius:12px;background:var(--ds-surface);
+  position:relative;overflow:hidden;
+}
+.prac-preview .eco-flow-top,.studio .prac-preview .flow-top,main .soc-prev-head {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  flex-wrap:wrap;margin:0;font-size:13px;font-weight:650;color:var(--ds-ink);
+}
+main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650;letter-spacing:normal; }
+.prac-preview .prac-tag,.studio .prac-preview .status,main .soc-prev-tag {
+  display:inline-flex;align-items:center;min-width:0;color:var(--ds-ink-muted);
+  font-size:12px;line-height:1.4;white-space:normal;font-weight:500;
+}
+.prac-tiles,main .soc-prev-steps {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+.prac-tile,main .soc-prev-step {
+  display:grid;align-content:start;gap:6px;padding:12px;min-width:0;
+  border:1px solid var(--ds-stroke);border-radius:10px;background:var(--ds-surface-subtle);
+}
+.prac-tile.active,main .soc-prev-step:first-child {
+  border-color:var(--ds-accent);box-shadow:0 0 0 3px var(--ds-accent-soft);
+}
+.prac-tile span,main .soc-prev-k {
+  font-size:12px;line-height:1.4;color:var(--ds-ink-muted);overflow-wrap:anywhere;
+}
+.prac-tile strong,main .soc-prev-step strong {
+  font-size:var(--ds-text-sm);font-weight:650;color:var(--ds-ink);line-height:1.3;overflow-wrap:anywhere;
+}
+.prac-preview .prac-cap,.studio .prac-preview .prac-cap,main .soc-prev-cap {
+  margin:0;border-top:1px solid var(--ds-stroke);padding-top:12px;
+  color:var(--ds-ink-2);font-size:13px;line-height:1.55;min-height:0;
+}
+.prac-preview .prac-cta,.studio .prac-preview .st-btn,main .soc-prev-cta { align-self:flex-start;gap:8px; }
+@media (max-width:767px) {
+  .prac-preview,.studio .prac-preview,main .panel.soc-preview { padding:14px;gap:10px; }
+}
+@media (max-width:560px) {
+  .prac-tiles,main .soc-prev-steps { grid-template-columns:1fr;gap:8px; }
+}

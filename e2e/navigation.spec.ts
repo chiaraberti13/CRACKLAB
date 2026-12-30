@@ -3,17 +3,24 @@ import { expect, test } from '@playwright/test';
 import { exerciseIds } from '../src/assessment/ids';
 
 test.describe('five-section navigation', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('cracklab-onboarded', '1'));
+  });
+
   test('the header exposes the five canonical sections in Italian and English', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: /Percorsi|Learning paths/ }).first();
-    for (const name of ['Panoramica', 'Manuale', 'Laboratori', 'Verifica', 'Glossario']) {
-      await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
-    }
-    await page.getByRole('button', { name: 'English' }).click();
-    for (const name of ['Overview', 'Manual', 'Labs', 'Assessment', 'Glossary']) {
-      await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
-    }
+    await expect(nav.getByRole('link')).toHaveText(['Dashboard', 'Manuale', 'Pratica', 'Glossario', 'Verifica']);
+    await page.getByRole('button', { name: /English/ }).click();
+    const englishNav = page.getByRole('navigation', { name: 'Learning paths' }).first();
+    await expect(englishNav.getByRole('link')).toHaveText([
+      'Dashboard',
+      'Manual',
+      'Practice',
+      'Glossary',
+      'Assessment'
+    ]);
   });
 
   test('Laboratori is a hub that gathers the three hands-on areas as cards', async ({ page }) => {
@@ -49,9 +56,9 @@ test.describe('five-section navigation', () => {
     await page.goto('/glossario/');
     const nav = page.getByRole('navigation', { name: /Percorsi|Learning paths/ }).first();
     await expect(nav.getByRole('link', { name: 'Glossario', exact: true })).toHaveAttribute('aria-current', 'page');
-    // A hands-on area (labs here, reached via a legacy alias) keeps the Laboratori hub current.
+    // A hands-on area (labs here, reached via a legacy alias) keeps the Pratica hub current.
     await page.goto('/capisci/salt/');
-    await expect(nav.getByRole('link', { name: 'Laboratori', exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(nav.getByRole('link', { name: 'Pratica', exact: true })).toHaveAttribute('aria-current', 'page');
   });
 });
 
