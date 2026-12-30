@@ -259,7 +259,7 @@
   --ds-icon-stroke: 1.75;
   --ds-header-h: 56px;
   --ds-drawer-w: 320px;
-  --ds-content-max: 1280px;
+  --ds-content-max: 1328px; /* 1280px of content plus the 24px gutters (approved prototype, 30-12) */
 
   /* Breakpoints (documentation constants; CSS media queries cannot read vars):
      sm 640 · md 768 · lg 1024 (nav collapses below) · xl 1280 · 2xl 1536 */

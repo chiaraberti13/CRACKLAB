@@ -531,7 +531,7 @@
   display:flex;flex-direction:column;align-items:stretch;gap:11px;text-align:start;text-decoration:none;
 }
 .eco-card h2,.eco-card h3,.eco-manual-card h2,.eco-manual-card h3,.eco-manual-card .eco-card-title,.eco-dashboard-card h2,.eco-dashboard-card h3,.studio .card h3 { font-size:1.0625rem;line-height:1.4;font-weight:680;letter-spacing:-.018em;color:var(--ds-ink);margin:0; }
-.eco-subhead { font-size:1.1rem;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:var(--ds-ink);margin:0; }
+.eco-subhead { font-size:clamp(1.1875rem,2vw,1.5rem);line-height:1.27;font-weight:680;letter-spacing:-.028em;color:var(--ds-ink);margin:0; } /* prototype h2: 24px / 680 at desktop */
 .eco-card p,.eco-manual-card p,.eco-dashboard-card p,.studio .card p { margin:0;color:var(--ds-ink-2);font-size:.875rem;line-height:1.58; }
 /* Approved prototype: same keyboard emphasis and pointer motion across card families. */
 .eco-card,.eco-manual-card,.eco-dashboard-card,.studio .card { transition:transform .24s var(--eco-motion),border-color .2s var(--eco-motion),box-shadow .24s var(--eco-motion),background .18s var(--eco-motion); }
