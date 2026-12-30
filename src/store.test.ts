@@ -26,7 +26,7 @@ describe('store', () => {
     useStore.getState().setLanguage('en');
     useStore.getState().setScenario('aggressive');
     const persisted = JSON.parse(localStorage.getItem('cracklab:prefs') ?? '{}');
-    expect(persisted.state).toEqual({ language: 'en', scenario: 'aggressive', assessment: {} });
+    expect(persisted.state).toEqual({ language: 'en', scenario: 'aggressive', assessment: {}, glossarySaved: [] });
   });
 
   it('rehydrates only valid preferences and preserves transient state and actions', async () => {

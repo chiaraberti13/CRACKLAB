@@ -1,13 +1,17 @@
 import { EcosystemGlossary, sourceExpansion } from './EcosystemGlossary';
 import { glossary, glossaryIds } from '../study/glossary';
 import { studyModuleIds, studyModules } from '../study/catalog';
-import type { Language } from '../store';
+import { useStore, type Language } from '../store';
 export function GlossaryPage({ language }: { language: Language }) {
   const it = language === 'it';
+  const glossarySaved = useStore((s) => s.glossarySaved);
+  const setGlossarySaved = useStore((s) => s.setGlossarySaved);
   return (
     <EcosystemGlossary
       lang={language}
       project="cracklab"
+      saved={glossarySaved}
+      onSavedChange={setGlossarySaved}
       description={
         it
           ? 'Termini di identità e autenticazione, con i collegamenti alla guida.'

@@ -19,6 +19,8 @@ interface Preferences {
   scenario: Scenario;
   /** Assessment progress: only the exercise id, the outcome and the day (YYYY-MM-DD). */
   assessment: Partial<Record<ExerciseId, AssessmentEntry>>;
+  /** Glossary bookmarks (term ids): non-sensitive, bounded and validated. */
+  glossarySaved: string[];
 }
 
 export interface AssessmentEntry {
@@ -35,6 +37,7 @@ interface CrackLabState extends Preferences {
   setSample: (sample: string) => void;
   recordAnswer: (id: ExerciseId, correct: boolean) => void;
   resetAssessment: () => void;
+  setGlossarySaved: (ids: string[]) => void;
   /** Wipe the input, results-bound sample and reset transient state. */
   clearAll: () => void;
 }
@@ -54,6 +57,50 @@ function sanitizeAssessment(value: unknown): Preferences['assessment'] {
     }
   }
   return clean;
+}
+
+/** Bookmarked glossary term ids: strings of a safe shape, de-duplicated and bounded. */
+export function sanitizeGlossarySaved(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const ids = value.filter(
+    (x): x is string =>
+      typeof x === 'string' &&
+      x.length > 0 &&
+      x.length <= 120 &&
+      x.trim() === x &&
+      ![...x].some((c) => c.charCodeAt(0) < 32)
+  );
+  return [...new Set(ids)].slice(0, 500);
+}
+
+/** One-time move of the bookmarks the glossary stored under its own key before they joined the store. */
+function takeLegacyGlossarySaved(): string[] {
+  try {
+    const key = 'cracklab.glossary.saved';
+    const raw = localStorage.getItem(key);
+    if (raw === null) return [];
+    localStorage.removeItem(key);
+    return sanitizeGlossarySaved(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+}
+
+const ONBOARDING_KEY = 'cracklab-onboarded';
+/** Whether the first-visit welcome has been seen (its own non-sensitive key, read on start). */
+export function hasSeenOnboarding(): boolean {
+  try {
+    return localStorage.getItem(ONBOARDING_KEY) !== null;
+  } catch {
+    return true;
+  }
+}
+export function markOnboardingSeen(): void {
+  try {
+    localStorage.setItem(ONBOARDING_KEY, '1');
+  } catch {
+    /* storage unavailable: the welcome simply shows again next time */
+  }
 }
 
 // First-visit defaults follow the user agent (browser language, OS colour scheme).
@@ -92,6 +139,7 @@ export const useStore = create<CrackLabState>()(
       language: initialPreferences.language,
       scenario: 'central',
       assessment: {},
+      glossarySaved: [],
       sample: '',
       setLanguage: (language) => set({ language }),
       setScenario: (scenario) => set({ scenario }),
@@ -101,6 +149,7 @@ export const useStore = create<CrackLabState>()(
           assessment: { ...state.assessment, [id]: { correct, at: new Date().toISOString().slice(0, 10) } }
         })),
       resetAssessment: () => set({ assessment: {} }),
+      setGlossarySaved: (ids) => set({ glossarySaved: sanitizeGlossarySaved(ids) }),
       clearAll: () => set({ sample: '' })
     }),
     {
@@ -108,13 +157,19 @@ export const useStore = create<CrackLabState>()(
       version: PREFERENCES_VERSION,
       storage: preferenceStorage,
       merge: (persisted, current) => {
-        if (typeof persisted !== 'object' || persisted === null) return current;
-        const { language, scenario, assessment } = persisted as Partial<Record<keyof Preferences, unknown>>;
+        if (typeof persisted !== 'object' || persisted === null)
+          return { ...current, glossarySaved: takeLegacyGlossarySaved() };
+        const { language, scenario, assessment, glossarySaved } = persisted as Partial<
+          Record<keyof Preferences, unknown>
+        >;
+        const saved = sanitizeGlossarySaved(glossarySaved);
         return {
           ...current,
           language: language === 'it' || language === 'en' ? language : current.language,
           scenario: SCENARIOS.find((candidate) => candidate === scenario) ?? current.scenario,
-          assessment: sanitizeAssessment(assessment)
+          assessment: sanitizeAssessment(assessment),
+          // Bookmarks used to live under their own key; carry them over once.
+          glossarySaved: saved.length ? saved : takeLegacyGlossarySaved()
         };
       },
       // The allowlist: only non-sensitive preferences persist. `sample` is omitted
@@ -122,7 +177,8 @@ export const useStore = create<CrackLabState>()(
       partialize: (state) => ({
         language: state.language,
         scenario: state.scenario,
-        assessment: state.assessment
+        assessment: state.assessment,
+        glossarySaved: state.glossarySaved
       })
     }
   )

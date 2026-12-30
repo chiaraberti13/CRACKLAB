@@ -23,7 +23,7 @@ import { SCENARIOS } from './model/types';
 import type { Scenario } from './model/types';
 import { MAX_SAMPLE_LENGTH } from './strength/limits';
 import { applyPreferences } from './preferences';
-import { useStore } from './store';
+import { hasSeenOnboarding, markOnboardingSeen, useStore } from './store';
 import { hrefFor, parsePath, type Section } from './navigation';
 import { exerciseIds } from './assessment/ids';
 
@@ -76,19 +76,9 @@ const SECTION_ICONS: Record<Section, LucideIcon> = {
 
 export default function App() {
   const language = useStore((s) => s.language);
-  const [showOnboarding, setShowOnboarding] = useState(() => {
-    try {
-      return !localStorage.getItem('cracklab-onboarded');
-    } catch {
-      return false;
-    }
-  });
+  const [showOnboarding, setShowOnboarding] = useState(() => !hasSeenOnboarding());
   const dismissOnboarding = () => {
-    try {
-      localStorage.setItem('cracklab-onboarded', '1');
-    } catch {
-      /* ignore */
-    }
+    markOnboardingSeen();
     setShowOnboarding(false);
   };
   const scenario = useStore((s) => s.scenario);

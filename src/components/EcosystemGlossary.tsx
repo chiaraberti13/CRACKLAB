@@ -33,14 +33,19 @@ const initial = (s: string) => (/^[a-z]/.test(fold(s)) ? fold(s)[0]!.toUpperCase
 
 export function EcosystemGlossary({
   lang,
-  project,
+  saved,
+  onSavedChange,
   entries,
   focusId,
   description,
   extra
 }: {
   lang: 'it' | 'en';
+  /** Storage namespace of the host app (kept for API stability; bookmarks now live in its store). */
   project: string;
+  /** Bookmarked term ids, owned by the app's versioned preference store (never raw localStorage here). */
+  saved: readonly string[];
+  onSavedChange: (ids: string[]) => void;
   entries: EcoTerm[];
   focusId?: string | undefined;
   description: string;
@@ -58,49 +63,41 @@ export function EcosystemGlossary({
   const [reveal, setReveal] = useState(false);
   const [copied, setCopied] = useState('');
   const [copyFail, setCopyFail] = useState('');
-  const [saved, setSaved] = useState<string[]>(() => {
-    try {
-      const v: unknown = JSON.parse(localStorage.getItem(project + '.glossary.saved') || '[]');
-      return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
-    } catch {
-      return [];
-    }
-  });
   const searchId = useId(),
     statusId = useId(),
     tabTermsId = useId(),
     tabDrillId = useId(),
     panelId = useId();
-  useEffect(() => {
-    try {
-      localStorage.setItem(project + '.glossary.saved', JSON.stringify(saved));
-    } catch {
-      /* optional storage */
-    }
-  }, [project, saved]);
   const focusAnchor = entries.find((x) => x.id === focusId)?.anchor ?? focusId;
   // A deep link clears the filters so the target term is in view, then focuses it.
   // The focus has to wait for the cleared filters to re-render the list, so it lives
   // in a second effect gated by a ref — otherwise the node would not exist yet, and
   // it must not steal focus on later manual filtering.
-  const pendingFocus = useRef(false);
+  // Adjusting state while rendering (React's documented pattern) instead of in an
+  // effect: a new deep link resets the filters in the same render, then the effect
+  // below focuses the term once its node exists and remembers which link it handled.
+  const [linkedFocus, setLinkedFocus] = useState(focusId);
+  if (focusId !== linkedFocus) {
+    setLinkedFocus(focusId);
+    if (focusId) {
+      setQuery('');
+      setArea('');
+      setCategory('');
+      setLetter('');
+      setQuick('');
+      setView('terms');
+    }
+  }
+  const focusedLink = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!focusId) return;
-    pendingFocus.current = true;
-    setQuery('');
-    setArea('');
-    setCategory('');
-    setLetter('');
-    setQuick('');
-    setView('terms');
-  }, [focusId]);
-  useEffect(() => {
-    if (!pendingFocus.current) return;
-    const id = focusAnchor ?? focusId;
-    if (!id) return;
-    const node = document.getElementById(id);
+    if (!focusId) {
+      focusedLink.current = undefined;
+      return;
+    }
+    if (focusedLink.current === focusId) return;
+    const node = document.getElementById(focusAnchor ?? focusId);
     if (node) {
-      pendingFocus.current = false;
+      focusedLink.current = focusId;
       node.scrollIntoView?.({ block: 'center' });
       node.focus?.({ preventScroll: true });
     }
@@ -368,7 +365,9 @@ export function EcosystemGlossary({
                       className="ds-btn ds-btn--sm"
                       aria-pressed={saved.includes(e.id)}
                       aria-label={tr('Preferito: ', 'Bookmark: ') + e.term}
-                      onClick={() => setSaved((s) => (s.includes(e.id) ? s.filter((id) => id !== e.id) : [...s, e.id]))}
+                      onClick={() =>
+                        onSavedChange(saved.includes(e.id) ? saved.filter((id) => id !== e.id) : [...saved, e.id])
+                      }
                     >
                       <svg
                         width="16"
