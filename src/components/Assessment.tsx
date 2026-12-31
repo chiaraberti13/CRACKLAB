@@ -24,19 +24,13 @@ function ExerciseCard({ id, language }: { id: ExerciseId; language: Language }) 
   const right = answers[id];
   const name = 'exercise-' + id;
   return (
-    <article className="panel eco-question-card" aria-labelledby={name + '-q'}>
+    <article className="eco-question-card" aria-labelledby={name + '-q'}>
       <p className="text-sm text-ink-secondary">{exercise.scenario}</p>
-      <fieldset disabled={done}>
+      <fieldset className="eco-assessment-options" disabled={done}>
         <legend id={name + '-q'}>{exercise.question}</legend>
         {exercise.options.map((option, index) => (
-          <label key={index} className="mt-1 flex min-h-11 cursor-pointer items-start gap-2 py-2">
-            <input
-              type="radio"
-              name={name}
-              checked={choice === index}
-              onChange={() => setChoice(index)}
-              className="mt-1"
-            />
+          <label key={index} className="eco-assessment-option">
+            <input type="radio" name={name} checked={choice === index} onChange={() => setChoice(index)} />
             <span>{option.text}</span>
           </label>
         ))}
@@ -56,15 +50,18 @@ function ExerciseCard({ id, language }: { id: ExerciseId; language: Language }) 
         </button>
       ) : (
         <div aria-live="polite" className="mt-2">
-          <p role="status" className="font-semibold">
-            {choice === right ? ui.correct : ui.wrong}
-          </p>
+          <div className="eco-assessment-feedback" data-correct={choice === right}>
+            <span aria-hidden="true">{choice === right ? '✓' : '✗'}</span>
+            <p role="status">
+              <strong>{choice === right ? ui.correct : ui.wrong}</strong>
+            </p>
+          </div>
           <h3 className="mt-2 text-sm font-semibold">{ui.explanationsTitle}</h3>
           <ul className="mt-1 space-y-2">
             {exercise.options.map((option, index) => {
               const misconception = distractorMisconceptions[id][index as 0 | 1 | 2];
               return (
-                <li key={index} className="assess-why text-sm text-ink-secondary">
+                <li key={index} className="eco-assessment-feedback assess-why" data-correct={index === right}>
                   <strong>
                     {index === right ? '✓ ' : '✗ '}
                     {index === choice ? ui.yourChoice + ': ' : ''}
@@ -161,7 +158,7 @@ export function Assessment({ language }: { language: Language }) {
             ))}
         </section>
       ))}
-      <section className="panel" aria-label={ui.reviewTitle}>
+      <section className="eco-assessment-review" aria-label={ui.reviewTitle}>
         <h2 className="mt-0!">{ui.reviewTitle}</h2>
         {wrong.length === 0 ? (
           <p className="text-sm text-ink-muted">{ui.reviewEmpty}</p>

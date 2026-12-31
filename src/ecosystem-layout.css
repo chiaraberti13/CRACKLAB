@@ -720,3 +720,47 @@ main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650
   .eco-stat span { font-size:11px; }
 }
 @media (max-width: 355px) { .eco-stat strong { font-size:24px; } .eco-stat-icon { width:15px;height:15px; } }
+
+/* Canonical visual rhythm: real layout gaps, not incidental margins or utility classes. */
+:root { --eco-section-gap:24px; --eco-panel-gap:16px; }
+.eco-dashboard-stack { display:grid;grid-template-columns:minmax(0,1fr);gap:var(--eco-section-gap);align-content:start;min-width:0; }
+.eco-dashboard-stack > :not(.sr-only):not(.ds-sr-only) { min-width:0;margin-block:0; }
+.eco-dashboard-section { display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0; }
+.eco-dashboard-section > * { min-width:0;margin-block:0; }
+.eco-dashboard-section .sectionhead { margin:0;flex-wrap:wrap; }
+.eco-progress-panel { display:grid;gap:var(--eco-panel-gap);padding:var(--eco-card-padding);align-content:start;box-shadow:var(--eco-card-shadow); }
+.eco-progress-panel > * { margin-block:0;min-width:0; }
+.eco-progress-panel .mission-row { margin:0;min-width:0; }
+.eco-stats { grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr)); }
+.eco-stat { overflow-wrap:anywhere; }
+.eco-stat-top strong { min-width:0; }
+.eco-manual-reader .eco-manual-index,.eco-manual-reader .eco-manual-rail { margin:0; }
+.eco-manual-reader :is(.eco-manual-index,.eco-manual-rail) :is(a,button,summary) { white-space:normal; }
+.eco-manual-grid { margin:0;padding:0;list-style:none; }
+.eco-manual-grid > li { display:flex;min-width:0; }
+.eco-manual-grid > li > .eco-manual-card { width:100%; }
+.eco-manual-card .eco-actions { margin-top:auto;padding-top:12px;border-top:1px solid var(--ds-stroke);display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ds-ink);font-size:.875rem;font-weight:600;line-height:1.4; }
+.eco-manual-card .eco-actions svg { width:18px;height:18px;flex:none; }
+.eco-dashboard-card .eco-actions { color:var(--ds-ink);font-size:.875rem;font-weight:600;line-height:1.4; }
+.eco-assessment-option { display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--ds-stroke);border-radius:var(--eco-card-radius);cursor:pointer;background:var(--ds-surface);color:var(--ds-ink);font-size:.875rem;line-height:1.5;transition:border-color .2s var(--eco-motion),background .18s var(--eco-motion); }
+.eco-assessment-option > input { flex:none;margin-top:3px;accent-color:var(--ds-accent); }
+.eco-assessment-option:has(input:checked) { border-color:var(--ds-accent);background:var(--ds-accent-soft); }
+.eco-assessment-option:focus-within { outline:2px solid var(--ds-accent);outline-offset:2px; }
+@media (hover:hover) and (pointer:fine) { .eco-assessment-option:hover { border-color:var(--ds-accent); } }
+.eco-assessment-option-group { display:grid;gap:8px;min-width:0; }
+.eco-assessment-feedback { display:grid;gap:8px;margin-block:12px;padding:14px;border:1px solid var(--ds-stroke);border-radius:var(--eco-card-radius);background:var(--ds-surface-subtle);color:var(--ds-ink);overflow-wrap:anywhere; }
+.eco-assessment-feedback[data-correct="true"] { border-color:var(--ds-success,var(--ds-accent)); }
+.eco-assessment-feedback[data-correct="false"] { border-color:var(--ds-danger,var(--ds-accent)); }
+@media (max-width:1023px) { .eco-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:767px) {
+  :root { --eco-section-gap:18px; --eco-panel-gap:12px; }
+  .eco-progress-panel { padding:17px; }
+  .eco-progress-panel .mission-row { flex-wrap:wrap; }
+}
+@media (prefers-reduced-motion:reduce) { .eco-assessment-option { transition:none; } }
+
+.eco-catalog-stack { display:grid;grid-template-columns:minmax(0,1fr);gap:var(--eco-section-gap);min-width:0;align-content:start; }
+.eco-catalog-stack > * { min-width:0;margin-block:0; }
+.eco-catalog-stack .eco-count { margin:0;color:var(--ds-ink-muted); }
+.eco-manual-grid > li > .eco-manual-card { height:100%; }
+.eco-dashboard-stack .eco-dashboard-section + * { margin-block-start:0; }

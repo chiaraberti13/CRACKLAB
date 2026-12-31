@@ -236,33 +236,6 @@
   font-size: 12px;
 }
 
-/* Stat row. */
-.studio .stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin: 18px 0 30px;
-}
-.studio .stat {
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-stroke);
-  border-radius: var(--st-radius);
-  padding: 20px;
-}
-.studio .stat strong {
-  font-size: 1.95rem;
-  font-weight: 760;
-  color: var(--ds-accent);
-  letter-spacing: -0.045em;
-  line-height: 1.2;
-  display: block;
-  margin-bottom: 5px;
-}
-.studio .stat span {
-  color: var(--ds-ink-muted);
-  font-size: 13px;
-}
-
 /* Section head. */
 .studio .sectionhead {
   display: flex;
@@ -480,9 +453,6 @@
   .studio .split {
     grid-template-columns: 1fr;
   }
-  .studio .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (max-width: 520px) {
   .studio .hero {
@@ -491,15 +461,6 @@
   }
   .studio .hero p {
     font-size: 14px;
-  }
-  .studio .stats {
-    gap: 8px;
-  }
-  .studio .stat {
-    padding: 12px;
-  }
-  .studio .stat strong {
-    font-size: 1.65rem;
   }
   .studio .cardgrid {
     gap: 10px;
@@ -518,58 +479,4 @@
 .studio .flow-icon { position: relative; isolation: isolate; }
 @media (prefers-reduced-motion: reduce) {
   .studio .flow-icon, .studio .card { transition: none; transform: none; }
-}
-
-/* Dashboard rhythm (approved prototype): 24px between the activity cards and the next block,
-   and room between the progress figures and the recommended-activity row below them. */
-.studio .eco-dashboard-grid + * {
-  margin-top: 24px;
-}
-.studio .eco-stats + .mission-row {
-  margin-top: 16px;
-}
-
-/* Stat card aligned with the prototype .stat / .stat-top (same metrics as .eco-stat). */
-.studio .stats {
-  gap: 18px;
-}
-.studio .stat {
-  padding: 19px 21px;
-  min-height: 108px;
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-}
-.studio .stat strong {
-  margin-bottom: 0;
-  font-size: 32px;
-  font-weight: 710;
-  line-height: 1.15;
-}
-.studio .stat span {
-  font-size: 12px;
-  line-height: 1.4;
-  font-weight: 520;
-}
-@media (max-width: 767px) {
-  .studio .stats {
-    gap: 10px;
-  }
-  .studio .stat {
-    padding: 14px;
-    min-height: 94px;
-  }
-  .studio .stat strong {
-    font-size: 27px;
-  }
-  .studio .stat span {
-    font-size: 11px;
-  }
-}
-@media (max-width: 355px) {
-  .studio .stat strong {
-    font-size: 24px;
-  }
 }

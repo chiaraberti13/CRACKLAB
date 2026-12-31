@@ -1,3 +1,4 @@
+import { BookOpen, CaseUpper, Lightbulb, Bookmark } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 export interface EcoTerm {
@@ -221,12 +222,18 @@ export function EcosystemGlossary({
         </div>
       </header>
       <div className="eco-stats">
-        {stats.map(([n, label]) => (
-          <div className="eco-stat" key={label}>
-            <strong>{n}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
+        {stats.map(([n, label], index) => {
+          const StatIcon = [BookOpen, CaseUpper, Lightbulb, Bookmark][index]!;
+          return (
+            <div className="eco-stat" key={label}>
+              <div className="eco-stat-top">
+                <strong>{n}</strong>
+                <StatIcon className="eco-stat-icon" aria-hidden="true" />
+              </div>
+              <span>{label}</span>
+            </div>
+          );
+        })}
       </div>
       <div role="tabpanel" id={panelId} tabIndex={-1} aria-labelledby={view === 'terms' ? tabTermsId : tabDrillId}>
         {view === 'terms' ? (

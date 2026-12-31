@@ -135,7 +135,7 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
 
   return (
     <div className="studio">
-      <div className="fade">
+      <div className="fade eco-dashboard-stack">
         <section className="hero">
           <div>
             <div className="eyebrow">{tx(T.eyebrow)}</div>
@@ -179,29 +179,29 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
           </div>
         </section>
 
-        <div className="stats">
-          <div className="stat">
+        <div className="eco-stats">
+          <div className="eco-stat">
             <div className="eco-stat-top">
               <strong>{labs.length}</strong>
               <FlaskConical className="eco-stat-icon" aria-hidden="true" />
             </div>
             <span>{tx(T.statAlg)}</span>
           </div>
-          <div className="stat">
+          <div className="eco-stat">
             <div className="eco-stat-top">
               <strong>{scenarioIds.length}</strong>
               <MonitorPlay className="eco-stat-icon" aria-hidden="true" />
             </div>
             <span>{tx(T.statSim)}</span>
           </div>
-          <div className="stat">
+          <div className="eco-stat">
             <div className="eco-stat-top">
               <strong>{studyModuleIds.length}</strong>
               <BookOpen className="eco-stat-icon" aria-hidden="true" />
             </div>
             <span>{tx(T.statGuide)}</span>
           </div>
-          <div className="stat">
+          <div className="eco-stat">
             <div className="eco-stat-top">
               <strong>{glossaryIds.length}</strong>
               <LibraryBig className="eco-stat-icon" aria-hidden="true" />
@@ -210,44 +210,55 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
           </div>
         </div>
 
-        <div className="sectionhead">
-          <h2>{tx(T.choose)}</h2>
-          <span>{tx(T.chooseSub)}</span>
-        </div>
-        <div className="eco-dashboard-grid">
-          {TILES.map((tile) => {
-            const Icon = tile.icon;
-            return (
-              <a key={tile.to} className="eco-card eco-dashboard-card no-underline" href={hrefFor(tile.to)}>
-                <span className="eco-tile" aria-hidden="true">
-                  <Icon />
-                </span>
-                <h3>{tx(T[tile.title])}</h3>
-                <p>{tx(T[tile.desc])}</p>
-                <span className="eco-actions">
-                  {tx(T.open)}
-                  <ArrowRight aria-hidden="true" />
-                </span>
-              </a>
-            );
-          })}
-        </div>
+        <section className="eco-dashboard-section">
+          <div className="sectionhead">
+            <h2>{tx(T.choose)}</h2>
+            <span>{tx(T.chooseSub)}</span>
+          </div>
+          <div className="eco-dashboard-grid">
+            {TILES.map((tile) => {
+              const Icon = tile.icon;
+              return (
+                <a key={tile.to} className="eco-card eco-dashboard-card no-underline" href={hrefFor(tile.to)}>
+                  <span className="eco-tile" aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <h3>{tx(T[tile.title])}</h3>
+                  <p>{tx(T[tile.desc])}</p>
+                  <span className="eco-actions">
+                    {tx(T.open)}
+                    <ArrowRight aria-hidden="true" />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
 
-        <section className="panel" aria-label={language === 'it' ? 'Il tuo percorso' : 'Your learning path'}>
-          <div className="panelhead">
-            <h2>{language === 'it' ? 'I tuoi progressi' : 'Your progress'}</h2>
+        <section
+          className="eco-controls eco-progress-panel"
+          aria-label={language === 'it' ? 'Il tuo percorso' : 'Your learning path'}
+        >
+          <div>
+            <h2 className="eco-subhead">{language === 'it' ? 'I tuoi progressi' : 'Your progress'}</h2>
           </div>
           <div className="eco-stats">
             <div className="eco-stat">
-              <strong>
-                {attempted}/{total}
-              </strong>
+              <div className="eco-stat-top">
+                <strong>
+                  {attempted}/{total}
+                </strong>
+                <ClipboardCheck className="eco-stat-icon" aria-hidden="true" />
+              </div>
               <span>{language === 'it' ? 'Verifiche svolte' : 'Assessment attempts'}</span>
             </div>
             <div className="eco-stat">
-              <strong>
-                {correct}/{total}
-              </strong>
+              <div className="eco-stat-top">
+                <strong>
+                  {correct}/{total}
+                </strong>
+                <ShieldCheck className="eco-stat-icon" aria-hidden="true" />
+              </div>
               <span>{language === 'it' ? 'Risposte corrette' : 'Correct answers'}</span>
             </div>
           </div>

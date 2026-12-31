@@ -18,10 +18,12 @@ describe('Assessment', () => {
   it('explains every option after an answer and records only the outcome', () => {
     render(createElement(Assessment, { language: 'it' }));
     const first = screen.getAllByRole('article')[0]!;
+    expect(first.querySelectorAll('.eco-assessment-options .eco-assessment-option')).toHaveLength(3);
     const wrongIndex = (answers['same-hash'] + 1) % 3;
     fireEvent.click(first.querySelectorAll('input[type=radio]')[wrongIndex]!);
     fireEvent.click(screen.getAllByRole('button', { name: assessmentUi.it.answerButton })[0]!);
     expect(first.querySelectorAll('.assess-why')).toHaveLength(3);
+    expect(first.querySelector('.eco-assessment-feedback[data-correct=false] [role=status]')).toBeTruthy();
     expect(useStore.getState().assessment['same-hash']).toMatchObject({ correct: false });
     expect(Object.keys(useStore.getState().assessment['same-hash']!).sort()).toEqual(['at', 'correct']);
     expect(screen.getByText(assessmentUi.it.reviewIntro)).toBeDefined();

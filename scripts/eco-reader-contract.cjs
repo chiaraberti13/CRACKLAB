@@ -85,6 +85,77 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
               assert(!values.overflow, `${id} overflows at ${width}/${theme}: ${JSON.stringify(values)}`);
               checked++;
             }
+            // Regression: the reported cards touched the progress panel and its recommendation.
+            await page.evaluate(() => {
+              const demo = document.createElement('div');
+              demo.className = 'eco-dashboard-stack';
+              demo.id = 'visual-rhythm';
+              const cards = ['Manual', 'Practice', 'Glossary', 'Assessment']
+                .map(
+                  (title) =>
+                    '<a class="eco-card eco-dashboard-card" href="#"><span class="eco-tile"><svg viewBox="0 0 24 24"></svg></span><h3>' +
+                    title +
+                    '</h3><p>Description</p><span class="eco-actions">Open<svg viewBox="0 0 24 24"></svg></span></a>'
+                )
+                .join('');
+              const stat =
+                '<div class="eco-stat"><div class="eco-stat-top"><strong>12</strong><svg class="eco-stat-icon" viewBox="0 0 24 24"></svg></div><span>Long metric name</span></div>';
+              demo.innerHTML =
+                '<section class="eco-dashboard-section"><h2 class="eco-subhead">Choose</h2><div class="eco-dashboard-grid">' +
+                cards +
+                '</div></section><section class="eco-controls eco-progress-panel"><h2 class="eco-subhead">Progress</h2><div class="eco-stats">' +
+                stat.repeat(3) +
+                '</div><div class="mission-row">Recommended</div></section><section class="eco-catalog-stack"><h2>Manual</h2><div class="eco-manual-grid">' +
+                cards.replaceAll('eco-dashboard-card', 'eco-manual-card') +
+                '</div></section>';
+              document.querySelector('main').append(demo);
+            });
+            const rhythm = await page.locator('#visual-rhythm').evaluate((el) => {
+              const grid = el.querySelector('.eco-dashboard-grid'),
+                panel = el.querySelector('.eco-progress-panel'),
+                stats = panel.querySelector('.eco-stats'),
+                row = panel.querySelector('.mission-row');
+              const card = grid.firstElementChild,
+                manual = el.querySelector('.eco-manual-card'),
+                stat = stats.firstElementChild;
+              const gap = (a, b) => Math.round(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom);
+              const read = (node, props) => props.map((prop) => getComputedStyle(node)[prop]);
+              const props = ['paddingTop', 'borderRadius', 'gap', 'boxShadow', 'transitionDuration'];
+              return {
+                sectionGap: gap(grid, panel),
+                progressGap: gap(stats, row),
+                card: read(card, props),
+                manual: read(manual, props),
+                footer: read(card.querySelector('.eco-actions'), [
+                  'borderTopWidth',
+                  'justifyContent',
+                  'fontSize',
+                  'fontWeight'
+                ]),
+                manualFooter: read(manual.querySelector('.eco-actions'), [
+                  'borderTopWidth',
+                  'justifyContent',
+                  'fontSize',
+                  'fontWeight'
+                ]),
+                stat: read(stat, ['paddingTop', 'minHeight', 'borderRadius', 'gap']),
+                icon: read(stat.querySelector('svg'), ['width', 'height']),
+                overflow: el.scrollWidth > el.clientWidth + 1
+              };
+            });
+            assert.equal(rhythm.sectionGap, width < 768 ? 18 : 24, 'dashboard sections must not touch');
+            assert.equal(rhythm.progressGap, width < 768 ? 12 : 16, 'metrics and recommendation must not touch');
+            assert.deepEqual(rhythm.card, rhythm.manual, 'manual and dashboard card geometry');
+            assert.deepEqual(rhythm.footer, rhythm.manualFooter, 'manual and dashboard action geometry');
+            assert.deepEqual(rhythm.stat, [
+              width < 768 ? '14px' : '19px',
+              width < 768 ? '94px' : '108px',
+              '14px',
+              '6px'
+            ]);
+            assert.deepEqual(rhythm.icon, width < 356 ? ['15px', '15px'] : ['18px', '18px']);
+            assert(!rhythm.overflow, 'dashboard/catalog overflow');
+            checked++;
             // Equivalent dashboard preview class families. Compare real computed styles, not class names.
             const styles = await page.locator('.prac-preview,.soc-preview').evaluateAll((els) =>
               els.map((el) => {
@@ -111,7 +182,9 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
             await page.close();
           }
         }
-      console.log(`PASS ${engine}: ${checked} reader/preview style contracts (three widths, two themes).`);
+      console.log(
+        `PASS ${engine}: ${checked} reader/preview/dashboard/catalog style contracts (three widths, two themes).`
+      );
     } finally {
       await browser.close();
     }

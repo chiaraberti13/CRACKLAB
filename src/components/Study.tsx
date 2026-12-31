@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { BookOpen, GraduationCap, MonitorPlay, ArrowLeft, ArrowRight } from 'lucide-react';
 import { InfoNote } from './InfoNote';
 import { labs } from '../labs/catalog';
 import { lessons, type LessonId } from '../lessons/catalog';
@@ -355,7 +355,7 @@ function Index({ language }: { language: Language }) {
     [simCount, it ? 'Simulazioni collegate' : 'Linked simulations']
   ];
   const visible = studyModuleIds
-    .map((id, i) => ({ id, i, m: studyModules[language][id] }))
+    .map((id) => ({ id, m: studyModules[language][id] }))
     .filter(
       ({ m }) =>
         !query.trim() ||
@@ -377,19 +377,25 @@ function Index({ language }: { language: Language }) {
         ).includes(fold(query.trim()))
     );
   return (
-    <section className="eco-glossary" aria-label={ui.title}>
+    <section className="eco-glossary eco-catalog-stack" aria-label={ui.title}>
       <header className="eco-manual-head">
         <p className="ds-eyebrow">CrackLab</p>
         <h1>{ui.title}</h1>
         <p>{ui.intro}</p>
       </header>
       <div className="eco-stats">
-        {stats.map(([n, label]) => (
-          <div className="eco-stat" key={label}>
-            <strong>{n}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
+        {stats.map(([n, label], index) => {
+          const StatIcon = [BookOpen, GraduationCap, MonitorPlay][index]!;
+          return (
+            <div className="eco-stat" key={label}>
+              <div className="eco-stat-top">
+                <strong>{n}</strong>
+                <StatIcon className="eco-stat-icon" aria-hidden="true" />
+              </div>
+              <span>{label}</span>
+            </div>
+          );
+        })}
       </div>
       <section className="eco-controls">
         <div className="eco-searchrow">
@@ -411,16 +417,16 @@ function Index({ language }: { language: Language }) {
         {visible.length + ' ' + (it ? 'di' : 'of') + ' ' + studyModuleIds.length + ' ' + (it ? 'moduli' : 'modules')}
       </p>
       <ul className="eco-manual-grid">
-        {visible.map(({ id, i, m }) => (
+        {visible.map(({ id, m }) => (
           <li key={id}>
-            <a href={'/guida/' + id + '/'} className="eco-manual-card h-full">
+            <a href={'/guida/' + id + '/'} className="eco-card eco-manual-card">
               <span className="eco-tile" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
+                <BookOpen />
               </span>
-              <h2 className="font-semibold text-ink-primary">{m.title}</h2>
-              <p className="text-sm text-ink-secondary">{m.summary}</p>
-              <span className="inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent">
-                {it ? 'Apri' : 'Open'} →
+              <h2>{m.title}</h2>
+              <p>{m.summary}</p>
+              <span className="eco-actions">
+                {it ? 'Apri' : 'Open'} <ArrowRight aria-hidden="true" />
               </span>
             </a>
           </li>

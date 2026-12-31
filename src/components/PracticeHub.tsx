@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, MonitorPlay, PencilRuler, TestTube } from 'lucide-react';
+import { Layers, GraduationCap, FlaskConical, ArrowRight, MonitorPlay, PencilRuler, TestTube } from 'lucide-react';
 import { useCatalog } from '../i18n';
 import { hrefFor } from '../navigation';
 import { labs } from '../labs/catalog';
@@ -68,29 +68,43 @@ export function PracticeHub({ language }: { language: Language }) {
     <section className="eco-glossary">
       <div className="eco-stats">
         <div className="eco-stat">
-          <strong>{cards.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{cards.length}</strong>
+            <MonitorPlay className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{it ? 'Attività' : 'Activities'}</span>
         </div>
         <div className="eco-stat">
-          <strong>{types.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{types.length}</strong>
+            <Layers className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{it ? 'Categorie' : 'Categories'}</span>
         </div>
         <div className="eco-stat">
-          <strong>{difficulties.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{difficulties.length}</strong>
+            <GraduationCap className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{it ? 'Livelli' : 'Levels'}</span>
         </div>
         <div className="eco-stat">
-          <strong>{labs.length + lessonIds.length}</strong>
+          <div className="eco-stat-top">
+            <strong>{labs.length + lessonIds.length}</strong>
+            <FlaskConical className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{it ? 'Laboratori ed esperimenti' : 'Labs and experiments'}</span>
         </div>
       </div>
-      <section className="eco-card">
-        <h2>{it ? 'Attività consigliata' : 'Recommended activity'}</h2>
+      <section className="eco-controls">
+        <h2 className="eco-subhead">{it ? 'Attività consigliata' : 'Recommended activity'}</h2>
         <h3>{lessons[language]['same-password'].title}</h3>
         <p>{lessons[language]['same-password'].summary}</p>
-        <a className="ds-btn ds-btn-primary" href={hrefFor('labs', 'same-password')}>
-          {it ? 'Apri attività' : 'Open activity'} <ArrowRight size={16} aria-hidden="true" />
-        </a>
+        <div className="eco-actions">
+          <a className="ds-btn ds-btn-primary" href={hrefFor('labs', 'same-password')}>
+            {it ? 'Apri attività' : 'Open activity'} <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </section>
       <div className="eco-controls">
         <div className="eco-pills" role="group" aria-label={it ? 'Categoria' : 'Category'}>
