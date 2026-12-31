@@ -784,3 +784,8 @@ main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650
 .eco-assessment-option[data-verdict="muted"] { color:var(--ds-ink-muted);opacity:1;cursor:default; }
 .eco-assessment-option :is(.eco-option-number,.eco-option-marker) { flex:none;color:var(--ds-ink-muted); }
 .eco-assessment-option > :not(input) { min-width:0;overflow-wrap:anywhere; }
+/* Spacing audit 2026-12-31: a legend is not a grid item, so the options' gap never
+   separated it from the first option; the options block also touched the stem and actions. */
+.eco-assessment-options > legend { padding:0;margin-bottom:var(--ds-space-3); }
+* + .eco-assessment-options { margin-top:var(--ds-space-4); }
+.eco-assessment-options + * { margin-top:var(--ds-space-4); }
