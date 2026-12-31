@@ -156,6 +156,28 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
             assert.deepEqual(rhythm.icon, width < 356 ? ['15px', '15px'] : ['18px', '18px']);
             assert(!rhythm.overflow, 'dashboard/catalog overflow');
             checked++;
+            // Native and ARIA answer selection must render the same semantic state.
+            await page.evaluate(() => {
+              const options = document.createElement('div');
+              options.className = 'eco-assessment-options';
+              options.innerHTML =
+                '<label class="eco-assessment-option"><input type="radio" checked><span>Option</span></label><button class="eco-assessment-option" role="radio" aria-checked="true">Option</button><button class="eco-assessment-option" data-verdict="correct" disabled>Correct</button>';
+              document.querySelector('main').append(options);
+            });
+            const optionStyles = await page.locator('.eco-assessment-option').evaluateAll((els) =>
+              els.map((el) => {
+                const s = getComputedStyle(el);
+                return [s.paddingTop, s.borderRadius, s.minHeight, s.borderTopColor, s.backgroundColor];
+              })
+            );
+            assert.deepEqual(optionStyles[0], optionStyles[1], 'native and ARIA selection styles must match');
+            assert.deepEqual(optionStyles[0].slice(0, 3), ['10px', '14px', '44px']);
+            assert.notEqual(
+              optionStyles[2][3],
+              optionStyles[1][3],
+              'correct feedback is semantically distinct from selection'
+            );
+            checked++;
             // Equivalent dashboard preview class families. Compare real computed styles, not class names.
             const styles = await page.locator('.prac-preview,.soc-preview').evaluateAll((els) =>
               els.map((el) => {

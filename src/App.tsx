@@ -183,13 +183,7 @@ export default function App() {
         {/* Guide, glossary and assessment render their own visible <h1>; the other
             sub-pages get a screen-reader-only one so every view still has an h1. */}
         {isSubPage ? (
-          page === 'practice' ? (
-            <header className="ds-page-head">
-              <p className="ds-eyebrow">{t.appName}</p>
-              <h1 className="ds-h1">{sectionName}</h1>
-              <p className="ds-lead">{t.practice.lead}</p>
-            </header>
-          ) : (['guide', 'glossary', 'assessment'] as string[]).includes(page) ? null : (
+          (['guide', 'practice', 'glossary', 'assessment'] as string[]).includes(page) ? null : (
             <h1 className="sr-only">{sectionName}</h1>
           )
         ) : null}

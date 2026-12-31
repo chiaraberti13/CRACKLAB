@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, GraduationCap, MonitorPlay, ArrowLeft, ArrowRight } from 'lucide-react';
+import { BookOpen, GraduationCap, MonitorPlay, FlaskConical, PencilRuler, ArrowLeft, ArrowRight } from 'lucide-react';
 import { InfoNote } from './InfoNote';
 import { labs } from '../labs/catalog';
 import { lessons, type LessonId } from '../lessons/catalog';
@@ -185,36 +185,51 @@ function RelatedPractice({ id, language }: { id: StudyModuleId; language: Langua
           ? 'Scegli un’attività collegata agli obiettivi di questo capitolo.'
           : 'Choose an activity connected to the goals of this chapter.'}
       </p>
-      <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ul className="eco-grid eco-practice-grid">
         {related.map((lab) => (
           <li key={lab.slug}>
-            <a className="eco-manual-card h-full" href={'/laboratori/' + lab.slug + '/'}>
-              <span className="font-semibold text-ink-primary">{lab[language].title}</span>
-              <span className="text-sm text-ink-secondary">{lab[language].objective}</span>
-              <span className="mt-auto text-sm font-medium text-accent">{it ? 'Apri →' : 'Open →'}</span>
+            <a className="eco-card" href={'/laboratori/' + lab.slug + '/'}>
+              <span className="eco-tile" aria-hidden="true">
+                <FlaskConical />
+              </span>
+              <span className="eco-card-title">{lab[language].title}</span>
+              <span className="eco-card-desc">{lab[language].objective}</span>
+              <span className="eco-actions">
+                {it ? 'Apri' : 'Open'} <ArrowRight aria-hidden="true" />
+              </span>
             </a>
           </li>
         ))}
         {(picks.lessons ?? []).map((lesson) => (
           <li key={lesson}>
-            <a className="eco-manual-card h-full" href={'/laboratori/' + lesson + '/'}>
-              <span className="font-semibold text-ink-primary">{lessons[language][lesson].title}</span>
-              <span className="mt-auto text-sm font-medium text-accent">
-                {it ? 'Apri esperimento →' : 'Open experiment →'}
+            <a className="eco-card" href={'/laboratori/' + lesson + '/'}>
+              <span className="eco-tile" aria-hidden="true">
+                <FlaskConical />
+              </span>
+              <span className="eco-card-title">{lessons[language][lesson].title}</span>
+              <span className="eco-card-desc">{lessons[language][lesson].summary}</span>
+              <span className="eco-actions">
+                {it ? 'Apri esperimento' : 'Open experiment'} <ArrowRight aria-hidden="true" />
               </span>
             </a>
           </li>
         ))}
         {picks.tools && (
           <li>
-            <a className="eco-manual-card h-full" href="/strumenti/">
-              <span className="font-semibold text-ink-primary">
+            <a className="eco-card" href="/strumenti/">
+              <span className="eco-tile" aria-hidden="true">
+                <PencilRuler />
+              </span>
+              <span className="eco-card-title">
                 {it ? 'Strumenti e misure locali' : 'Tools and local measurements'}
               </span>
-              <span className="text-sm text-ink-secondary">
+              <span className="eco-card-desc">
                 {it
                   ? 'Confronta ipotesi e misurazioni effettuate sul dispositivo.'
                   : 'Compare assumptions and measurements made on the device.'}
+              </span>
+              <span className="eco-actions">
+                {it ? 'Apri' : 'Open'} <ArrowRight aria-hidden="true" />
               </span>
             </a>
           </li>

@@ -775,3 +775,12 @@ main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650
 .eco-assessment-feedback { display:block; }
 .eco-assessment-feedback:has(>[role="status"]) { display:flex;align-items:center;gap:8px; }
 .eco-assessment-feedback > [role="status"] { margin:0; }
+
+/* The same answer option contract covers native inputs and accessible ARIA buttons. */
+.eco-assessment-option { text-align:start;box-sizing:border-box; }
+.eco-assessment-option[aria-checked="true"]:not([data-verdict]) { border-color:var(--ds-accent);background:var(--ds-accent-soft); }
+.eco-assessment-option[data-verdict="correct"] { border-color:var(--ds-success);background:var(--ds-success-soft);color:var(--ds-ink);opacity:1;cursor:default; }
+.eco-assessment-option[data-verdict="incorrect"] { border-color:var(--ds-danger);background:var(--ds-danger-soft);color:var(--ds-ink);opacity:1;cursor:default; }
+.eco-assessment-option[data-verdict="muted"] { color:var(--ds-ink-muted);opacity:1;cursor:default; }
+.eco-assessment-option :is(.eco-option-number,.eco-option-marker) { flex:none;color:var(--ds-ink-muted); }
+.eco-assessment-option > :not(input) { min-width:0;overflow-wrap:anywhere; }

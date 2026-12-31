@@ -65,7 +65,12 @@ export function PracticeHub({ language }: { language: Language }) {
       (!q || fold(c.title + ' ' + c.desc).includes(q))
   );
   return (
-    <section className="eco-glossary">
+    <section className="eco-catalog-stack">
+      <header className="eco-manual-head">
+        <p className="ds-eyebrow">{t.appName}</p>
+        <h1>{t.navigation.practice}</h1>
+        <p>{t.practice.lead}</p>
+      </header>
       <div className="eco-stats">
         <div className="eco-stat">
           <div className="eco-stat-top">
@@ -117,7 +122,7 @@ export function PracticeHub({ language }: { language: Language }) {
         <div className="eco-searchrow">
           <label>
             {it ? 'Cerca attività' : 'Search activities'}
-            <input value={query} onChange={(e) => setQuery(e.target.value)} />
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
           <label>
             {it ? 'Livello' : 'Level'}
@@ -146,29 +151,31 @@ export function PracticeHub({ language }: { language: Language }) {
       <p className="eco-count" role="status">
         {visible.length} / {cards.length}
       </p>
-      <div className="eco-grid">
+      <ul className="eco-grid eco-practice-grid">
         {visible.map((c) => {
           const type = types.find((x) => x.id === c.type)!;
           const Icon = type.icon;
           return (
-            <a key={c.type + c.id} href={c.href} className="eco-card no-underline">
-              <span className="eco-tile">
-                <Icon aria-hidden="true" />
-              </span>
-              <span className="eco-tag">
-                {type.title}
-                {c.level ? ` · ${simulateUi[language].difficulty[c.level]}` : ''}
-              </span>
-              <h2>{c.title}</h2>
-              <p>{c.desc}</p>
-              <span className="eco-actions">
-                {t.practice.open}
-                <ArrowRight size={16} aria-hidden="true" />
-              </span>
-            </a>
+            <li key={c.type + c.id}>
+              <a href={c.href} className="eco-card no-underline">
+                <span className="eco-tile">
+                  <Icon aria-hidden="true" />
+                </span>
+                <span className="eco-tag eco-tag--area">
+                  {type.title}
+                  {c.level ? ` · ${simulateUi[language].difficulty[c.level]}` : ''}
+                </span>
+                <h2>{c.title}</h2>
+                <p>{c.desc}</p>
+                <span className="eco-actions">
+                  {t.practice.open}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </span>
+              </a>
+            </li>
           );
         })}
-      </div>
+      </ul>
       {!visible.length && (
         <p className="eco-count" role="status">
           {it
