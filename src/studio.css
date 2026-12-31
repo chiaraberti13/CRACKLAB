@@ -528,3 +528,48 @@
 .studio .eco-stats + .mission-row {
   margin-top: 16px;
 }
+
+/* Stat card aligned with the prototype .stat / .stat-top (same metrics as .eco-stat). */
+.studio .stats {
+  gap: 18px;
+}
+.studio .stat {
+  padding: 19px 21px;
+  min-height: 108px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.studio .stat strong {
+  margin-bottom: 0;
+  font-size: 32px;
+  font-weight: 710;
+  line-height: 1.15;
+}
+.studio .stat span {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 520;
+}
+@media (max-width: 767px) {
+  .studio .stats {
+    gap: 10px;
+  }
+  .studio .stat {
+    padding: 14px;
+    min-height: 94px;
+  }
+  .studio .stat strong {
+    font-size: 27px;
+  }
+  .studio .stat span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 355px) {
+  .studio .stat strong {
+    font-size: 24px;
+  }
+}

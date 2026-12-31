@@ -1,4 +1,5 @@
 import {
+  FlaskConical,
   ArrowRight,
   BookOpen,
   ClipboardCheck,
@@ -180,19 +181,31 @@ export function StudioDashboard({ language, attempted, correct, total }: Props) 
 
         <div className="stats">
           <div className="stat">
-            <strong>{labs.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{labs.length}</strong>
+              <FlaskConical className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{tx(T.statAlg)}</span>
           </div>
           <div className="stat">
-            <strong>{scenarioIds.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{scenarioIds.length}</strong>
+              <MonitorPlay className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{tx(T.statSim)}</span>
           </div>
           <div className="stat">
-            <strong>{studyModuleIds.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{studyModuleIds.length}</strong>
+              <BookOpen className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{tx(T.statGuide)}</span>
           </div>
           <div className="stat">
-            <strong>{glossaryIds.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{glossaryIds.length}</strong>
+              <LibraryBig className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{tx(T.statLocal)}</span>
           </div>
         </div>
