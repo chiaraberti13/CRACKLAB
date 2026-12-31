@@ -764,3 +764,14 @@ main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650
 .eco-catalog-stack .eco-count { margin:0;color:var(--ds-ink-muted); }
 .eco-manual-grid > li > .eco-manual-card { height:100%; }
 .eco-dashboard-stack .eco-dashboard-section + * { margin-block-start:0; }
+
+/* Catalog cards use the same footer in every section; metadata remains domain-specific. */
+.eco-card > .eco-actions { color:var(--ds-ink);font-size:.875rem;font-weight:600;line-height:1.4; }
+.eco-card .eco-card-title { margin:0;color:var(--ds-ink);font-size:1.0625rem;line-height:1.4;font-weight:680;letter-spacing:-.018em; }
+.eco-card .eco-card-desc { margin:0;color:var(--ds-ink-2);font-size:.875rem;line-height:1.58; }
+.eco-practice-grid { list-style:none;margin:0;padding:0; }
+.eco-practice-grid > li { display:flex;min-width:0; }
+.eco-practice-grid > li > .eco-card { width:100%;height:100%; }
+.eco-assessment-feedback { display:block; }
+.eco-assessment-feedback:has(>[role="status"]) { display:flex;align-items:center;gap:8px; }
+.eco-assessment-feedback > [role="status"] { margin:0; }
