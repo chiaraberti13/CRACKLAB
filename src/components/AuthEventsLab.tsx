@@ -127,7 +127,7 @@ export function AuthEventsLab({ language }: { language: Language }) {
                       <td className="px-2 py-1 font-mono">
                         <button
                           type="button"
-                          className="flex min-h-11 w-full items-center text-left"
+                          className="flex min-h-[var(--ds-control-min)] w-full items-center text-left"
                           aria-label={`${timestamp(e.t).slice(11, 19)} ${ui.eventNames[e.id]}`}
                           onClick={() => setSelected(index)}
                         >

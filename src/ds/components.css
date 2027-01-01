@@ -757,7 +757,7 @@ pre {
   justify-content: center;
   gap: 8px;
   min-height: var(--ds-control-min);
-  padding: 8px 16px;
+  padding: 6px 14px;
   border: 1px solid var(--ds-stroke-strong);
   border-radius: var(--ds-radius-control);
   background: var(--ds-surface);
@@ -958,7 +958,7 @@ pre {
 .ds-textarea {
   width: 100%;
   min-height: var(--ds-control-min);
-  padding: 8px 12px;
+  padding: 6px 12px;
   border: 1px solid var(--ds-stroke-strong);
   border-radius: var(--ds-radius-control);
   background: var(--ds-surface-subtle);

@@ -194,7 +194,7 @@ export default function App() {
               <nav aria-label={t.practice.crumb} className="mt-4 flex flex-wrap items-center gap-1 text-sm">
                 <a
                   href={hrefFor('practice')}
-                  className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-ink-secondary no-underline hover:text-accent"
+                  className="inline-flex min-h-[var(--ds-control-min)] items-center gap-1 rounded-lg px-2 text-ink-secondary no-underline hover:text-accent"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   {t.practice.back}
@@ -205,7 +205,7 @@ export default function App() {
                 {item ? (
                   <a
                     href={hrefFor(page as Section)}
-                    className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-ink-secondary no-underline hover:text-accent"
+                    className="inline-flex min-h-[var(--ds-control-min)] items-center gap-1 rounded-lg px-2 text-ink-secondary no-underline hover:text-accent"
                   >
                     {sectionLabels[page as Section]}
                   </a>
@@ -280,7 +280,7 @@ export default function App() {
                 spellCheck={false}
                 autoCorrect="off"
                 autoCapitalize="off"
-                className="mt-2 min-h-11 w-full rounded-lg border border-stroke-strong bg-surface px-3 py-2 font-mono text-ink-primary placeholder:text-ink-muted"
+                className="mt-2 min-h-[var(--ds-control-min)] w-full rounded-lg border border-stroke-strong bg-surface px-3 py-1 font-mono text-ink-primary placeholder:text-ink-muted"
               />
 
               <div className="mt-3 flex flex-wrap items-center gap-2">

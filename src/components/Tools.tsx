@@ -18,7 +18,7 @@ export function Tools({ language }: { language: Language }) {
             ? 'Schema concettuale di una rainbow table. I simboli rappresentano le estremità di catene già calcolate.'
             : 'Conceptual rainbow table. Symbols stand for the endpoints of precomputed chains.'}
         </p>
-        <label className="flex min-h-11 items-center gap-2">
+        <label className="flex min-h-[var(--ds-control-min)] items-center gap-2">
           <input className="ds-check" type="checkbox" checked={salt} onChange={(e) => setSalt(e.target.checked)} />{' '}
           {it ? 'Usa un salt diverso' : 'Use a different salt'}
         </label>
@@ -68,7 +68,7 @@ export function Tools({ language }: { language: Language }) {
             ))}
           </select>
         </label>
-        <label className="flex min-h-11 items-center gap-2">
+        <label className="flex min-h-[var(--ds-control-min)] items-center gap-2">
           <input
             className="ds-check"
             type="checkbox"
@@ -77,7 +77,7 @@ export function Tools({ language }: { language: Language }) {
           />
           {it ? 'Blocca password comuni o compromesse' : 'Block common or compromised passwords'}
         </label>
-        <label className="flex min-h-11 items-center gap-2">
+        <label className="flex min-h-[var(--ds-control-min)] items-center gap-2">
           <input
             className="ds-check"
             type="checkbox"

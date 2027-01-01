@@ -287,7 +287,9 @@ export function TriageProbe({ language }: { language: Language }) {
                 <line x1="0" y1="57" x2={buckets.length * 40} y2="57" stroke="currentColor" strokeOpacity=".5" />
               </svg>
               <details className="text-xs">
-                <summary className="min-h-11 cursor-pointer py-2">{ui.monitor.tableSummary}</summary>
+                <summary className="min-h-[var(--ds-control-min)] cursor-pointer py-2">
+                  {ui.monitor.tableSummary}
+                </summary>
                 <table className="w-full table-fixed font-mono">
                   <thead>
                     <tr className="text-left text-ink-secondary">
@@ -398,7 +400,7 @@ export function TriageProbe({ language }: { language: Language }) {
                             <td className="whitespace-nowrap px-2 py-1">
                               <button
                                 type="button"
-                                className="min-h-11 text-left underline"
+                                className="min-h-[var(--ds-control-min)] text-left underline"
                                 aria-label={`${e.id === 4625 ? d.viewer.levels.failed : d.viewer.levels.success} ${e.eid}`}
                                 aria-pressed={selected === e.eid}
                                 onClick={() => setSelected(selected === e.eid ? null : e.eid)}
@@ -498,7 +500,7 @@ export function TriageProbe({ language }: { language: Language }) {
                           <td className="py-1 pr-3">
                             <button
                               type="button"
-                              className="min-h-11 text-left font-mono text-xs underline"
+                              className="min-h-[var(--ds-control-min)] text-left font-mono text-xs underline"
                               aria-pressed={dirSel === a.account}
                               onClick={() => {
                                 setDirSel(a.account);
@@ -588,7 +590,7 @@ export function TriageProbe({ language }: { language: Language }) {
                 <legend className="text-sm font-semibold">{ui.notebook.hypothesesTitle}</legend>
                 <p className="text-sm text-ink-muted">{ui.notebook.hypothesesNote}</p>
                 {triageHypotheses.map((h) => (
-                  <label key={h} className="flex min-h-11 items-center gap-2">
+                  <label key={h} className="flex min-h-[var(--ds-control-min)] items-center gap-2">
                     <input
                       className="ds-check"
                       type="checkbox"
@@ -617,7 +619,7 @@ export function TriageProbe({ language }: { language: Language }) {
               <fieldset className="mt-4" disabled={revealed}>
                 <legend className="font-semibold">{ui.decisionLegend}</legend>
                 {triageDecisions.map((x) => (
-                  <label key={x} className="flex min-h-11 items-center gap-2">
+                  <label key={x} className="flex min-h-[var(--ds-control-min)] items-center gap-2">
                     <input
                       className="ds-check"
                       type="radio"
@@ -687,7 +689,7 @@ export function TriageProbe({ language }: { language: Language }) {
                     {report}
                   </pre>
                   <a
-                    className="mt-1 inline-block min-h-11 py-2 underline"
+                    className="mt-1 inline-block min-h-[var(--ds-control-min)] py-2 underline"
                     href={`data:text/markdown;charset=utf-8,${encodeURIComponent(report)}`}
                     download={ui.report.fileName}
                   >

@@ -10,7 +10,7 @@
   --st-radius: var(--ds-radius-card, 13px);
 }
 .studio :where(button, a.card, input) {
-  min-height: 44px;
+  min-height: var(--ds-control-min);
 }
 .studio .eyebrow {
   font-size: 12px;
@@ -206,7 +206,7 @@
   border-radius: 8px;
   background: var(--ds-surface);
   color: var(--ds-ink);
-  padding: 9px 14px;
+  padding: 6px 14px;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -232,7 +232,7 @@
   color: var(--ds-on-primary);
 }
 .studio .flow-bottom .st-btn {
-  min-height: 40px;
+  min-height: var(--ds-control-min);
   font-size: 12px;
 }
 

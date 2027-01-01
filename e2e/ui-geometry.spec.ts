@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 // Geometric regression guard from the UI/UX audit (docs/AUDIT_UI_UX.md): inside <main>, block-level
-// interactive controls keep a 44 px touch target and nothing overflows horizontally.
+// interactive controls are at least as tall as the shared control token (36 px with a mouse,
+// 44 px on touch screens) and nothing overflows horizontally.
 const routes = [
   '/laboratori/',
   '/laboratori/same-password/',
@@ -13,31 +14,50 @@ const routes = [
 ];
 
 for (const width of [320, 768, 1280]) {
-  test(`main controls keep 44 px targets and no overflow at ${width}px`, async ({ page }) => {
+  test(`main controls keep the control height and no overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const route of routes) {
       await page.goto(route);
       const result = await page.evaluate(() => {
         const main = document.querySelector('main')!;
+        const min = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ds-control-min'));
         const small: string[] = [];
         for (const el of main.querySelectorAll<HTMLElement>('button, select, summary, nav a, input[type=range]')) {
           const r = el.getBoundingClientRect();
           if (r.width === 0 || r.height === 0) continue;
-          if (r.height < 43.5)
+          if (r.height < min - 0.5)
             small.push(`${el.tagName} ${el.textContent?.trim().slice(0, 30)} ${Math.round(r.height)}`);
         }
         const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-        return { small, wide };
+        return { small, wide, min };
       });
+      expect(result.min, route).toBe(36);
       expect(result.small, route).toEqual([]);
       expect(result.wide, route).toBeLessThanOrEqual(1);
     }
   });
 }
 
+test.describe('touch screen', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test('controls grow back to a 44 px touch target', async ({ page }) => {
+    await page.goto('/laboratori/');
+    const heights = await page.evaluate(() => ({
+      token: getComputedStyle(document.documentElement).getPropertyValue('--ds-control-min').trim(),
+      low: Math.min(
+        ...[...document.querySelectorAll<HTMLElement>('main .ds-btn')]
+          .map((el) => el.getBoundingClientRect().height)
+          .filter((h) => h > 0)
+      )
+    }));
+    expect(heights.token).toBe('44px');
+    expect(heights.low).toBeGreaterThanOrEqual(43.5);
+  });
+});
+
 test('every page exposes exactly one h1 that names the section', async ({ page }) => {
   for (const [route, name] of [
-    ['/', 'CrackLab'],
+    ['/', /sicurezza delle credenziali|credential security/i],
     ['/laboratori/', /esperimenti|experiments/i],
     ['/simula/', /simulazioni|simulations/i],
     ['/glossario/', /glossario|glossary/i]

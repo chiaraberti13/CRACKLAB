@@ -251,7 +251,10 @@
   /* Sizes */
   --ds-card-pad: 20px; /* one inner padding for every card and panel */
   --ds-header-control: 36px; /* one outer height for every header control and the brand mark */
-  --ds-control-min: 44px; /* 44px touch target (WCAG 2.5.8 enhanced) */
+  /* Outer height of every page control (buttons, inputs, selects, tabs). 36 px with a mouse, the
+     same as the header controls; 44 px on touch screens (see the coarse-pointer rule below). Both
+     stay above the 24 px minimum of WCAG 2.5.8. */
+  --ds-control-min: 36px;
   --ds-control-sm: 32px;
   --ds-icon-sm: 16px;
   --ds-icon-md: 20px;
@@ -279,4 +282,9 @@
   --ds-z-modal: 70;
   --ds-z-toast: 80;
   --ds-z-tooltip: 90;
+}
+@media (pointer: coarse) {
+  :root {
+    --ds-control-min: 44px; /* 44 px touch target (WCAG 2.5.5 enhanced) */
+  }
 }

@@ -141,7 +141,7 @@
   border: 1px solid var(--ds-stroke-strong);
   background: var(--ds-surface-subtle);
   color: var(--ds-ink);
-  padding: 8px 12px;
+  padding: 6px 12px;
   border-radius: var(--ds-radius-control);
   font-size: var(--ds-text-base) !important;
   line-height: var(--ds-leading-tight) !important;
@@ -425,7 +425,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 40px;
+  min-height:var(--ds-control-min);
   font-size: 12px;
 }
 .eco-flow-bottom .ds-btn svg {
@@ -472,9 +472,9 @@
 .eco-assessment-shell > *, .eco-question-nav > *{min-width:0}
 .eco-question-nav{display:grid;gap:12px;padding:18px;border:1px solid var(--ds-stroke);border-radius:14px;background:var(--ds-surface);color:var(--ds-ink)}
 .eco-question-nav label{display:grid;gap:6px;min-width:0;font-weight:600}
-.eco-question-nav select{width:100%;max-width:100%;min-height:44px;background:var(--ds-surface);color:var(--ds-ink);border:1px solid var(--ds-stroke);border-radius:9px;padding:8px 12px;font:inherit}
+.eco-question-nav select{width:100%;max-width:100%;min-height:var(--ds-control-min);background:var(--ds-surface);color:var(--ds-ink);border:1px solid var(--ds-stroke);border-radius:var(--ds-radius-control);padding:6px 12px;font:inherit}
 .eco-question-nav .eco-actions{gap:8px;justify-content:space-between}
-.eco-question-nav button{min-height:44px;white-space:normal}
+.eco-question-nav button{min-height:var(--ds-control-min);white-space:normal}
 .eco-question-nav button[aria-pressed=true]{background:var(--ds-primary);color:white;border-color:var(--ds-primary)}
 .eco-question-nav p{margin:0;color:var(--ds-ink-2)}
 .eco-assessment-shell [hidden]{display:none!important}
@@ -484,7 +484,7 @@
 .eco-question-card input[type=radio]{flex:none;accent-color:var(--ds-primary)}
 .eco-question-card label{overflow-wrap:anywhere}
 .eco-assessment-review{padding:16px;border:1px solid var(--ds-stroke);border-radius:14px;background:var(--ds-surface)}
-.eco-assessment-review summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;font-weight:650;color:var(--ds-ink)}
+.eco-assessment-review summary{cursor:pointer;min-height:var(--ds-control-min);display:list-item;padding:8px 0;font-weight:650;color:var(--ds-ink)}
 .eco-assessment-review summary:focus-visible,.eco-question-nav :focus-visible{outline:2px solid var(--ds-primary);outline-offset:3px}
 .eco-assessment-shell pre,.eco-question-card pre{max-width:100%;overflow-x:auto}
 @media(max-width:600px){.eco-assessment-head,.eco-question-nav{padding:14px}.eco-question-nav .eco-actions>button{flex:1 1 120px}.eco-assessment-shell{gap:12px}}
@@ -575,7 +575,7 @@
 .eco-stat strong { line-height:1.2;font-size:clamp(1.5rem,2.5vw,2rem);font-weight:710;letter-spacing:-.045em;color:var(--ds-accent); }
 .eco-stat span { line-height:1.4; }
 .eco-tabs { width:100%;grid-auto-columns:minmax(0,1fr); }
-.eco-tabs button { white-space:normal;min-width:0;min-height:44px; }
+.eco-tabs button { white-space:normal;min-width:0;min-height:var(--ds-control-min); }
 .eco-glossary { gap:18px; }
 .eco-glossary .eco-tile { flex-shrink:0; }
 .eco-dashboard-hero { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:24px; }
@@ -697,7 +697,7 @@ main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650
   margin:0;color:var(--ds-ink);font-size:14px;line-height:1.4;font-weight:700;letter-spacing:-.01em;
 }
 .eco-manual-reader :is(.eco-manual-index,.eco-manual-rail) :is(a,button,summary) {
-  min-width:0;min-height:40px;line-height:1.45;overflow-wrap:anywhere;
+  min-width:0;min-height:var(--ds-control-min);line-height:1.45;overflow-wrap:anywhere;
 }
 .eco-manual-body :is(h2,h3,h4)[id] { scroll-margin-top:var(--eco-reader-top,148px); }
 @media (max-width:1023px) {
@@ -761,7 +761,7 @@ main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650
 .eco-manual-card .eco-actions { margin-top:auto;padding-top:12px;border-top:1px solid var(--ds-stroke);display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ds-ink);font-size:.875rem;font-weight:600;line-height:1.4; }
 .eco-manual-card .eco-actions svg,.eco-dashboard-card .eco-actions svg { width:18px;height:18px;flex:none;stroke-width:var(--ds-icon-stroke,1.75); }
 .eco-dashboard-card .eco-actions { color:var(--ds-ink);font-size:.875rem;font-weight:600;line-height:1.4; }
-.eco-assessment-option { display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--ds-stroke);border-radius:var(--eco-card-radius);cursor:pointer;background:var(--ds-surface);color:var(--ds-ink);font-size:.875rem;line-height:1.5;transition:border-color .2s var(--eco-motion),background .18s var(--eco-motion); }
+.eco-assessment-option { display:flex;align-items:flex-start;gap:10px;min-height:var(--ds-control-min);padding:8px 12px;border:1px solid var(--ds-stroke);border-radius:var(--eco-card-radius);cursor:pointer;background:var(--ds-surface);color:var(--ds-ink);font-size:.875rem;line-height:1.5;transition:border-color .2s var(--eco-motion),background .18s var(--eco-motion); }
 .eco-assessment-option > input { flex:none;margin-top:3px;accent-color:var(--ds-accent); }
 .eco-assessment-option:has(input:checked) { border-color:var(--ds-accent);background:var(--ds-accent-soft); }
 .eco-assessment-option:focus-within { outline:2px solid var(--ds-accent);outline-offset:2px; }
