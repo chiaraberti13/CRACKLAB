@@ -35,7 +35,7 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
     let checked = 0;
     try {
       for (const theme of ['light', 'dark'])
-        for (const width of [320, 768, 1440]) {
+        for (const width of [320, 355, 356, 390, 768, 1440]) {
           const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
           try {
             await page.setContent(
@@ -99,7 +99,7 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
                 )
                 .join('');
               const stat =
-                '<div class="eco-stat"><div class="eco-stat-top"><strong>12</strong><svg class="eco-stat-icon" viewBox="0 0 24 24"></svg></div><span>Long metric name</span></div>';
+                '<div class="eco-stat"><div class="eco-stat-top"><strong>105/105</strong><svg class="eco-stat-icon" viewBox="0 0 24 24"></svg></div><span>Long metric name</span></div>';
               demo.innerHTML =
                 '<section class="eco-dashboard-section"><h2 class="eco-subhead">Choose</h2><div class="eco-dashboard-grid">' +
                 cards +
@@ -139,7 +139,12 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
                   'fontWeight'
                 ]),
                 stat: read(stat, ['paddingTop', 'minHeight', 'borderRadius', 'gap']),
-                icon: read(stat.querySelector('svg'), ['width', 'height']),
+                icon: read(stat.querySelector('svg'), ['width', 'height', 'strokeWidth']),
+                iconGeometry: (() => {
+                  const i = stat.querySelector('svg').getBoundingClientRect(),
+                    n = stat.querySelector('strong').getBoundingClientRect();
+                  return { centerDelta: Math.abs((i.top + i.bottom - n.top - n.bottom) / 2), gap: i.left - n.right, numberHeight: n.height, lineHeight: parseFloat(getComputedStyle(stat.querySelector('strong')).lineHeight) };
+                })(),
                 overflow: el.scrollWidth > el.clientWidth + 1
               };
             });
@@ -153,7 +158,10 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
               '14px',
               '6px'
             ]);
-            assert.deepEqual(rhythm.icon, width < 356 ? ['15px', '15px'] : ['18px', '18px']);
+            assert.deepEqual(rhythm.icon, width <= 355 ? ['20px', '20px', '1.75px'] : ['24px', '24px', '1.75px']);
+            assert(rhythm.iconGeometry.centerDelta <= 1, 'metric icon must be vertically aligned');
+            assert(rhythm.iconGeometry.gap >= 7, 'metric icon and number need separation');
+            assert(rhythm.iconGeometry.numberHeight <= rhythm.iconGeometry.lineHeight + 1, 'progress values must not break across lines');
             assert(!rhythm.overflow, 'dashboard/catalog overflow');
             checked++;
             // Native and ARIA answer selection must render the same semantic state.
@@ -205,7 +213,7 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
           }
         }
       console.log(
-        `PASS ${engine}: ${checked} reader/preview/dashboard/catalog style contracts (three widths, two themes).`
+        `PASS ${engine}: ${checked} reader/preview/dashboard/catalog style contracts (six widths, two themes).`
       );
     } finally {
       await browser.close();

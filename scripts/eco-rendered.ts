@@ -48,7 +48,8 @@ export async function assertStats(page: Page, width: number) {
     for (const [index, stat] of elements.entries()) {
       if (!stat.getClientRects().length) continue;
       const style = getComputedStyle(stat),
-        icon = stat.querySelector('.eco-stat-top .eco-stat-icon');
+        icon = stat.querySelector('.eco-stat-top .eco-stat-icon'),
+        number = stat.querySelector('.eco-stat-top strong');
       if (
         style.paddingTop !== (mobile ? '14px' : '19px') ||
         style.borderRadius !== '14px' ||
@@ -56,8 +57,22 @@ export async function assertStats(page: Page, width: number) {
         style.rowGap !== '6px'
       )
         issues.push(`metric ${index + 1}: geometry mismatch`);
-      if (!icon || getComputedStyle(icon).width !== (innerWidth < 356 ? '15px' : '18px'))
-        issues.push(`metric ${index + 1}: missing or mis-sized icon`);
+      const size = innerWidth <= 355 ? '20px' : '24px';
+      if (!icon || !number) {
+        issues.push(`metric ${index + 1}: missing icon or number`);
+      } else {
+        const iconStyle = getComputedStyle(icon), i = icon.getBoundingClientRect(), n = number.getBoundingClientRect();
+        const card = stat.getBoundingClientRect();
+        if (iconStyle.width !== size || iconStyle.height !== size || iconStyle.strokeWidth !== '1.75px' || Math.abs(i.width - parseFloat(size)) > 1 || Math.abs(i.height - parseFloat(size)) > 1)
+          issues.push(`metric ${index + 1}: icon must render at ${size} square`);
+        if (Math.abs((i.top + i.bottom - n.top - n.bottom) / 2) > 1 || i.left < n.right + 7 || i.right > card.right + 1)
+          issues.push(`metric ${index + 1}: icon and number are not aligned or have insufficient separation`);
+        if (n.height > parseFloat(getComputedStyle(number).lineHeight) + 1 || stat.scrollWidth > stat.clientWidth + 1)
+          issues.push(`metric ${index + 1}: number wraps or card overflows`);
+        const ratio = i.height / parseFloat(getComputedStyle(number).fontSize);
+        if (ratio < 0.7 || ratio > 0.95)
+          issues.push(`metric ${index + 1}: icon-to-number proportion ${ratio.toFixed(2)}`);
+      }
     }
     return issues;
   }, width < 768);

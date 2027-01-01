@@ -712,7 +712,7 @@ main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650
 .eco-stat strong { font-size:32px;font-weight:710;letter-spacing:-.045em;line-height:1.15; }
 .eco-stat span { font-size:12px;line-height:1.4;font-weight:520; }
 .eco-stat-top { display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0; }
-.eco-stat-icon { width:24px;height:24px;flex:none;color:var(--ds-accent);opacity:.85; }
+.eco-stat-icon { width:24px;height:24px;flex:none;color:var(--ds-accent);opacity:.85;stroke-width:var(--ds-icon-stroke,1.75); }
 @media (max-width: 767px) {
   .eco-stats { gap:10px; }
   .eco-stat { padding:14px;min-height:94px; }
@@ -752,6 +752,9 @@ main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650
 .eco-assessment-feedback[data-correct="true"] { border-color:var(--ds-success,var(--ds-accent)); }
 .eco-assessment-feedback[data-correct="false"] { border-color:var(--ds-danger,var(--ds-accent)); }
 @media (max-width:1023px) { .eco-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+/* Narrow metric cards need room for complete fractions and their icons. */
+@media (max-width:430px) { .eco-stats { grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); } }
+@media (max-width:767px) { .eco-progress-panel .eco-stats { grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); } }
 @media (max-width:767px) {
   :root { --eco-section-gap:18px; --eco-panel-gap:12px; }
   .eco-progress-panel { padding:17px; }
