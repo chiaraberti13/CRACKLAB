@@ -775,15 +775,20 @@ pre {
 .ds-header .ds-btn {
   white-space: nowrap;
 }
-/* Every control in the header (hamburger, IT|EN, sun|moon, tool actions) shares one outer
-   height (36 px, the same as the brand mark) and the same transparent fill, so the row
-   reads as one family. Segmented groups are 32 px buttons + 1 px padding + 1 px border. */
+/* Every control in the header (hamburger, IT|EN, sun|moon, tool actions) looks like the
+   navigation capsule on the left: one outer height (36 px, the same as the brand mark), the
+   same light border, fill and corner radius. Segmented groups are 28 px buttons + 3 px padding
+   + 1 px border, the same geometry as the navigation tabs. */
 .ds-header .ds-seg {
-  padding: 1px;
+  padding: 3px;
+  border-color: var(--ds-stroke);
+  border-radius: var(--ds-radius-group);
+  background: var(--ds-surface-subtle);
 }
 .ds-header .ds-seg button {
-  min-width: calc(var(--ds-header-control) - 4px);
-  min-height: calc(var(--ds-header-control) - 4px);
+  min-width: calc(var(--ds-header-control) - 8px);
+  min-height: calc(var(--ds-header-control) - 8px);
+  height: calc(var(--ds-header-control) - 8px);
 }
 .ds-header .ds-btn,
 .ds-header .ds-menu-btn {
@@ -793,7 +798,9 @@ pre {
 }
 .ds-header .ds-btn:not(.ds-btn-primary):not([aria-pressed='true']),
 .ds-header .ds-menu-btn {
-  background: transparent;
+  border-color: var(--ds-stroke);
+  border-radius: var(--ds-radius-group);
+  background: var(--ds-surface-subtle);
 }
 .ds-header .ds-btn--icon,
 .ds-header .ds-menu-btn {
