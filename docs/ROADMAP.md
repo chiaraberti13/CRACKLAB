@@ -496,3 +496,14 @@ Contratto comune: tile 23 × 23 px, azioni 18 × 18 px, icone di suggerimento 16
 Intestazione, controlli e azioni della Verifica ricondotti ai pannelli e CTA canonici; regressioni del markup.
 
 Shared CSS SHA-256: `988ccbc03942b679f49a5f08bb50e5bdf5c0216ab4da6ca1c9e37b995690c25c`.
+
+### Icone per argomento nelle schede del Manuale (ecosistema, 2027-01-01)
+Su richiesta della proprietaria: le schede del Manuale mostravano tutte la stessa icona del libro. Ora ogni scheda ha un'icona lineare legata al suo argomento, nella stessa tessera da 23 px e con lo stesso tratto in tutte e sei le app:
+- SOC, 6 tappe (log, terminale, attività, scudo, rete, lampadina);
+- CompTIA, 5 domini, con la stessa icona usata dalle schede PBQ di abbinamento (mappa condivisa in `src/domainIcons.ts`), anche nei risultati della ricerca nel Manuale;
+- OSI, 29 capitoli (`src/content/chapterIcons.ts`), anche nei risultati della ricerca;
+- CrackLab, 7 moduli;
+- BiteRadar, 32 guide;
+- HEXSMITH, 7 moduli.
+
+Un argomento senza voce nella mappa torna al libro. Verifiche: test e build verdi nelle sei app (i due test del glossario di CompTIA andati in timeout durante l'esecuzione in parallelo passano da soli); sonda in Chromium a 1280 chiaro e 390 scuro: 86 schede, un'icona diversa per scheda in ogni app, tessera 23×23, nessuno scorrimento orizzontale, 0 errori. Baseline visive del Manuale invariate e verdi (SOC, OSI, CrackLab). Nota: le baseline di glossario e dashboard di OSI falliscono anche senza questa modifica, per il commit `8ca0e70` dell'altra sessione; non le ho rigenerate.

@@ -1,5 +1,32 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, GraduationCap, MonitorPlay, FlaskConical, PencilRuler, ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  BookOpen,
+  GraduationCap,
+  MonitorPlay,
+  FlaskConical,
+  PencilRuler,
+  ArrowLeft,
+  ArrowRight,
+  Database,
+  Globe,
+  Timer,
+  DatabaseZap,
+  ListChecks,
+  FileSearch,
+  UserSearch
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+/** Topic icon for each study module: the card tile shows what the module is about. */
+const MODULE_ICON: Record<string, LucideIcon> = {
+  'storage-and-salt': Database,
+  'online-attacks': Globe,
+  'time-and-cost': Timer,
+  'breach-exposure': DatabaseZap,
+  'password-policy': ListChecks,
+  'incident-artifacts': FileSearch,
+  'iam-detection': UserSearch
+};
 import { InfoNote } from './InfoNote';
 import { labs } from '../labs/catalog';
 import { lessons, type LessonId } from '../lessons/catalog';
@@ -436,7 +463,10 @@ function Index({ language }: { language: Language }) {
           <li key={id}>
             <a href={'/guida/' + id + '/'} className="eco-card eco-manual-card">
               <span className="eco-tile" aria-hidden="true">
-                <BookOpen />
+                {(() => {
+                  const Icon = MODULE_ICON[id] ?? BookOpen;
+                  return <Icon />;
+                })()}
               </span>
               <h2>{m.title}</h2>
               <p>{m.summary}</p>
