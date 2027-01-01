@@ -1,11 +1,70 @@
 import { useState } from 'react';
-import { Layers, GraduationCap, FlaskConical, ArrowRight, MonitorPlay, PencilRuler, TestTube } from 'lucide-react';
+import {
+  Layers,
+  GraduationCap,
+  FlaskConical,
+  ArrowRight,
+  MonitorPlay,
+  PencilRuler,
+  TestTube,
+  Wrench,
+  Copy,
+  Shuffle,
+  Lock,
+  Smartphone,
+  BellRing,
+  UserX,
+  KeyRound,
+  LogIn,
+  Share2,
+  Crown,
+  Settings2,
+  Route,
+  ScrollText,
+  Activity,
+  NotebookPen,
+  DatabaseZap,
+  Users,
+  Timer,
+  Search,
+  ListChecks,
+  FileSearch,
+  UserSearch,
+  type LucideIcon
+} from 'lucide-react';
 import { useCatalog } from '../i18n';
 import { hrefFor } from '../navigation';
 import { labs } from '../labs/catalog';
 import { lessonIds, lessons } from '../lessons/catalog';
 import { scenarioIds, scenarios, scenarioMeta, difficulties, simulateUi } from '../sim/catalog';
 import type { Language } from '../store';
+
+/** Icona legata all'argomento di ogni scheda; il tipo di attività resta il ripiego. */
+const CARD_ICON: Readonly<Record<string, LucideIcon>> = {
+  tools: Wrench,
+  'same-password': Copy,
+  salt: Shuffle,
+  lockout: Lock,
+  mfa: Smartphone,
+  'vault-password': KeyRound,
+  'portale-accessi': LogIn,
+  'richieste-mfa': BellRing,
+  'blocco-account': UserX,
+  'accesso-federato': Share2,
+  'privilegi-iam': Crown,
+  'console-iam': Settings2,
+  'accesso-condizionale': Route,
+  'eventi-autenticazione': ScrollText,
+  'correlazione-siem': Activity,
+  'taccuino-caso': NotebookPen,
+  'stolen-forum-db': DatabaseZap,
+  'sso-failed-logins': Users,
+  'time-and-cost': Timer,
+  'pwned-example': Search,
+  'app-password-policy': ListChecks,
+  'incident-artifacts': FileSearch,
+  'identity-triage': UserSearch
+};
 
 export function PracticeHub({ language }: { language: Language }) {
   const t = useCatalog(language),
@@ -154,7 +213,7 @@ export function PracticeHub({ language }: { language: Language }) {
       <ul className="eco-grid eco-practice-grid">
         {visible.map((c) => {
           const type = types.find((x) => x.id === c.type)!;
-          const Icon = type.icon;
+          const Icon = CARD_ICON[c.id] ?? type.icon;
           return (
             <li key={c.type + c.id}>
               <a href={c.href} className="eco-card no-underline">
