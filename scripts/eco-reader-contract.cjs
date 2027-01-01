@@ -267,20 +267,23 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
           for (const file of files) await page.addStyleTag({ content: fs.readFileSync(file, 'utf8') });
           const movement = (sel) => page.locator(sel).evaluate((e) => getComputedStyle(e).transform);
           assert.equal(await movement('#selected .eco-tile'), 'none', 'selection is stationary');
-          await page.locator('#card').hover();
-          await page.waitForTimeout(300);
-          assert.equal(
-            await movement('#card'),
-            mode === 'pointer' ? 'matrix(1, 0, 0, 1, 0, -4)' : 'none',
-            mode + ' card motion'
-          );
-          await page.locator('#node').hover();
-          await page.waitForTimeout(300);
-          assert.equal(
-            await movement('#node .eco-tile'),
-            mode === 'pointer' ? 'matrix(1, 0, 0, 1, 0, -3)' : 'none',
-            mode + ' flow motion'
-          );
+          const assertHoverMotion = async (target, observed, offset) => {
+            await page.locator(target).hover();
+            const expected = mode === 'pointer' ? `matrix(1, 0, 0, 1, 0, ${offset})` : 'none';
+            // A fixed delay can sample an in-flight transition on a busy WebKit renderer.
+            if (mode === 'pointer') {
+              await page.waitForFunction(
+                ({ selector, transform }) => getComputedStyle(document.querySelector(selector)).transform === transform,
+                { selector: observed, transform: expected },
+                { timeout: 10000 }
+              );
+            } else {
+              await page.waitForTimeout(350);
+            }
+            assert.equal(await movement(observed), expected, mode + ' ' + observed + ' motion');
+          };
+          await assertHoverMotion('#card', '#card', -4);
+          await assertHoverMotion('#node', '#node .eco-tile', -3);
           await page.mouse.move(0, 0);
           await page.keyboard.press('Tab');
           assert.equal(
