@@ -36,18 +36,20 @@ function ExerciseCard({ id, language }: { id: ExerciseId; language: Language }) 
         ))}
       </fieldset>
       {!done ? (
-        <button
-          type="button"
-          className="ds-btn ds-btn-primary mt-2"
-          disabled={choice === null}
-          onClick={() => {
-            if (choice === null) return;
-            setDone(true);
-            recordAnswer(id, choice === right);
-          }}
-        >
-          {ui.answerButton}
-        </button>
+        <div className="eco-actions">
+          <button
+            type="button"
+            className="ds-btn ds-btn-primary"
+            disabled={choice === null}
+            onClick={() => {
+              if (choice === null) return;
+              setDone(true);
+              recordAnswer(id, choice === right);
+            }}
+          >
+            {ui.answerButton}
+          </button>
+        </div>
       ) : (
         <div aria-live="polite" className="mt-2">
           <div className="eco-assessment-feedback" data-correct={choice === right}>
@@ -104,23 +106,22 @@ export function Assessment({ language }: { language: Language }) {
 
   return (
     <div className="eco-assessment-shell">
-      <section className="eco-assessment-head intro" aria-label={ui.title}>
+      <header className="eco-assessment-head">
         <p className="ds-eyebrow">CrackLab</p>
-        <h1>{ui.title}</h1>
-        <p className="lead">{ui.intro}</p>
-        <div
-          role="note"
-          className="mt-2 rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense"
-        >
+        <h1 className="ds-h1">{ui.title}</h1>
+        <p className="ds-lead">{ui.intro}</p>
+      </header>
+      <section className="eco-controls" aria-label={language === 'it' ? 'Progressi' : 'Progress'}>
+        <div role="note" className="rounded-lg border border-defense/40 bg-defense-soft px-4 py-3 text-sm text-defense">
           {ui.syntheticNote}
         </div>
-        <p className="mt-3 text-sm text-ink-muted" aria-live="polite">
-          {ui.progress(answered.length, exerciseIds.length, correct)}
+        <p role="status">{ui.progress(answered.length, exerciseIds.length, correct)}</p>
+        <p>
+          <small>{ui.storageNote}</small>
         </p>
-        <p className="text-xs text-ink-muted">{ui.storageNote}</p>
         <button
           type="button"
-          className="ds-btn ds-btn--sm mt-2"
+          className="ds-btn ds-btn--sm"
           title={ui.resetNote}
           onClick={() => {
             resetAssessment();
@@ -148,7 +149,7 @@ export function Assessment({ language }: { language: Language }) {
           hidden={focused && exerciseGroup[active] !== group}
           aria-label={ui.groupNames[group]}
         >
-          <h2 className="mt-6">{ui.groupNames[group]}</h2>
+          <h2 className="ds-h2">{ui.groupNames[group]}</h2>
           {exerciseIds
             .filter((id) => exerciseGroup[id] === group)
             .map((id) => (

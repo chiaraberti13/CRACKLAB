@@ -35,7 +35,7 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
     let checked = 0;
     try {
       for (const theme of ['light', 'dark'])
-        for (const width of [320, 355, 356, 390, 768, 1440]) {
+        for (const width of [320, 355, 356, 390, 768, 1024, 1440, 1920]) {
           const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
           try {
             await page.setContent(
@@ -143,7 +143,12 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
                 iconGeometry: (() => {
                   const i = stat.querySelector('svg').getBoundingClientRect(),
                     n = stat.querySelector('strong').getBoundingClientRect();
-                  return { centerDelta: Math.abs((i.top + i.bottom - n.top - n.bottom) / 2), gap: i.left - n.right, numberHeight: n.height, lineHeight: parseFloat(getComputedStyle(stat.querySelector('strong')).lineHeight) };
+                  return {
+                    centerDelta: Math.abs((i.top + i.bottom - n.top - n.bottom) / 2),
+                    gap: i.left - n.right,
+                    numberHeight: n.height,
+                    lineHeight: parseFloat(getComputedStyle(stat.querySelector('strong')).lineHeight)
+                  };
                 })(),
                 overflow: el.scrollWidth > el.clientWidth + 1
               };
@@ -161,8 +166,44 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
             assert.deepEqual(rhythm.icon, width <= 355 ? ['20px', '20px', '1.75px'] : ['24px', '24px', '1.75px']);
             assert(rhythm.iconGeometry.centerDelta <= 1, 'metric icon must be vertically aligned');
             assert(rhythm.iconGeometry.gap >= 7, 'metric icon and number need separation');
-            assert(rhythm.iconGeometry.numberHeight <= rhythm.iconGeometry.lineHeight + 1, 'progress values must not break across lines');
+            assert(
+              rhythm.iconGeometry.numberHeight <= rhythm.iconGeometry.lineHeight + 1,
+              'progress values must not break across lines'
+            );
             assert(!rhythm.overflow, 'dashboard/catalog overflow');
+            checked++;
+            // Icon weight, glossary typography, hierarchy and reduced motion.
+            await page.evaluate(() => {
+              const demo = document.createElement('section');
+              demo.id = 'component-parity';
+              demo.innerHTML =
+                '<div class="eco-glossary"><div class="eco-pills"><button class="ds-chip" id="inside">Topic</button></div><div class="eco-card"><span class="eco-tile"><svg stroke-width="2"></svg></span><div class="eco-tip"><svg class="eco-tipicon" stroke-width="2"></svg>Example</div><div class="eco-actions"><svg stroke-width="2"></svg></div><details><summary>More</summary></details></div></div><button class="ds-chip" id="outside">Topic</button><div class="eco-assessment-head"><h1>Assessment</h1><section><h2>Scope</h2></section></div><div class="eco-flow-nodes"><button class="eco-flow-node" aria-pressed="true"><span class="eco-tile">1</span></button><button class="eco-flow-node"><span class="eco-tile">2</span></button></div>';
+              document.querySelector('main').append(demo);
+            });
+            const parity = await page.locator('#component-parity').evaluate((el) => {
+              const read = (sel, props) => props.map((p) => getComputedStyle(el.querySelector(sel))[p]);
+              const icon = ['width', 'height', 'strokeWidth'],
+                typography = ['fontSize', 'fontWeight', 'lineHeight'];
+              return {
+                tile: read('.eco-tile svg', icon),
+                tip: read('.eco-tipicon', icon),
+                action: read('.eco-actions svg', icon),
+                inside: read('#inside', typography),
+                outside: read('#outside', typography),
+                primary: parseFloat(read('h1', ['fontSize'])[0]),
+                secondary: parseFloat(read('h2', ['fontSize'])[0]),
+                selected: read('.eco-flow-node[aria-pressed] .eco-tile', ['transform', 'transitionDuration']),
+                disclosure: getComputedStyle(el.querySelector('summary'), '::after').transitionDuration
+              };
+            });
+            assert.deepEqual(parity.tile, ['23px', '23px', '1.75px']);
+            assert.deepEqual(parity.tip, ['16px', '16px', '1.75px']);
+            assert.deepEqual(parity.action, ['18px', '18px', '1.75px']);
+            assert.deepEqual(parity.inside, parity.outside, 'glossary chip typography must match outside');
+            assert(parity.primary > parity.secondary, 'assessment title must outrank nested scope');
+            assert.equal(parity.selected[0], 'none', 'selection does not imply motion');
+            assert(parseFloat(parity.selected[1]) <= 0.001, 'reduced motion selection');
+            assert(parseFloat(parity.disclosure) <= 0.001, 'reduced motion disclosure');
             checked++;
             // Native and ARIA answer selection must render the same semantic state.
             await page.evaluate(() => {
@@ -212,8 +253,50 @@ const preview = (cls, tileCls, gridCls, rootClass, mainClass) =>
             await page.close();
           }
         }
+      // Real interactions: pointer hover, persistent selection, keyboard focus, touch and reduced motion.
+      for (const [mode, reducedMotion, hasTouch] of [
+        ['pointer', 'no-preference', false],
+        ['reduced', 'reduce', false],
+        ['touch', 'no-preference', true]
+      ]) {
+        const page = await browser.newPage({ viewport: { width: 800, height: 600 }, reducedMotion, hasTouch });
+        try {
+          await page.setContent(
+            '<main style="padding:24px"><a class="eco-card" href="#target" id="card"><h3>Manual</h3></a><div class="eco-flow-nodes" style="margin-top:24px"><button class="eco-flow-node" aria-pressed="true" id="selected"><span class="eco-tile">1</span></button><button class="eco-flow-node" id="node"><span class="eco-tile">2</span></button></div></main>'
+          );
+          for (const file of files) await page.addStyleTag({ content: fs.readFileSync(file, 'utf8') });
+          const movement = (sel) => page.locator(sel).evaluate((e) => getComputedStyle(e).transform);
+          assert.equal(await movement('#selected .eco-tile'), 'none', 'selection is stationary');
+          await page.locator('#card').hover();
+          await page.waitForTimeout(300);
+          assert.equal(
+            await movement('#card'),
+            mode === 'pointer' ? 'matrix(1, 0, 0, 1, 0, -4)' : 'none',
+            mode + ' card motion'
+          );
+          await page.locator('#node').hover();
+          await page.waitForTimeout(300);
+          assert.equal(
+            await movement('#node .eco-tile'),
+            mode === 'pointer' ? 'matrix(1, 0, 0, 1, 0, -3)' : 'none',
+            mode + ' flow motion'
+          );
+          await page.mouse.move(0, 0);
+          await page.keyboard.press('Tab');
+          assert.equal(
+            await page.locator('#card').evaluate((e) => e === document.activeElement),
+            true,
+            'card keyboard focus'
+          );
+          await page.waitForTimeout(260);
+          assert.notEqual(await page.locator('#card').evaluate((e) => getComputedStyle(e).boxShadow), 'none');
+          checked++;
+        } finally {
+          await page.close();
+        }
+      }
       console.log(
-        `PASS ${engine}: ${checked} reader/preview/dashboard/catalog style contracts (six widths, two themes).`
+        `PASS ${engine}: ${checked} reader/preview/dashboard/catalog style contracts (eight widths, two themes).`
       );
     } finally {
       await browser.close();

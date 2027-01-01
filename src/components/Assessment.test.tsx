@@ -15,6 +15,21 @@ beforeEach(() => {
 });
 
 describe('Assessment', () => {
+  it('uses the ecosystem heading, separates progress and keeps the answer action in its action row', () => {
+    render(createElement(Assessment, { language: 'en' }));
+    const header = screen.getByRole('heading', { level: 1 }).closest('header');
+    expect(header?.className).toBe('eco-assessment-head');
+    expect(header?.querySelector('.ds-eyebrow')).toBeTruthy();
+    expect(header?.querySelector('.ds-lead')).toBeTruthy();
+    const progress = screen.getByRole('region', { name: 'Progress' });
+    expect(progress.className).toBe('eco-controls');
+    expect(progress.closest('header')).toBeNull();
+    expect(progress.querySelector('[role=note]')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: assessmentUi.en.answerButton })[0]!.parentElement?.className).toBe(
+      'eco-actions'
+    );
+  });
+
   it('explains every option after an answer and records only the outcome', () => {
     render(createElement(Assessment, { language: 'it' }));
     const first = screen.getAllByRole('article')[0]!;

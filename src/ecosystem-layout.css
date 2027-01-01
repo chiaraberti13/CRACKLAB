@@ -31,7 +31,7 @@
   border-color: transparent;
   background: transparent;
 }
-.eco-glossary button,
+/* Do not reset DS chip/button typography in the glossary. */
 .eco-glossary select,
 .eco-glossary input {
   font: inherit;
@@ -85,6 +85,8 @@
 .eco-tile svg {
   width: 23px;
   height: 23px;
+  flex: none;
+  stroke-width: var(--ds-icon-stroke, 1.75);
 }
 .eco-stats {
   display: grid;
@@ -358,18 +360,27 @@
   border-color: var(--ds-stroke);
   color: var(--ds-accent);
   transition:
-    transform 0.3s,
-    border-color 0.3s,
-    box-shadow 0.3s,
-    background 0.3s;
+    transform .24s var(--eco-motion),
+    border-color .2s var(--eco-motion),
+    box-shadow .24s var(--eco-motion),
+    background .18s var(--eco-motion);
 }
-.eco-flow-node:hover .eco-tile,
+.eco-flow-node:focus-visible .eco-tile,
 .eco-flow-node[aria-pressed='true'] .eco-tile {
   color: var(--ds-accent);
   border-color: var(--ds-accent);
   background: linear-gradient(var(--ds-accent-soft), var(--ds-accent-soft)), var(--ds-surface);
   box-shadow: 0 0 0 4px var(--ds-accent-soft);
-  transform: translateY(-3px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .eco-flow-node:hover .eco-tile {
+    border-color: var(--ds-accent);
+    background: linear-gradient(var(--ds-accent-soft), var(--ds-accent-soft)), var(--ds-surface);
+    box-shadow: 0 0 0 4px var(--ds-accent-soft);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .eco-flow-node:hover .eco-tile { transform: translateY(-3px); }
 }
 .eco-flow-node[aria-pressed='true'] {
   color: var(--ds-ink);
@@ -439,11 +450,18 @@
   padding: 24px;
   color: var(--ds-ink);
 }
+.eco-assessment-head :where(h2:not(.eco-assessment-title)) {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-weight: 680;
+  line-height: 1.4;
+}
 .eco-assessment-head h1,
-.eco-assessment-head h2 {
+.eco-assessment-head > h2,
+.eco-assessment-head .eco-assessment-title {
   color: var(--ds-ink);
   font-weight: 750;
   font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.2;
 }
 .eco-assessment-options {
   gap: 12px !important;
@@ -490,11 +508,12 @@
 .eco-card .eco-tag--acr { background: var(--ds-violet-soft); color: var(--ds-violet); text-transform: uppercase; letter-spacing: 0.03em; font-weight: 750; }
 .eco-card .eco-def { background: var(--ds-surface-subtle); border: 1px solid color-mix(in srgb, var(--ds-ink-2) 16%, transparent); border-radius: 8px; padding: 10px 12px; color: var(--ds-ink); }
 .eco-card .eco-tip { display: flex; gap: 8px; align-items: flex-start; }
-.eco-card .eco-tipicon { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--ds-accent); }
+.eco-card .eco-tipicon { width: 16px; height: 16px; flex: none; stroke-width: var(--ds-icon-stroke, 1.75); margin-top: 2px; color: var(--ds-accent); }
 .eco-card details summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; }
 .eco-card details summary::-webkit-details-marker { display: none; }
 .eco-card details summary::after { content: "\25BE"; font-size: 0.8em; transition: transform 0.18s; }
 .eco-card details[open] summary::after { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .eco-card details summary::after { transition: none; } }
 .eco-card .eco-actions { margin-top: 2px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--ds-ink-2) 14%, transparent); }
 
 /* Shared visual contract — 2026-12-23. One stylesheet for the six products.
@@ -550,7 +569,7 @@
 .eco-card .eco-tip { font-size:.75rem;line-height:1.55;border:1px solid color-mix(in srgb,var(--ds-warning, var(--ds-accent)) 30%,var(--ds-stroke));background:color-mix(in srgb,var(--ds-warning, var(--ds-accent)) 8%,var(--ds-surface));border-radius:8px;padding:10px;color:var(--ds-ink-2); }
 .eco-card .eco-actions { margin-top:auto;padding-top:12px;border-top:1px solid var(--ds-stroke);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px; }
 .eco-card .eco-actions > *, .eco-card .eco-cardhead > button { flex-shrink:0; }
-.eco-card .eco-actions svg { width:18px;height:18px;flex:none; } /* prototype action icon */
+.eco-card .eco-actions svg { width:18px;height:18px;flex:none;stroke-width:var(--ds-icon-stroke,1.75); } /* prototype action icon */
 .eco-stats { gap:var(--eco-grid-gap);align-items:stretch; }
 .eco-stat { display:flex;flex-direction:column;justify-content:center;gap:4px; }
 .eco-stat strong { line-height:1.2;font-size:clamp(1.5rem,2.5vw,2rem);font-weight:710;letter-spacing:-.045em;color:var(--ds-accent); }
@@ -740,7 +759,7 @@ main .soc-prev-head h2 { margin:0;font-size:13px;line-height:1.4;font-weight:650
 .eco-manual-grid > li { display:flex;min-width:0; }
 .eco-manual-grid > li > .eco-manual-card { width:100%; }
 .eco-manual-card .eco-actions { margin-top:auto;padding-top:12px;border-top:1px solid var(--ds-stroke);display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ds-ink);font-size:.875rem;font-weight:600;line-height:1.4; }
-.eco-manual-card .eco-actions svg { width:18px;height:18px;flex:none; }
+.eco-manual-card .eco-actions svg,.eco-dashboard-card .eco-actions svg { width:18px;height:18px;flex:none;stroke-width:var(--ds-icon-stroke,1.75); }
 .eco-dashboard-card .eco-actions { color:var(--ds-ink);font-size:.875rem;font-weight:600;line-height:1.4; }
 .eco-assessment-option { display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--ds-stroke);border-radius:var(--eco-card-radius);cursor:pointer;background:var(--ds-surface);color:var(--ds-ink);font-size:.875rem;line-height:1.5;transition:border-color .2s var(--eco-motion),background .18s var(--eco-motion); }
 .eco-assessment-option > input { flex:none;margin-top:3px;accent-color:var(--ds-accent); }

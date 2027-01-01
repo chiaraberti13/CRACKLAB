@@ -12,6 +12,7 @@ export async function assertCatalogCards(page: Page, selector: string, width: nu
         if (!card.getClientRects().length) continue; // filtered/closed content is not rendered
         const style = getComputedStyle(card);
         const tile = card.querySelector('.eco-tile');
+        const tileIcon = tile?.querySelector('svg');
         const footer = card.querySelector('.eco-actions');
         const arrow = footer?.querySelector('svg');
         const name = `card ${index + 1} (${card.textContent?.trim().slice(0, 40)})`;
@@ -28,6 +29,14 @@ export async function assertCatalogCards(page: Page, selector: string, width: nu
         check(footer ? getComputedStyle(footer).fontSize : undefined, '14px', 'footer font');
         check(footer ? getComputedStyle(footer).fontWeight : undefined, '600', 'footer weight');
         check(arrow ? getComputedStyle(arrow).width : undefined, '18px', 'arrow width');
+        check(arrow ? getComputedStyle(arrow).height : undefined, '18px', 'arrow height');
+        check(arrow ? getComputedStyle(arrow).strokeWidth : undefined, '1.75px', 'arrow stroke');
+        if (tileIcon) {
+          const icon = getComputedStyle(tileIcon);
+          check(icon.width, '23px', 'tile icon width');
+          check(icon.height, '23px', 'tile icon height');
+          check(icon.strokeWidth, '1.75px', 'tile icon stroke');
+        }
         if (!card.matches('a,button')) issues.push(`${name}: catalog card is not a single interactive link or button`);
         if (card.querySelector('a,button,input,select,textarea')) issues.push(`${name}: nested interactive control`);
         if (card.scrollWidth > card.clientWidth + 1) issues.push(`${name}: horizontal overflow`);
@@ -107,5 +116,12 @@ export async function assertDashboardRhythm(page: Page, width: number) {
     expect(gaps.progress, 'Progress and recommendation must not touch').toBe(width < 768 ? 12 : 16);
   await assertCatalogCards(page, '.eco-dashboard-section .eco-dashboard-card', width);
   await assertStats(page, width);
+  const tabs = await page.locator('.ds-tab svg').evaluateAll((icons) =>
+    icons.filter((icon) => icon.getClientRects().length).map((icon) => {
+      const style = getComputedStyle(icon);
+      return [style.width, style.height, style.strokeWidth];
+    })
+  );
+  for (const tab of tabs) expect(tab, 'Rendered navigation icon').toEqual(['16px', '16px', '1.75px']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 }
